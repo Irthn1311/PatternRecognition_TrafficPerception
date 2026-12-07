@@ -1,0 +1,146 @@
+{
+  "status": "PASS",
+  "transport": "Uvicorn loopback",
+  "device": "CPU",
+  "threads": 2,
+  "batch": 1,
+  "precision": "FP32",
+  "image_split": "train",
+  "image_sha256": "3b291c0d3a0747c7425a3445bea1de1fa7c112a183d2f78bb9fc96ec5ae9804e",
+  "checkpoint_sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+  "api_model": {
+    "model_id": "sign-recognition-gtsrb-m1-v1",
+    "status": "ready",
+    "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+    "labels": [
+      "Speed limit 20",
+      "Speed limit 30",
+      "Speed limit 50",
+      "Speed limit 60",
+      "Speed limit 70",
+      "Speed limit 80",
+      "End speed limit 80",
+      "Speed limit 100",
+      "Speed limit 120",
+      "No passing",
+      "No passing for heavy vehicles",
+      "Right-of-way at next intersection",
+      "Priority road",
+      "Yield",
+      "Stop",
+      "No vehicles",
+      "Heavy vehicles prohibited",
+      "No entry",
+      "General caution",
+      "Curve left",
+      "Curve right",
+      "Double curve",
+      "Bumpy road",
+      "Slippery road",
+      "Road narrows on right",
+      "Road work",
+      "Traffic signals",
+      "Pedestrians",
+      "Children crossing",
+      "Bicycles crossing",
+      "Beware of ice or snow",
+      "Wild animals crossing",
+      "End speed and passing restrictions",
+      "Turn right ahead",
+      "Turn left ahead",
+      "Ahead only",
+      "Ahead or right",
+      "Ahead or left",
+      "Keep right",
+      "Keep left",
+      "Roundabout mandatory",
+      "End no passing",
+      "End no passing for heavy vehicles"
+    ],
+    "preprocess": {
+      "color": "RGB",
+      "size": [
+        64,
+        64
+      ],
+      "resize": "bilinear",
+      "roi": "provided",
+      "normalization": {
+        "mean": [
+          0.35608083257482875,
+          0.3154333606324796,
+          0.33185733449647237
+        ],
+        "std": [
+          0.27337356310973693,
+          0.2563165451051321,
+          0.26504354975194955
+        ]
+      }
+    },
+    "architecture_id": "residual-signcnn-v2",
+    "experiment": "E3",
+    "seed": 44
+  },
+  "direct_top5_class_ids": [
+    0,
+    1,
+    8,
+    4,
+    25
+  ],
+  "max_score_delta": 0.0,
+  "http_statuses": {
+    "valid": 200,
+    "bad_image": 422,
+    "oversize": 413,
+    "invalid_top_k": 422
+  },
+  "preprocess_only": {
+    "warmup": 20,
+    "samples": 120,
+    "p50_ms": 0.8175999937520828,
+    "p95_ms": 0.9801849977520761
+  },
+  "http_request": {
+    "warmup": 20,
+    "samples": 120,
+    "p50_ms": 14.40675000048941,
+    "p95_ms": 16.263065000021015
+  },
+  "models": {
+    "E1": {
+      "conv_linear_macs": 41309696,
+      "seed": 42,
+      "parameters": 115531,
+      "cpu_logits": {
+        "warmup": 20,
+        "samples": 120,
+        "p50_ms": 6.231099996512057,
+        "p95_ms": 7.596105002085096
+      }
+    },
+    "E2": {
+      "conv_linear_macs": 41309696,
+      "seed": 42,
+      "parameters": 115531,
+      "cpu_logits": {
+        "warmup": 20,
+        "samples": 120,
+        "p50_ms": 6.246199998713564,
+        "p95_ms": 6.786325000575744
+      }
+    },
+    "E3": {
+      "conv_linear_macs": 49141248,
+      "seed": 42,
+      "parameters": 329419,
+      "cpu_logits": {
+        "warmup": 20,
+        "samples": 120,
+        "p50_ms": 6.62575000023935,
+        "p95_ms": 7.8345400008402075
+      }
+    }
+  }
+}

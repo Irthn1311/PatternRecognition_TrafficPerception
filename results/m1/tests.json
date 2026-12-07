@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "command": ".venv-ml/Scripts/python.exe -m pytest -q --disable-warnings",
+  "tests_passed": 27,
+  "tests_failed": 0,
+  "warnings": 1,
+  "seconds": 23.65,
+  "warning": "Starlette HTTPX TestClient adapter deprecation",
+  "resume_check": "Uninterrupted vs epoch boundary restore matched optimizer steps and all FP32 CPU weights.",
+  "loopback": "results/m1/api.json"
+}
