@@ -1,10 +1,13 @@
 import numpy as np
 import pytest
 import torch
+from fastapi.testclient import TestClient
 from PIL import Image
 
-from perception_core.sign import SignCNN
+from perception_core.sign import DEFAULT_STATS, MODEL_ID, SignCNN
 from perception_core.sign_m1 import load_m1, make_model, prepare_roi
+from project1_api.app import create_app
+from project3_ml.gtsrb import LABELS
 from project3_ml.m1 import train
 from project3_ml.m1.data import development_arrays, transform, channel_stats
 from project3_ml.m1.metrics import matrix, report
@@ -62,6 +65,18 @@ def test_validation_eval_mode_preserves_batchnorm_stats():
     metrics, _, _ = train.evaluate(model, [raw], norm, "cpu")
     assert not model.training and metrics["n"] == 2
     assert torch.equal(bn.running_var, before)
+
+
+def test_m0_fixture_is_rejected_by_m1_default_but_explicit_opt_in_works(tmp_path, monkeypatch):
+    smoke = tmp_path / "synthetic_m0.pt"
+    torch.save({"model_id": MODEL_ID, "size": 64, "labels": list(LABELS),
+                "stats": DEFAULT_STATS, "state_dict": SignCNN().state_dict()}, smoke)
+    monkeypatch.setenv("TRAFFIC_SIGN_CHECKPOINT", str(smoke))
+    with TestClient(create_app()) as client:
+        assert client.get("/models").json()["sign"]["status"] == "invalid"
+        assert client.post("/predict/sign", files={"file": ("fixture.png", b"fixture")}).status_code == 503
+    with TestClient(create_app(smoke, allow_m0=True)) as client:
+        assert client.get("/models").json()["sign"]["model_id"] == MODEL_ID
 
 
 def test_boundary_resume_matches_uninterrupted_and_loads_export(monkeypatch, tmp_path):

@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "environment": ".venv-ml",
+  "python": "3.10.21",
+  "cpu": "Intel Core i7-12700H",
+  "physical_ram_bytes": 16962281472,
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "vram_mib": 4096,
+  "nvidia_driver": "576.52",
+  "gpu_vram_before_mib": 1314,
+  "free_volume_bytes_preflight": {
+    "C": 19145543680,
+    "D": 185829101568
+  },
+  "local_candidates": [
+    {
+      "environment": "Conda base",
+      "torch_metadata": "2.13.0+cpu",
+      "decision": "CPU build; duplicate libiomp5md.dll import issue user-verified"
+    },
+    {
+      "environment": "Conda metadrive",
+      "torch_metadata": null,
+      "decision": "No PyTorch package"
+    },
+    {
+      "environment": "Conda metadrive_sb3",
+      "runtime_torch": "2.14.1+cpu",
+      "cuda_build": null,
+      "cuda_available": false
+    },
+    {
+      "environment": ".venv-cpu",
+      "runtime_metadata": "2.9.1+cpu"
+    },
+    {
+      "environment": ".venv-cpu-local",
+      "runtime_torch": "2.14.1+cpu",
+      "decision": "Used for development unit checks only"
+    },
+    {
+      "environment": ".venv-world",
+      "torch_metadata": "2.14.1 CPU wheel from M0",
+      "decision": "Simulator scope"
+    },
+    {
+      "environment": ".venv",
+      "torch_metadata": null,
+      "decision": "Incomplete previous CUDA wheel attempt"
+    }
+  ],
+  "cache_inventory": {
+    "uv": "2.9.1+cu128 metadata and incomplete extracted DLLs, no complete verified CUDA wheel before M1",
+    "pip": "No compatible complete CUDA wheel found in bounded cache search",
+    "conda": "No compatible CUDA package artifact found in bounded cache search"
+  },
+  "official_wheel": {
+    "url": "https://download-r2.pytorch.org/whl/cu128/torch-2.9.1%2Bcu128-cp310-cp310-win_amd64.whl",
+    "index": "https://download.pytorch.org/whl/cu128/torch/",
+    "sha256": "64399adaa8ea0896d02cf844cba3c5dd77e769520a1af73572599e0eaa2cf551",
+    "bytes": 2862053390,
+    "range_count": 114,
+    "download_and_hash_seconds": 186.8,
+    "install_seconds_after_unpack": 41.06
+  },
+  "isolation": "New uv venv with pip wheels and official CUDA distribution. Existing Conda and project environments were not modified. No driver/toolkit changes or KMP_DUPLICATE_LIB_OK. Torchvision not required by this implementation.",
+  "dependency_lock": "project3_ml/requirements-m1.txt",
+  "cuda_runtime_receipt": "results/m1/cuda.json",
+  "cpu_core_tests_before_training": {
+    "passed": 26,
+    "warnings": 1,
+    "seconds": 17.08
+  }
+}

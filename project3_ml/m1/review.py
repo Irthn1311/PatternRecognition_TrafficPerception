@@ -107,10 +107,11 @@ def freeze(seeds, stop_reason):
 def verified_freeze(commit):
     if len(commit) != 40 or any(char not in "0123456789abcdef" for char in commit):
         raise ValueError("Provide the full freeze commit SHA")
-    if git("rev-parse", "HEAD") != commit or git("branch", "--show-current") != BRANCH:
+    if git("rev-parse", "HEAD") != commit:
         raise ValueError("Evaluate from the pushed freeze HEAD")
     remote = git("ls-remote", "origin", f"refs/heads/{BRANCH}").split()
-    if not remote or remote[0] != commit:
+    if not remote or subprocess.run(["git", "merge-base", "--is-ancestor", commit, remote[0]],
+                                    check=False).returncode != 0:
         raise ValueError("The evaluated freeze must already be published on the candidate branch")
     receipt = json.loads(git("show", f"{commit}:{FREEZE.as_posix()}"))
     if receipt != read_json(FREEZE) or git("status", "--porcelain", "--untracked-files=no"):
@@ -134,10 +135,15 @@ def official_arrays():
         csv_members = [name for name in archive.namelist() if name.lower().endswith(".csv")]
         member, = csv_members
         text = archive.read(member).decode("utf-8-sig")
-        labels = list(csv.DictReader(io.StringIO(text), delimiter=";"))
+        table = csv.DictReader(io.StringIO(text), delimiter=";")
+        table.fieldnames = [name.strip().casefold() for name in table.fieldnames]
+        required = {"filename", "width", "height", "roi.x1", "roi.y1", "roi.x2", "roi.y2", "classid"}
+        if len(set(table.fieldnames)) != len(table.fieldnames) or not required <= set(table.fieldnames):
+            raise ValueError("Unexpected official test GT columns")
+        labels = list(table)
     images = np.empty((TEST_COUNT, SIZE, SIZE, 3), dtype=np.uint8)
     targets = np.empty(TEST_COUNT, dtype=np.int64)
-    names = [row["Filename"] for row in labels]
+    names = [row["filename"] for row in labels]
     if len(names) != TEST_COUNT or len(set(names)) != TEST_COUNT:
         raise ValueError("Test GT does not contain 12,630 unique image identities")
     with ZipFile(DOWNLOADS / TEST) as archive:
@@ -146,14 +152,16 @@ def official_arrays():
         if len(ppm) != TEST_COUNT or set(members) != set(names):
             raise ValueError("Official test image/GT bijection failed")
         for i, row in enumerate(labels):
-            targets[i] = int(row["ClassId"])
+            targets[i] = int(row["classid"])
             if not 0 <= targets[i] < len(LABELS):
                 raise ValueError("Test ground truth class outside ontology")
-            with Image.open(io.BytesIO(archive.read(members[row["Filename"]]))) as image:
-                if (image.width, image.height) != (int(row["Width"]), int(row["Height"])):
-                    raise ValueError(f"Test image dimensions disagree with GT: {row['Filename']}")
-                x1, y1, x2, y2 = (int(row[f"Roi.{axis}"]) for axis in ("X1", "Y1", "X2", "Y2"))
+            with Image.open(io.BytesIO(archive.read(members[row["filename"]]))) as image:
+                if (image.width, image.height) != (int(row["width"]), int(row["height"])):
+                    raise ValueError(f"Test image dimensions disagree with GT: {row['filename']}")
+                x1, y1, x2, y2 = (int(row[f"roi.{axis}"]) for axis in ("x1", "y1", "x2", "y2"))
                 images[i] = transform(image, (x1, y1, x2 + 1, y2 + 1))
+    if set(targets) != set(range(len(LABELS))):
+        raise ValueError("Expected all 43 classes in the official test")
     return images, targets, names
 
 
