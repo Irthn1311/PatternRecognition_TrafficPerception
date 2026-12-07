@@ -31,4 +31,6 @@ Chỉ nghiên cứu trong mô phỏng; không phải hệ thống điều khiể
 
 **Trạng thái: DESIGN_BOOTSTRAP.** Chưa có kết quả runtime, model, dataset đã tải hoặc số liệu thực nghiệm. Không cần chờ SAC nâng cấp. Không sửa repo AI nâng cao. Chỉ tiếp nhận thành phần có quyền sử dụng, tương thích và hữu ích.
 
+[Execution profile — laptop first, desktop fallback](docs/EXECUTION_PROFILE.md).
+
 Ba nhánh Traffic World, Data & ML, API/UI có thể triển khai song song. Giữ scope perception-first, không bê nguyên hạ tầng RL cũ.

@@ -1,6 +1,8 @@
 # M0 — Bootstrap & feasibility (first implementation task)
 
-State: READY_TO_START, no runtime evidence yet. Base: bootstrap main commit. Work in feature branch(s) of this repo; do not modify AI advanced repo. Commit code and concise evidence, not raw dataset/weights. Do not auto-merge or deploy. No RL training. No waiting for SAC update.
+State: READY_TO_START, no runtime evidence yet. Base: latest main containing this task and execution profile. Work in feature branch(s) of this repo; do not modify AI advanced repo. Commit code and concise evidence, not raw dataset/weights. Do not auto-merge or deploy. No RL training. No waiting for SAC update.
+
+Read [execution profile](../EXECUTION_PROFILE.md) first. Laptop-first (RTX 3050 Ti 4 GB, RAM 16 GB); move only measured resource-limited workloads to RTX 5060 Ti 16 GB. Use branch `feat/m0-bootstrap` (or resume its existing implementation if present). First inspect working tree and origin; do not overwrite local work. Execute actual implementation and tests, not another design-only response. Prioritize B01/B02 and C01/C02 to unblock M1; A01–A04 independently. Verify resource constraints with bounded runs; no full training in M0.
 
 ## A. Traffic World smoke
 
@@ -27,6 +29,8 @@ C03: Supervisor unit tests using clearly named synthetic fixtures; no closed-loo
 
 ## Handoff and gate
 
-M0_CORE_READY = shared contracts, dataset audit (or explicitly blocked), model smoke and API behavior verified. M0_WORLD_READY = real RGB, native objects, one sign and colored light render, reset + annotation verified. M0_VISION_ONLY_READY = paired color/observation test verified. If parts absent report each independently (PASS/FAIL/BLOCKED/NOT_RUN). M1 can start immediately after data+ML smoke even if World blocked. M5 cannot rely on vision-only claims until gate verified. 
+M0_CORE_READY = shared contracts, actual GTSRB audit and split, real model smoke on GTSRB samples and API behavior verified. If GTSRB access is blocked or only synthetic fixtures were used, core is PARTIAL/BLOCKED, not READY. M1 readiness requires B01/B02 on real data. M0_WORLD_READY = real RGB, native objects, one sign and colored light render, reset + annotation verified. M0_VISION_ONLY_READY = paired color/observation test verified. If parts absent report each independently (PASS/FAIL/BLOCKED/NOT_RUN). M1 can start immediately after data+ML smoke even if World blocked. M5 cannot rely on vision-only claims until gate verified. 
 
 Required handoff: report with commit(s), exact run commands, environment, PASS/FAIL matrix, evidence paths and hashes, blocker and recommended next task; tests with counts. No invented metrics; no full model training, no new SAC, no CI infrastructure expansion. Keep changes small and reviewable.
+
+Write `docs/handoffs/M0_HANDOFF.md` and machine-readable summary under `results/m0/` (without secrets or large artifacts). Include A01–A04, B01–B04, C01–C03 outcomes with evidence paths, core/world/vision-only verdicts, M1 readiness, resource measurements, whether desktop transfer is actually needed, and recommended next action. Push candidate branch only, report exact remote commit and stop for review. Do not auto-merge. Where evidence cannot be published, use local relative path and SHA256; keep raw data and weights out of public GitHub. Do not report a task as PASS when only its code exists.
