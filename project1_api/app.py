@@ -1,0 +1,76 @@
+"""Image ROI inference with explicit model readiness."""
+import io
+import os
+import pickle
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+from fastapi import FastAPI, File, HTTPException, Query, UploadFile
+from PIL import Image, UnidentifiedImageError
+
+from perception_core.sign import MODEL_ID, SIZE, load_sign, predict_sign
+from project3_ml.gtsrb import LABELS, sha256
+
+MAX_BYTES = 5 * 1024 * 1024
+MAX_PIXELS = 4_000_000
+FORMATS = {"JPEG", "PNG", "WEBP"}
+
+
+def decode_image(data):
+    try:
+        with Image.open(io.BytesIO(data)) as image:
+            if image.format not in FORMATS or image.width * image.height > MAX_PIXELS:
+                raise HTTPException(422, "Use JPEG, PNG or WebP up to 4 megapixels")
+            if getattr(image, "is_animated", False):
+                raise HTTPException(422, "Upload one still image")
+            return image.convert("RGB")
+    except (OSError, UnidentifiedImageError, Image.DecompressionBombError) as exc:
+        raise HTTPException(422, "Image cannot be decoded") from exc
+
+
+def create_app(checkpoint: Path | None = None) -> FastAPI:
+    @asynccontextmanager
+    async def lifespan(app):
+        artifact = checkpoint or Path(os.environ.get("TRAFFIC_SIGN_CHECKPOINT", "checkpoints/m0/signcnn.pt"))
+        app.state.bundle = None
+        app.state.model_status = {"model_id": MODEL_ID, "status": "missing", "sha256": None,
+                                  "labels": LABELS, "preprocess": {"color": "RGB", "size": [SIZE, SIZE],
+                                                                   "resize": "bilinear", "roi": "provided"}}
+        try:
+            model, stats = load_sign(artifact)
+            app.state.model_status.update(status="ready", sha256=sha256(artifact))
+            app.state.model_status["preprocess"]["normalization"] = stats
+            app.state.bundle = (model, stats)
+        except FileNotFoundError:
+            pass
+        except (OSError, KeyError, TypeError, ValueError, AttributeError, RuntimeError,
+                EOFError, pickle.UnpicklingError):
+            app.state.model_status.update(status="invalid")
+        yield
+
+    app = FastAPI(title="TrafficPerception", lifespan=lifespan)
+
+    @app.get("/health")
+    def health():
+        return {"status": "ok"}
+
+    @app.get("/models")
+    def models():
+        return {"sign": app.state.model_status}
+
+    @app.post("/predict/sign")
+    def predict(file: UploadFile = File(...), top_k: int = Query(5, ge=1, le=len(LABELS))):
+        bundle = app.state.bundle
+        if bundle is None:
+            raise HTTPException(503, "Sign model is unavailable")
+        data = file.file.read(MAX_BYTES + 1)
+        if len(data) > MAX_BYTES:
+            raise HTTPException(413, "Upload exceeds 5 MiB")
+        image = decode_image(data)
+        return {"model_id": MODEL_ID, "sha256": app.state.model_status["sha256"],
+                "predictions": predict_sign(*bundle, image, top_k)}
+
+    return app
+
+
+app = create_app()

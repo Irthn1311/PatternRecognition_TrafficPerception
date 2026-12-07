@@ -1,5 +1,6 @@
 # Environments and Python caches
 .venv/
+.venv-*/
 venv/
 .env
 .env.*
@@ -16,6 +17,7 @@ datasets/raw/
 datasets/processed/
 datasets/downloads/
 runs/
+datasets/manifests/*.csv
 checkpoints/**/*.pt
 checkpoints/**/*.pth
 checkpoints/**/*.onnx
