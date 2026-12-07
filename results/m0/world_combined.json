@@ -1,0 +1,230 @@
+{
+  "pin": "85e5dadc6c7436d324348f6e3d8f8e680c06b4db",
+  "python": "3.10.21",
+  "panda3d": "1.10.16",
+  "metadrive": "0.4.3",
+  "gpu_device_mib_before": [
+    1183
+  ],
+  "actors": {
+    "car": {
+      "status": "PASS",
+      "displacement_m": 0.2673816680908203,
+      "velocity_command_mps": 3,
+      "collision_shapes": 1,
+      "visible_pixels": 5419
+    },
+    "truck": {
+      "status": "PASS",
+      "displacement_m": 0.2700061798095703,
+      "velocity_command_mps": 3,
+      "collision_shapes": 1,
+      "visible_pixels": 7360
+    },
+    "pedestrian": {
+      "status": "PASS",
+      "displacement_m": 0.1080007553100586,
+      "velocity_command_mps": 1.2,
+      "collision_shapes": 1,
+      "visible_pixels": 1968
+    },
+    "cyclist": {
+      "status": "PASS",
+      "displacement_m": 0.18000411987304688,
+      "velocity_command_mps": 2.0,
+      "collision_shapes": 1,
+      "visible_pixels": 752
+    },
+    "cone": {
+      "status": "PASS",
+      "displacement_m": 0.0,
+      "velocity_command_mps": 0,
+      "collision_shapes": 1,
+      "visible_pixels": 774
+    },
+    "barrier": {
+      "status": "PASS",
+      "displacement_m": 0.0,
+      "velocity_command_mps": 0,
+      "collision_shapes": 1,
+      "visible_pixels": 3271
+    },
+    "stop_sign": {
+      "status": "PASS",
+      "visible_pixels": 3576,
+      "collision_shapes": 0
+    }
+  },
+  "episodes": [
+    {
+      "episode_id": "m0-world-0",
+      "frame_id": 0,
+      "object_count": 1,
+      "camera_sensor_window_counts": [
+        5,
+        4,
+        5
+      ],
+      "camera_parent_is_current_ego": true
+    },
+    {
+      "episode_id": "m0-world-1",
+      "frame_id": 0,
+      "object_count": 1,
+      "camera_sensor_window_counts": [
+        5,
+        4,
+        5
+      ],
+      "camera_parent_is_current_ego": true
+    },
+    {
+      "episode_id": "m0-world-2",
+      "frame_id": 0,
+      "object_count": 1,
+      "camera_sensor_window_counts": [
+        5,
+        4,
+        5
+      ],
+      "camera_parent_is_current_ego": true
+    }
+  ],
+  "errors": {},
+  "asset_version": "0.4.3",
+  "graphics": {
+    "vendor": "NVIDIA Corporation",
+    "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+    "version": "4.6.0 NVIDIA 576.52"
+  },
+  "rgb": {
+    "shape": [
+      360,
+      640,
+      3
+    ],
+    "dtype": "uint8",
+    "std": 18.13281852970614,
+    "offset": [
+      0,
+      0.1,
+      1.35
+    ],
+    "hpr": [
+      0,
+      -6,
+      0
+    ],
+    "rgb_conversion": "Panda screenshot BGR bottom-up; MetaDrive flips height; caller reverses BGR"
+  },
+  "native_light": {
+    "green": {
+      "different_pixels": 183,
+      "state_equal": true,
+      "lidar_equal": false,
+      "structured_actor_context_equal": true
+    },
+    "yellow": {
+      "different_pixels": 251,
+      "state_equal": true,
+      "lidar_equal": true,
+      "structured_actor_context_equal": true
+    }
+  },
+  "native_light_mask_by_color": {
+    "red": 256,
+    "yellow": 256,
+    "green": 0
+  },
+  "vision_only_light": {
+    "green": {
+      "different_pixels": 910,
+      "state_equal": true,
+      "lidar_equal": true,
+      "structured_actor_context_equal": true
+    },
+    "yellow": {
+      "different_pixels": 916,
+      "state_equal": true,
+      "lidar_equal": true,
+      "structured_actor_context_equal": true
+    }
+  },
+  "paired_pose": {
+    "ego": [
+      5.0035176277160645,
+      3.5
+    ],
+    "heading_rad": -5.326322183307752e-07,
+    "camera_pos": [
+      5.1132121086120605,
+      3.5,
+      1.8869209289550781
+    ],
+    "camera_hpr": [
+      -90.0000228881836,
+      -6.411566734313965,
+      2.1478682299402863e-07
+    ],
+    "seed": 42
+  },
+  "vision_only_pass": true,
+  "paired_structured_actor_count": 1,
+  "native_color_pixels_pass": true,
+  "capture_fps": 39.33301434247616,
+  "env_steps_per_s_with_image_observation": 47.5092334197373,
+  "gpu_device_mib_render": [
+    2451
+  ],
+  "custom_objects_removed": true,
+  "combined_profile": {
+    "warmup": 10,
+    "samples": 20,
+    "classifier_device": "cpu",
+    "checkpoint_sha256": "f3656a905aba0b8ff0b19293c03582215a4536ff03b575ec0588492b902c4411",
+    "combined_fps": 18.850374118468828,
+    "capture_to_result_ms_p50": 20.425349997822195,
+    "capture_to_result_ms_p95": 40.1847450004425,
+    "definition": "Render/readback + fixed ROI PNG + loopback HTTP SignCNN. Age starts after RGB readback."
+  },
+  "gpu_device_mib_combined": [
+    2451
+  ],
+  "process_peak_rss_bytes": 5643149312,
+  "engine_closed": true,
+  "reset_counts_stable": true,
+  "wall_seconds": 42.76346080000076,
+  "files": {
+    "barrier.png": "e25d9f37cc0834f90d5f4f3c362d58b345f3da1b7fb160dfad616315477faa6e",
+    "barrier_overlay.png": "ca6dedb1d9ad8b29ee9021cef38a60e7bf64084ce0cde0b4db74b0cd424c7751",
+    "car.png": "d7e6069568247fe5a9fefec2c12644df7984df53485baa3edb7bcd0d9020a4d2",
+    "car_overlay.png": "ceb40e509c56f8d59e12855ee48921461e4933bd2192926ff3b1ead229c7e46d",
+    "cone.png": "9ebdb404784957aa6e238f331cffa005d139ba5dc67fc116d44d08a9849f50b4",
+    "cone_overlay.png": "84fb92bec45b78dc2cded93b8bb4371bec0a1676026d62ffe974f5e9bc8953db",
+    "cyclist.png": "3c3d3542cc98da9601134022a38d027d20d4635efe38940050f069c31a6dd606",
+    "cyclist_overlay.png": "1943ee760e2eb5409d0f2c5037cb5a66b7e41e21f3d7589b31f2fb03a494eb85",
+    "gt_annotations.json": "886d45e3161880490a4d1fa3546bb77a8ac77d1d0cd6b62fb2b309d99be228ed",
+    "m0-world-0.png": "f59f8e6ed2c13053b6ad17a72032fa202cc904793d5c7777d59c03f0ae277139",
+    "m0-world-1.png": "f59f8e6ed2c13053b6ad17a72032fa202cc904793d5c7777d59c03f0ae277139",
+    "m0-world-2.png": "0576effca933801640aefe7b59bd15ce4db424429853e743e94c6d88ba69ce5b",
+    "native_green.png": "fc266301fc32373f7935aaa8fd385c1b126be5b1792d0ef974af9a5cd04f4af0",
+    "native_red.png": "c9a08d2d33e2acfd2882809ab3d61cec57f99a692073aba4a9b61f72c962c59f",
+    "native_yellow.png": "e320f6ab32a796c9e3b100ca86e50bbeed3624c5d7eb040470882869f4788e1f",
+    "paired_observations.json": "4d5a4bfcb26f761883e8b2076152ff8cadb0a2da4e3753146addc01f195c6c3e",
+    "pedestrian.png": "ca4b0d6f848b4f9e17b9087165e8e0c07b0b66d86444e31315dc68841631dd21",
+    "pedestrian_overlay.png": "de2c7d69b44721df4516614fa3e43c668ee8f9f66ed923ba9ccddbcb7665198d",
+    "scene_manifest.json": "350d9ed8b2d137e8b2b39b3a3fd5c788295cf181ad04246b427cd738aebc1f37",
+    "stop_clipped.png": "48ee9340cb6305d43f2fc62d7edf6e6ba89094fc71cf26fa70ef08d2dd835dbd",
+    "stop_clipped_overlay.png": "d061c85d6d025c79d897262f90f92855b749b8dd7a8de3f30c3e62307d337cce",
+    "stop_sign.png": "a3ab2ae74cf0b217fbf8629426a617a71fadbea9dc77b110272af0501f7a0fc2",
+    "stop_sign_overlay.png": "a54f9d9c555dd00fa908e2fbb3ad28c8562219d8429470481371c67fd0984163",
+    "truck.png": "a24432695cd915b8d6153cf6a4d8081c7465dd1bfaaa9c0b4e42461c193830b2",
+    "truck_overlay.png": "412bf47b39938492ef94c93fe6737075a5ef78df9025284eb6795fe1091c16df",
+    "vision_green.png": "57f15bc89455a2d7c4fd3d5664ff11b049420011c0ccc6f70fc86829bfc92144",
+    "vision_green_overlay.png": "24534aa87c5308c68a5470a9d29545bd375311d5c8c1d531468a80db21904b01",
+    "vision_red.png": "e27022585fa6cf3790d46ceea7ed8e974cb911c7a8542d535f927878ad125314",
+    "vision_red_overlay.png": "63a1899d435d163457e24b1493b526fbb67f83139acdb32d1b7f219edbe8aab5",
+    "vision_yellow.png": "885bbdda9a07398e5e59e780a1e15fa6098d36e47cc3de7947ac6bc4e550b5cd",
+    "vision_yellow_overlay.png": "3e8959a89835b4406d29d77e5a92cbbf57b9d1c0cc6bfd304728706161ccd07f"
+  }
+}

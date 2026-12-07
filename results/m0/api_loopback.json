@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "transport": "real Uvicorn loopback HTTP",
+  "health": 200,
+  "predict_status": 200,
+  "top_k": 3,
+  "checkpoint_sha256": "f3656a905aba0b8ff0b19293c03582215a4536ff03b575ec0588492b902c4411"
+}

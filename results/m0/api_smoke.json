@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "checks": 6,
+  "device": "cpu",
+  "request_wall_ms": 20.632899999327492,
+  "inference_roi_batch1": {
+    "warmup": 10,
+    "samples": 30,
+    "p50_ms": 8.23205000415328,
+    "p95_ms": 9.526764997281134
+  },
+  "checkpoint_sha256": "f3656a905aba0b8ff0b19293c03582215a4536ff03b575ec0588492b902c4411",
+  "source_split": "train",
+  "source_sample_sha256": "3b291c0d3a0747c7425a3445bea1de1fa7c112a183d2f78bb9fc96ec5ae9804e",
+  "direct_http_top5_equal": true
+}

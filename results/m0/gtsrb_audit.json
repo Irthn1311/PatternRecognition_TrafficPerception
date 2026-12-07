@@ -1,0 +1,323 @@
+{
+  "source": "https://sid.erda.dk/public/archives/daaeac0d7ce1152aea9b61d9f1e19370",
+  "archives": {
+    "GTSRB_Final_Training_Images.zip": {
+      "bytes": 276294756,
+      "sha256": "d32ac4b5fa9a1cbd1994768413902e8193599d9434cf0a8eb9cfd00a6d3a290c"
+    },
+    "GTSRB_Final_Test_Images.zip": {
+      "bytes": 88978620,
+      "sha256": "48ba6fab7e877eb64eaf8de99035b0aaecfbc279bee23e35deca4ac1d0a837fa"
+    },
+    "GTSRB_Final_Test_GT.zip": {
+      "bytes": 99620,
+      "sha256": "f94e5a7614d75845c74c04ddb26b8796b9e483f43541dd95dd5b726504e16d6d"
+    }
+  },
+  "seed": 42,
+  "official_test_images": 12630,
+  "test_content_decoded": false,
+  "test_labels_read": false,
+  "official_training_images": 39209,
+  "invalid": 0,
+  "counts": {
+    "train": 31379,
+    "val": 7830
+  },
+  "track_counts": {
+    "train": 1046,
+    "val": 261
+  },
+  "cross_split_tracks": 0,
+  "incomplete_tracks": {
+    "33/00019": 29
+  },
+  "exact_decoded_duplicate_sets": 0,
+  "cross_split_exact_sets": 0,
+  "same_class_cross_split_dhash_signature_candidates": 1,
+  "dhash_candidates": [
+    {
+      "class_id": 16,
+      "dhash": "0c1733455531170f",
+      "members": [
+        {
+          "group": "16/00000",
+          "path": "GTSRB/Final_Training/Images/00016/00000_00021.ppm",
+          "split": "train"
+        },
+        {
+          "group": "16/00008",
+          "path": "GTSRB/Final_Training/Images/00016/00008_00029.ppm",
+          "split": "val"
+        }
+      ]
+    }
+  ],
+  "dhash_note": "Equal 64-bit difference hash flags candidates, with possible collisions. Track IDs define groups.",
+  "distribution": [
+    {
+      "class_id": 0,
+      "label": "Speed limit 20",
+      "train": 180,
+      "val": 30
+    },
+    {
+      "class_id": 1,
+      "label": "Speed limit 30",
+      "train": 1770,
+      "val": 450
+    },
+    {
+      "class_id": 2,
+      "label": "Speed limit 50",
+      "train": 1800,
+      "val": 450
+    },
+    {
+      "class_id": 3,
+      "label": "Speed limit 60",
+      "train": 1140,
+      "val": 270
+    },
+    {
+      "class_id": 4,
+      "label": "Speed limit 70",
+      "train": 1590,
+      "val": 390
+    },
+    {
+      "class_id": 5,
+      "label": "Speed limit 80",
+      "train": 1500,
+      "val": 360
+    },
+    {
+      "class_id": 6,
+      "label": "End speed limit 80",
+      "train": 330,
+      "val": 90
+    },
+    {
+      "class_id": 7,
+      "label": "Speed limit 100",
+      "train": 1140,
+      "val": 300
+    },
+    {
+      "class_id": 8,
+      "label": "Speed limit 120",
+      "train": 1140,
+      "val": 270
+    },
+    {
+      "class_id": 9,
+      "label": "No passing",
+      "train": 1170,
+      "val": 300
+    },
+    {
+      "class_id": 10,
+      "label": "No passing for heavy vehicles",
+      "train": 1620,
+      "val": 390
+    },
+    {
+      "class_id": 11,
+      "label": "Right-of-way at next intersection",
+      "train": 1050,
+      "val": 270
+    },
+    {
+      "class_id": 12,
+      "label": "Priority road",
+      "train": 1680,
+      "val": 420
+    },
+    {
+      "class_id": 13,
+      "label": "Yield",
+      "train": 1740,
+      "val": 420
+    },
+    {
+      "class_id": 14,
+      "label": "Stop",
+      "train": 630,
+      "val": 150
+    },
+    {
+      "class_id": 15,
+      "label": "No vehicles",
+      "train": 510,
+      "val": 120
+    },
+    {
+      "class_id": 16,
+      "label": "Heavy vehicles prohibited",
+      "train": 330,
+      "val": 90
+    },
+    {
+      "class_id": 17,
+      "label": "No entry",
+      "train": 900,
+      "val": 210
+    },
+    {
+      "class_id": 18,
+      "label": "General caution",
+      "train": 960,
+      "val": 240
+    },
+    {
+      "class_id": 19,
+      "label": "Curve left",
+      "train": 180,
+      "val": 30
+    },
+    {
+      "class_id": 20,
+      "label": "Curve right",
+      "train": 300,
+      "val": 60
+    },
+    {
+      "class_id": 21,
+      "label": "Double curve",
+      "train": 270,
+      "val": 60
+    },
+    {
+      "class_id": 22,
+      "label": "Bumpy road",
+      "train": 300,
+      "val": 90
+    },
+    {
+      "class_id": 23,
+      "label": "Slippery road",
+      "train": 420,
+      "val": 90
+    },
+    {
+      "class_id": 24,
+      "label": "Road narrows on right",
+      "train": 210,
+      "val": 60
+    },
+    {
+      "class_id": 25,
+      "label": "Road work",
+      "train": 1200,
+      "val": 300
+    },
+    {
+      "class_id": 26,
+      "label": "Traffic signals",
+      "train": 480,
+      "val": 120
+    },
+    {
+      "class_id": 27,
+      "label": "Pedestrians",
+      "train": 180,
+      "val": 60
+    },
+    {
+      "class_id": 28,
+      "label": "Children crossing",
+      "train": 420,
+      "val": 120
+    },
+    {
+      "class_id": 29,
+      "label": "Bicycles crossing",
+      "train": 210,
+      "val": 60
+    },
+    {
+      "class_id": 30,
+      "label": "Beware of ice or snow",
+      "train": 360,
+      "val": 90
+    },
+    {
+      "class_id": 31,
+      "label": "Wild animals crossing",
+      "train": 630,
+      "val": 150
+    },
+    {
+      "class_id": 32,
+      "label": "End speed and passing restrictions",
+      "train": 180,
+      "val": 60
+    },
+    {
+      "class_id": 33,
+      "label": "Turn right ahead",
+      "train": 539,
+      "val": 150
+    },
+    {
+      "class_id": 34,
+      "label": "Turn left ahead",
+      "train": 330,
+      "val": 90
+    },
+    {
+      "class_id": 35,
+      "label": "Ahead only",
+      "train": 960,
+      "val": 240
+    },
+    {
+      "class_id": 36,
+      "label": "Ahead or right",
+      "train": 300,
+      "val": 90
+    },
+    {
+      "class_id": 37,
+      "label": "Ahead or left",
+      "train": 180,
+      "val": 30
+    },
+    {
+      "class_id": 38,
+      "label": "Keep right",
+      "train": 1650,
+      "val": 420
+    },
+    {
+      "class_id": 39,
+      "label": "Keep left",
+      "train": 240,
+      "val": 60
+    },
+    {
+      "class_id": 40,
+      "label": "Roundabout mandatory",
+      "train": 300,
+      "val": 60
+    },
+    {
+      "class_id": 41,
+      "label": "End no passing",
+      "train": 180,
+      "val": 60
+    },
+    {
+      "class_id": 42,
+      "label": "End no passing for heavy vehicles",
+      "train": 180,
+      "val": 60
+    }
+  ],
+  "manifest": "datasets/manifests/gtsrb_m0.csv",
+  "manifest_sha256": "69ed5cbfc991db11bcb76f721d3dd076d00d901d3438580145f8548848df8ab5",
+  "montage": {
+    "path": "runs/m0/gtsrb_montage.png",
+    "sha256": "e83c29fe8bed39c4298567de57d8c17a9e13ce96b243a498d1a39d3705df6db8"
+  }
+}

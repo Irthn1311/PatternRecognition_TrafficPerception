@@ -1,0 +1,68 @@
+{
+  "id": "m0-procedural-straight",
+  "split": "smoke",
+  "map": "S",
+  "geometry_seed": 42,
+  "actor_seed": 42,
+  "route": "default ego lane, initially stationary",
+  "conditions": "daylight, no procedural background traffic, individual actor cases",
+  "camera": {
+    "offset_m": [
+      0,
+      0.1,
+      1.35
+    ],
+    "hpr_deg": [
+      0,
+      -6,
+      0
+    ],
+    "width": 640,
+    "height": 360
+  },
+  "actors": {
+    "car": {
+      "api": "TrafficDefaultVehicle",
+      "longitudinal_offset_m": 13,
+      "lateral_offset_m": -2.6,
+      "initial_speed_mps": 3
+    },
+    "truck": {
+      "api": "XLVehicle",
+      "longitudinal_offset_m": 19,
+      "lateral_offset_m": 2.6,
+      "initial_speed_mps": 3
+    },
+    "pedestrian": {
+      "api": "Pedestrian",
+      "longitudinal_offset_m": 10,
+      "lateral_offset_m": 2.25,
+      "initial_speed_mps": 1.2
+    },
+    "cyclist": {
+      "api": "Cyclist",
+      "longitudinal_offset_m": 13,
+      "lateral_offset_m": 2.8,
+      "initial_speed_mps": 2.0
+    },
+    "cone": {
+      "api": "TrafficCone",
+      "longitudinal_offset_m": 8,
+      "lateral_offset_m": -1.8,
+      "initial_speed_mps": 0
+    },
+    "barrier": {
+      "api": "TrafficBarrier",
+      "longitudinal_offset_m": 11,
+      "lateral_offset_m": 1.9,
+      "initial_speed_mps": 0
+    }
+  },
+  "signal_schedule": [
+    "red",
+    "yellow",
+    "green"
+  ],
+  "signal_comparison": "physics paused between colors",
+  "criteria": "nonblank RGB, visible projected actors, movement/collision, equal render-only controller input"
+}

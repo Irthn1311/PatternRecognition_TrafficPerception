@@ -1,0 +1,117 @@
+{
+  "carla": {
+    "status": "PASS",
+    "source": "https://zenodo.org/records/20575485",
+    "license": "CC BY 4.0; Dongchen Li",
+    "sha256": "c3192a560ba4f164d6d5ca3c9da7092eae6ec2f431a7cd107b291c7e5d8e8ef8",
+    "label_file": "carla_traffic_light_dataset/label.csv",
+    "columns": [
+      "filename",
+      "label_id"
+    ],
+    "class_ids": {
+      "0": "red",
+      "1": "yellow",
+      "2": "green",
+      "3": "unknown",
+      "4": "not_traffic_light"
+    },
+    "counts": {
+      "0": 5610,
+      "1": 353,
+      "2": 1746,
+      "3": 4837,
+      "4": 5655
+    },
+    "sample_decoded_dimensions": {
+      "32x64": 25
+    },
+    "directories": [
+      "carla_traffic_light_dataset/img"
+    ],
+    "official_split": "None supplied",
+    "sequence_group": "No sequence column in label CSV",
+    "negative_examples": 5655,
+    "unknown_examples": 4837
+  },
+  "gtsdb": {
+    "status": "PASS",
+    "source": "https://sid.erda.dk/public/archives/ff17dc924eba88d5d01a807357d6614c/published-archive.html",
+    "training_images_published": 600,
+    "eval_images_published": 300,
+    "gt_image_id_min": 0,
+    "gt_image_id_max": 599,
+    "gt_annotated_images": 506,
+    "ids_without_boxes_in_0_599": 94,
+    "gt_annotations": 852,
+    "class_ids_present": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ],
+    "source_scope": "Standalone gt.txt uses 0\u2013599 despite the catalog's test GT description. Treat missing rows as candidate negatives only. Match split archives before training.",
+    "annotation_sha256": "f73e55a70eb59311c5faa1ca2dced4468e0bd22eab73ed7699279a32a999c094"
+  },
+  "coco": {
+    "status": "PASS",
+    "source": "https://github.com/pytorch/vision/blob/v0.24.1/torchvision/models/_meta.py",
+    "sha256": "7eaa5e401b1ff441186e602943c4342cac8cf7f505c238ab7882399b00dbc096",
+    "baseline": "Torchvision SSDLite320 MobileNet V3 Large COCO_V1, batch 1",
+    "traffic_class_ids": {
+      "1": "person",
+      "2": "bicycle",
+      "3": "car",
+      "4": "motorcycle",
+      "6": "bus",
+      "8": "truck",
+      "10": "traffic light",
+      "13": "stop sign"
+    },
+    "generic_sign_class": false,
+    "training_annotations": "COCO 2017 train split",
+    "eval_annotations": "COCO 2017 val split",
+    "negative_policy": "Empty or other-class annotations are category-conditional. No universal negative label.",
+    "weights": "https://download.pytorch.org/models/ssdlite320_mobilenet_v3_large_coco-a79551df.pth",
+    "run_status": "NOT_RUN"
+  }
+}

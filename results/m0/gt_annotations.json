@@ -1,0 +1,162 @@
+[
+  {
+    "bbox_xyxy_px": [
+      153,
+      149,
+      266,
+      211
+    ],
+    "unclipped_xyxy_px": [
+      153,
+      149,
+      266,
+      211
+    ],
+    "clipped": false,
+    "label": "car",
+    "instance_id": "m0-world-0-car",
+    "episode_id": "m0-world-0",
+    "frame_id": 1,
+    "changed_pixels_on_hide": 5419
+  },
+  {
+    "bbox_xyxy_px": [
+      350,
+      72,
+      445,
+      155
+    ],
+    "unclipped_xyxy_px": [
+      350,
+      72,
+      445,
+      155
+    ],
+    "clipped": false,
+    "label": "truck",
+    "instance_id": "m0-world-0-truck",
+    "episode_id": "m0-world-0",
+    "frame_id": 2,
+    "changed_pixels_on_hide": 7360
+  },
+  {
+    "bbox_xyxy_px": [
+      415,
+      124,
+      454,
+      222
+    ],
+    "unclipped_xyxy_px": [
+      415,
+      124,
+      454,
+      222
+    ],
+    "clipped": false,
+    "label": "pedestrian",
+    "instance_id": "m0-world-0-pedestrian",
+    "episode_id": "m0-world-0",
+    "frame_id": 3,
+    "changed_pixels_on_hide": 1877
+  },
+  {
+    "bbox_xyxy_px": [
+      408,
+      139,
+      452,
+      198
+    ],
+    "unclipped_xyxy_px": [
+      408,
+      139,
+      452,
+      198
+    ],
+    "clipped": false,
+    "label": "cyclist",
+    "instance_id": "m0-world-0-cyclist",
+    "episode_id": "m0-world-0",
+    "frame_id": 4,
+    "changed_pixels_on_hide": 752
+  },
+  {
+    "bbox_xyxy_px": [
+      190,
+      191,
+      223,
+      242
+    ],
+    "unclipped_xyxy_px": [
+      190,
+      191,
+      223,
+      242
+    ],
+    "clipped": false,
+    "label": "cone",
+    "instance_id": "m0-world-0-cone",
+    "episode_id": "m0-world-0",
+    "frame_id": 5,
+    "changed_pixels_on_hide": 774
+  },
+  {
+    "bbox_xyxy_px": [
+      368,
+      137,
+      451,
+      216
+    ],
+    "unclipped_xyxy_px": [
+      368,
+      137,
+      451,
+      216
+    ],
+    "clipped": false,
+    "label": "barrier",
+    "instance_id": "m0-world-0-barrier",
+    "episode_id": "m0-world-0",
+    "frame_id": 6,
+    "changed_pixels_on_hide": 3271
+  },
+  {
+    "bbox_xyxy_px": [
+      122,
+      81,
+      197,
+      153
+    ],
+    "unclipped_xyxy_px": [
+      122,
+      81,
+      197,
+      153
+    ],
+    "clipped": false,
+    "label": "stop_sign",
+    "instance_id": "m0-world-0-stop",
+    "episode_id": "m0-world-0",
+    "frame_id": 7,
+    "changed_pixels_on_hide": 3576
+  },
+  {
+    "bbox_xyxy_px": [
+      0,
+      81,
+      70,
+      153
+    ],
+    "unclipped_xyxy_px": [
+      -7,
+      81,
+      70,
+      153
+    ],
+    "clipped": true,
+    "label": "stop_sign",
+    "instance_id": "m0-world-0-stop",
+    "episode_id": "m0-world-0",
+    "frame_id": 8,
+    "changed_pixels_on_hide": 3586
+  }
+]

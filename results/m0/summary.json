@@ -1,0 +1,287 @@
+{
+  "state": "STOP_FOR_M0_REVIEW",
+  "branch": "feat/m0-bootstrap",
+  "spec_commit": "4e1286030cabd57be61db4a60ddcf301945e9d88",
+  "implementation_commits": [
+    "972c581715d6cea02b93b14c501f1c1a54c2cad0",
+    "92119cc746646c8ec3fa9325a4b92c80ce5c3516"
+  ],
+  "candidate_sha_locator": "git ls-remote origin refs/heads/feat/m0-bootstrap",
+  "criteria": {
+    "A01": {
+      "status": "PASS",
+      "evidence": [
+        "results/m0/world_640.json",
+        "results/m0/world_960.json"
+      ]
+    },
+    "A02": {
+      "status": "PASS",
+      "evidence": [
+        "results/m0/world_640.json",
+        "results/m0/asset_catalog.json"
+      ]
+    },
+    "A03": {
+      "status": "PASS",
+      "evidence": [
+        "results/m0/world_640.json",
+        "results/m0/paired_observations.json"
+      ]
+    },
+    "A04": {
+      "status": "PASS",
+      "evidence": [
+        "results/m0/gt_annotations.json",
+        "results/m0/scene_manifest.json",
+        "results/m0/world_640.json"
+      ]
+    },
+    "B01": {
+      "status": "PASS",
+      "evidence": [
+        "results/m0/gtsrb_audit.json",
+        "results/m0/gtsrb_invalid.json"
+      ]
+    },
+    "B02": {
+      "status": "PASS",
+      "evidence": [
+        "results/m0/sign_smoke.json"
+      ]
+    },
+    "B03": {
+      "status": "PASS",
+      "evidence": [
+        "results/m0/source_audit.json"
+      ]
+    },
+    "B04": {
+      "status": "PASS",
+      "evidence": [
+        "results/m0/sign_smoke.json",
+        "results/m0/world_640.json",
+        "results/m0/world_960.json",
+        "results/m0/world_combined.json"
+      ]
+    },
+    "C01": {
+      "status": "PASS",
+      "evidence": [
+        "results/m0/pytest.json"
+      ]
+    },
+    "C02": {
+      "status": "PASS",
+      "evidence": [
+        "results/m0/pytest.json",
+        "results/m0/api_smoke.json",
+        "results/m0/api_loopback.json"
+      ]
+    },
+    "C03": {
+      "status": "PASS",
+      "evidence": [
+        "results/m0/pytest.json"
+      ]
+    }
+  },
+  "gates": {
+    "M0_CORE_READY": "PASS",
+    "M0_WORLD_READY": "PASS",
+    "M0_VISION_ONLY_READY": "PASS",
+    "M1_readiness": "READY"
+  },
+  "scope": {
+    "vision_only": "Matched static geometry and pose; 120 rays, state and one structured vehicle.",
+    "full_training": "NOT_RUN",
+    "SAC": "NOT_RUN",
+    "official_test": "NOT_RUN",
+    "motorcycle": "NOT_RUN",
+    "bus": "NOT_RUN",
+    "full_mixed_scene": "NOT_RUN",
+    "depth": "NOT_RUN",
+    "detector_inference": "NOT_RUN",
+    "connected_closed_loop": "NOT_RUN",
+    "cuda_pytorch": "BLOCKED",
+    "pytorch_in_metadrive_process": "FAIL"
+  },
+  "blockers": [
+    {
+      "component": "PyTorch CUDA",
+      "reason": "Large online wheel transfer incomplete; stopped after CPU smoke passed.",
+      "alternative": "CPU FP32 model and NVIDIA OpenGL render used and measured on laptop"
+    },
+    {
+      "component": "Combined in-process benchmark",
+      "reason": "Windows c10.dll initialization returned WinError 1114.",
+      "alternative": "Separate ML and simulator processes over real loopback HTTP"
+    },
+    {
+      "component": "CARLA split",
+      "reason": "No official splits or explicit sequence metadata in crop archive.",
+      "alternative": "Resolve grouping and dedup for M2 before training or validation"
+    },
+    {
+      "component": "GTSDB GT placement",
+      "reason": "Standalone gt.txt covers 0\u2013599 despite catalog description.",
+      "alternative": "Match against dedicated train/evaluation archives before D1."
+    }
+  ],
+  "runtime": {
+    "os_build": "10.0.26300",
+    "python": "3.10.21",
+    "cpu": "Intel Core i7-12700H",
+    "physical_ram_bytes": 16962281472,
+    "gpu": "NVIDIA RTX 3050 Ti Laptop GPU",
+    "vram_total_mib": 4096,
+    "driver": "576.52",
+    "disk_d_free_bytes_preflight": 189262958592,
+    "disk_d_free_bytes_postrun": 185830346752,
+    "ml_torch": "2.14.1+cpu",
+    "meta_drive": "0.4.3",
+    "panda3d": "1.10.16",
+    "desktop_transfer": "NONE",
+    "dependency_locks": [
+      "project3_ml/requirements-m0.txt",
+      "project2_ui/simulator/requirements-m0.txt"
+    ],
+    "measurement_references": [
+      "results/m0/sign_smoke.json",
+      "results/m0/api_smoke.json",
+      "results/m0/world_640.json",
+      "results/m0/world_960.json",
+      "results/m0/world_combined.json"
+    ]
+  },
+  "tests": {
+    "pytest_passed": 17,
+    "real_asgi_smoke_checks": 6,
+    "uvicorn_loopback": "PASS",
+    "executed_notebook": "PASS"
+  },
+  "local_artifacts": [
+    {
+      "path": "datasets/manifests/gtsrb_m0.csv",
+      "bytes": 8505064,
+      "sha256": "69ed5cbfc991db11bcb76f721d3dd076d00d901d3438580145f8548848df8ab5"
+    },
+    {
+      "path": "checkpoints/m0/signcnn.pt",
+      "bytes": 471783,
+      "sha256": "f3656a905aba0b8ff0b19293c03582215a4536ff03b575ec0588492b902c4411"
+    },
+    {
+      "path": "runs/m0/gtsrb_montage.png",
+      "bytes": 236244,
+      "sha256": "e83c29fe8bed39c4298567de57d8c17a9e13ce96b243a498d1a39d3705df6db8"
+    },
+    {
+      "path": "runs/m0/gtsrb_dhash_candidate.png",
+      "bytes": 53741,
+      "sha256": "bf9451a35a46028782929c108cbb1318bd40ffbc90e9647854f92c4e7162370f"
+    },
+    {
+      "path": "runs/m0/notebook/m0_sign_smoke.executed.ipynb",
+      "bytes": 318402,
+      "sha256": "46ea45dc5b6fc19054dbc0d6d82bd66b638f90dd82cada953e027bf5aa3547ae"
+    },
+    {
+      "path": "runs/m0/notebook/sign_smoke.json",
+      "bytes": 3278,
+      "sha256": "9e71a0bd1d1ab70ebd69d4c6e375796ce6263f951ede07eece4d94504ec736da"
+    },
+    {
+      "path": "checkpoints/m0/notebook.pt",
+      "bytes": 472321,
+      "sha256": "e347cbfe57e741b654d1d42773115862bffebd552df465029e55f5a90aa56619"
+    },
+    {
+      "path": "runs/m0/world_640/world.json",
+      "bytes": 7156,
+      "sha256": "74f189bd3bd54b9f50300f26b3c8f48bdb689a9a667c7f8783e274a86463098a"
+    },
+    {
+      "path": "runs/m0/world_960/world.json",
+      "bytes": 7161,
+      "sha256": "f8e168fd3991fa4a2d18c9ed3bc332e81f6ddb7b8f39a50320fd4d2fdd019638"
+    },
+    {
+      "path": "runs/m0/world_combined/world.json",
+      "bytes": 7652,
+      "sha256": "51d7e05c6cfc2b84ec12092fe6a614665626783d9d4f9a55afa2c173502ee50d"
+    }
+  ],
+  "published_evidence": [
+    {
+      "path": "results/m0/api_loopback.json",
+      "bytes": 215,
+      "sha256": "271b3d1e1013ed02a9cce9e83153a1e300dca3483c56d2ea7f9f304478812231"
+    },
+    {
+      "path": "results/m0/api_smoke.json",
+      "bytes": 478,
+      "sha256": "781846332c657425566bbe765dc9ac62f6e5378f032ac3f55915d4a787c32d51"
+    },
+    {
+      "path": "results/m0/asset_catalog.json",
+      "bytes": 5480,
+      "sha256": "63509e272b0b319e32d457441d6c01419be81640d45a7e4d56cac1e023b36287"
+    },
+    {
+      "path": "results/m0/gt_annotations.json",
+      "bytes": 2623,
+      "sha256": "9146dcd983007192b4175e61317b0a3c751fd046de61795b456dc294f16ee26c"
+    },
+    {
+      "path": "results/m0/gtsrb_audit.json",
+      "bytes": 6440,
+      "sha256": "bdf037fbde0b341f5a4e0fa837e5b5374b5eac92cd8845fc0a6bebce5cd740cf"
+    },
+    {
+      "path": "results/m0/gtsrb_invalid.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "results/m0/paired_observations.json",
+      "bytes": 14187,
+      "sha256": "282958539998a979aa39bd48edd6e94bf0b1d520061b4124aab9b7a4523b7068"
+    },
+    {
+      "path": "results/m0/pytest.json",
+      "bytes": 333,
+      "sha256": "af711a628235976c94d4f934e34cbce49b2f23e78ab9ce5d8f7f1cbae656bed1"
+    },
+    {
+      "path": "results/m0/scene_manifest.json",
+      "bytes": 1554,
+      "sha256": "2bd556ae7c4d62d8f77399db9675a1ce7f22106db6daae3031cfe22a6dc070f3"
+    },
+    {
+      "path": "results/m0/sign_smoke.json",
+      "bytes": 3150,
+      "sha256": "2a178e3fbfe14c68e7aae473e54a5cb269462f604f3f1344fe6d1c0abf399232"
+    },
+    {
+      "path": "results/m0/source_audit.json",
+      "bytes": 2847,
+      "sha256": "edfa10eaf5b32006ce8d5e0d2930b1f8fe475a8053cf4ff999267d0a83a221f3"
+    },
+    {
+      "path": "results/m0/world_640.json",
+      "bytes": 6939,
+      "sha256": "eabccc155ae7028b2b48aedf46311572a1e14805ebb74193079917c2cf1d0ada"
+    },
+    {
+      "path": "results/m0/world_960.json",
+      "bytes": 6944,
+      "sha256": "e6c912dcdb2be60e441942dee9dda6369529aab2794411627f11412680c8b272"
+    },
+    {
+      "path": "results/m0/world_combined.json",
+      "bytes": 7422,
+      "sha256": "74b9defe5afb9851710f167500b36ad659090465d91cef2b03c06209b44671e3"
+    }
+  ]
+}

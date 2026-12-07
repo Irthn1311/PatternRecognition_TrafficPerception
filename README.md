@@ -29,7 +29,7 @@ Chỉ nghiên cứu trong mô phỏng; không phải hệ thống điều khiể
 6. [M0 — task bootstrap và kiểm chứng khả thi](docs/tasks/M0_BOOTSTRAP.md)
 7. [M1 — task nghiên cứu phân loại biển báo](docs/tasks/M1_SIGN_RECOGNITION.md)
 
-**Trạng thái: DESIGN_BOOTSTRAP.** Chưa có kết quả runtime, model, dataset đã tải hoặc số liệu thực nghiệm. Không cần chờ SAC nâng cấp. Không sửa repo AI nâng cao. Chỉ tiếp nhận thành phần có quyền sử dụng, tương thích và hữu ích.
+**Trạng thái: STOP_FOR_M0_REVIEW.** Bàn giao triển khai, lệnh tái lập và ma trận nghiệm thu ở [M0 handoff](docs/handoffs/M0_HANDOFF.md).
 
 [Execution profile — laptop first, desktop fallback](docs/EXECUTION_PROFILE.md).
 

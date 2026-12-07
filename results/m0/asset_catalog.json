@@ -1,0 +1,132 @@
+{
+  "origin": "https://github.com/metadriverse/metadrive/releases/tag/MetaDrive-0.4.3",
+  "asset_archive": "datasets/downloads/metadrive-0.4.3-assets.zip",
+  "asset_archive_sha256": "4f0da9f5143a1258131c5b55f77bdf170c0f9bce8a9f18dd41b3678df779eac9",
+  "distribution": "Native release assets and captures kept local.",
+  "assets": {
+    "car": {
+      "api": "TrafficDefaultVehicle",
+      "asset_path": "models/ferra/vehicle.gltf",
+      "physics": "Bullet chassis, vehicle dynamics",
+      "taxonomy": "car",
+      "scale_and_orientation": "Native MetaDrive 0.4.3 API defaults",
+      "attribution": null,
+      "license_status": "Per-model redistribution rights unverified",
+      "files": {
+        "ferra/vehicle.gltf": "6f99d04536978a2c522c18cef24107f3578c0c8edfe230e8732e8b3f5182e79e"
+      }
+    },
+    "truck": {
+      "api": "XLVehicle",
+      "asset_path": "models/truck/vehicle.gltf",
+      "physics": "Bullet chassis, vehicle dynamics",
+      "taxonomy": "truck",
+      "scale_and_orientation": "Native MetaDrive 0.4.3 API defaults",
+      "attribution": null,
+      "license_status": "Per-model redistribution rights unverified",
+      "files": {
+        "truck/vehicle.gltf": "31366c776add7a49ff27232866c500880eebfc63b0bdff53017fa36b112b4331"
+      }
+    },
+    "pedestrian": {
+      "api": "Pedestrian",
+      "asset_path": "models/pedestrian",
+      "physics": "Bullet box, bounded velocity",
+      "taxonomy": "pedestrian",
+      "scale_and_orientation": "Native MetaDrive 0.4.3 API defaults",
+      "attribution": "Nathan Animated 003 - Walking 3D Man by Renderpeople, CC BY 4.0, https://sketchfab.com/3d-models/nathan-animated-003-walking-3d-man-143a2b1ea5eb4385ae90a73657aca3bc",
+      "license_status": "CC BY 4.0",
+      "files": {
+        "pedestrian/license.txt": "1bce8feea74868082da6cd8e917502e97158c86c2ab2862216eff31858b6230e",
+        "pedestrian/scene.bin": "72c539b63cb285e67fea4863be20f5dd6a193b329eb7180539aec4eabe959c47",
+        "pedestrian/scene.gltf": "6d1ec7c63f5d9fe46d705b2eba5a636ef272b4ba3c77cce9ed4d9210572c3d4c",
+        "pedestrian/textures/rp_nathan_animated_003_mat_baseColor.jpeg": "09aa424f6073fc4d0805f8dd794468b8a8e05422874349f2043624fbd60097ed"
+      }
+    },
+    "cyclist": {
+      "api": "Cyclist",
+      "asset_path": "models/bicycle/scene.gltf",
+      "physics": "Bullet box, bounded velocity; bicycle mesh without rider",
+      "taxonomy": "cyclist",
+      "scale_and_orientation": "Native MetaDrive 0.4.3 API defaults",
+      "attribution": "Old Bicycle by Tidominer, CC BY 4.0, https://sketchfab.com/3d-models/old-bicycle-17ab00cb733443a2b552a2b620a68087",
+      "license_status": "CC BY 4.0",
+      "files": {
+        "bicycle/scene.gltf": "2be8a6191b99bf34b0382a63c89f287c18b4ebea0e490986fddc3cd1904dabbe"
+      }
+    },
+    "cone": {
+      "api": "TrafficCone",
+      "asset_path": "models/traffic_cone/scene.gltf",
+      "physics": "Bullet cylinder, static",
+      "taxonomy": "cone",
+      "scale_and_orientation": "Native MetaDrive 0.4.3 API defaults",
+      "attribution": null,
+      "license_status": "Per-model redistribution rights unverified",
+      "files": {
+        "traffic_cone/scene.gltf": "caf0987f74f05565596a148599e06a91e8902e3d7af9e7fb0f3ed7250e507f65"
+      }
+    },
+    "barrier": {
+      "api": "TrafficBarrier",
+      "asset_path": "models/barrier/scene.gltf",
+      "physics": "Bullet box, static",
+      "taxonomy": "barrier",
+      "scale_and_orientation": "Native MetaDrive 0.4.3 API defaults",
+      "attribution": "Road Barrier by TheMiniFrench, CC BY 4.0, https://sketchfab.com/3d-models/road-barrier-fac380925f6a4bb094137219406bda6d",
+      "license_status": "CC BY 4.0",
+      "files": {
+        "barrier/scene.gltf": "229407a351bff7d775f66adbbb497d3b2e1576099fbaea719780e3fa3f5e910a"
+      }
+    },
+    "native_light": {
+      "api": "BaseTrafficLight",
+      "asset_path": "models/traffic_light",
+      "physics": "Bullet ghost wall enabled at red/yellow",
+      "taxonomy": "native_light",
+      "scale_and_orientation": "Native MetaDrive 0.4.3 API defaults",
+      "attribution": null,
+      "license_status": "Per-model redistribution rights unverified",
+      "files": {
+        "traffic_light/green.gltf": "b52627567dd0304d9de90305e38e799341594a5f3e1937d9218c8deda63e8526",
+        "traffic_light/red.gltf": "813f8ce8c79d5a43a3be4432e64fd14364fddc1834878a22745e5b8ef0dc54ec",
+        "traffic_light/unknown.gltf": "e928a530103c6b96243a661a7c599ce49a06d9b485cbc371af78d7a8f2904639",
+        "traffic_light/yellow.gltf": "b76fc6f91f8b7cb948c0793f2d6918fec3c10876d407ca26e3d081ddd84aaca6"
+      }
+    },
+    "stop_sign": {
+      "api": "stop_sign",
+      "asset_path": null,
+      "physics": "Render-only",
+      "taxonomy": "stop_sign",
+      "origin": "Project-generated octagon and lettering",
+      "scale_m": [
+        1.1,
+        1.1
+      ],
+      "orientation": "Upright and facing camera",
+      "status": "PASS"
+    },
+    "vision_light": {
+      "api": "light_face",
+      "asset_path": null,
+      "physics": "Render-only",
+      "taxonomy": "traffic_light",
+      "origin": "Project-generated traffic light face",
+      "scale_m": [
+        0.64,
+        1.82
+      ],
+      "orientation": "Upright and facing camera",
+      "status": "PASS"
+    },
+    "motorcycle": {
+      "status": "NOT_RUN",
+      "reason": "No asset with verified license and validated kinematic model"
+    },
+    "bus": {
+      "status": "NOT_RUN",
+      "reason": "Optional for M0"
+    }
+  }
+}
