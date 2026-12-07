@@ -1,0 +1,29 @@
+# Environments and Python caches
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+
+# Local data and generated outputs
+datasets/raw/
+datasets/processed/
+datasets/downloads/
+runs/
+checkpoints/**/*.pt
+checkpoints/**/*.pth
+checkpoints/**/*.onnx
+checkpoints/**/*.zip
+*.safetensors
+*.ckpt
+assets/local/
+node_modules/
+dist/
+build/
+.DS_Store

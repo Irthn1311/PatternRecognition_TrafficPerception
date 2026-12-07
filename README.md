@@ -4,27 +4,31 @@
 
 Xây dựng hệ thống nhận thức môi trường giao thông hỗ trợ xe tự hành bằng Deep Learning.
 
-TrafficPerception là dự án độc lập, perception-first. Hệ thống nhận ảnh RGB từ ảnh tĩnh, video hoặc mô phỏng; phát hiện phương tiện, người đi bộ, biển báo và đèn giao thông; phân loại chi tiết bằng mô hình do nhóm huấn luyện; tổng hợp ngữ cảnh và hỗ trợ điều khiển trong mô phỏng.
+TrafficPerception là dự án độc lập, perception-first: nhận ảnh RGB từ ảnh tĩnh, video hoặc mô phỏng; phát hiện phương tiện, người đi bộ, biển báo, đèn giao thông; phân loại chi tiết bằng mô hình do nhóm huấn luyện; tổng hợp ngữ cảnh và hỗ trợ điều khiển trong mô phỏng.
 
-## Phạm vi
+## Mục tiêu bàn giao
 
-- Project 3: nghiên cứu ML (Notebook + module Python, tối thiểu ba thử nghiệm so sánh cùng bài toán, xuất checkpoint).
-- Project 1: Python REST API, nhận mẫu và trả JSON từ checkpoint thật.
-- Project 2: giao diện tương tác sử dụng API; tích hợp môi trường giao thông mô phỏng.
-- Mức A: nhận dạng độc lập và trình diễn cùng controller.
-- Mức B (mục tiêu cuối kỳ): Supervisor sử dụng dự đoán và ngữ cảnh để điều chỉnh hành động, không sửa trọng số SAC.
-- Mức C (ngoài phạm vi): học lại policy RL đa phương thức.
+| Thành phần | Nội dung |
+|---|---|
+| Project 3 | Notebook, Python training, tối thiểu 3 thử nghiệm so sánh, checkpoint |
+| Project 1 | REST API Python nhận mẫu và trả JSON từ model thật |
+| Project 2 | Giao diện tương tác sử dụng REST API, tích hợp mô phỏng |
+| Mức A | Nhận dạng độc lập và demo song song controller |
+| Mức B | Mục tiêu cuối kỳ: perception-aware Supervisor, không huấn luyện lại SAC |
+| Mức C | Ngoài phạm vi: RL đa phương thức |
 
-Mô phỏng nghiên cứu, không phải hệ thống điều khiển xe ngoài đời hoặc bảo đảm an toàn đã chứng minh.
+Chỉ nghiên cứu trong mô phỏng; không phải hệ thống điều khiển xe thực tế hoặc chứng nhận an toàn.
 
-## Trạng thái
+## Bắt đầu từ đây
 
-**DESIGN_BOOTSTRAP** — chưa có model huấn luyện, dataset tải về, API chạy, môi trường render hay kết quả thực nghiệm được xác nhận.
+1. [Master plan — phạm vi, ưu tiên, roadmap](docs/MASTER_PLAN.md)
+2. [Kiến trúc và contract](docs/ARCHITECTURE_AND_CONTRACTS.md)
+3. [Giao thức thực nghiệm](docs/EXPERIMENT_PROTOCOL.md)
+4. [Danh mục dataset](datasets/README.md)
+5. [Nguồn tham khảo và kế thừa](docs/REFERENCES_AND_REUSE.md)
+6. [M0 — task bootstrap và kiểm chứng khả thi](docs/tasks/M0_BOOTSTRAP.md)
+7. [M1 — task nghiên cứu phân loại biển báo](docs/tasks/M1_SIGN_RECOGNITION.md)
 
-Không cần chờ checkpoint SAC mới. Không chỉnh sửa repository AI nâng cao. Chỉ tiếp nhận các thành phần tương thích và được phép tái sử dụng.
+**Trạng thái: DESIGN_BOOTSTRAP.** Chưa có kết quả runtime, model, dataset đã tải hoặc số liệu thực nghiệm. Không cần chờ SAC nâng cấp. Không sửa repo AI nâng cao. Chỉ tiếp nhận thành phần có quyền sử dụng, tương thích và hữu ích.
 
-## Quy trình
-
-Data & ML, Traffic World và API/UI triển khai song song sau khi thống nhất contract tối thiểu. Ưu tiên bằng chứng chạy được, tránh mở rộng hạ tầng không phục vụ mục tiêu môn học. Test set không dùng để chọn model.
-
-Tài liệu đặc tả triển khai sẽ được tổ chức trong `docs/`; mọi kết quả thực nghiệm cần có nguồn dữ liệu, cấu hình, seed, checkpoint và cách tái lập.
+Ba nhánh Traffic World, Data & ML, API/UI có thể triển khai song song. Giữ scope perception-first, không bê nguyên hạ tầng RL cũ.
