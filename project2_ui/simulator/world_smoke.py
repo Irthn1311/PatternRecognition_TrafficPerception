@@ -1,6 +1,7 @@
 """Run the M0 Traffic World checks against real Panda3D RGB and Bullet LiDAR."""
 import argparse
 import hashlib
+import io
 import itertools
 import json
 import math
@@ -9,6 +10,7 @@ import subprocess
 import time
 from importlib.metadata import version
 from pathlib import Path
+from urllib.request import Request, urlopen
 
 import numpy as np
 import psutil
@@ -182,14 +184,17 @@ def spawn_actor(env, label, speed, episode_id):
     return actor
 
 
-def profile_combined(engine, camera, checkpoint):
-    import torch
-
-    from perception_core.sign import load_sign, predict_sign
-    from project3_ml.gtsrb import sha256
-
-    torch.set_num_threads(2)
-    bundle = load_sign(checkpoint)
+def profile_combined(engine, camera, api_port):
+    endpoint = f"http://127.0.0.1:{api_port}"
+    with urlopen(f"{endpoint}/models", timeout=10) as response:
+        model = json.load(response)["sign"]
+    if model["status"] != "ready":
+        raise RuntimeError("Sign model is unavailable in the local API")
+    boundary = "TrafficPerceptionM0FixedCrop"
+    headers = {"Content-Type": f"multipart/form-data; boundary={boundary}"}
+    prefix = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"crop.png\""
+              "\r\nContent-Type: image/png\r\n\r\n").encode("ascii")
+    suffix = f"\r\n--{boundary}--\r\n".encode("ascii")
     width, height = camera.BUFFER_W, camera.BUFFER_H
     # Fixed benchmark crop. No object labels or projected boxes enter the model.
     left, top = width // 4 - 48, height // 3 - 48
@@ -199,19 +204,26 @@ def profile_combined(engine, camera, checkpoint):
         rgb = capture(engine, camera)
         captured = time.perf_counter()
         roi = Image.fromarray(rgb[top:top + 96, left:left + 96])
-        predict_sign(*bundle, roi, top_k=1)
+        with io.BytesIO() as png:
+            roi.save(png, format="PNG")
+            data = prefix + png.getvalue() + suffix
+        request = Request(f"{endpoint}/predict/sign?top_k=1", data=data, headers=headers)
+        with urlopen(request, timeout=10) as response:
+            prediction = json.load(response)
+        if prediction["sha256"] != model["sha256"] or len(prediction["predictions"]) != 1:
+            raise RuntimeError("Unexpected model version or prediction response")
         completed = time.perf_counter()
         if iteration >= 10:
             timings.append((completed - started, completed - captured))
     totals, ages = np.asarray(timings).T
     return {"warmup": 10, "samples": len(timings), "classifier_device": "cpu",
-            "checkpoint_sha256": sha256(checkpoint), "combined_fps": float(1 / totals.mean()),
+            "checkpoint_sha256": model["sha256"], "combined_fps": float(1 / totals.mean()),
             "capture_to_result_ms_p50": float(np.quantile(ages, .5) * 1000),
             "capture_to_result_ms_p95": float(np.quantile(ages, .95) * 1000),
-            "definition": "Render/readback + fixed ROI SignCNN. Age starts after RGB readback."}
+            "definition": "Render/readback + fixed ROI PNG + loopback HTTP SignCNN. Age starts after RGB readback."}
 
 
-def run(output, width, height, sign_checkpoint=None):
+def run(output, width, height, sign_api_port=None):
     output.mkdir(parents=True, exist_ok=True)
     write_json(output / "scene_manifest.json", {
         "id": "m0-procedural-straight", "split": "smoke", "map": "S",
@@ -323,7 +335,7 @@ def run(output, width, height, sign_checkpoint=None):
                 stop.removeNode()
 
             # Positive control. The native model changes its Bullet collision mask with color.
-            probe = spawn_actor(env, "car", 0, episode_id)
+            probe = spawn_actor(env, "car", 0, f"{episode_id}-paired")
             lane = ego.lane
             longitude, lateral = lane.local_coordinates(ego.position)
             position = lane.position(longitude + 13, lateral)
@@ -388,8 +400,8 @@ def run(output, width, height, sign_checkpoint=None):
             results["env_steps_per_s_with_image_observation"] = count / (time.perf_counter() - started)
             results["gpu_device_mib_render"] = gpu_used()
             results["custom_objects_removed"] = set(engine.get_objects()) == existing
-            if sign_checkpoint is not None:
-                results["combined_profile"] = profile_combined(engine, camera, sign_checkpoint)
+            if sign_api_port is not None:
+                results["combined_profile"] = profile_combined(engine, camera, sign_api_port)
                 results["gpu_device_mib_combined"] = gpu_used()
     except Exception as exc:
         results["errors"]["runtime"] = repr(exc)
@@ -416,9 +428,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("runs/m0/world"))
     parser.add_argument("--resolution", choices=("640x360", "960x540"), default="640x360")
-    parser.add_argument("--sign-checkpoint", type=Path)
+    parser.add_argument("--sign-api-port", type=int, help="Port of a local Uvicorn sign API")
     args = parser.parse_args()
-    result = run(args.output, *map(int, args.resolution.split("x")), sign_checkpoint=args.sign_checkpoint)
+    result = run(args.output, *map(int, args.resolution.split("x")), sign_api_port=args.sign_api_port)
     print(json.dumps(result, indent=2))
     if (not all(actor["status"] == "PASS" for actor in result["actors"].values())
             or not all(result[key] for key in ("vision_only_pass", "native_color_pixels_pass",
