@@ -1,0 +1,37 @@
+{
+  "device": "cuda",
+  "amp": true,
+  "batch": 128,
+  "workers": 0,
+  "epochs": 8,
+  "patience": 8,
+  "lr": 0.001,
+  "min_lr": 0.0001,
+  "weight_decay": 0.01,
+  "seed_schedule": [
+    42,
+    43,
+    44
+  ],
+  "split_seed": 42,
+  "loss": "CrossEntropyLoss",
+  "optimizer": "AdamW",
+  "scheduler": "CosineAnnealingLR per epoch",
+  "seed_policy": "Python, NumPy, torch CPU and CUDA plus per-run train sampler. Deterministic CUDA algorithms where available, warn for adaptive average pool backward.",
+  "resource_plan": "Run all three architectures in order for seed 42, then seed 43, then seed 44, one training process at a time. If an unresolved resource blocker occurs, stop before the next balanced round and document the measured cause before freezing.",
+  "budget_basis": "Real CUDA pilot for E1, E2 and E3 projected 20–30 s per epoch at 128/0/AMP. Eight full epochs each give matched substantive fits and an approximately 33 minute planned GPU budget.",
+  "augment_e1": null,
+  "augment_e2_e3": {
+    "probability": 0.8,
+    "rotation_deg": 9,
+    "translation_fraction": 0.065,
+    "scale_fraction": 0.09,
+    "brightness_delta": 0.1,
+    "contrast_delta": 0.18,
+    "padding": "border",
+    "interpolation": "bilinear",
+    "flip": false
+  },
+  "primary_metric": "Macro-F1 across all 43 classes with zero_division=0",
+  "selection": "Mean validation macro-F1 on the same seeds. Tie: fewer parameters, then experiment ID. Deployment: best validation checkpoint of winning config, ties by lower seed."
+}

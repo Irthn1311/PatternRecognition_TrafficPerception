@@ -1,1 +1,3 @@
 results/m0/*.json text eol=lf
+results/m1/*.json text eol=lf
+results/m1/*.csv text eol=lf

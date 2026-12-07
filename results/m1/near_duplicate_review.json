@@ -1,0 +1,7 @@
+{
+  "status": "REVIEWED",
+  "source": "datasets/processed/gtsrb-m1/near_duplicates.png",
+  "review_count": 16,
+  "observation": "First dHash=0 pair reproduces M0: silhouettes and lower mounting differ. Many threshold-one pairs exhibit similar class templates with visibly different backgrounds. Pairs 7, 14, 15 and 16 show very similar scene details across separately numbered tracks; physical identity is unresolved, so residual near-duplicate leakage is possible.",
+  "decision": "Retain the accepted split and report this limitation. No reassignment, exclusion, tuning on these images, or claim of exhaustive duplicate elimination."
+}

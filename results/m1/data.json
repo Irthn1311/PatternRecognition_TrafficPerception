@@ -1,0 +1,279 @@
+{
+  "manifest_sha256": "69ed5cbfc991db11bcb76f721d3dd076d00d901d3438580145f8548848df8ab5",
+  "archive_sha256": {
+    "GTSRB_Final_Training_Images.zip": "d32ac4b5fa9a1cbd1994768413902e8193599d9434cf0a8eb9cfd00a6d3a290c",
+    "GTSRB_Final_Test_Images.zip": "48ba6fab7e877eb64eaf8de99035b0aaecfbc279bee23e35deca4ac1d0a837fa",
+    "GTSRB_Final_Test_GT.zip": "f94e5a7614d75845c74c04ddb26b8796b9e483f43541dd95dd5b726504e16d6d"
+  },
+  "split_seed": 42,
+  "counts": {
+    "train": 31379,
+    "val": 7830
+  },
+  "class_counts": {
+    "train": [
+      180,
+      1770,
+      1800,
+      1140,
+      1590,
+      1500,
+      330,
+      1140,
+      1140,
+      1170,
+      1620,
+      1050,
+      1680,
+      1740,
+      630,
+      510,
+      330,
+      900,
+      960,
+      180,
+      300,
+      270,
+      300,
+      420,
+      210,
+      1200,
+      480,
+      180,
+      420,
+      210,
+      360,
+      630,
+      180,
+      539,
+      330,
+      960,
+      300,
+      180,
+      1650,
+      240,
+      300,
+      180,
+      180
+    ],
+    "val": [
+      30,
+      450,
+      450,
+      270,
+      390,
+      360,
+      90,
+      300,
+      270,
+      300,
+      390,
+      270,
+      420,
+      420,
+      150,
+      120,
+      90,
+      210,
+      240,
+      30,
+      60,
+      60,
+      90,
+      90,
+      60,
+      300,
+      120,
+      60,
+      120,
+      60,
+      90,
+      150,
+      60,
+      150,
+      90,
+      240,
+      90,
+      30,
+      420,
+      60,
+      60,
+      60,
+      60
+    ]
+  },
+  "classes": [
+    "Speed limit 20",
+    "Speed limit 30",
+    "Speed limit 50",
+    "Speed limit 60",
+    "Speed limit 70",
+    "Speed limit 80",
+    "End speed limit 80",
+    "Speed limit 100",
+    "Speed limit 120",
+    "No passing",
+    "No passing for heavy vehicles",
+    "Right-of-way at next intersection",
+    "Priority road",
+    "Yield",
+    "Stop",
+    "No vehicles",
+    "Heavy vehicles prohibited",
+    "No entry",
+    "General caution",
+    "Curve left",
+    "Curve right",
+    "Double curve",
+    "Bumpy road",
+    "Slippery road",
+    "Road narrows on right",
+    "Road work",
+    "Traffic signals",
+    "Pedestrians",
+    "Children crossing",
+    "Bicycles crossing",
+    "Beware of ice or snow",
+    "Wild animals crossing",
+    "End speed and passing restrictions",
+    "Turn right ahead",
+    "Turn left ahead",
+    "Ahead only",
+    "Ahead or right",
+    "Ahead or left",
+    "Keep right",
+    "Keep left",
+    "Roundabout mandatory",
+    "End no passing",
+    "End no passing for heavy vehicles"
+  ],
+  "track_counts": {
+    "train": 1046,
+    "val": 261
+  },
+  "cross_split_track_overlap": 0,
+  "exact_decoded_duplicates": 0,
+  "preprocess": {
+    "color": "RGB",
+    "size": 64,
+    "resize": "PIL bilinear",
+    "roi": "Provided crop at inference; GTSRB inclusive ROI converted to half-open",
+    "stats": {
+      "mean": [
+        0.35608083257482875,
+        0.3154333606324796,
+        0.33185733449647237
+      ],
+      "std": [
+        0.27337356310973693,
+        0.2563165451051321,
+        0.26504354975194955
+      ]
+    },
+    "statistics_scope": "train only, unaugmented population moments"
+  },
+  "preprocess_sha256": "c2ea9f756d516f5cdf45deb523c980b165aa47bd6f4afaabd04b83bf3f8a795d",
+  "cache_equivalence_samples": {
+    "train": 24,
+    "val": 24
+  },
+  "near_duplicates": {
+    "method": "same class, cross split, raw image dHash64 Hamming <=3",
+    "counts_by_distance": {
+      "0": 1,
+      "1": 24,
+      "2": 119,
+      "3": 397
+    },
+    "review_sample": [
+      {
+        "distance": 0,
+        "train_member": "GTSRB/Final_Training/Images/00016/00000_00021.ppm",
+        "val_member": "GTSRB/Final_Training/Images/00016/00008_00029.ppm"
+      },
+      {
+        "distance": 1,
+        "train_member": "GTSRB/Final_Training/Images/00001/00010_00028.ppm",
+        "val_member": "GTSRB/Final_Training/Images/00001/00062_00027.ppm"
+      },
+      {
+        "distance": 1,
+        "train_member": "GTSRB/Final_Training/Images/00001/00053_00009.ppm",
+        "val_member": "GTSRB/Final_Training/Images/00001/00044_00015.ppm"
+      },
+      {
+        "distance": 1,
+        "train_member": "GTSRB/Final_Training/Images/00001/00053_00014.ppm",
+        "val_member": "GTSRB/Final_Training/Images/00001/00062_00028.ppm"
+      },
+      {
+        "distance": 1,
+        "train_member": "GTSRB/Final_Training/Images/00001/00053_00024.ppm",
+        "val_member": "GTSRB/Final_Training/Images/00001/00062_00028.ppm"
+      },
+      {
+        "distance": 1,
+        "train_member": "GTSRB/Final_Training/Images/00001/00054_00019.ppm",
+        "val_member": "GTSRB/Final_Training/Images/00001/00062_00028.ppm"
+      },
+      {
+        "distance": 1,
+        "train_member": "GTSRB/Final_Training/Images/00003/00003_00004.ppm",
+        "val_member": "GTSRB/Final_Training/Images/00003/00005_00014.ppm"
+      },
+      {
+        "distance": 1,
+        "train_member": "GTSRB/Final_Training/Images/00003/00029_00029.ppm",
+        "val_member": "GTSRB/Final_Training/Images/00003/00006_00028.ppm"
+      },
+      {
+        "distance": 1,
+        "train_member": "GTSRB/Final_Training/Images/00004/00003_00019.ppm",
+        "val_member": "GTSRB/Final_Training/Images/00004/00048_00016.ppm"
+      },
+      {
+        "distance": 1,
+        "train_member": "GTSRB/Final_Training/Images/00004/00041_00015.ppm",
+        "val_member": "GTSRB/Final_Training/Images/00004/00048_00012.ppm"
+      },
+      {
+        "distance": 1,
+        "train_member": "GTSRB/Final_Training/Images/00004/00045_00021.ppm",
+        "val_member": "GTSRB/Final_Training/Images/00004/00048_00017.ppm"
+      },
+      {
+        "distance": 1,
+        "train_member": "GTSRB/Final_Training/Images/00004/00064_00029.ppm",
+        "val_member": "GTSRB/Final_Training/Images/00004/00048_00019.ppm"
+      },
+      {
+        "distance": 1,
+        "train_member": "GTSRB/Final_Training/Images/00004/00064_00029.ppm",
+        "val_member": "GTSRB/Final_Training/Images/00004/00048_00026.ppm"
+      },
+      {
+        "distance": 1,
+        "train_member": "GTSRB/Final_Training/Images/00005/00009_00028.ppm",
+        "val_member": "GTSRB/Final_Training/Images/00005/00015_00027.ppm"
+      },
+      {
+        "distance": 1,
+        "train_member": "GTSRB/Final_Training/Images/00010/00012_00021.ppm",
+        "val_member": "GTSRB/Final_Training/Images/00010/00000_00016.ppm"
+      },
+      {
+        "distance": 1,
+        "train_member": "GTSRB/Final_Training/Images/00010/00043_00019.ppm",
+        "val_member": "GTSRB/Final_Training/Images/00010/00000_00005.ppm"
+      }
+    ],
+    "montage": "datasets/processed/gtsrb-m1/near_duplicates.png"
+  },
+  "cache_sha256": {
+    "train_images.npy": "98ac1c2e204a00f537f83474442da808a6be2f483e3ee0278611e273718091be",
+    "train_labels.npy": "beee17b6715bc48278df3fb148efa221862dcd697769ae9b5ed1e5b0d4db77e9",
+    "val_images.npy": "1846e95e106f5839563bdb804750491e1b5f675a291eca0412ea29812cc8e0a4",
+    "val_labels.npy": "df2cf4ad07451eee06cb527fe7d70959922f3ea6c4f3ca96ff93de6f40711b46"
+  },
+  "official_test_content_opened": false
+}

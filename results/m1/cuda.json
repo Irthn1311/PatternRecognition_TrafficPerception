@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "torch": "2.9.1+cu128",
+  "cuda_build": "12.8",
+  "cudnn": 91002,
+  "compute_capability": [
+    8,
+    6
+  ],
+  "tensor_sum": 1496.0,
+  "fp32_loss": 3.8671927452087402,
+  "finite_gradients": true,
+  "max_first_parameter_delta": 0.0010019242763519287,
+  "process_peak_rss_bytes": 1187057664,
+  "peak_allocated_bytes": 157328384,
+  "peak_reserved_bytes": 163577856,
+  "device_snapshot_mib": 1355,
+  "device_snapshot_temperature_c": 45
+}

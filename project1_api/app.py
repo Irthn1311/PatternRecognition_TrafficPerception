@@ -9,6 +9,7 @@ from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from PIL import Image, UnidentifiedImageError
 
 from perception_core.sign import MODEL_ID, SIZE, load_sign, predict_sign
+from perception_core.sign_m1 import MODEL_VERSION, load_m1
 from project3_ml.gtsrb import LABELS, sha256
 
 MAX_BYTES = 5 * 1024 * 1024
@@ -28,16 +29,23 @@ def decode_image(data):
         raise HTTPException(422, "Image cannot be decoded") from exc
 
 
-def create_app(checkpoint: Path | None = None) -> FastAPI:
+def create_app(checkpoint: Path | None = None, *, allow_m0: bool = False) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app):
-        artifact = checkpoint or Path(os.environ.get("TRAFFIC_SIGN_CHECKPOINT", "checkpoints/m0/signcnn.pt"))
+        artifact = checkpoint or Path(os.environ.get("TRAFFIC_SIGN_CHECKPOINT", "checkpoints/m1/sign.pt"))
         app.state.bundle = None
-        app.state.model_status = {"model_id": MODEL_ID, "status": "missing", "sha256": None,
+        app.state.model_status = {"model_id": MODEL_VERSION, "status": "missing", "sha256": None,
                                   "labels": LABELS, "preprocess": {"color": "RGB", "size": [SIZE, SIZE],
                                                                    "resize": "bilinear", "roi": "provided"}}
         try:
-            model, stats = load_sign(artifact)
+            if allow_m0 and checkpoint is not None:
+                model, stats = load_sign(artifact)
+                app.state.model_status.update(model_id=MODEL_ID, architecture_id="signcnn-v1")
+            else:
+                model, metadata = load_m1(artifact)
+                stats = metadata["preprocess"]["stats"]
+                app.state.model_status.update(architecture_id=metadata["architecture_id"],
+                                              experiment=metadata["experiment"], seed=metadata["seed"])
             app.state.model_status.update(status="ready", sha256=sha256(artifact))
             app.state.model_status["preprocess"]["normalization"] = stats
             app.state.bundle = (model, stats)
@@ -67,7 +75,7 @@ def create_app(checkpoint: Path | None = None) -> FastAPI:
         if len(data) > MAX_BYTES:
             raise HTTPException(413, "Upload exceeds 5 MiB")
         image = decode_image(data)
-        return {"model_id": MODEL_ID, "sha256": app.state.model_status["sha256"],
+        return {"model_id": app.state.model_status["model_id"], "sha256": app.state.model_status["sha256"],
                 "predictions": predict_sign(*bundle, image, top_k)}
 
     return app

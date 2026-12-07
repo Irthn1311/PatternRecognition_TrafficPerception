@@ -37,7 +37,7 @@ def main():
         start = perf_counter()
         predict_sign(*model, roi, 5)
         samples.append((perf_counter() - start) * 1000)
-    with TestClient(create_app(checkpoint)) as client:
+    with TestClient(create_app(checkpoint, allow_m0=True)) as client:
         assert client.get("/health").status_code == 200
         status = client.get("/models").json()["sign"]
         assert status["status"] == "ready" and status["sha256"] == sha256(checkpoint)
