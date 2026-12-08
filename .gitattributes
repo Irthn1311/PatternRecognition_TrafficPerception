@@ -2,3 +2,4 @@ results/m0/*.json text eol=lf
 results/m1/*.json text eol=lf
 results/m1/*.csv text eol=lf
 results/m2/*.json text eol=lf
+results/m2r/*.json text eol=lf

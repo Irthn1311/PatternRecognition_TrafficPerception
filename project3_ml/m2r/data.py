@@ -27,6 +27,7 @@ LOCAL_PLAN = CACHE / "cohort_annotations.json"
 SEED = 2303
 BOSCH = "https://zenodo.org/records/12706046/files/"
 CONFIRM_KEYS = {"gtsdb_confirmation", "coco_confirmation", "bosch_confirmation"}
+ACQUISITION = RESULTS / "acquisition.json"
 
 
 def archive(source):
@@ -263,7 +264,7 @@ def materialize(keys, commit=None):
         if read_json(freeze)["data_plan_sha256"] != sha256(PLAN):
             raise ValueError("Cohort plan differs from model freeze")
     for key in keys:
-        rows = groups[key]
+        rows = selected_rows(key, groups)
         if not rows:
             continue
         source = rows[0]["source"]
@@ -303,13 +304,57 @@ def rows(key):
     return read_json(CACHE / f"{key}.json")
 
 
+def selected_rows(key, groups=None):
+    if groups is None:
+        groups = read_json(LOCAL_PLAN)
+    if ACQUISITION.exists():
+        bounded = read_json(ACQUISITION)["selected_ids"].get(key)
+        if bounded is not None:
+            return [row for row in groups[key] if row["id"] in set(bounded)]
+    return groups[key]
+
+
+def bound_sign_acquisition():
+    """Preserve old development members, then fill a quota round-robin by ID block."""
+    if ACQUISITION.exists():
+        raise ValueError("Acquisition policy already exists")
+    groups = read_json(LOCAL_PLAN)
+    old = read_json(M2_CACHE / "gtsdb_manifest.json")
+    selected_ids = {}
+    for split, n in (("train", 320), ("dev", 90), ("confirmation", 120)):
+        key = "gtsdb_" + split
+        seed = random.Random(SEED + n)
+        old_members = {row["id"] for row in old if row["split"] == ("val" if split == "dev" else split)}
+        bins = defaultdict(list)
+        for row in groups[key]:
+            if row["id"] not in old_members:
+                bins[row["group"]].append(row["id"])
+        for members in bins.values():
+            seed.shuffle(members)
+        order = sorted(bins)
+        seed.shuffle(order)
+        selected = set(old_members)
+        while len(selected) < n:
+            for group in order:
+                if bins[group] and len(selected) < n:
+                    selected.add(bins[group].pop())
+        selected_ids[key] = sorted(selected)
+    write_json(ACQUISITION, {"plan_sha256": sha256(PLAN), "selected_ids": selected_ids,
+                            "decision": "Official GTSDB 4 MiB HTTPS range timed out on both publisher hosts at 35s. "
+                                        "Bound the subset before R2 selection to 320 train, 90 dev, 120 confirmation. "
+                                        "Use seeded round robin by locked 10-frame block with full original dev coverage."})
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("keys", nargs="*")
     parser.add_argument("--plan", action="store_true")
+    parser.add_argument("--bound-sign-acquisition", action="store_true")
     parser.add_argument("--freeze-commit")
     args = parser.parse_args()
     if args.plan:
         make_plan()
+    if args.bound_sign_acquisition:
+        bound_sign_acquisition()
     if args.keys:
         materialize(args.keys, args.freeze_commit)
