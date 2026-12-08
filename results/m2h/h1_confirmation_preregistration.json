@@ -1,0 +1,103 @@
+{
+  "selection_seed": 2026,
+  "pixels_decoded": false,
+  "gtsdb": {
+    "archive_sha256": "45faf2894b9fc455d14ecaa7942e976992b55ca54ee7184a2fbaf2cfef9e4c7b",
+    "gt_sha256": "43e91e93cf8c5d8e2391b6faf81b6e3c7800445f3a872beeff7cbde5f832cc3e",
+    "train_frames": 480,
+    "train_boxes": 678,
+    "dev_frames": 120,
+    "dev_boxes": 174,
+    "excluded_test_ids": 265,
+    "confirm_untouched_frames": 35,
+    "confirm_untouched_boxes": 37,
+    "confirm_pixels_decoded": false
+  },
+  "bosch": {
+    "train_yaml_sha256": "1342bcf2df2f4aea688e64e9920d99238ece650efc516a1b1c576771188b08ab",
+    "test_yaml_sha256": "062cea21c6769562d0347959bdbb4aa3a3af64a3eb600f6bac0c9ba39f423e82",
+    "train_supervised_frames": 2070,
+    "train_boxes": 7060,
+    "train_state_counts": {
+      "redleft": 764,
+      "red": 1940,
+      "greenright": 11,
+      "greenleft": 110,
+      "green": 3436,
+      "off": 471,
+      "yellow": 305,
+      "greenstraight": 12,
+      "greenstraightright": 3,
+      "redright": 4,
+      "redstraight": 4
+    },
+    "dev_frames": 732,
+    "dev_boxes": 1537,
+    "dev_state_counts": {
+      "yellow": 75,
+      "red": 453,
+      "green": 709,
+      "off": 113,
+      "greenleft": 37,
+      "redleft": 145,
+      "redright": 1,
+      "redstraight": 1,
+      "greenright": 2,
+      "greenstraight": 1
+    },
+    "reused_local_frames": 460,
+    "fetched_range_ok": 2342,
+    "fetched_range_fail": 310,
+    "excluded_test_ids": 287,
+    "adjacency_buffer_frames": 50,
+    "confirm_blocks": 15,
+    "confirm_frames": 180,
+    "confirm_state_counts": {
+      "red": 144,
+      "off": 40,
+      "green": 175
+    },
+    "confirm_state_blocks": {
+      "red": 7,
+      "off": 6,
+      "green": 8
+    },
+    "confirm_pixels_decoded": false,
+    "yellow_support_note": "0 yellow boxes remain in bosch_test under any buffer >=15 frames (only 43 total in all 8047 non-excluded frames); yellow evaluated on 732-frame Bosch dev (75 yellow boxes)."
+  },
+  "coco": {
+    "annotations_zip_sha256": "113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268",
+    "instances_train2017_sha256": "610fce4944abdeb15354cc765333805529359d12d88f2f711393ca586901d01d",
+    "instances_val2017_sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+    "train_images": 12000,
+    "train_failed_downloads": 0,
+    "train_class_boxes": {
+      "truck": 6541,
+      "person": 44178,
+      "car": 19889,
+      "bus": 5022,
+      "bicycle": 5984,
+      "motorcycle": 7544
+    },
+    "dev_images": 1000,
+    "dev_class_boxes": {
+      "bus": 460,
+      "person": 4191,
+      "bicycle": 621,
+      "car": 1730,
+      "motorcycle": 677,
+      "truck": 563
+    },
+    "excluded_val2017_ids": 1214,
+    "confirm_images": 500,
+    "confirm_class_boxes": {
+      "person": 1722,
+      "bicycle": 112,
+      "motorcycle": 137,
+      "truck": 182,
+      "car": 670,
+      "bus": 119
+    },
+    "confirm_pixels_decoded": false
+  }
+}

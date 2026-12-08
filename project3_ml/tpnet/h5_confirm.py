@@ -18,10 +18,9 @@ from perception_core.refinement import ROI_LIMITS, build_refined
 from perception_core.tpnet_runtime import TPNetDetectorAdapter, build_tpnet_engine
 from project3_ml.gtsrb import LABELS as GTSRB_LABELS, sha256
 from project3_ml.m2.det_metrics import coco_ap, match, tune_thresholds
-from project3_ml.m2r.data import archive as m2r_archive
 from project3_ml.m2r.metrics import fine_report, paired_recall_interval, ranked_report
 from project3_ml.tpnet.config import COARSE_CLASSES, GENERAL_SIX
-from project3_ml.tpnet.h1_data import COCO_VAL_IMG_BASE, _download_one_coco
+from project3_ml.tpnet.h1_data import BOSCH_TEST_SIZE, BOSCH_TEST_URL, COCO_VAL_IMG_BASE, RemoteZipIndex, _download_one_coco
 
 PROCESSED = Path("datasets/processed/m2h")
 DOWNLOADS = Path("datasets/downloads/m2h")
@@ -132,16 +131,18 @@ def materialize_confirmation_pixels() -> tuple[list[dict], list[dict], list[dict
             r["file"] = (coco_dir / r["file_name"]).as_posix()
             coco_rows.append(r)
 
-    # 3. Bosch test (untouched blocks via Zenodo HTTP range requests from m2r_archive)
+    # 3. Bosch test (untouched blocks via pure-Linux parallel HTTP Range requests)
     bosch_plan = json.loads((PROCESSED / "bosch_confirm_plan.json").read_text(encoding="utf-8"))
     bosch_dir = PROCESSED / "confirm_bosch"
     bosch_dir.mkdir(parents=True, exist_ok=True)
     missing_bosch = [r for r in bosch_plan if not (bosch_dir / f"{r['id']:05d}.png").exists()]
     if missing_bosch:
-        zf_remote = m2r_archive("bosch_test")
-        for r in missing_bosch:
+        test_idx = RemoteZipIndex(BOSCH_TEST_URL, BOSCH_TEST_SIZE, DOWNLOADS / "bosch_test_index.json")
+        def _dl_b(r):
             dest = bosch_dir / f"{r['id']:05d}.png"
-            dest.write_bytes(zf_remote.read(r["member"]))
+            dest.write_bytes(test_idx.read_member(r["member"]))
+        with ThreadPoolExecutor(max_workers=12) as pool:
+            list(pool.map(_dl_b, missing_bosch))
     for r in bosch_plan:
         r["file"] = (bosch_dir / f"{r['id']:05d}.png").as_posix()
 

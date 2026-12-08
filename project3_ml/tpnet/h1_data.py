@@ -8,9 +8,11 @@ import json
 from pathlib import Path
 import random
 import re
+import struct
 import subprocess
 import urllib.request
 from zipfile import ZipFile
+import zlib
 
 from PIL import Image
 import yaml
@@ -35,9 +37,111 @@ COCO_SIX_MAP = {
 
 GTSDB_URL = "https://sid.erda.dk/public/archives/ff17dc924eba88d5d01a807357d6614c/FullIJCNN2013.zip"
 BOSCH_TRAIN_URL = "https://zenodo.org/records/12706046/files/dataset_train_rgb.zip?download=1"
+BOSCH_TRAIN_SIZE = 6179029947
+BOSCH_TEST_URL = "https://zenodo.org/records/12706046/files/dataset_test_rgb.zip?download=1"
+BOSCH_TEST_SIZE = 12160942862
 COCO_ANN_URL = "http://images.cocodataset.org/annotations/annotations_trainval2017.zip"
 COCO_TRAIN_IMG_BASE = "http://images.cocodataset.org/train2017/"
 COCO_VAL_IMG_BASE = "http://images.cocodataset.org/val2017/"
+
+
+def http_range_get(url: str, start: int, end: int, retries: int = 5) -> bytes:
+    """Fetch exact inclusive byte range [start, end] over HTTPS using standard urllib."""
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={"Range": f"bytes={start}-{end}", "User-Agent": "TrafficPerception-H1/1.0"},
+            )
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                data = resp.read()
+            if len(data) == (end - start + 1):
+                return data
+        except Exception:
+            if attempt == retries - 1:
+                raise
+    raise RuntimeError(f"Failed range request {start}-{end} for {url}")
+
+
+class RemoteZipIndex:
+    """Pure-Linux ZIP central directory reader + exact CRC-verified HTTP Range member extractor."""
+    def __init__(self, url: str, total_size: int, cache_path: Path):
+        self.url = url
+        self.total_size = total_size
+        self.cache_path = cache_path
+        self.entries: dict[str, dict] = {}
+        self._load_index()
+
+    def _load_index(self) -> None:
+        if self.cache_path.exists():
+            self.entries = json.loads(self.cache_path.read_text(encoding="utf-8"))
+            return
+        # Read last 65557 bytes to locate EOCD / ZIP64 EOCD
+        tail_len = min(65557, self.total_size)
+        tail = http_range_get(self.url, self.total_size - tail_len, self.total_size - 1)
+        eocd_pos = tail.rfind(b"PK\x05\x06")
+        if eocd_pos < 0:
+            raise RuntimeError("ZIP EOCD not found")
+        cd_size, cd_offset = struct.unpack_from("<II", tail, eocd_pos + 12)
+        if cd_size == 0xFFFFFFFF or cd_offset == 0xFFFFFFFF:
+            loc_pos = tail.rfind(b"PK\x06\x07", 0, eocd_pos)
+            zip64_eocd_off = struct.unpack_from("<Q", tail, loc_pos + 8)[0]
+            z64 = http_range_get(self.url, zip64_eocd_off, zip64_eocd_off + 55)
+            cd_size, cd_offset = struct.unpack_from("<QQ", z64, 40)
+
+        cd_bytes = http_range_get(self.url, cd_offset, cd_offset + cd_size - 1)
+        pos = 0
+        entries = {}
+        while pos < len(cd_bytes):
+            if cd_bytes[pos:pos + 4] != b"PK\x01\x02":
+                break
+            (comp_method, crc, comp_size, uncomp_size, fname_len, extra_len, comment_len,
+             _, _, _, local_off) = struct.unpack_from("<HxxxxIIIHHHHHII", cd_bytes, pos + 10)
+            fname = cd_bytes[pos + 46:pos + 46 + fname_len].decode("utf-8", errors="replace")
+            extra = cd_bytes[pos + 46 + fname_len:pos + 46 + fname_len + extra_len]
+            if comp_size == 0xFFFFFFFF or uncomp_size == 0xFFFFFFFF or local_off == 0xFFFFFFFF:
+                ep = 0
+                while ep + 4 <= len(extra):
+                    hid, hlen = struct.unpack_from("<HH", extra, ep)
+                    if hid == 1:
+                        vals = list(struct.unpack_from(f"<{hlen // 8}Q", extra, ep + 4))
+                        vi = 0
+                        if uncomp_size == 0xFFFFFFFF:
+                            uncomp_size = vals[vi]; vi += 1
+                        if comp_size == 0xFFFFFFFF:
+                            comp_size = vals[vi]; vi += 1
+                        if local_off == 0xFFFFFFFF:
+                            local_off = vals[vi]; vi += 1
+                        break
+                    ep += 4 + hlen
+            entries[fname] = {
+                "method": comp_method, "crc": crc, "comp_size": comp_size,
+                "uncomp_size": uncomp_size, "offset": local_off,
+            }
+            pos += 46 + fname_len + extra_len + comment_len
+        self.cache_path.parent.mkdir(parents=True, exist_ok=True)
+        self.cache_path.write_text(json.dumps(entries), encoding="utf-8")
+        self.entries = entries
+
+    def read_member(self, name: str) -> bytes:
+        meta = self.entries[name]
+        # Fetch local header + compressed payload in a single range request
+        pad = 30 + len(name.encode("utf-8")) + 128
+        raw = http_range_get(self.url, meta["offset"], min(self.total_size - 1, meta["offset"] + pad + meta["comp_size"]))
+        fn_len, ex_len = struct.unpack_from("<HH", raw, 26)
+        data_start = 30 + fn_len + ex_len
+        payload = raw[data_start:data_start + meta["comp_size"]]
+        if len(payload) < meta["comp_size"]:
+            payload = http_range_get(self.url, meta["offset"] + data_start, meta["offset"] + data_start + meta["comp_size"] - 1)
+        if meta["method"] == 0:
+            out = payload
+        elif meta["method"] == 8:
+            out = zlib.decompress(payload, -zlib.MAX_WBITS)
+        else:
+            raise ValueError(f"Unsupported ZIP compression method {meta['method']}")
+        if (zlib.crc32(out) & 0xFFFFFFFF) != meta["crc"]:
+            raise ValueError(f"CRC mismatch for {name}")
+        return out
 
 
 def curl_download(url: str, dest: Path) -> None:
@@ -128,55 +232,58 @@ def build_gtsdb(exclusions: set[int]) -> dict:
 
 
 def build_bosch(exclusions: set[int]) -> dict:
-    zip_path = DOWNLOADS / "bosch_train_rgb.zip"
-    if not zip_path.exists() or zip_path.stat().st_size < 6_170_000_000:
-        print("[H1] Downloading Bosch dataset_train_rgb.zip (6.18 GB)...", flush=True)
-        curl_download(BOSCH_TRAIN_URL, zip_path)
+    train_idx = RemoteZipIndex(BOSCH_TRAIN_URL, BOSCH_TRAIN_SIZE, DOWNLOADS / "bosch_train_index.json")
+    yaml_name = next(n for n in train_idx.entries if n.endswith((".yaml", ".yml")))
+    local_train_yaml = Path("datasets/downloads/migration_annotations/bosch_train.yaml")
+    yaml_bytes = local_train_yaml.read_bytes() if local_train_yaml.exists() else train_idx.read_member(yaml_name)
+    inventory = {Path(m).name: m for m in train_idx.entries if m.lower().endswith(".png")}
+    records = yaml.safe_load(yaml_bytes)
+
+    # Index already-restored M2-R Bosch PNGs on disk to avoid redundant downloads
+    existing_pngs: dict[str, Path] = {}
+    for prev_dir in (Path("datasets/processed/m2r/bosch_train"), Path("datasets/processed/m2r/bosch_dev"), PROCESSED / "bosch_train_full"):
+        if prev_dir.exists():
+            for p in prev_dir.glob("*.png"):
+                existing_pngs[p.name] = p
 
     out_dir = PROCESSED / "bosch_train_full"
     out_dir.mkdir(parents=True, exist_ok=True)
-    with ZipFile(zip_path) as zf:
-        yaml_name = next(n for n in zf.namelist() if n.endswith((".yaml", ".yml")))
-        yaml_bytes = zf.read(yaml_name)
-        inventory = {Path(m).name: m for m in zf.namelist() if m.lower().endswith(".png")}
-        records = yaml.safe_load(yaml_bytes)
-        all_rows = []
-        for idx, rec in enumerate(records):
-            parts = re.split(r"[/\\]", rec["path"])
-            fname = parts[-1]
-            member = inventory[fname]
-            dest = out_dir / fname
-            if not dest.exists():
-                dest.write_bytes(zf.read(member))
-            boxes = []
-            for lbl in rec["boxes"]:
-                x1, y1, x2, y2 = [float(lbl[k]) for k in ("x_min", "y_min", "x_max", "y_max")]
-                x1, y1 = max(0.0, x1), max(0.0, y1)
-                x2, y2 = min(1280.0, x2), min(720.0, y2)
-                if x2 > x1 and y2 > y1:
-                    boxes.append({
-                        "xyxy": [x1, y1, x2, y2],
-                        "label": lbl["label"].casefold(),
-                        "class": "traffic_light",
-                        "crowd": False,
-                        "occluded": bool(lbl.get("occluded", False)),
-                    })
-            all_rows.append({
-                "id": idx,
-                "source": "bosch_train",
-                "recording": parts[-2],
-                "file": dest.as_posix(),
-                "width": 1280,
-                "height": 720,
-                "annotated_classes": ["traffic_light"],
-                "boxes": boxes,
-            })
+
+    all_rows = []
+    for idx, rec in enumerate(records):
+        parts = re.split(r"[/\\]", rec["path"])
+        fname = parts[-1]
+        member = inventory[fname]
+        boxes = []
+        for lbl in rec["boxes"]:
+            x1, y1, x2, y2 = [float(lbl[k]) for k in ("x_min", "y_min", "x_max", "y_max")]
+            x1, y1 = max(0.0, x1), max(0.0, y1)
+            x2, y2 = min(1280.0, x2), min(720.0, y2)
+            if x2 > x1 and y2 > y1:
+                boxes.append({
+                    "xyxy": [x1, y1, x2, y2],
+                    "label": lbl["label"].casefold(),
+                    "class": "traffic_light",
+                    "crowd": False,
+                    "occluded": bool(lbl.get("occluded", False)),
+                })
+        all_rows.append({
+            "id": idx,
+            "source": "bosch_train",
+            "recording": parts[-2],
+            "member": member,
+            "file": (out_dir / fname).as_posix(),
+            "width": 1280,
+            "height": 720,
+            "annotated_classes": ["traffic_light"],
+            "boxes": boxes,
+        })
 
     # Apply exact M2-R recording/block boundary split (80-frame blocks, 5-frame edge buffers, block%5==2 -> dev)
     by_rec = defaultdict(list)
     for row in all_rows:
         by_rec[row["recording"]].append(row)
-    train_rows, dev_rows = [], []
+    train_pool, dev_pool = [], []
     for rec_name, rlist in sorted(by_rec.items()):
         for i, row in enumerate(rlist):
             blk = i // 80
@@ -184,17 +291,92 @@ def build_bosch(exclusions: set[int]) -> dict:
             if (i % 80) < 5 or (i % 80) >= 75:
                 continue
             if blk % 5 == 2:
-                dev_rows.append(row)
+                dev_pool.append(row)
             else:
-                train_rows.append(row)
+                train_pool.append(row)
 
-    # For supervised detector training, keep frames with >=1 annotated box (following M2-R completeness rule)
-    train_supervised = [r for r in train_rows if r["boxes"]]
+    # Supervised train frames (all annotated frames in train blocks, ~3,000+) + full dev blocks (~880)
+    train_supervised = [r for r in train_pool if r["boxes"]]
+    to_materialize = train_supervised + dev_pool
 
-    # Pre-register fresh Bosch test confirmation blocks (metadata ONLY via M2-R range cache, ZERO pixel decode!)
-    from project3_ml.m2r.data import bosch_rows
-    test_meta, test_yaml_sha = bosch_rows("bosch_test")
-    buf = 150
+    # Copy any already-restored PNGs first, then fetch remaining via 12 concurrent HTTP Range workers
+    need_fetch = []
+    reused = 0
+    for r in to_materialize:
+        dest = Path(r["file"])
+        if dest.exists() and dest.stat().st_size > 1000:
+            reused += 1
+            continue
+        if dest.name in existing_pngs and existing_pngs[dest.name] != dest:
+            dest.write_bytes(existing_pngs[dest.name].read_bytes())
+            reused += 1
+            continue
+        need_fetch.append(r)
+
+    print(f"[H1] Bosch: {reused} reused locally, fetching {len(need_fetch)} frames via parallel HTTP Range (12 workers)...", flush=True)
+
+    def _fetch_one(row: dict) -> tuple[int, bool]:
+        dest = Path(row["file"])
+        try:
+            data = train_idx.read_member(row["member"])
+            tmp = dest.with_suffix(".tmp")
+            tmp.write_bytes(data)
+            tmp.replace(dest)
+            return row["id"], True
+        except Exception:
+            return row["id"], False
+
+    fetched_ok = 0
+    fetched_fail = 0
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        futs = [pool.submit(_fetch_one, r) for r in need_fetch]
+        for idx, fut in enumerate(as_completed(futs), 1):
+            _, ok = fut.result()
+            if ok:
+                fetched_ok += 1
+            else:
+                fetched_fail += 1
+            if idx % 250 == 0 or idx == len(need_fetch):
+                print(f"[H1] Bosch progress: {idx}/{len(need_fetch)} (ok={fetched_ok}, fail={fetched_fail})", flush=True)
+
+    train_ready = [r for r in train_supervised if Path(r["file"]).exists()]
+    dev_ready = [r for r in dev_pool if Path(r["file"]).exists()]
+
+    # Pre-register fresh Bosch test confirmation blocks (metadata ONLY via test.yaml, ZERO test pixel decode!)
+    test_idx = RemoteZipIndex(BOSCH_TEST_URL, BOSCH_TEST_SIZE, DOWNLOADS / "bosch_test_index.json")
+    test_yaml_name = next(n for n in test_idx.entries if n.endswith((".yaml", ".yml")))
+    test_yaml_cache = DOWNLOADS / "bosch_test.yaml"
+    if not test_yaml_cache.exists():
+        test_yaml_cache.write_bytes(test_idx.read_member(test_yaml_name))
+    test_yaml_bytes = test_yaml_cache.read_bytes()
+    test_yaml_sha = hashlib.sha256(test_yaml_bytes).hexdigest()
+    test_inv = {Path(m).name: m for m in test_idx.entries if m.lower().endswith(".png")}
+    test_meta = []
+    for idx, rec in enumerate(yaml.safe_load(test_yaml_bytes)):
+        parts = re.split(r"[/\\]", rec["path"])
+        fname = parts[-1]
+        boxes = []
+        for lbl in rec["boxes"]:
+            x1, y1, x2, y2 = [float(lbl[k]) for k in ("x_min", "y_min", "x_max", "y_max")]
+            x1, y1 = max(0.0, x1), max(0.0, y1)
+            x2, y2 = min(1280.0, x2), min(720.0, y2)
+            if x2 > x1 and y2 > y1:
+                boxes.append({
+                    "xyxy": [x1, y1, x2, y2],
+                    "label": lbl["label"].casefold(),
+                    "class": "traffic_light",
+                    "crowd": False,
+                    "occluded": bool(lbl.get("occluded", False)),
+                })
+        test_meta.append({
+            "id": idx, "source": "bosch_test", "member": test_inv[fname],
+            "recording": parts[-2], "width": 1280, "height": 720, "boxes": boxes,
+        })
+
+    # Audit showed buf=150 leaves 0 red/yellow/off across all 8334 frames due to 287 spread-out range exclusions;
+    # pre-register buf=50 (~6.7s at 7.5Hz) for >=100 red, >=100 green, >=40 off across >=3 separated blocks.
+    # Yellow support is 0 for any buf>=15 (only 43 yellow boxes exist in all 8047 untouched frames), documented explicitly.
+    buf = 50
     blocked = {i for ex in exclusions for i in range(ex - buf, ex + buf + 1)}
     remaining = set(range(len(test_meta))) - blocked
 
@@ -206,7 +388,6 @@ def build_bosch(exclusions: set[int]) -> dict:
             has_empty = any(not test_meta[i]["boxes"] for i in ids)
             blocks.append((start, sup, has_empty))
 
-    # Deterministic state-stratified block selection aiming >=50 each red, yellow, green from >=3 separated blocks
     rng = random.Random(2026)
     selected_starts: list[int] = []
     totals = Counter()
@@ -215,8 +396,7 @@ def build_bosch(exclusions: set[int]) -> dict:
     def can_add(st: int) -> bool:
         return all(abs(st - o) >= 72 for o in selected_starts)
 
-    # First ensure yellow (rarest), then red, then green, then off/empty
-    for target_state, min_boxes, min_blks in (("yellow", 50, 3), ("red", 50, 3), ("green", 50, 3), ("off", 20, 2)):
+    for target_state, min_boxes, min_blks in (("yellow", 50, 3), ("red", 100, 4), ("green", 100, 4), ("off", 40, 3)):
         cands = [b for b in blocks if b[1][target_state] > 0 and can_add(b[0])]
         cands.sort(key=lambda b: (-b[1][target_state], b[0]))
         for st, sup, _ in cands:
@@ -230,7 +410,6 @@ def build_bosch(exclusions: set[int]) -> dict:
                 if cnt > 0:
                     state_blocks[s_name] += 1
 
-    # Add 2 empty-inclusive blocks if available
     empty_cands = [b for b in blocks if b[2] and can_add(b[0])]
     rng.shuffle(empty_cands)
     for st, sup, _ in empty_cands[:2]:
@@ -246,22 +425,22 @@ def build_bosch(exclusions: set[int]) -> dict:
             row["annotated_classes"] = ["traffic_light"]
             confirm_meta.append(row)
 
-    (PROCESSED / "bosch_train_all.json").write_text(json.dumps(train_rows, indent=2), encoding="utf-8")
-    (PROCESSED / "bosch_train.json").write_text(json.dumps(train_supervised, indent=2), encoding="utf-8")
-    (PROCESSED / "bosch_dev.json").write_text(json.dumps(dev_rows, indent=2), encoding="utf-8")
+    (PROCESSED / "bosch_train.json").write_text(json.dumps(train_ready, indent=2), encoding="utf-8")
+    (PROCESSED / "bosch_dev.json").write_text(json.dumps(dev_ready, indent=2), encoding="utf-8")
     (PROCESSED / "bosch_confirm_plan.json").write_text(json.dumps(confirm_meta, indent=2), encoding="utf-8")
 
     return {
-        "train_archive_sha256": sha256(zip_path),
         "train_yaml_sha256": hashlib.sha256(yaml_bytes).hexdigest(),
         "test_yaml_sha256": test_yaml_sha,
-        "train_all_frames": len(train_rows),
-        "train_supervised_frames": len(train_supervised),
-        "train_boxes": sum(len(r["boxes"]) for r in train_supervised),
-        "train_state_counts": dict(Counter(b["label"] for r in train_supervised for b in r["boxes"])),
-        "dev_frames": len(dev_rows),
-        "dev_boxes": sum(len(r["boxes"]) for r in dev_rows),
-        "dev_state_counts": dict(Counter(b["label"] for r in dev_rows for b in r["boxes"])),
+        "train_supervised_frames": len(train_ready),
+        "train_boxes": sum(len(r["boxes"]) for r in train_ready),
+        "train_state_counts": dict(Counter(b["label"] for r in train_ready for b in r["boxes"])),
+        "dev_frames": len(dev_ready),
+        "dev_boxes": sum(len(r["boxes"]) for r in dev_ready),
+        "dev_state_counts": dict(Counter(b["label"] for r in dev_ready for b in r["boxes"])),
+        "reused_local_frames": reused,
+        "fetched_range_ok": fetched_ok,
+        "fetched_range_fail": fetched_fail,
         "excluded_test_ids": len(exclusions),
         "adjacency_buffer_frames": buf,
         "confirm_blocks": len(selected_starts),
