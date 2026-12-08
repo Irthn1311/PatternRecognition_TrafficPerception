@@ -1,0 +1,37 @@
+{
+  "bdd100k": {
+    "status": "BLOCKED",
+    "source": "https://bdd-data.berkeley.edu/",
+    "attempt": "HTTPS acquisition portal failed certificate validation (SEC_E_CERT_EXPIRED). No credentials supplied and TLS verification preserved.",
+    "fallback": "COCO val2017 for labeled road-object and signal detection. GTSDB for generic signs."
+  },
+  "gtsdb": {
+    "status": "PASS",
+    "source": "https://doi.org/10.17894/UCPH.358970EB-0474-4D8F-90B5-3F124D9F9BC6",
+    "terms": "Original ReadMe permits use and requests citation. Houben et al., IJCNN 2013.",
+    "full_archive_attempt": "Bounded official HTTP ranges for whole archives were paused due to measured transfer throughput; CRC-verified selective member acquisition completed."
+  },
+  "coco": {
+    "status": "PASS",
+    "source": "https://cocodataset.org/#download",
+    "transport": "Official images.cocodataset.org S3 bucket. CDN hostname returned SNI/claim mismatch; S3 HTTPS alias verified.",
+    "terms": "CC BY 4.0 annotations; per-image license ID kept in local manifest."
+  },
+  "bosch": {
+    "status": "PASS",
+    "source": "https://zenodo.org/records/12706046",
+    "terms": "Noncommercial Attribution/ShareAlike for Bosch materials, local research copy only",
+    "acquisition": "ZIP ranges with publisher inventory, exact label and per-member hashes; no full archive hash asserted."
+  },
+  "carla": {
+    "status": "PASS",
+    "source": "https://zenodo.org/records/20575485",
+    "terms": "Creative Commons Attribution 4.0, Dongchen Li"
+  },
+  "weights": {
+    "d0": "https://docs.pytorch.org/vision/main/models/generated/torchvision.models.detection.ssdlite320_mobilenet_v3_large.html",
+    "d1_initialization": "https://docs.pytorch.org/vision/main/models/generated/torchvision.models.mobilenet_v3_small.html",
+    "runtime_code": "Torchvision BSD-3-Clause",
+    "distribution": "Model weights stay local."
+  }
+}

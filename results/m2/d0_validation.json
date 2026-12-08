@@ -1,0 +1,76 @@
+{
+  "manifest_sha256": "7ccd1a2717c814b1020bf36dcf517e2bbccf54a62550e9ea4368d66eb8630d61",
+  "checkpoint_sha256": "a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+  "device": "cpu",
+  "ap": {
+    "person": {
+      "ap50": 0.3433872036938574,
+      "ap50_95": 0.1774026091173441
+    },
+    "bicycle": {
+      "ap50": 0.22156894057527196,
+      "ap50_95": 0.12309280169003617
+    },
+    "car": {
+      "ap50": 0.2608309873535106,
+      "ap50_95": 0.1398379836070722
+    },
+    "motorcycle": {
+      "ap50": 0.45274233988385576,
+      "ap50_95": 0.27518344194214794
+    },
+    "bus": {
+      "ap50": 0.6719236209335219,
+      "ap50_95": 0.5241784535596417
+    },
+    "truck": {
+      "ap50": 0.36078598433598075,
+      "ap50_95": 0.21978597710533798
+    },
+    "traffic_light": {
+      "ap50": 0.09927164259306509,
+      "ap50_95": 0.044464655595475654
+    },
+    "stop_sign": {
+      "ap50": 0.5841584158415841,
+      "ap50_95": 0.5111456859971711
+    }
+  },
+  "thresholds": {
+    "person": {
+      "threshold": 0.15,
+      "development_f1": 0.42280285035629456
+    },
+    "bicycle": {
+      "threshold": 0.4,
+      "development_f1": 0.3076923076923077
+    },
+    "car": {
+      "threshold": 0.15,
+      "development_f1": 0.3065134099616858
+    },
+    "motorcycle": {
+      "threshold": 0.2,
+      "development_f1": 0.5
+    },
+    "bus": {
+      "threshold": 0.65,
+      "development_f1": 0.75
+    },
+    "truck": {
+      "threshold": 0.65,
+      "development_f1": 0.42424242424242425
+    },
+    "traffic_light": {
+      "threshold": 0.2,
+      "development_f1": 0.19607843137254902
+    },
+    "stop_sign": {
+      "threshold": 0.3,
+      "development_f1": 0.7368421052631579
+    }
+  },
+  "n": 90,
+  "seconds": 15.556065899999794,
+  "checkpoint": "datasets/downloads/m2/ssdlite320_mobilenet_v3_large_coco-a79551df.pth"
+}

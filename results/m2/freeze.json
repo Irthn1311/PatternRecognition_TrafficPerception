@@ -1,0 +1,103 @@
+{
+  "state": "DEVELOPMENT_FROZEN_BEFORE_HELDOUT_EVAL",
+  "branch": "feat/m2-traffic-perception",
+  "models": {
+    "sign": {
+      "path": "checkpoints/m1/sign.pt",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c"
+    },
+    "light": {
+      "path": "checkpoints/m2/light.pt",
+      "sha256": "7d5344b40d6ce6931b4226b93be6bb99b6382fe594b8ea8d254bb68768fd4b6b"
+    },
+    "d0": {
+      "path": "datasets/downloads/m2/ssdlite320_mobilenet_v3_large_coco-a79551df.pth",
+      "sha256": "a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2"
+    },
+    "d1": {
+      "path": "checkpoints/m2/d1.pt",
+      "sha256": "b767871c9358279745654638c5501ca708162a05fbcc01dd01eac8fb1d0b74dd"
+    }
+  },
+  "light_seed_checkpoints": [
+    {
+      "seed": 42,
+      "checkpoint": "runs/m2/light_seed42.pt",
+      "sha256": "a51f8beb388a28f3dc647abbb4ab569db23d7810ec8847e637f923cfe19245c3"
+    },
+    {
+      "seed": 43,
+      "checkpoint": "runs/m2/light_seed43.pt",
+      "sha256": "a5df910bbcbd6eb526b550fba0c9ec7a9fa2c50b5a1a3765818f81e34fe8d734"
+    },
+    {
+      "seed": 44,
+      "checkpoint": "runs/m2/light_seed44.pt",
+      "sha256": "1bfccc56fdc24a9b537ff3037bf002ae0af4ce32c6060913c87a3817337d21cf"
+    }
+  ],
+  "manifests": {
+    "carla": {
+      "path": "datasets/processed/m2/carla_manifest.json",
+      "sha256": "75d2e655f66bc6c5d7dedec2b5b3825dc71ea68e042743b23c734b7b6cdbd590"
+    },
+    "gtsdb": {
+      "path": "datasets/processed/m2/gtsdb_manifest.json",
+      "sha256": "9d289f93defa3635ea5ed191ed2e524a7c7e25712573f9f61de318ce6d27e69c"
+    },
+    "coco": {
+      "path": "datasets/processed/m2/coco_manifest.json",
+      "sha256": "7ccd1a2717c814b1020bf36dcf517e2bbccf54a62550e9ea4368d66eb8630d61"
+    },
+    "bosch": {
+      "path": "datasets/processed/m2/bosch_manifest.json",
+      "sha256": "3c0f8372dc810d1d020c3f6eaff56574f3999fe91d63147080596d3f70a003f1"
+    }
+  },
+  "full_frame_categories": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "bus",
+    "truck",
+    "traffic_light",
+    "traffic_sign"
+  ],
+  "thresholds": {
+    "person": 0.15,
+    "bicycle": 0.4,
+    "car": 0.15,
+    "motorcycle": 0.2,
+    "bus": 0.65,
+    "truck": 0.65,
+    "traffic_light": 0.2,
+    "stop_sign": 0.3,
+    "traffic_sign": 0.4,
+    "fine_sign": 0.9
+  },
+  "protocol": {
+    "ap": "COCO evaluator AP50 and AP50:95, maxDets100, all-area, crowd flag honored",
+    "detector_nms_iou": {
+      "D0": 0.55,
+      "D1": 0.45
+    },
+    "ranked_score_floor": {
+      "D0": 0.001,
+      "D1": 0.01
+    },
+    "operating_point": "Highest development F1 per class; tied threshold prefers higher score",
+    "sizes_max_side_px": [
+      "<16",
+      "16-31",
+      "32-63",
+      "64+"
+    ],
+    "fine_matching": "Class-agnostic within the target sign/light box family, ranked greedy IoU>=.5",
+    "dedup": "D1 generic sign takes precedence over overlapping D0 stop sign at IoU>=.5",
+    "light_filter": "Red one, yellow two, green three consecutive accepted observations on one track",
+    "heldout_light": "CARLA all frozen seeds and L0; Bosch selected LightCNN and L0 on compatible classes",
+    "heldout_detectors": "COCO D0 and GTSDB D1 plus integrated sign routes; no test tuning"
+  },
+  "d2": "NOT_RUN; BDD acquisition/terms unavailable in this session; keep fixed D0 and tested sign-specific D1"
+}

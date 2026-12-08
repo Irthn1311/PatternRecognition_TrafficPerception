@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "torch": "2.9.1+cu128",
+  "vision": "0.24.1+cu128",
+  "cuda_build": "12.8",
+  "device": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "cuda_nms_indices": [
+    0,
+    2
+  ],
+  "driver": "576.52",
+  "gpu_total_mib": 4096,
+  "gpu_snapshot_mib": 2032,
+  "ram_bytes": 16962281472,
+  "free_disk_bytes": 149124517888,
+  "m1_sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+  "optimizer_steps": {
+    "E1-seed42": {
+      "status": "PASS",
+      "steps": 1968,
+      "parameters_with_optimizer_state": 11
+    },
+    "E2-seed42": {
+      "status": "PASS",
+      "steps": 1968,
+      "parameters_with_optimizer_state": 11
+    },
+    "E3-seed42": {
+      "status": "PASS",
+      "steps": 1968,
+      "parameters_with_optimizer_state": 29
+    },
+    "E1-seed43": {
+      "status": "PASS",
+      "steps": 1968,
+      "parameters_with_optimizer_state": 11
+    },
+    "E2-seed43": {
+      "status": "PASS",
+      "steps": 1968,
+      "parameters_with_optimizer_state": 11
+    },
+    "E3-seed43": {
+      "status": "PASS",
+      "steps": 1968,
+      "parameters_with_optimizer_state": 29
+    },
+    "E1-seed44": {
+      "status": "PASS",
+      "steps": 1968,
+      "parameters_with_optimizer_state": 11
+    },
+    "E2-seed44": {
+      "status": "PASS",
+      "steps": 1968,
+      "parameters_with_optimizer_state": 11
+    },
+    "E3-seed44": {
+      "status": "PASS",
+      "steps": 1968,
+      "parameters_with_optimizer_state": 29
+    }
+  },
+  "m1_sign_endpoint": 200,
+  "m1_validation_precision": {
+    "cohort": "first eight manifest rows per class in validation",
+    "n": 344,
+    "disagreements": 0,
+    "max_probability_delta": 0.002760171890258789,
+    "cpu_fp32": {
+      "accuracy": 0.9709302325581395,
+      "macro_f1": 0.9668053363265402
+    },
+    "cuda_amp": {
+      "accuracy": 0.9709302325581395,
+      "macro_f1": 0.9668053363265402
+    }
+  },
+  "official_test_opened": false
+}

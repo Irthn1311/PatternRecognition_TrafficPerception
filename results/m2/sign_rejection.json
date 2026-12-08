@@ -1,0 +1,71 @@
+{
+  "m1_checkpoint_sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+  "positive_scope": "GTSRB development validation only",
+  "negative_scope": "Deterministic crops in GTSDB no-annotated-sign development val frames",
+  "positive_n": 516,
+  "background_n": 84,
+  "search": [
+    {
+      "threshold": 0.5,
+      "positive_coverage": 0.9941860465116279,
+      "positive_selected_accuracy": 0.9805068226120858,
+      "background_accept_rate": 0.5238095238095238
+    },
+    {
+      "threshold": 0.65,
+      "positive_coverage": 0.9864341085271318,
+      "positive_selected_accuracy": 0.9862475442043221,
+      "background_accept_rate": 0.40476190476190477
+    },
+    {
+      "threshold": 0.8,
+      "positive_coverage": 0.9728682170542635,
+      "positive_selected_accuracy": 0.9860557768924303,
+      "background_accept_rate": 0.25
+    },
+    {
+      "threshold": 0.9,
+      "positive_coverage": 0.9554263565891473,
+      "positive_selected_accuracy": 0.9898580121703854,
+      "background_accept_rate": 0.11904761904761904
+    },
+    {
+      "threshold": 0.95,
+      "positive_coverage": 0.9244186046511628,
+      "positive_selected_accuracy": 0.9937106918238994,
+      "background_accept_rate": 0.047619047619047616
+    },
+    {
+      "threshold": 0.975,
+      "positive_coverage": 0.8701550387596899,
+      "positive_selected_accuracy": 0.9955456570155902,
+      "background_accept_rate": 0.023809523809523808
+    },
+    {
+      "threshold": 0.99,
+      "positive_coverage": 0.7655038759689923,
+      "positive_selected_accuracy": 1.0,
+      "background_accept_rate": 0.011904761904761904
+    },
+    {
+      "threshold": 0.995,
+      "positive_coverage": 0.7034883720930233,
+      "positive_selected_accuracy": 1.0,
+      "background_accept_rate": 0.011904761904761904
+    },
+    {
+      "threshold": 0.999,
+      "positive_coverage": 0.5542635658914729,
+      "positive_selected_accuracy": 1.0,
+      "background_accept_rate": 0.0
+    }
+  ],
+  "selected": {
+    "threshold": 0.9,
+    "positive_coverage": 0.9554263565891473,
+    "positive_selected_accuracy": 0.9898580121703854,
+    "background_accept_rate": 0.11904761904761904
+  },
+  "development_target_met": true,
+  "score_semantics": "Uncalibrated max softmax"
+}

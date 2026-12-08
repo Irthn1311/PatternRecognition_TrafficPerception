@@ -1,0 +1,24 @@
+{
+  "record": "https://zenodo.org/records/12706046",
+  "archive": "https://zenodo.org/records/12706046/files/dataset_test_rgb.zip?download=1",
+  "archive_published_bytes": 12160942862,
+  "acquisition": "Official archive selective HTTP ranges. ZIP CRC checked per fetched member.",
+  "license": "Robert Bosch LLC noncommercial attribution/sharealike, version 2017-02-02",
+  "license_document_sha256": "e455374f23cb6c8bf6d0cbde9a920d7841da05c15da8aef498bf4a537f420c95",
+  "annotations_sha256": "062cea21c6769562d0347959bdbb4aa3a3af64a3eb600f6bac0c9ba39f423e82",
+  "source_frames": 8334,
+  "compatible_available": {
+    "red": 5321,
+    "green": 7569,
+    "yellow": 154
+  },
+  "incompatible_labels_excluded": {
+    "off": 442
+  },
+  "frames_acquired": 70,
+  "clip_frames": {
+    "yellow_context": 20
+  },
+  "clip_selection": "Yellow median; largest direct paired transitions matched by GT IoU>=0.4, if available.",
+  "manifest_sha256": "3c0f8372dc810d1d020c3f6eaff56574f3999fe91d63147080596d3f70a003f1"
+}

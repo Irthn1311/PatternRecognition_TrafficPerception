@@ -1,0 +1,125 @@
+{
+  "source": "https://zenodo.org/records/20575485",
+  "license": "CC BY 4.0, Dongchen Li",
+  "archive_sha256": "c3192a560ba4f164d6d5ca3c9da7092eae6ec2f431a7cd107b291c7e5d8e8ef8",
+  "raw_count": 18201,
+  "collection_counts": {
+    "dataset0": [
+      134,
+      2,
+      56,
+      62,
+      160
+    ],
+    "dataset1": [
+      47,
+      0,
+      40,
+      44,
+      58
+    ],
+    "dataset2": [
+      550,
+      58,
+      195,
+      465,
+      527
+    ],
+    "dataset3": [
+      1038,
+      77,
+      317,
+      870,
+      930
+    ],
+    "dataset4": [
+      814,
+      48,
+      234,
+      770,
+      1095
+    ],
+    "dataset5": [
+      754,
+      39,
+      268,
+      476,
+      587
+    ],
+    "dataset6": [
+      964,
+      88,
+      340,
+      1263,
+      1159
+    ],
+    "dataset7": [
+      309,
+      0,
+      51,
+      410,
+      222
+    ],
+    "dataset8": [
+      1000,
+      41,
+      245,
+      477,
+      917
+    ]
+  },
+  "prefix_membership": {
+    "dataset0": "val",
+    "dataset1": "val",
+    "dataset2": "val",
+    "dataset3": "train",
+    "dataset4": "test",
+    "dataset5": "train",
+    "dataset6": "train",
+    "dataset7": "train",
+    "dataset8": "train"
+  },
+  "identity": "dataset prefix, cycle, camera and crop index recovered from filenames",
+  "holdout_limit": "Prefix-disjoint in-domain proxy. Route, timestamps and independent drives unverified.",
+  "dedup_rule": "Pixel SHA, then dHash Hamming <=2 and 8x8 RGB mean absolute delta <=5 across splits",
+  "dedup_priority": [
+    "test",
+    "val",
+    "train"
+  ],
+  "exclusions": {
+    "cross_split_near_duplicate": 51,
+    "exact_redundant": 7
+  },
+  "support": {
+    "train": {
+      "red": 4064,
+      "yellow": 245,
+      "green": 1217,
+      "unknown": 3492,
+      "not_traffic_light": 3768
+    },
+    "val": {
+      "red": 730,
+      "yellow": 60,
+      "green": 291,
+      "unknown": 571,
+      "not_traffic_light": 744
+    },
+    "test": {
+      "red": 814,
+      "yellow": 48,
+      "green": 234,
+      "unknown": 770,
+      "not_traffic_light": 1095
+    }
+  },
+  "manifest": "datasets/processed/m2/carla_manifest.json",
+  "manifest_sha256": "75d2e655f66bc6c5d7dedec2b5b3825dc71ea68e042743b23c734b7b6cdbd590",
+  "cache_sha256": {
+    "test": "37019d2a4665f5633962af2a0535ef74f9df0d26b48d4e50de454fbd9ff084dd",
+    "val": "3714430554aa74709b3e3eac70c6397094eddc346c9b8357f3322d98f023a78a",
+    "train": "d01cad8007403170d903db904acba0771750ded5a755303301d475ad7c0545d3"
+  },
+  "montage_sha256": "2250ddfcf049a1d718f63375291a0d2ca79af8283ccdbffd1eb20959b117bc15"
+}

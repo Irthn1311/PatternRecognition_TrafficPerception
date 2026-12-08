@@ -60,7 +60,8 @@ def load_sign(path: Path):
 
 @torch.inference_mode()
 def predict_sign(model, stats, image, top_k=5):
-    scores = model(normalize(pixels(image), stats).unsqueeze(0)).softmax(dim=1)[0]
+    data = normalize(pixels(image), stats).unsqueeze(0).to(next(model.parameters()).device)
+    scores = model(data).softmax(dim=1)[0]
     values, indices = scores.topk(top_k)
     return [{"class_id": index, "label": LABELS[index], "score": score}
             for index, score in zip(indices.tolist(), values.tolist())]

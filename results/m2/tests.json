@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "initial_m1_regression_tests": 27,
+  "total_tests_passed": 35,
+  "warnings": 1,
+  "seconds": 12.45,
+  "command": ".venv-ml/Scripts/python.exe -m pytest -q --disable-warnings",
+  "warning": "Starlette TestClient HTTPX adapter deprecation",
+  "fixtures": "Tracking, class isolation, duplicate/stale handling, reject GT, bbox transform, matching/crowd and unavailable models."
+}

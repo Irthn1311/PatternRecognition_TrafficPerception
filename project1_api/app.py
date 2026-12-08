@@ -10,6 +10,7 @@ from PIL import Image, UnidentifiedImageError
 
 from perception_core.sign import MODEL_ID, SIZE, load_sign, predict_sign
 from perception_core.sign_m1 import MODEL_VERSION, load_m1
+from project1_api.traffic import load_traffic, register_traffic
 from project3_ml.gtsrb import LABELS, sha256
 
 MAX_BYTES = 5 * 1024 * 1024
@@ -54,6 +55,7 @@ def create_app(checkpoint: Path | None = None, *, allow_m0: bool = False) -> Fas
         except (OSError, KeyError, TypeError, ValueError, AttributeError, RuntimeError,
                 EOFError, pickle.UnpicklingError):
             app.state.model_status.update(status="invalid")
+        load_traffic(app)
         yield
 
     app = FastAPI(title="TrafficPerception", lifespan=lifespan)
@@ -64,7 +66,7 @@ def create_app(checkpoint: Path | None = None, *, allow_m0: bool = False) -> Fas
 
     @app.get("/models")
     def models():
-        return {"sign": app.state.model_status}
+        return {"sign": app.state.model_status, **app.state.traffic_status}
 
     @app.post("/predict/sign")
     def predict(file: UploadFile = File(...), top_k: int = Query(5, ge=1, le=len(LABELS))):
@@ -78,6 +80,7 @@ def create_app(checkpoint: Path | None = None, *, allow_m0: bool = False) -> Fas
         return {"model_id": app.state.model_status["model_id"], "sha256": app.state.model_status["sha256"],
                 "predictions": predict_sign(*bundle, image, top_k)}
 
+    register_traffic(app, decode_image, MAX_BYTES)
     return app
 
 

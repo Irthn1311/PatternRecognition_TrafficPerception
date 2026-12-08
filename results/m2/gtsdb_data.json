@@ -1,0 +1,150 @@
+{
+  "manifest": "datasets/processed/m2/gtsdb_manifest.json",
+  "manifest_sha256": "9d289f93defa3635ea5ed191ed2e524a7c7e25712573f9f61de318ce6d27e69c",
+  "splits": {
+    "holdout": {
+      "images": 64,
+      "no_box_images": 14,
+      "class_support": {
+        "traffic_sign": 77
+      },
+      "crowd_boxes": 0,
+      "fine_sign_counts": {
+        "7": 1,
+        "4": 4,
+        "32": 2,
+        "38": 7,
+        "2": 10,
+        "12": 7,
+        "9": 5,
+        "13": 8,
+        "26": 3,
+        "33": 2,
+        "14": 2,
+        "15": 1,
+        "3": 3,
+        "1": 8,
+        "5": 2,
+        "18": 3,
+        "37": 1,
+        "34": 1,
+        "11": 1,
+        "28": 1,
+        "42": 2,
+        "10": 2,
+        "24": 1
+      },
+      "size_support": {
+        "64+": 11,
+        "32-63": 48,
+        "16-31": 18
+      }
+    },
+    "train": {
+      "images": 128,
+      "no_box_images": 18,
+      "class_support": {
+        "traffic_sign": 189
+      },
+      "crowd_boxes": 0,
+      "fine_sign_counts": {
+        "4": 8,
+        "9": 2,
+        "21": 1,
+        "27": 2,
+        "1": 10,
+        "23": 4,
+        "13": 15,
+        "40": 2,
+        "33": 3,
+        "38": 14,
+        "12": 13,
+        "36": 3,
+        "35": 3,
+        "34": 2,
+        "0": 2,
+        "3": 6,
+        "2": 8,
+        "7": 14,
+        "25": 6,
+        "41": 1,
+        "19": 1,
+        "11": 5,
+        "18": 7,
+        "39": 1,
+        "26": 1,
+        "10": 18,
+        "5": 10,
+        "29": 1,
+        "20": 2,
+        "42": 2,
+        "8": 13,
+        "30": 2,
+        "6": 2,
+        "17": 4,
+        "16": 1
+      },
+      "size_support": {
+        "16-31": 66,
+        "32-63": 97,
+        "64+": 26
+      }
+    },
+    "val": {
+      "images": 36,
+      "no_box_images": 7,
+      "class_support": {
+        "traffic_sign": 43
+      },
+      "crowd_boxes": 0,
+      "fine_sign_counts": {
+        "12": 6,
+        "1": 1,
+        "21": 1,
+        "4": 5,
+        "2": 3,
+        "23": 1,
+        "38": 6,
+        "13": 2,
+        "40": 2,
+        "6": 2,
+        "9": 5,
+        "39": 2,
+        "18": 2,
+        "7": 2,
+        "5": 1,
+        "10": 1,
+        "11": 1
+      },
+      "size_support": {
+        "64+": 13,
+        "32-63": 19,
+        "16-31": 11
+      }
+    }
+  },
+  "source": "https://github.com/houbensebastian/GermanTrafficSignBenchmarks#gtsdb--german-traffic-sign-detection-benchmark",
+  "archive_sha256": null,
+  "source_inventory": {
+    "frames": 900,
+    "frames_with_boxes": 741,
+    "annotated_boxes": 1213
+  },
+  "acquisition": "Official archive, member CRC verified. Local bounded subset, full archive hash unavailable for range acquisition.",
+  "full_gt_sha256": "43e91e93cf8c5d8e2391b6faf81b6e3c7800445f3a872beeff7cbde5f832cc3e",
+  "standalone_ids": 506,
+  "standalone_boxes": 852,
+  "standalone_relation": "All standalone rows match full archive GT for IDs 0-599",
+  "annotations": "Full ZIP GT file; listed signs only. No-box rows are negatives for the annotated sign task.",
+  "box_transform": "Integer PPM inclusive max converted to half-open; GT overlays audited",
+  "split_rule": "IDs >=600 held out; 12/60 contiguous ID blocks in 0-599 for development validation. Fixed seed-42 bounded positive/empty cohort.",
+  "license_scope": "Author-provided research benchmark. Keep images and learned weights local.",
+  "overlap_limit": "GTSDB and GTSRB originate around Bochum. Raw collection/domain independence unverified.",
+  "montage_sha256": "ac294213fa947558402f8179865ec0e2c8e6e54dae1dd6ce7b2574ddf7719532",
+  "publisher_split_audit": {
+    "train_crc_matches": 600,
+    "test_crc_matches_with_full_id_plus_600": 300,
+    "readme_sha256": "2454d513bdc02b2a1dc3e11da30d551cf7abcbc35899ab8ec2ef605ce9ff0187",
+    "source_terms": "Publisher permits use for any purpose and requests Houben et al. citation for publications"
+  }
+}

@@ -1,0 +1,153 @@
+"""Stateless images and bounded episode/source-scoped frame inference."""
+import json
+import os
+import pickle
+import time
+from collections import OrderedDict
+from pathlib import Path
+from threading import Lock
+from typing import Annotated
+from uuid import uuid4
+
+from fastapi import File, Form, HTTPException, Request, UploadFile
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from starlette.concurrency import run_in_threadpool
+
+from perception_core.contracts import FrameIdentity
+from project3_ml.gtsrb import sha256
+
+
+class FrameMeta(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    episode_id: Annotated[str, Field(min_length=1, max_length=128)]
+    source: Annotated[str, Field(min_length=1, max_length=128)]
+    frame_id: Annotated[int, Field(ge=0)]
+    reset: bool = False
+
+
+class Sessions:
+    def __init__(self, capacity=24, ttl=120.):
+        self.capacity, self.ttl = capacity, ttl
+        self.values = OrderedDict()
+        self.lock = Lock()
+
+    def apply(self, identity, detections, reset=False):
+        from perception_core.tracking import Tracker
+
+        key = (identity.episode_id, identity.source)
+        now = time.monotonic()
+        with self.lock:
+            expired = [k for k, (_, updated) in self.values.items() if now - updated > self.ttl]
+            for k in expired:
+                del self.values[k]
+            current = self.values.get(key)
+            tracker = Tracker() if current is None or reset else current[0]
+            result = tracker.update(identity, detections)
+            self.values[key] = (tracker, now)
+            self.values.move_to_end(key)
+            while len(self.values) > self.capacity:
+                self.values.popitem(last=False)
+            return result
+
+
+def load_traffic(app):
+    app.state.light = None
+    app.state.full_frame = None
+    app.state.sessions = Sessions()
+    status = {"light": {"status": "missing"}, "full_frame": {"status": "missing", "available_categories": []}}
+    app.state.traffic_status = status
+    config_path = Path(os.environ.get("TRAFFIC_M2_FREEZE", "results/m2/freeze.json"))
+    if not config_path.exists():
+        return
+    try:
+        import torch
+        from perception_core.light import LightModel, MODEL_ID, LIGHT_LABELS
+
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+        device = os.environ.get("TRAFFIC_M2_DEVICE", "cpu")
+        if device not in {"cpu", "cuda"} or (device == "cuda" and not torch.cuda.is_available()):
+            raise ValueError("Requested M2 device is unavailable")
+
+        def verified(key):
+            artifact = config["models"][key]
+            path = Path(artifact["path"])
+            if sha256(path) != artifact["sha256"]:
+                raise ValueError(f"{key} artifact hash mismatch")
+            return path
+
+        light_path = verified("light")
+        app.state.light = LightModel(light_path, device)
+        status["light"] = {"status": "ready", "model_id": MODEL_ID, "architecture": "conv-bn-relu-16-32-64",
+                           "sha256": sha256(light_path), "labels": LIGHT_LABELS, "threshold": app.state.light.threshold,
+                           "preprocess": {"rgb": True, "size_hw": [64, 32], "resize": "PIL bilinear",
+                                          "normalization": app.state.light.stats}, "device": device}
+        from perception_core.detectors import D0_ID, D1_ID
+        from perception_core.full_frame import FullFrame
+        if app.state.bundle is None or app.state.model_status["sha256"] != config["models"]["sign"]["sha256"]:
+            raise ValueError("Full-frame inference requires the frozen M1 sign checkpoint")
+        sign, stats = app.state.bundle
+        d0_path, d1_path = verified("d0"), verified("d1")
+        sign.to(device)
+        app.state.full_frame = FullFrame(d0_path, d1_path, app.state.light, sign, stats, config["thresholds"], device)
+        status["full_frame"] = {
+            "status": "ready", "device": device, "available_categories": config["full_frame_categories"],
+            "detectors": {"d0": {"model_id": D0_ID, "sha256": sha256(d0_path), "input_wh": [320, 320]},
+                          "d1": {"model_id": D1_ID, "sha256": sha256(d1_path), "input_wh": [640, 384]}},
+            "thresholds": config["thresholds"],
+        }
+    except (ImportError, OSError, ValueError, TypeError, RuntimeError, KeyError, AttributeError,
+            EOFError, pickle.UnpicklingError):
+        if app.state.light is None:
+            status["light"]["status"] = "unavailable"
+        status["full_frame"]["status"] = "unavailable"
+
+
+def register_traffic(app, decode, max_bytes):
+    async def decode_request(request, file, allowed):
+        if set(await request.form()) - allowed:
+            raise HTTPException(422, "Unexpected multipart fields")
+        payload = await file.read(max_bytes + 1)
+        if len(payload) > max_bytes:
+            raise HTTPException(413, "Upload exceeds 5 MiB")
+        return await run_in_threadpool(decode, payload)
+
+    @app.post("/predict/light")
+    async def predict_light(request: Request, file: UploadFile = File(...)):
+        light = app.state.light
+        if light is None:
+            raise HTTPException(503, "Light classifier unavailable")
+        image = await decode_request(request, file, {"file"})
+        result, = await run_in_threadpool(light.classify, [image])
+        return {"prediction": result, "model": app.state.traffic_status["light"]["model_id"],
+                "sha256": app.state.traffic_status["light"]["sha256"]}
+
+    @app.post("/analyze/image")
+    async def analyze_image(request: Request, file: UploadFile = File(...)):
+        engine = app.state.full_frame
+        if engine is None:
+            raise HTTPException(503, "Full-frame models unavailable")
+        image = await decode_request(request, file, {"file"})
+        identity = FrameIdentity(episode_id=f"one-shot-{uuid4().hex}", frame_id=0,
+                                 captured_monotonic_s=time.monotonic(), source="image")
+        result = await run_in_threadpool(engine.analyze, image, identity)
+        return result.model_dump(mode="json")
+
+    @app.post("/analyze/frame")
+    async def analyze_frame(request: Request, file: UploadFile = File(...), metadata: str = Form(..., max_length=1024)):
+        engine = app.state.full_frame
+        if engine is None:
+            raise HTTPException(503, "Full-frame models unavailable")
+        try:
+            meta = FrameMeta.model_validate_json(metadata)
+        except ValidationError as exc:
+            raise HTTPException(422, "Invalid frame metadata") from exc
+        image = await decode_request(request, file, {"file", "metadata"})
+        identity = FrameIdentity(episode_id=meta.episode_id, source=meta.source,
+                                 frame_id=meta.frame_id, captured_monotonic_s=time.monotonic())
+        result = await run_in_threadpool(engine.analyze, image, identity)
+        try:
+            detections, temporal = app.state.sessions.apply(identity, result.detections, meta.reset)
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from exc
+        return {**result.model_copy(update={"detections": detections}).model_dump(mode="json"),
+                "temporal": temporal}
