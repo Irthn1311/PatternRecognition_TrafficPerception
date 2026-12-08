@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 
 import httpx
+import psutil
 from PIL import Image
 
 from project3_ml.m1.data import read_json, write_json
@@ -21,7 +22,6 @@ WARMUP,SAMPLES=12,100
 
 
 def serve(port):
-    import psutil
     import torch
     import uvicorn
 
@@ -135,8 +135,18 @@ def run_server(profile,device,payloads):
                               "stale_host_capture":"PASS","future_host_capture":422,
                               "real_admission_200":concurrent.count(200),"real_admission_503":concurrent.count(503)}}
     finally:
+        try:
+            children = psutil.Process(process.pid).children(recursive=True)
+        except psutil.NoSuchProcess:
+            children = []
         process.terminate()
+        for child in reversed(children):
+            try:
+                child.terminate()
+            except psutil.NoSuchProcess:
+                pass
         process.wait(timeout=15)
+        psutil.wait_procs(children, timeout=10)
 
 
 def runtime():

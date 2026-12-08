@@ -167,10 +167,11 @@ def register_traffic(app, decode, max_bytes):
         request.state.received = time.monotonic()
         return await call_next(request)
 
-    async def analyze(engine, image, identity):
+    async def analyze(engine, request, file, allowed, identity):
         if not app.state.admission.acquire(blocking=False):
             raise HTTPException(503, "Perception inference queue is full")
         try:
+            image = await decode_request(request, file, allowed)
             if hasattr(engine, "analyze_with_stats"):
                 return await run_in_threadpool(engine.analyze_with_stats, image, identity)
             return await run_in_threadpool(engine.analyze, image, identity), {}
@@ -200,10 +201,9 @@ def register_traffic(app, decode, max_bytes):
         engine = app.state.full_frame
         if engine is None:
             raise HTTPException(503, "Full-frame models unavailable")
-        image = await decode_request(request, file, {"file"})
         identity = FrameIdentity(episode_id=f"one-shot-{uuid4().hex}", frame_id=0,
-                                 captured_monotonic_s=time.monotonic(), source="image")
-        result, details = await analyze(engine, image, identity)
+                                 captured_monotonic_s=request.state.received, source="image")
+        result, details = await analyze(engine, request, file, {"file"}, identity)
         return result.model_dump(mode="json") | ({"runtime": details} if details else {})
 
     @app.post("/analyze/frame")
@@ -215,7 +215,6 @@ def register_traffic(app, decode, max_bytes):
             meta = FrameMeta.model_validate_json(metadata)
         except ValidationError as exc:
             raise HTTPException(422, "Invalid frame metadata") from exc
-        image = await decode_request(request, file, {"file", "metadata"})
         received = request.state.received
         domain = meta.clock_domain or "server_receive"
         source_time = meta.source_timestamp_s
@@ -226,7 +225,7 @@ def register_traffic(app, decode, max_bytes):
         stamp = received if source_time is None else source_time
         identity = FrameIdentity(episode_id=meta.episode_id, source=meta.source, frame_id=meta.frame_id,
                                  captured_monotonic_s=stamp if domain == "host_monotonic" else received)
-        result, details = await analyze(engine, image, identity)
+        result, details = await analyze(engine, request, file, {"file", "metadata"}, identity)
         finished = time.monotonic()
         age = finished - source_time if domain == "host_monotonic" else None
         stale = age is not None and age > .35

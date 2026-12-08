@@ -37,28 +37,21 @@ def budget(candidates):
 
 
 class RefinedFrame(FullFrame):
-    def __init__(self, config, sign, sign_stats, light, device):
-        def artifact(key):
-            item = config["models"][key]
-            path = Path(item["path"])
-            if sha256(path) != item["sha256"]:
-                raise ValueError(f"M2-R checkpoint mismatch: {key}")
-            return path
-
+    def __init__(self, config, paths, sign, sign_stats, light, device):
         general = config["general"]
-        if general.startswith("faster"):
-            self.d0 = FasterDetector(artifact("general"), device)
+        if general in {"faster_runtime", "faster_ranked"}:
+            self.d0 = FasterDetector(paths["general"], device)
             faster_mode(self.d0, general == "faster_runtime")
         elif general == "ssd_optimized":
-            self.d0 = OptimizedSSD(artifact("general"), device)
+            self.d0 = OptimizedSSD(paths["general"], device)
         elif general == "ssd_exact":
-            self.d0 = CocoDetector(artifact("general"), device)
+            self.d0 = CocoDetector(paths["general"], device)
         else:
             raise ValueError("Unknown general detector")
-        self.d1 = (SignDetector(artifact("sign_detector"), device) if config["sign_detector"] == "m2_d1"
-                   else CenterDetector(artifact("sign_detector"), device, "traffic_sign"))
-        self.lights = (CenterDetector(artifact("light_detector"), device, "traffic_light")
-                       if "light_detector" in config["models"] else None)
+        self.d1 = (SignDetector(paths["sign_detector"], device) if config["sign_detector"] == "m2_d1"
+                   else CenterDetector(paths["sign_detector"], device, "traffic_sign"))
+        self.lights = (CenterDetector(paths["light_detector"], device, "traffic_light")
+                       if "light_detector" in paths else None)
         self.sign, self.sign_stats, self.light = sign, sign_stats, light
         self.thresholds, self.device = config["thresholds"], device
         self.model_versions = tuple(config["model_versions"])
@@ -117,7 +110,7 @@ class RefinedFrame(FullFrame):
 
 
 def build_refined(config, device, sign=None, sign_stats=None):
-    if config.get("profile") != "m2r" or config.get("precision") != "FP32":
+    if config.get("profile") != "m2r" or config.get("precision") != "FP32" or config.get("roi_caps") != ROI_LIMITS:
         raise ValueError("Invalid M2-R registry")
     paths = {}
     for key, row in config["models"].items():
@@ -130,4 +123,4 @@ def build_refined(config, device, sign=None, sign_stats=None):
         sign_stats = artifact["preprocess"]["stats"]
     sign.to(device).eval()
     light = LightModel(paths["light"], device)
-    return RefinedFrame(config, sign, sign_stats, light, device)
+    return RefinedFrame(config, paths, sign, sign_stats, light, device)

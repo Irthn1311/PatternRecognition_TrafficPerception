@@ -1,0 +1,25 @@
+{
+  "baseline": {
+    "commit": "c3e88364c37cae7e1d355f44df2aeb7cf3773ef2",
+    "original_tests_passed": 35,
+    "original_seconds": 10.74
+  },
+  "environment": {
+    "python": "3.10.21",
+    "torch": "2.9.1+cu128",
+    "torchvision": "0.24.1+cu128",
+    "cuda_runtime": "12.8",
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "gpu_total_bytes": 4294443008,
+    "driver_nvidia_smi": "576.52",
+    "logical_cpus": 20,
+    "host_ram_bytes": 16962281472,
+    "disk_free_bytes": 143281524736
+  },
+  "diagnostics": {
+    "m1_E3_sign_checkpoint_unchanged": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+    "real_CUDA_NMS": "Verified in R1 Torchvision inference and R2/R3 development",
+    "torch_determinism": "Fixed recipe seeds. CUDA adaptive_avg_pool2d backward warns when deterministic algorithms are requested.",
+    "windowing": "WDDM device-wide memory includes other desktop processes. PyTorch memory peaks refer to own allocator."
+  }
+}

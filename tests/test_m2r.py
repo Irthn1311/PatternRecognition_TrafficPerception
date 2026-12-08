@@ -1,10 +1,11 @@
-import os
-
 import pytest
 from fastapi.testclient import TestClient
 
 from perception_core.contracts import Detection, FrameIdentity
+from perception_core.detectors import iou, pixel_box
+from perception_core.full_frame import merged_boxes
 from perception_core.refinement import budget
+from perception_core.refinement_models import resize_image, tile_geometry
 from perception_core.tracking import Tracker
 from project1_api.app import create_app
 from project1_api.traffic import FrameMeta, Sessions
@@ -78,3 +79,19 @@ def test_profile_selection_fails_closed(tmp_path,monkeypatch):
         assert status["full_frame"]["status"]=="missing"
         result=client.post("/analyze/image",files={"file":("dummy.png",b"x")})
         assert result.status_code==503
+
+
+def test_letterbox_inverse_tiles_and_shared_iou_boundary():
+    from PIL import Image
+
+    picture = Image.new("RGB", (1280, 720))
+    _, transform = resize_image(picture, (960, 576))
+    box = [100.2, 210.3, 107.4, 239.0]
+    assert transform.inverse(transform.forward(box)) == pytest.approx(box)
+    left, right = tile_geometry(picture.size)
+    assert left[0] == 0 and right[2] == picture.width and left[2] > right[0]
+    box0, box1 = (0, 0, 10, 10), (0, 0, 5, 10)
+    assert iou(box0, box1) == iou(pixel_box(box0, 20, 20), pixel_box(box1, 20, 20)) == .5
+    stop = {"class":"stop_sign", "xyxy":box1, "score":.8}
+    sign = {"class":"traffic_sign", "xyxy":box0, "score":.7}
+    assert merged_boxes([stop], [sign], {"stop_sign":.5, "traffic_sign":.5}) == [sign]

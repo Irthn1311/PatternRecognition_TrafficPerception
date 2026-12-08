@@ -1,0 +1,225 @@
+{
+  "cohorts": {
+    "gtsdb_train": {
+      "frames": 320,
+      "plan_frames": 480,
+      "groups": 48,
+      "no_box_frames": 55,
+      "classes": {
+        "traffic_sign": 466
+      },
+      "states": {},
+      "width_bins": {
+        "32+": 311,
+        "16-31": 155
+      },
+      "occluded": 0,
+      "crowd": 0,
+      "local_sha256": "9afe62fc4a698306f3ea3ccf5987773d7b4e6446c405a66e6629e2a69b4fcc14",
+      "pixel_duplicate_members": 0,
+      "materialized_frames": 320
+    },
+    "gtsdb_dev": {
+      "frames": 90,
+      "plan_frames": 120,
+      "groups": 12,
+      "no_box_frames": 9,
+      "classes": {
+        "traffic_sign": 127
+      },
+      "states": {},
+      "width_bins": {
+        "32+": 79,
+        "16-31": 48
+      },
+      "occluded": 0,
+      "crowd": 0,
+      "local_sha256": "a43a2b81667ee2e785986a26a8bca24c77ac2c9c45faef1d92902c047ad33150",
+      "pixel_duplicate_members": 0,
+      "materialized_frames": 90
+    },
+    "gtsdb_confirmation": {
+      "frames": 120,
+      "plan_frames": 236,
+      "groups": 30,
+      "no_box_frames": 27,
+      "classes": {
+        "traffic_sign": 135
+      },
+      "states": {},
+      "width_bins": {
+        "32+": 92,
+        "16-31": 43
+      },
+      "occluded": 0,
+      "crowd": 0
+    },
+    "coco_dev": {
+      "frames": 153,
+      "plan_frames": 153,
+      "groups": 153,
+      "no_box_frames": 17,
+      "classes": {
+        "car": 227,
+        "truck": 44,
+        "motorcycle": 48,
+        "person": 443,
+        "bicycle": 54,
+        "traffic_light": 91,
+        "bus": 45,
+        "stop_sign": 20
+      },
+      "states": {},
+      "width_bins": {
+        "32+": 501,
+        "16-31": 246,
+        "8-15": 154,
+        "<8": 71
+      },
+      "occluded": 0,
+      "crowd": 14,
+      "local_sha256": "02f8a7d03966ce12b061d601e5152d42e644a0c7a00161277e18b8b1dfaa850a",
+      "pixel_duplicate_members": 0,
+      "materialized_frames": 153
+    },
+    "coco_confirmation": {
+      "frames": 162,
+      "plan_frames": 162,
+      "groups": 162,
+      "no_box_frames": 18,
+      "classes": {
+        "stop_sign": 23,
+        "truck": 69,
+        "car": 221,
+        "person": 477,
+        "traffic_light": 100,
+        "motorcycle": 87,
+        "bus": 31,
+        "bicycle": 50
+      },
+      "states": {},
+      "width_bins": {
+        "32+": 542,
+        "16-31": 245,
+        "8-15": 185,
+        "<8": 86
+      },
+      "occluded": 0,
+      "crowd": 20
+    },
+    "bosch_train": {
+      "frames": 500,
+      "plan_frames": 500,
+      "groups": 53,
+      "no_box_frames": 140,
+      "classes": {
+        "traffic_light": 1293
+      },
+      "states": {
+        "redleft": 85,
+        "red": 345,
+        "green": 590,
+        "off": 137,
+        "yellow": 123,
+        "greenleft": 8,
+        "greenstraight": 2,
+        "greenstraightright": 1,
+        "redstraight": 1,
+        "greenright": 1
+      },
+      "width_bins": {
+        "<8": 626,
+        "16-31": 171,
+        "32+": 34,
+        "8-15": 462
+      },
+      "occluded": 12,
+      "crowd": 0,
+      "local_sha256": "9e5d243d119273daa345402728058e02350370ac716e37befc7d2fc904d64629",
+      "pixel_duplicate_members": 0,
+      "materialized_frames": 500
+    },
+    "bosch_dev": {
+      "frames": 100,
+      "plan_frames": 100,
+      "groups": 13,
+      "no_box_frames": 27,
+      "classes": {
+        "traffic_light": 247
+      },
+      "states": {
+        "yellow": 21,
+        "green": 106,
+        "off": 26,
+        "greenleft": 6,
+        "red": 69,
+        "redleft": 18,
+        "greenstraight": 1
+      },
+      "width_bins": {
+        "<8": 113,
+        "8-15": 87,
+        "32+": 12,
+        "16-31": 35
+      },
+      "occluded": 6,
+      "crowd": 0,
+      "local_sha256": "7bd3857d73686fac124c4113b61f7874413e55c357869ac469f583f0ed65c617",
+      "pixel_duplicate_members": 0,
+      "materialized_frames": 100
+    },
+    "bosch_confirmation": {
+      "frames": 84,
+      "plan_frames": 84,
+      "groups": 7,
+      "no_box_frames": 24,
+      "classes": {
+        "traffic_light": 92
+      },
+      "states": {
+        "green": 73,
+        "off": 14,
+        "red": 5
+      },
+      "width_bins": {
+        "<8": 31,
+        "8-15": 25,
+        "16-31": 36
+      },
+      "occluded": 8,
+      "crowd": 0
+    }
+  },
+  "cohort_sha256": "4a1ce1f5f8eff8770690165524e9707c5506263cafc63c00b5281e3996d4908c",
+  "checks": {
+    "gtsdb": {
+      "previously_used_excluded": 64,
+      "cross_split_exact_sha256_matches": {
+        "gtsdb_train__gtsdb_dev": 0
+      }
+    },
+    "coco": {
+      "previously_used_excluded": 198,
+      "cross_split_exact_sha256_matches": {}
+    },
+    "bosch": {
+      "previously_used_excluded": 70,
+      "cross_split_exact_sha256_matches": {
+        "bosch_train__bosch_dev": 0
+      },
+      "closest_confirmation_to_m2_id": 152
+    }
+  },
+  "source_scope": {
+    "GTSDB": "Official public benchmark; cite Houben et al.",
+    "Bosch": "Noncommercial research only; source images and annotations remain local",
+    "COCO": "CC BY 4.0 annotations; original per-image license preserved, bytes local"
+  },
+  "limits": [
+    "Disjoint IDs and contiguous blocks; no proof of independent capture on COCO/GTSDB.",
+    "Bosch test adjacency buffer creates a confirmation sample without yellow.",
+    "Pixel non-access applies to confirmation model selection; annotation-only cohort construction.",
+    "Bosch train empty frames excluded from supervised dedicated detector training."
+  ],
+  "older_M2_holdout": "Archived diagnostic only, all used IDs excluded from new confirmation."
+}
