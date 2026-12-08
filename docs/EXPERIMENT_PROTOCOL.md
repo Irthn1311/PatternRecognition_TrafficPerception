@@ -1,4 +1,6 @@
-# Experiment protocol v1
+# Experiment protocol v1.1
+
+Active H task amendment (2026-12-08): TPNet scratch own backbone/FPN/head/assignment/loss, T0–T6 as defined in docs/tasks/M2_H_TPNET.md; external pretrained detectors reference only. Active desktop execution profile supersedes laptop rules. Fresh disjoint confirmation after push freeze; prior M1/M2/M2-R heldouts archived only, no selection or training on them. Partial annotation, state support, precision denominator, paired metrics, seed and source provenance per H task. Historical protocol below retains previous definitions for reproduction; do not overwrite historical results.
 
 Status: proposed, to be frozen after dataset audit and pilot, before official test.
 

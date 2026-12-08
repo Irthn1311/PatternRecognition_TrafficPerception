@@ -1,4 +1,8 @@
-# Master plan v1.0 — TrafficPerception
+# Master plan v1.1 — TrafficPerception
+
+## Cập nhật điều hành 2026-12-08 (ưu tiên hiện hành)
+
+User yêu cầu mô hình do nhóm tự thiết kế và tự huấn luyện từ đầu, tăng chất lượng nhận dạng trước UI. RTX5060Ti16GB Linux RAM32GB là máy chính duy nhất; bỏ laptop-first. M0/M1 đã nghiệm thu phạm vi, M2/M2-R baseline chức năng và cải thiện paired nhưng chất lượng PARTIAL. Mốc H0–H6 TPNet thay thế các ý định M2-H pretrained, đọc docs/tasks/M2_H_TPNET.md và execution profile. Project3 training/ablation, Project1 model thật, Project2 app là yêu cầu cốt lõi; M4 demo A và M5 điều khiển B là mở rộng không chặn nộp khi môn học đủ. Không RL training. SAC mới 75d3934 cần 409D encoder ->818D temporal + TTC, không mặc định tương thích world mới. Các phần bên dưới là kế hoạch gốc giữ để truy vết, khi mâu thuẫn ưu tiên cập nhật này và task hiện hành.
 
 Ngày: 2026-12-07. Trạng thái: DESIGN_BOOTSTRAP. Phạm vi đã thống nhất trong thảo luận; mọi số đo, ngưỡng và lựa chọn triển khai còn phải xác nhận bằng dữ liệu. Không tuyên bố sản phẩm đã hoạt động.
 

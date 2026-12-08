@@ -1,4 +1,6 @@
-# Architecture & contracts v1 (proposal)
+# Architecture & contracts v1.1
+
+Active amendment: TPNet custom scratch detector with P2–P5, shape-aware/multi-positive ablation, plus frozen SignCNN E3 and own LightCNN. Model registry retains historical M2/M2-R profiles as references. Linux desktop RTX5060Ti16GB primary. SAC+TTC 75d3934 optional later: public 409D preprocessing + temporal delta ->818D; controller must maintain 10Hz and reset temporal state, no fabricated vectors or GT in perception. Action arbitration may restrict longitudinal SAC+TTC action only in separately validated sim scenarios. See current H task; legacy 409D adapter and other proposal text below are historical, not mandate to rebuild RL or current detector.
 
 ## 1. Cấu trúc đích, chưa phải file code đã triển khai
 
