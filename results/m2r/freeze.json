@@ -1,0 +1,157 @@
+{
+  "profile": "m2r",
+  "precision": "FP32",
+  "state": "FROZEN_BEFORE_CONFIRMATION",
+  "data_plan_sha256": "4a1ce1f5f8eff8770690165524e9707c5506263cafc63c00b5281e3996d4908c",
+  "acquisition_sha256": "30189f62c4df08f6ac7905d68647395618d967675469333d3c4b3c8e05576892",
+  "baseline": {
+    "path": "results/m2/freeze.json",
+    "sha256": "1801ef5b5fc69fca1e4977d4f6a194744f6b2964b4acf60527390055a0b2df8b"
+  },
+  "models": {
+    "sign": {
+      "path": "checkpoints/m1/sign.pt",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c"
+    },
+    "general": {
+      "path": "datasets/downloads/m2r/fasterrcnn_mobilenet_v3_large_fpn-fb6a3cc7.pth",
+      "sha256": "fb6a3cc702b1df54c18a44b26708cd083614211062d0c36d2ca7bf9270df3533"
+    },
+    "sign_detector": {
+      "path": "checkpoints/m2r/r2b.pt",
+      "sha256": "d1282f29b3e008ad88eb203d073264e9674c23cd6176d531c751ff2451fc6df2"
+    },
+    "light": {
+      "path": "checkpoints/m2r/light_seed44.pt",
+      "sha256": "ab07a8c656b3b4abae75dea0c1b74ffba8c0acd3c7a22abb38b8ff93e9ca17e4"
+    },
+    "light_detector": {
+      "path": "checkpoints/m2r/r3a.pt",
+      "sha256": "f41ec20b601ecace04b7cb5f3259f918ae241196c0c2b37ba93e5609cb382064"
+    }
+  },
+  "general": "faster_runtime",
+  "sign_detector": "r2b",
+  "model_versions": [
+    "torchvision-fasterrcnn-mobilenetv3-large-fpn-coco-v1",
+    "center-sign-r2b",
+    "center-light-r3a",
+    "sign-recognition-gtsrb-m1-v1",
+    "lightcnn-bosch-r3b"
+  ],
+  "thresholds": {
+    "person": 0.5,
+    "bicycle": 0.65,
+    "car": 0.5,
+    "motorcycle": 0.65,
+    "bus": 0.5,
+    "truck": 0.65,
+    "traffic_light": 0.4,
+    "stop_sign": 0.5,
+    "traffic_sign": 0.4,
+    "fine_sign": 0.9
+  },
+  "transforms": {
+    "general": {
+      "short_side_px": 800,
+      "long_side_limit_px": 1333,
+      "resize": "torchvision",
+      "rank_floor": 0.005,
+      "runtime_floor": 0.12
+    },
+    "sign_detector": {
+      "input_wh": [
+        960,
+        576
+      ],
+      "resize": "centered RGB letterbox"
+    },
+    "light_detector": {
+      "input_wh": [
+        704,
+        704
+      ],
+      "width_fraction": 0.56,
+      "overlap_fraction": 0.12,
+      "resize": "centered RGB letterbox",
+      "classwise_nms_iou": 0.45
+    },
+    "sign_classifier": {
+      "crop_wh": [
+        64,
+        64
+      ],
+      "preprocess": "unchanged frozen M1"
+    },
+    "light_classifier": {
+      "crop_wh": [
+        32,
+        64
+      ],
+      "preprocess": "frozen CARLA RGB stats"
+    }
+  },
+  "full_frame_categories": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "bus",
+    "truck",
+    "traffic_light",
+    "traffic_sign"
+  ],
+  "development_manifests": {
+    "gtsdb_train": {
+      "path": "datasets/processed/m2r/gtsdb_train.json",
+      "sha256": "9afe62fc4a698306f3ea3ccf5987773d7b4e6446c405a66e6629e2a69b4fcc14"
+    },
+    "gtsdb_dev": {
+      "path": "datasets/processed/m2r/gtsdb_dev.json",
+      "sha256": "a43a2b81667ee2e785986a26a8bca24c77ac2c9c45faef1d92902c047ad33150"
+    },
+    "coco_dev": {
+      "path": "datasets/processed/m2r/coco_dev.json",
+      "sha256": "02f8a7d03966ce12b061d601e5152d42e644a0c7a00161277e18b8b1dfaa850a"
+    },
+    "bosch_train": {
+      "path": "datasets/processed/m2r/bosch_train.json",
+      "sha256": "9e5d243d119273daa345402728058e02350370ac716e37befc7d2fc904d64629"
+    },
+    "bosch_dev": {
+      "path": "datasets/processed/m2r/bosch_dev.json",
+      "sha256": "7bd3857d73686fac124c4113b61f7874413e55c357869ac469f583f0ed65c617"
+    }
+  },
+  "light_adaptation_diagnostic": {
+    "path": "checkpoints/m2r/light_seed44.pt",
+    "sha256": "ab07a8c656b3b4abae75dea0c1b74ffba8c0acd3c7a22abb38b8ff93e9ca17e4"
+  },
+  "development_decisions": {
+    "general": "faster_runtime",
+    "sign": "r2b",
+    "light_detector": true,
+    "lightcnn_adapted": true,
+    "sign_baseline_ap": 0.3107959525087985,
+    "sign_candidate_ap": 0.7519117352844792,
+    "light_baseline_ap": {
+      "ap50": 0.005554616363221119,
+      "ap50_95": 0.001325156823663126
+    },
+    "light_candidate_ap": 0.5490841510931367,
+    "lightcnn_baseline_f1": 0.5578730367688736,
+    "lightcnn_candidate_f1": 0.8794553135638407,
+    "lightcnn_dev_gate": true
+  },
+  "confirmation_plan": "Paired exact M2 / selected M2R on the same new origin IDs with FP32.",
+  "roi_caps": {
+    "traffic_light": 16,
+    "traffic_sign": 16
+  },
+  "temporal": {
+    "max_observed_gap_s": 0.35,
+    "green_votes": 3,
+    "red_votes": 1,
+    "yellow_votes": 2
+  }
+}

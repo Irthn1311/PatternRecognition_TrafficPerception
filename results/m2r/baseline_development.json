@@ -1,0 +1,360 @@
+{
+  "gtsdb": {
+    "frames": 90,
+    "ap": {
+      "traffic_sign": {
+        "ap50": 0.3107959525087985,
+        "ap50_95": 0.10449765078160254
+      }
+    },
+    "operating": {
+      "traffic_sign": {
+        "tp": 38,
+        "fp": 25,
+        "gt": 127,
+        "predictions": 63,
+        "crowd_ignored": 0,
+        "missed": 89,
+        "precision": 0.6031746031746031,
+        "recall": 0.2992125984251969,
+        "recall_by_max_side": {
+          "<16": {
+            "tp": 0,
+            "gt": 0,
+            "recall": null
+          },
+          "16-31": {
+            "tp": 3,
+            "gt": 47,
+            "recall": 0.06382978723404255
+          },
+          "32-63": {
+            "tp": 28,
+            "gt": 57,
+            "recall": 0.49122807017543857
+          },
+          "64+": {
+            "tp": 7,
+            "gt": 23,
+            "recall": 0.30434782608695654
+          }
+        },
+        "localization_diagnostic": {
+          "proposal_iou_02_to_05": 50,
+          "proposal_iou_ge_05": 62,
+          "proposal_iou_lt_02": 15
+        }
+      }
+    },
+    "sizes": {
+      "traffic_sign": {
+        "aspect": {
+          "compact": {
+            "tp": 38,
+            "gt": 127,
+            "recall": 0.2992125984251969
+          }
+        },
+        "input_min_side": {
+          "16-31": {
+            "tp": 29,
+            "gt": 52,
+            "recall": 0.5576923076923077
+          },
+          "32+": {
+            "tp": 5,
+            "gt": 19,
+            "recall": 0.2631578947368421
+          },
+          "8-15": {
+            "tp": 4,
+            "gt": 56,
+            "recall": 0.07142857142857142
+          }
+        },
+        "input_width": {
+          "16-31": {
+            "tp": 28,
+            "gt": 52,
+            "recall": 0.5384615384615384
+          },
+          "32+": {
+            "tp": 6,
+            "gt": 20,
+            "recall": 0.3
+          },
+          "8-15": {
+            "tp": 4,
+            "gt": 55,
+            "recall": 0.07272727272727272
+          }
+        },
+        "min_side": {
+          "16-31": {
+            "tp": 3,
+            "gt": 49,
+            "recall": 0.061224489795918366
+          },
+          "32+": {
+            "tp": 35,
+            "gt": 78,
+            "recall": 0.44871794871794873
+          }
+        },
+        "width": {
+          "16-31": {
+            "tp": 3,
+            "gt": 48,
+            "recall": 0.0625
+          },
+          "32+": {
+            "tp": 35,
+            "gt": 79,
+            "recall": 0.4430379746835443
+          }
+        },
+        "frame_context": {
+          "annotated_empty": {
+            "frames": 9,
+            "tp": 0,
+            "fp": 0,
+            "gt": 0
+          },
+          "annotated_busy": {
+            "frames": 0,
+            "tp": 0,
+            "fp": 0,
+            "gt": 0
+          },
+          "annotated_1_to_4": {
+            "frames": 81,
+            "tp": 38,
+            "fp": 25,
+            "gt": 127
+          }
+        }
+      }
+    }
+  },
+  "bosch": {
+    "frames": 100,
+    "ap": {
+      "traffic_light": {
+        "ap50": 0.005554616363221119,
+        "ap50_95": 0.001325156823663126
+      }
+    },
+    "operating": {
+      "traffic_light": {
+        "tp": 8,
+        "fp": 207,
+        "gt": 247,
+        "predictions": 215,
+        "crowd_ignored": 0,
+        "missed": 239,
+        "precision": 0.037209302325581395,
+        "recall": 0.032388663967611336,
+        "recall_by_max_side": {
+          "<16": {
+            "tp": 0,
+            "gt": 105,
+            "recall": 0.0
+          },
+          "16-31": {
+            "tp": 3,
+            "gt": 88,
+            "recall": 0.03409090909090909
+          },
+          "32-63": {
+            "tp": 3,
+            "gt": 46,
+            "recall": 0.06521739130434782
+          },
+          "64+": {
+            "tp": 2,
+            "gt": 8,
+            "recall": 0.25
+          }
+        },
+        "localization_diagnostic": {
+          "proposal_iou_lt_02": 155,
+          "proposal_iou_02_to_05": 56,
+          "proposal_iou_ge_05": 36
+        }
+      }
+    },
+    "sizes": {
+      "traffic_light": {
+        "aspect": {
+          "compact": {
+            "tp": 2,
+            "gt": 77,
+            "recall": 0.025974025974025976
+          },
+          "thin": {
+            "tp": 6,
+            "gt": 170,
+            "recall": 0.03529411764705882
+          }
+        },
+        "input_min_side": {
+          "16-31": {
+            "tp": 0,
+            "gt": 1,
+            "recall": 0.0
+          },
+          "8-15": {
+            "tp": 0,
+            "gt": 11,
+            "recall": 0.0
+          },
+          "<8": {
+            "tp": 8,
+            "gt": 235,
+            "recall": 0.03404255319148936
+          }
+        },
+        "input_width": {
+          "16-31": {
+            "tp": 0,
+            "gt": 1,
+            "recall": 0.0
+          },
+          "8-15": {
+            "tp": 0,
+            "gt": 11,
+            "recall": 0.0
+          },
+          "<8": {
+            "tp": 8,
+            "gt": 235,
+            "recall": 0.03404255319148936
+          }
+        },
+        "min_side": {
+          "16-31": {
+            "tp": 5,
+            "gt": 39,
+            "recall": 0.1282051282051282
+          },
+          "32+": {
+            "tp": 0,
+            "gt": 8,
+            "recall": 0.0
+          },
+          "8-15": {
+            "tp": 3,
+            "gt": 86,
+            "recall": 0.03488372093023256
+          },
+          "<8": {
+            "tp": 0,
+            "gt": 114,
+            "recall": 0.0
+          }
+        },
+        "occlusion": {
+          "occluded": {
+            "tp": 0,
+            "gt": 6,
+            "recall": 0.0
+          },
+          "visible": {
+            "tp": 8,
+            "gt": 241,
+            "recall": 0.03319502074688797
+          }
+        },
+        "state": {
+          "green": {
+            "tp": 4,
+            "gt": 106,
+            "recall": 0.03773584905660377
+          },
+          "greenleft": {
+            "tp": 0,
+            "gt": 6,
+            "recall": 0.0
+          },
+          "greenstraight": {
+            "tp": 0,
+            "gt": 1,
+            "recall": 0.0
+          },
+          "off": {
+            "tp": 0,
+            "gt": 26,
+            "recall": 0.0
+          },
+          "red": {
+            "tp": 1,
+            "gt": 69,
+            "recall": 0.014492753623188406
+          },
+          "redleft": {
+            "tp": 3,
+            "gt": 18,
+            "recall": 0.16666666666666666
+          },
+          "yellow": {
+            "tp": 0,
+            "gt": 21,
+            "recall": 0.0
+          }
+        },
+        "width": {
+          "16-31": {
+            "tp": 5,
+            "gt": 35,
+            "recall": 0.14285714285714285
+          },
+          "32+": {
+            "tp": 0,
+            "gt": 12,
+            "recall": 0.0
+          },
+          "8-15": {
+            "tp": 3,
+            "gt": 87,
+            "recall": 0.034482758620689655
+          },
+          "<8": {
+            "tp": 0,
+            "gt": 113,
+            "recall": 0.0
+          }
+        },
+        "frame_context": {
+          "annotated_empty": {
+            "frames": 27,
+            "tp": 0,
+            "fp": 14,
+            "gt": 0
+          },
+          "annotated_busy": {
+            "frames": 20,
+            "tp": 6,
+            "fp": 74,
+            "gt": 107
+          },
+          "annotated_1_to_4": {
+            "frames": 53,
+            "tp": 2,
+            "fp": 119,
+            "gt": 140
+          }
+        }
+      }
+    }
+  },
+  "predictions": {
+    "sign": {
+      "path": "runs/m2r/m2_exact_sign_dev.json",
+      "sha256": "49f498b934d949c989fbe36a7a7d126ed5653c31b278a8198b391de76038e70a"
+    },
+    "light": {
+      "path": "runs/m2r/m2_exact_light_dev.json",
+      "sha256": "58431c3b3e4137819509e1bd7b6a978761d0256e1dbe29c46dcb86e294c16cf4"
+    }
+  }
+}

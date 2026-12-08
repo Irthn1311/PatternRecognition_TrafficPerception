@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "command": ".venv-ml/Scripts/python.exe -m pytest -q --tb=short",
+  "tests_passed": 41,
+  "tests_failed": 0,
+  "warnings": 1,
+  "wall_s": 14.61,
+  "warning": "StarletteDeprecationWarning in FastAPI TestClient for its httpx integration",
+  "m2_baseline_tests_passed": 35,
+  "coverage": [
+    "M0 through M2 contract regression",
+    "Independent sign and traffic light classifier budgets under vehicle crowding",
+    "Overlapping tile geometry and letterbox coordinates",
+    "STOP de-duplication at inclusive IoU 0.5",
+    "Observed source frame gaps, abstention, conflicting state and independent lights",
+    "Separate source sessions and clock-domain validation",
+    "Refined model availability fails closed"
+  ]
+}

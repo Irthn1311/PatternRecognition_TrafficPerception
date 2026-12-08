@@ -16,7 +16,7 @@ from PIL import Image
 from project3_ml.m1.data import read_json, write_json
 from project3_ml.m2.integration import encoded, latency
 from project3_ml.m2r.data import RESULTS, RUNS, rows
-from project3_ml.m2r.evaluate import FREEZE
+from project3_ml.m2r.evaluate import FREEZE, M2_FREEZE
 
 WARMUP,SAMPLES=12,100
 
@@ -56,7 +56,9 @@ def run_server(profile,device,payloads):
         sock.bind(("127.0.0.1",0))
         port=sock.getsockname()[1]
     env=os.environ|{"TRAFFIC_PERCEPTION_PROFILE":profile,"TRAFFIC_M2_DEVICE":device,"OMP_NUM_THREADS":"2",
-                    "MKL_NUM_THREADS":"2","TRAFFIC_M2R_FREEZE":FREEZE.as_posix()}
+                    "MKL_NUM_THREADS":"2","TRAFFIC_M2R_FREEZE":FREEZE.as_posix(),
+                    "TRAFFIC_M2_FREEZE":M2_FREEZE.as_posix(),
+                    "TRAFFIC_SIGN_CHECKPOINT":read_json(M2_FREEZE)["models"]["sign"]["path"]}
     RUNS.mkdir(parents=True, exist_ok=True)
     url=f"http://127.0.0.1:{port}"
     with (RUNS/f"api_{profile}_{device}.log").open("w", encoding="utf-8") as log:
