@@ -5,12 +5,12 @@ import pickle
 import time
 from collections import OrderedDict
 from pathlib import Path
-from threading import Lock
-from typing import Annotated
+from threading import BoundedSemaphore, Lock
+from typing import Annotated, Literal
 from uuid import uuid4
 
 from fastapi import File, Form, HTTPException, Request, UploadFile
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 from starlette.concurrency import run_in_threadpool
 
 from perception_core.contracts import FrameIdentity
@@ -23,27 +23,44 @@ class FrameMeta(BaseModel):
     source: Annotated[str, Field(min_length=1, max_length=128)]
     frame_id: Annotated[int, Field(ge=0)]
     reset: bool = False
+    source_timestamp_s: Annotated[float, Field(ge=0, allow_inf_nan=False)] | None = None
+    source_fps: Annotated[float, Field(gt=0, le=1000, allow_inf_nan=False)] | None = None
+    clock_domain: Literal["media", "host_monotonic"] | None = None
+
+    @model_validator(mode="after")
+    def timing(self):
+        if self.source_fps is not None:
+            if self.clock_domain != "media" or self.source_timestamp_s is not None:
+                raise ValueError("Frame rate is an alternative to an explicit media timestamp")
+        if self.source_timestamp_s is not None and self.clock_domain is None:
+            raise ValueError("Timestamp requires its clock domain")
+        if self.clock_domain is not None and self.source_timestamp_s is None and self.source_fps is None:
+            raise ValueError("Clock domain requires a timestamp or media frame rate")
+        return self
 
 
 class Sessions:
-    def __init__(self, capacity=24, ttl=120.):
+    def __init__(self, capacity=24, ttl=120., refined=False):
         self.capacity, self.ttl = capacity, ttl
         self.values = OrderedDict()
         self.lock = Lock()
+        self.refined = refined
 
-    def apply(self, identity, detections, reset=False):
+    def apply(self, identity, detections, reset=False, domain="server_receive"):
         from perception_core.tracking import Tracker
 
         key = (identity.episode_id, identity.source)
         now = time.monotonic()
         with self.lock:
-            expired = [k for k, (_, updated) in self.values.items() if now - updated > self.ttl]
+            expired = [k for k, (_, updated, _) in self.values.items() if now - updated > self.ttl]
             for k in expired:
                 del self.values[k]
             current = self.values.get(key)
-            tracker = Tracker() if current is None or reset else current[0]
+            if current and not reset and current[2] != domain:
+                raise ValueError("Session clock domain changed. Reset the session first.")
+            tracker = Tracker(allow_id_gaps=self.refined) if current is None or reset else current[0]
             result = tracker.update(identity, detections)
-            self.values[key] = (tracker, now)
+            self.values[key] = (tracker, now, domain)
             self.values.move_to_end(key)
             while len(self.values) > self.capacity:
                 self.values.popitem(last=False)
@@ -53,9 +70,17 @@ class Sessions:
 def load_traffic(app):
     app.state.light = None
     app.state.full_frame = None
-    app.state.sessions = Sessions()
+    profile = os.environ.get("TRAFFIC_PERCEPTION_PROFILE", "m2")
+    app.state.sessions = Sessions(refined=profile == "m2r")
+    app.state.admission = BoundedSemaphore(4)
     status = {"light": {"status": "missing"}, "full_frame": {"status": "missing", "available_categories": []}}
     app.state.traffic_status = status
+    if profile == "m2r":
+        load_refined(app, status)
+        return
+    if profile != "m2":
+        status["full_frame"].update(status="unavailable", profile=profile)
+        return
     config_path = Path(os.environ.get("TRAFFIC_M2_FREEZE", "results/m2/freeze.json"))
     if not config_path.exists():
         return
@@ -91,6 +116,7 @@ def load_traffic(app):
         app.state.full_frame = FullFrame(d0_path, d1_path, app.state.light, sign, stats, config["thresholds"], device)
         status["full_frame"] = {
             "status": "ready", "device": device, "available_categories": config["full_frame_categories"],
+            "profile": "m2",
             "detectors": {"d0": {"model_id": D0_ID, "sha256": sha256(d0_path), "input_wh": [320, 320]},
                           "d1": {"model_id": D1_ID, "sha256": sha256(d1_path), "input_wh": [640, 384]}},
             "thresholds": config["thresholds"],
@@ -102,7 +128,55 @@ def load_traffic(app):
         status["full_frame"]["status"] = "unavailable"
 
 
+def load_refined(app, status):
+    status["full_frame"]["profile"] = "m2r"
+    path = Path(os.environ.get("TRAFFIC_M2R_FREEZE", "results/m2r/freeze.json"))
+    if not path.exists():
+        return
+    try:
+        import torch
+        from perception_core.refinement import build_refined
+        from perception_core.light import LIGHT_LABELS
+
+        config = json.loads(path.read_text(encoding="utf-8"))
+        device = os.environ.get("TRAFFIC_M2_DEVICE", "cpu")
+        if device not in {"cpu", "cuda"} or (device == "cuda" and not torch.cuda.is_available()):
+            raise ValueError("Requested device unavailable")
+        if not app.state.bundle or config["models"]["sign"]["sha256"] != app.state.model_status["sha256"]:
+            raise ValueError("Refined profile requires the frozen sign model")
+        sign, stats = app.state.bundle
+        engine = build_refined(config, device, sign, stats)
+        app.state.full_frame, app.state.light = engine, engine.light
+        status["light"] = {"status": "ready", "model_id": config["model_versions"][-1],
+                           "sha256": config["models"]["light"]["sha256"], "device": device, "labels": LIGHT_LABELS,
+                           "preprocess": {"size_hw": [64, 32], "resize": "PIL bilinear",
+                                          "normalization": engine.light.stats},
+                           "threshold": engine.light.threshold}
+        status["full_frame"].update(status="ready", device=device, precision=config["precision"],
+                                    available_categories=config["full_frame_categories"], models=config["models"],
+                                    model_versions=config["model_versions"], thresholds=config["thresholds"],
+                                    transforms=config.get("transforms", {}), roi_caps=config.get("roi_caps", {}))
+    except (ImportError, OSError, ValueError, TypeError, RuntimeError, KeyError, AttributeError,
+            EOFError, pickle.UnpicklingError):
+        status["light"]["status"] = status["full_frame"]["status"] = "unavailable"
+
+
 def register_traffic(app, decode, max_bytes):
+    @app.middleware("http")
+    async def receive_time(request, call_next):
+        request.state.received = time.monotonic()
+        return await call_next(request)
+
+    async def analyze(engine, image, identity):
+        if not app.state.admission.acquire(blocking=False):
+            raise HTTPException(503, "Perception inference queue is full")
+        try:
+            if hasattr(engine, "analyze_with_stats"):
+                return await run_in_threadpool(engine.analyze_with_stats, image, identity)
+            return await run_in_threadpool(engine.analyze, image, identity), {}
+        finally:
+            app.state.admission.release()
+
     async def decode_request(request, file, allowed):
         if set(await request.form()) - allowed:
             raise HTTPException(422, "Unexpected multipart fields")
@@ -129,8 +203,8 @@ def register_traffic(app, decode, max_bytes):
         image = await decode_request(request, file, {"file"})
         identity = FrameIdentity(episode_id=f"one-shot-{uuid4().hex}", frame_id=0,
                                  captured_monotonic_s=time.monotonic(), source="image")
-        result = await run_in_threadpool(engine.analyze, image, identity)
-        return result.model_dump(mode="json")
+        result, details = await analyze(engine, image, identity)
+        return result.model_dump(mode="json") | ({"runtime": details} if details else {})
 
     @app.post("/analyze/frame")
     async def analyze_frame(request: Request, file: UploadFile = File(...), metadata: str = Form(..., max_length=1024)):
@@ -142,12 +216,31 @@ def register_traffic(app, decode, max_bytes):
         except ValidationError as exc:
             raise HTTPException(422, "Invalid frame metadata") from exc
         image = await decode_request(request, file, {"file", "metadata"})
-        identity = FrameIdentity(episode_id=meta.episode_id, source=meta.source,
-                                 frame_id=meta.frame_id, captured_monotonic_s=time.monotonic())
-        result = await run_in_threadpool(engine.analyze, image, identity)
+        received = request.state.received
+        domain = meta.clock_domain or "server_receive"
+        source_time = meta.source_timestamp_s
+        if meta.source_fps is not None:
+            source_time = meta.frame_id / meta.source_fps
+        if domain == "host_monotonic" and source_time > received:
+            raise HTTPException(422, "Capture time is ahead of the receiver's host clock")
+        stamp = received if source_time is None else source_time
+        identity = FrameIdentity(episode_id=meta.episode_id, source=meta.source, frame_id=meta.frame_id,
+                                 captured_monotonic_s=stamp if domain == "host_monotonic" else received)
+        result, details = await analyze(engine, image, identity)
+        finished = time.monotonic()
+        age = finished - source_time if domain == "host_monotonic" else None
+        stale = age is not None and age > .35
         try:
-            detections, temporal = app.state.sessions.apply(identity, result.detections, meta.reset)
+            source_identity = identity.model_copy(update={"captured_monotonic_s": stamp})
+            detections, temporal = app.state.sessions.apply(source_identity, () if stale else result.detections,
+                                                             meta.reset, domain)
         except ValueError as exc:
             raise HTTPException(409, str(exc)) from exc
-        return {**result.model_copy(update={"detections": detections}).model_dump(mode="json"),
-                "temporal": temporal}
+        payload = result.model_copy(update={"detections": result.detections if stale else detections}).model_dump(mode="json")
+        payload.update(temporal=temporal, timing={"clock_domain": domain, "source_timestamp_s": source_time,
+                                                "server_received_monotonic_s": received,
+                                                "server_processed_monotonic_s": finished,
+                                                "capture_age_s": age, "stale_for_fusion": stale})
+        if details:
+            payload["runtime"] = details
+        return payload

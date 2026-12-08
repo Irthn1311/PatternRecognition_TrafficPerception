@@ -14,14 +14,16 @@ class Track:
     candidate: str | None = None
     votes: int = 0
     label: str | None = None
+    evidence_start_s: float | None = None
 
 
 class Tracker:
-    def __init__(self, min_iou=.3, max_missed=4, max_age_s=1., max_label_age_s=.35):
+    def __init__(self, min_iou=.3, max_missed=4, max_age_s=1., max_label_age_s=.35, allow_id_gaps=False):
         self.min_iou = min_iou
         self.max_missed = max_missed
         self.max_age_s = max_age_s
         self.max_label_age_s = max_label_age_s
+        self.allow_id_gaps = allow_id_gaps
         self.reset()
 
     def reset(self):
@@ -43,6 +45,7 @@ class Tracker:
         incoming = detection.classifier_label if detection.classifier_status == "known" else None
         if incoming is None:
             track.candidate, track.votes, track.label = None, 0, None
+            track.evidence_start_s = None
             return
         if continuous and track.candidate == incoming:
             track.votes += 1
@@ -57,7 +60,7 @@ class Tracker:
         self._check_frame(frame)
         timestamp = frame.captured_monotonic_s
         self.tracks = {i: track for i, track in self.tracks.items()
-                       if frame.frame_id - track.last_frame <= self.max_missed + 1
+                       if (self.allow_id_gaps or frame.frame_id - track.last_frame <= self.max_missed + 1)
                        and timestamp - track.last_time <= self.max_age_s}
         proposals = []
         for number, track in self.tracks.items():
@@ -80,18 +83,27 @@ class Tracker:
                 self.tracks[number] = Track(detection.bbox_xyxy_px, detection.coarse_class,
                                             frame.frame_id, timestamp)
             track = self.tracks[number]
-            continuous = (track.last_frame + 1 == frame.frame_id
+            preceding = self.last_frame.frame_id if self.last_frame is not None else -1
+            adjacent = track.last_frame == preceding if self.allow_id_gaps else track.last_frame + 1 == frame.frame_id
+            continuous = (adjacent
                           and timestamp - track.last_time <= self.max_label_age_s)
             self._fuse(track, detection, continuous)
+            if track.votes == 1:
+                track.evidence_start_s = timestamp
             track.box, track.last_frame, track.last_time = detection.bbox_xyxy_px, frame.frame_id, timestamp
             used.add(number)
             output.append(detection.model_copy(update={"track_id": str(number)}))
             if track.category in {"traffic_light", "traffic_sign"}:
-                states.append({"track_id": str(number), "label": track.label, "observed": True,
-                               "status": "known" if track.label else "unknown"})
+                status = {"track_id": str(number), "label": track.label, "observed": True,
+                          "status": "known" if track.label else "unknown"}
+                if self.allow_id_gaps:
+                    status.update(accepted_observations=track.votes, clock_s=timestamp,
+                                  evidence_span_s=timestamp-track.evidence_start_s if track.votes else None)
+                states.append(status)
         for number, track in self.tracks.items():
             if number not in used:
                 track.candidate, track.votes, track.label = None, 0, None
+                track.evidence_start_s = None
                 if track.category in {"traffic_light", "traffic_sign"}:
                     states.append({"track_id": str(number), "label": None, "observed": False, "status": "unknown"})
         if len(self.tracks) > 256:

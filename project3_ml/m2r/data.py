@@ -261,7 +261,8 @@ def materialize(keys, commit=None):
             raise ValueError("Confirmation acquisition requires the published model freeze")
         freeze = RESULTS / "freeze.json"
         verify_published(freeze, commit)
-        if read_json(freeze)["data_plan_sha256"] != sha256(PLAN):
+        config = read_json(freeze)
+        if config["data_plan_sha256"] != sha256(PLAN) or config["acquisition_sha256"] != sha256(ACQUISITION):
             raise ValueError("Cohort plan differs from model freeze")
     for key in keys:
         rows = selected_rows(key, groups)

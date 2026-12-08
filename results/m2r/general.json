@@ -1,0 +1,1397 @@
+{
+  "status": "PASS",
+  "device": "cuda",
+  "precision": "FP32",
+  "results": {
+    "ssd_exact": {
+      "thresholds": {
+        "person": 0.15,
+        "bicycle": 0.4,
+        "car": 0.15,
+        "motorcycle": 0.2,
+        "bus": 0.65,
+        "truck": 0.65,
+        "traffic_light": 0.2,
+        "stop_sign": 0.3,
+        "traffic_sign": 0.4,
+        "fine_sign": 0.9
+      },
+      "ap": {
+        "person": {
+          "ap50": 0.3640025908179992,
+          "ap50_95": 0.18979834547444346
+        },
+        "bicycle": {
+          "ap50": 0.22320928483713104,
+          "ap50_95": 0.10164737004680184
+        },
+        "car": {
+          "ap50": 0.2438255104541013,
+          "ap50_95": 0.12931971409759094
+        },
+        "motorcycle": {
+          "ap50": 0.43812174003951965,
+          "ap50_95": 0.27060773492995216
+        },
+        "bus": {
+          "ap50": 0.6451948766305201,
+          "ap50_95": 0.49995148428487257
+        },
+        "truck": {
+          "ap50": 0.3892918625521412,
+          "ap50_95": 0.2620149837426337
+        },
+        "traffic_light": {
+          "ap50": 0.13340506286553952,
+          "ap50_95": 0.06848717871619664
+        },
+        "stop_sign": {
+          "ap50": 0.5792079207920792,
+          "ap50_95": 0.49133663366336633
+        }
+      },
+      "ranked_protocol": true,
+      "operating": {
+        "person": {
+          "tp": 156,
+          "fp": 140,
+          "gt": 429,
+          "predictions": 296,
+          "crowd_ignored": 124,
+          "missed": 273,
+          "precision": 0.527027027027027,
+          "recall": 0.36363636363636365,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 38,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 67,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 14,
+              "gt": 139,
+              "recall": 0.10071942446043165
+            },
+            "64+": {
+              "tp": 142,
+              "gt": 185,
+              "recall": 0.7675675675675676
+            }
+          }
+        },
+        "bicycle": {
+          "tp": 10,
+          "fp": 6,
+          "gt": 54,
+          "predictions": 16,
+          "crowd_ignored": 0,
+          "missed": 44,
+          "precision": 0.625,
+          "recall": 0.18518518518518517,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 2,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 7,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 0,
+              "gt": 17,
+              "recall": 0.0
+            },
+            "64+": {
+              "tp": 10,
+              "gt": 28,
+              "recall": 0.35714285714285715
+            }
+          }
+        },
+        "car": {
+          "tp": 61,
+          "fp": 126,
+          "gt": 227,
+          "predictions": 187,
+          "crowd_ignored": 0,
+          "missed": 166,
+          "precision": 0.32620320855614976,
+          "recall": 0.2687224669603524,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 1,
+              "gt": 31,
+              "recall": 0.03225806451612903
+            },
+            "16-31": {
+              "tp": 4,
+              "gt": 55,
+              "recall": 0.07272727272727272
+            },
+            "32-63": {
+              "tp": 13,
+              "gt": 64,
+              "recall": 0.203125
+            },
+            "64+": {
+              "tp": 43,
+              "gt": 77,
+              "recall": 0.5584415584415584
+            }
+          }
+        },
+        "motorcycle": {
+          "tp": 21,
+          "fp": 16,
+          "gt": 48,
+          "predictions": 37,
+          "crowd_ignored": 0,
+          "missed": 27,
+          "precision": 0.5675675675675675,
+          "recall": 0.4375,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 1,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 4,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 0,
+              "gt": 8,
+              "recall": 0.0
+            },
+            "64+": {
+              "tp": 21,
+              "gt": 35,
+              "recall": 0.6
+            }
+          }
+        },
+        "bus": {
+          "tp": 23,
+          "fp": 0,
+          "gt": 45,
+          "predictions": 23,
+          "crowd_ignored": 0,
+          "missed": 22,
+          "precision": 1.0,
+          "recall": 0.5111111111111111,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 3,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 2,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 0,
+              "gt": 4,
+              "recall": 0.0
+            },
+            "64+": {
+              "tp": 23,
+              "gt": 36,
+              "recall": 0.6388888888888888
+            }
+          }
+        },
+        "truck": {
+          "tp": 13,
+          "fp": 2,
+          "gt": 44,
+          "predictions": 15,
+          "crowd_ignored": 0,
+          "missed": 31,
+          "precision": 0.8666666666666667,
+          "recall": 0.29545454545454547,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 0,
+              "recall": null
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 5,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 0,
+              "gt": 8,
+              "recall": 0.0
+            },
+            "64+": {
+              "tp": 13,
+              "gt": 31,
+              "recall": 0.41935483870967744
+            }
+          }
+        },
+        "traffic_light": {
+          "tp": 14,
+          "fp": 31,
+          "gt": 91,
+          "predictions": 45,
+          "crowd_ignored": 0,
+          "missed": 77,
+          "precision": 0.3111111111111111,
+          "recall": 0.15384615384615385,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 22,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 1,
+              "gt": 29,
+              "recall": 0.034482758620689655
+            },
+            "32-63": {
+              "tp": 4,
+              "gt": 23,
+              "recall": 0.17391304347826086
+            },
+            "64+": {
+              "tp": 9,
+              "gt": 17,
+              "recall": 0.5294117647058824
+            }
+          }
+        },
+        "stop_sign": {
+          "tp": 11,
+          "fp": 1,
+          "gt": 20,
+          "predictions": 12,
+          "crowd_ignored": 0,
+          "missed": 9,
+          "precision": 0.9166666666666666,
+          "recall": 0.55,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 4,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 3,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 0,
+              "gt": 1,
+              "recall": 0.0
+            },
+            "64+": {
+              "tp": 11,
+              "gt": 12,
+              "recall": 0.9166666666666666
+            }
+          }
+        }
+      },
+      "n": 153,
+      "latency": {
+        "n": 153,
+        "p50_ms": 132.41780000043946,
+        "p95_ms": 181.072839999797
+      },
+      "stages": {
+        "preprocess_cpu": {
+          "n": 153,
+          "p50_ms": 1.506399999925634,
+          "p95_ms": 3.0041799998798524
+        },
+        "h2d_and_scale": {
+          "n": 153,
+          "p50_ms": 1.4019999998708954,
+          "p95_ms": 2.697139999690991
+        },
+        "resize_normalize": {
+          "n": 153,
+          "p50_ms": 1.6574000001128297,
+          "p95_ms": 2.71015999987867
+        },
+        "backbone_head_anchors": {
+          "n": 153,
+          "p50_ms": 37.2084000000541,
+          "p95_ms": 51.825040000221634
+        },
+        "decode_nms": {
+          "n": 153,
+          "p50_ms": 87.53359999991517,
+          "p95_ms": 130.63322000016342
+        },
+        "rescale": {
+          "n": 153,
+          "p50_ms": 0.9729999992487137,
+          "p95_ms": 1.5634999999747379
+        },
+        "host_results_and_filter": {
+          "n": 153,
+          "p50_ms": 1.14800000028481,
+          "p95_ms": 2.0691200003057024
+        }
+      },
+      "prediction_file": "runs/m2r/ssd_exact_dev_predictions.json",
+      "prediction_sha256": "b1cea073b30efaf4c742f0c91a52f3e826e74515517bdc31e1a15b2815198b7f",
+      "macro_recall": 0.34360161205792633,
+      "macro_fp_per_frame": 0.31590413943355117,
+      "person_recall": 0.36363636363636365,
+      "motorcycle_recall": 0.4375,
+      "process_peak_rss_bytes": 1246257152,
+      "peak_allocated_bytes": 75127296,
+      "peak_reserved_bytes": 216006656,
+      "device_snapshot_mib": 2095,
+      "device_snapshot_temperature_c": 44
+    },
+    "ssd_optimized": {
+      "thresholds": {
+        "person": 0.2,
+        "bicycle": 0.15,
+        "car": 0.15,
+        "motorcycle": 0.3,
+        "bus": 0.2,
+        "truck": 0.3,
+        "traffic_light": 0.2,
+        "stop_sign": 0.3
+      },
+      "ap": {
+        "person": {
+          "ap50": 0.3557048209810126,
+          "ap50_95": 0.1876314899313776
+        },
+        "bicycle": {
+          "ap50": 0.21870267039038987,
+          "ap50_95": 0.09979987667038522
+        },
+        "car": {
+          "ap50": 0.23215379997854352,
+          "ap50_95": 0.12647544798271054
+        },
+        "motorcycle": {
+          "ap50": 0.41743940507007515,
+          "ap50_95": 0.2601602107054559
+        },
+        "bus": {
+          "ap50": 0.6408101524438159,
+          "ap50_95": 0.49822588315333083
+        },
+        "truck": {
+          "ap50": 0.3795078008428135,
+          "ap50_95": 0.2565161958290315
+        },
+        "traffic_light": {
+          "ap50": 0.13249126647247464,
+          "ap50_95": 0.06823671585613166
+        },
+        "stop_sign": {
+          "ap50": 0.5792079207920792,
+          "ap50_95": 0.49133663366336633
+        }
+      },
+      "ranked_protocol": false,
+      "operating": {
+        "person": {
+          "tp": 134,
+          "fp": 56,
+          "gt": 429,
+          "predictions": 190,
+          "crowd_ignored": 43,
+          "missed": 295,
+          "precision": 0.7052631578947368,
+          "recall": 0.3123543123543124,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 38,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 67,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 5,
+              "gt": 139,
+              "recall": 0.03597122302158273
+            },
+            "64+": {
+              "tp": 129,
+              "gt": 185,
+              "recall": 0.6972972972972973
+            }
+          }
+        },
+        "bicycle": {
+          "tp": 14,
+          "fp": 21,
+          "gt": 54,
+          "predictions": 35,
+          "crowd_ignored": 0,
+          "missed": 40,
+          "precision": 0.4,
+          "recall": 0.25925925925925924,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 2,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 7,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 0,
+              "gt": 17,
+              "recall": 0.0
+            },
+            "64+": {
+              "tp": 14,
+              "gt": 28,
+              "recall": 0.5
+            }
+          }
+        },
+        "car": {
+          "tp": 61,
+          "fp": 126,
+          "gt": 227,
+          "predictions": 187,
+          "crowd_ignored": 0,
+          "missed": 166,
+          "precision": 0.32620320855614976,
+          "recall": 0.2687224669603524,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 1,
+              "gt": 31,
+              "recall": 0.03225806451612903
+            },
+            "16-31": {
+              "tp": 4,
+              "gt": 55,
+              "recall": 0.07272727272727272
+            },
+            "32-63": {
+              "tp": 13,
+              "gt": 64,
+              "recall": 0.203125
+            },
+            "64+": {
+              "tp": 43,
+              "gt": 77,
+              "recall": 0.5584415584415584
+            }
+          }
+        },
+        "motorcycle": {
+          "tp": 18,
+          "fp": 6,
+          "gt": 48,
+          "predictions": 24,
+          "crowd_ignored": 0,
+          "missed": 30,
+          "precision": 0.75,
+          "recall": 0.375,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 1,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 4,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 0,
+              "gt": 8,
+              "recall": 0.0
+            },
+            "64+": {
+              "tp": 18,
+              "gt": 35,
+              "recall": 0.5142857142857142
+            }
+          }
+        },
+        "bus": {
+          "tp": 28,
+          "fp": 4,
+          "gt": 45,
+          "predictions": 32,
+          "crowd_ignored": 0,
+          "missed": 17,
+          "precision": 0.875,
+          "recall": 0.6222222222222222,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 3,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 2,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 0,
+              "gt": 4,
+              "recall": 0.0
+            },
+            "64+": {
+              "tp": 28,
+              "gt": 36,
+              "recall": 0.7777777777777778
+            }
+          }
+        },
+        "truck": {
+          "tp": 15,
+          "fp": 8,
+          "gt": 44,
+          "predictions": 23,
+          "crowd_ignored": 0,
+          "missed": 29,
+          "precision": 0.6521739130434783,
+          "recall": 0.3409090909090909,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 0,
+              "recall": null
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 5,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 0,
+              "gt": 8,
+              "recall": 0.0
+            },
+            "64+": {
+              "tp": 15,
+              "gt": 31,
+              "recall": 0.4838709677419355
+            }
+          }
+        },
+        "traffic_light": {
+          "tp": 14,
+          "fp": 31,
+          "gt": 91,
+          "predictions": 45,
+          "crowd_ignored": 0,
+          "missed": 77,
+          "precision": 0.3111111111111111,
+          "recall": 0.15384615384615385,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 22,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 1,
+              "gt": 29,
+              "recall": 0.034482758620689655
+            },
+            "32-63": {
+              "tp": 4,
+              "gt": 23,
+              "recall": 0.17391304347826086
+            },
+            "64+": {
+              "tp": 9,
+              "gt": 17,
+              "recall": 0.5294117647058824
+            }
+          }
+        },
+        "stop_sign": {
+          "tp": 11,
+          "fp": 1,
+          "gt": 20,
+          "predictions": 12,
+          "crowd_ignored": 0,
+          "missed": 9,
+          "precision": 0.9166666666666666,
+          "recall": 0.55,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 4,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 3,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 0,
+              "gt": 1,
+              "recall": 0.0
+            },
+            "64+": {
+              "tp": 11,
+              "gt": 12,
+              "recall": 0.9166666666666666
+            }
+          }
+        }
+      },
+      "n": 153,
+      "latency": {
+        "n": 153,
+        "p50_ms": 56.74280000039289,
+        "p95_ms": 76.99572000037733
+      },
+      "stages": {
+        "preprocess_cpu": {
+          "n": 153,
+          "p50_ms": 1.7256000000998029,
+          "p95_ms": 3.2327000004443125
+        },
+        "h2d_and_scale": {
+          "n": 153,
+          "p50_ms": 1.366099999358994,
+          "p95_ms": 3.7541200003033737
+        },
+        "resize_normalize": {
+          "n": 153,
+          "p50_ms": 1.3795999993817532,
+          "p95_ms": 2.3667200006457287
+        },
+        "backbone_head_anchors": {
+          "n": 153,
+          "p50_ms": 40.48670000065613,
+          "p95_ms": 54.75524000048609
+        },
+        "decode_nms": {
+          "n": 153,
+          "p50_ms": 9.085400000003574,
+          "p95_ms": 15.420119999907914
+        },
+        "rescale": {
+          "n": 153,
+          "p50_ms": 1.0266999997838866,
+          "p95_ms": 1.9864999996570998
+        },
+        "host_results_and_filter": {
+          "n": 153,
+          "p50_ms": 0.48609999976179097,
+          "p95_ms": 1.0112200003277394
+        }
+      },
+      "prediction_file": "runs/m2r/ssd_optimized_dev_predictions.json",
+      "prediction_sha256": "170911adad9d87ff4a7f89729a48d98c2ac00753a9ff281fe002052a78a38503",
+      "macro_recall": 0.36307789195087287,
+      "macro_fp_per_frame": 0.24074074074074073,
+      "person_recall": 0.3123543123543124,
+      "motorcycle_recall": 0.375,
+      "process_peak_rss_bytes": 1304408064,
+      "peak_allocated_bytes": 58001920,
+      "peak_reserved_bytes": 216006656,
+      "device_snapshot_mib": 2095,
+      "device_snapshot_temperature_c": 44,
+      "passes_guards": false
+    },
+    "faster_pilot": {
+      "wall_ms": 476.98880000007193,
+      "frame": [
+        640,
+        640
+      ],
+      "process_peak_rss_bytes": 1480445952,
+      "peak_allocated_bytes": 185592320,
+      "peak_reserved_bytes": 241172480,
+      "device_snapshot_mib": 2127,
+      "device_snapshot_temperature_c": 44
+    },
+    "faster_ranked": {
+      "thresholds": {
+        "person": 0.5,
+        "bicycle": 0.65,
+        "car": 0.5,
+        "motorcycle": 0.65,
+        "bus": 0.5,
+        "truck": 0.65,
+        "traffic_light": 0.5,
+        "stop_sign": 0.5
+      },
+      "ap": {
+        "person": {
+          "ap50": 0.6806438228189701,
+          "ap50_95": 0.3681317406570902
+        },
+        "bicycle": {
+          "ap50": 0.6241423082756278,
+          "ap50_95": 0.28069150093219414
+        },
+        "car": {
+          "ap50": 0.6034730818195416,
+          "ap50_95": 0.323752022540019
+        },
+        "motorcycle": {
+          "ap50": 0.5451305398894792,
+          "ap50_95": 0.3550426730287915
+        },
+        "bus": {
+          "ap50": 0.7525948015397369,
+          "ap50_95": 0.5749663085417035
+        },
+        "truck": {
+          "ap50": 0.5534054414273984,
+          "ap50_95": 0.3585693010738501
+        },
+        "traffic_light": {
+          "ap50": 0.3773007123394159,
+          "ap50_95": 0.1700019975283714
+        },
+        "stop_sign": {
+          "ap50": 0.6058658660897146,
+          "ap50_95": 0.5045193649799763
+        }
+      },
+      "ranked_protocol": true,
+      "operating": {
+        "person": {
+          "tp": 272,
+          "fp": 79,
+          "gt": 429,
+          "predictions": 351,
+          "crowd_ignored": 72,
+          "missed": 157,
+          "precision": 0.7749287749287749,
+          "recall": 0.634032634032634,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 1,
+              "gt": 38,
+              "recall": 0.02631578947368421
+            },
+            "16-31": {
+              "tp": 18,
+              "gt": 67,
+              "recall": 0.26865671641791045
+            },
+            "32-63": {
+              "tp": 79,
+              "gt": 139,
+              "recall": 0.5683453237410072
+            },
+            "64+": {
+              "tp": 174,
+              "gt": 185,
+              "recall": 0.9405405405405406
+            }
+          }
+        },
+        "bicycle": {
+          "tp": 29,
+          "fp": 8,
+          "gt": 54,
+          "predictions": 37,
+          "crowd_ignored": 0,
+          "missed": 25,
+          "precision": 0.7837837837837838,
+          "recall": 0.5370370370370371,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 2,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 2,
+              "gt": 7,
+              "recall": 0.2857142857142857
+            },
+            "32-63": {
+              "tp": 8,
+              "gt": 17,
+              "recall": 0.47058823529411764
+            },
+            "64+": {
+              "tp": 19,
+              "gt": 28,
+              "recall": 0.6785714285714286
+            }
+          }
+        },
+        "car": {
+          "tp": 135,
+          "fp": 69,
+          "gt": 227,
+          "predictions": 204,
+          "crowd_ignored": 0,
+          "missed": 92,
+          "precision": 0.6617647058823529,
+          "recall": 0.5947136563876652,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 1,
+              "gt": 31,
+              "recall": 0.03225806451612903
+            },
+            "16-31": {
+              "tp": 30,
+              "gt": 55,
+              "recall": 0.5454545454545454
+            },
+            "32-63": {
+              "tp": 47,
+              "gt": 64,
+              "recall": 0.734375
+            },
+            "64+": {
+              "tp": 57,
+              "gt": 77,
+              "recall": 0.7402597402597403
+            }
+          }
+        },
+        "motorcycle": {
+          "tp": 22,
+          "fp": 8,
+          "gt": 48,
+          "predictions": 30,
+          "crowd_ignored": 0,
+          "missed": 26,
+          "precision": 0.7333333333333333,
+          "recall": 0.4583333333333333,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 1,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 4,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 2,
+              "gt": 8,
+              "recall": 0.25
+            },
+            "64+": {
+              "tp": 20,
+              "gt": 35,
+              "recall": 0.5714285714285714
+            }
+          }
+        },
+        "bus": {
+          "tp": 32,
+          "fp": 11,
+          "gt": 45,
+          "predictions": 43,
+          "crowd_ignored": 0,
+          "missed": 13,
+          "precision": 0.7441860465116279,
+          "recall": 0.7111111111111111,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 3,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 2,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 1,
+              "gt": 4,
+              "recall": 0.25
+            },
+            "64+": {
+              "tp": 31,
+              "gt": 36,
+              "recall": 0.8611111111111112
+            }
+          }
+        },
+        "truck": {
+          "tp": 22,
+          "fp": 8,
+          "gt": 44,
+          "predictions": 30,
+          "crowd_ignored": 0,
+          "missed": 22,
+          "precision": 0.7333333333333333,
+          "recall": 0.5,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 0,
+              "recall": null
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 5,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 1,
+              "gt": 8,
+              "recall": 0.125
+            },
+            "64+": {
+              "tp": 21,
+              "gt": 31,
+              "recall": 0.6774193548387096
+            }
+          }
+        },
+        "traffic_light": {
+          "tp": 33,
+          "fp": 29,
+          "gt": 91,
+          "predictions": 62,
+          "crowd_ignored": 0,
+          "missed": 58,
+          "precision": 0.532258064516129,
+          "recall": 0.3626373626373626,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 1,
+              "gt": 22,
+              "recall": 0.045454545454545456
+            },
+            "16-31": {
+              "tp": 6,
+              "gt": 29,
+              "recall": 0.20689655172413793
+            },
+            "32-63": {
+              "tp": 14,
+              "gt": 23,
+              "recall": 0.6086956521739131
+            },
+            "64+": {
+              "tp": 12,
+              "gt": 17,
+              "recall": 0.7058823529411765
+            }
+          }
+        },
+        "stop_sign": {
+          "tp": 11,
+          "fp": 5,
+          "gt": 20,
+          "predictions": 16,
+          "crowd_ignored": 0,
+          "missed": 9,
+          "precision": 0.6875,
+          "recall": 0.55,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 4,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 3,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 0,
+              "gt": 1,
+              "recall": 0.0
+            },
+            "64+": {
+              "tp": 11,
+              "gt": 12,
+              "recall": 0.9166666666666666
+            }
+          }
+        }
+      },
+      "n": 153,
+      "latency": {
+        "n": 153,
+        "p50_ms": 53.79900000025373,
+        "p95_ms": 146.83366000008394
+      },
+      "stages": {},
+      "prediction_file": "runs/m2r/faster_ranked_dev_predictions.json",
+      "prediction_sha256": "04cb633446c32873b0ad541a0c67b2b45a09dd19a135b357806418e62dbea3cd",
+      "macro_recall": 0.5725379619836302,
+      "macro_fp_per_frame": 0.1993464052287582,
+      "person_recall": 0.634032634032634,
+      "motorcycle_recall": 0.4583333333333333,
+      "process_peak_rss_bytes": 1511796736,
+      "peak_allocated_bytes": 259899904,
+      "peak_reserved_bytes": 622854144,
+      "device_snapshot_mib": 2491,
+      "device_snapshot_temperature_c": 46,
+      "passes_guards": true
+    },
+    "faster_runtime": {
+      "thresholds": {
+        "person": 0.5,
+        "bicycle": 0.65,
+        "car": 0.5,
+        "motorcycle": 0.65,
+        "bus": 0.5,
+        "truck": 0.65,
+        "traffic_light": 0.5,
+        "stop_sign": 0.5
+      },
+      "ap": {
+        "person": {
+          "ap50": 0.6674480894259045,
+          "ap50_95": 0.3641892768685264
+        },
+        "bicycle": {
+          "ap50": 0.6102786652300631,
+          "ap50_95": 0.27474690715438665
+        },
+        "car": {
+          "ap50": 0.5889429748791292,
+          "ap50_95": 0.3199750638055228
+        },
+        "motorcycle": {
+          "ap50": 0.5195691264741541,
+          "ap50_95": 0.3491208491137431
+        },
+        "bus": {
+          "ap50": 0.703912264562069,
+          "ap50_95": 0.5562252943616555
+        },
+        "truck": {
+          "ap50": 0.5393699551351507,
+          "ap50_95": 0.35203294319431766
+        },
+        "traffic_light": {
+          "ap50": 0.36850790747292655,
+          "ap50_95": 0.16693842053345487
+        },
+        "stop_sign": {
+          "ap50": 0.5697569756975698,
+          "ap50_95": 0.4937850927949938
+        }
+      },
+      "ranked_protocol": false,
+      "operating": {
+        "person": {
+          "tp": 272,
+          "fp": 79,
+          "gt": 429,
+          "predictions": 351,
+          "crowd_ignored": 72,
+          "missed": 157,
+          "precision": 0.7749287749287749,
+          "recall": 0.634032634032634,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 1,
+              "gt": 38,
+              "recall": 0.02631578947368421
+            },
+            "16-31": {
+              "tp": 18,
+              "gt": 67,
+              "recall": 0.26865671641791045
+            },
+            "32-63": {
+              "tp": 79,
+              "gt": 139,
+              "recall": 0.5683453237410072
+            },
+            "64+": {
+              "tp": 174,
+              "gt": 185,
+              "recall": 0.9405405405405406
+            }
+          }
+        },
+        "bicycle": {
+          "tp": 29,
+          "fp": 8,
+          "gt": 54,
+          "predictions": 37,
+          "crowd_ignored": 0,
+          "missed": 25,
+          "precision": 0.7837837837837838,
+          "recall": 0.5370370370370371,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 2,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 2,
+              "gt": 7,
+              "recall": 0.2857142857142857
+            },
+            "32-63": {
+              "tp": 8,
+              "gt": 17,
+              "recall": 0.47058823529411764
+            },
+            "64+": {
+              "tp": 19,
+              "gt": 28,
+              "recall": 0.6785714285714286
+            }
+          }
+        },
+        "car": {
+          "tp": 135,
+          "fp": 69,
+          "gt": 227,
+          "predictions": 204,
+          "crowd_ignored": 0,
+          "missed": 92,
+          "precision": 0.6617647058823529,
+          "recall": 0.5947136563876652,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 1,
+              "gt": 31,
+              "recall": 0.03225806451612903
+            },
+            "16-31": {
+              "tp": 30,
+              "gt": 55,
+              "recall": 0.5454545454545454
+            },
+            "32-63": {
+              "tp": 47,
+              "gt": 64,
+              "recall": 0.734375
+            },
+            "64+": {
+              "tp": 57,
+              "gt": 77,
+              "recall": 0.7402597402597403
+            }
+          }
+        },
+        "motorcycle": {
+          "tp": 22,
+          "fp": 8,
+          "gt": 48,
+          "predictions": 30,
+          "crowd_ignored": 0,
+          "missed": 26,
+          "precision": 0.7333333333333333,
+          "recall": 0.4583333333333333,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 1,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 4,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 2,
+              "gt": 8,
+              "recall": 0.25
+            },
+            "64+": {
+              "tp": 20,
+              "gt": 35,
+              "recall": 0.5714285714285714
+            }
+          }
+        },
+        "bus": {
+          "tp": 32,
+          "fp": 11,
+          "gt": 45,
+          "predictions": 43,
+          "crowd_ignored": 0,
+          "missed": 13,
+          "precision": 0.7441860465116279,
+          "recall": 0.7111111111111111,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 3,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 2,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 1,
+              "gt": 4,
+              "recall": 0.25
+            },
+            "64+": {
+              "tp": 31,
+              "gt": 36,
+              "recall": 0.8611111111111112
+            }
+          }
+        },
+        "truck": {
+          "tp": 22,
+          "fp": 8,
+          "gt": 44,
+          "predictions": 30,
+          "crowd_ignored": 0,
+          "missed": 22,
+          "precision": 0.7333333333333333,
+          "recall": 0.5,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 0,
+              "recall": null
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 5,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 1,
+              "gt": 8,
+              "recall": 0.125
+            },
+            "64+": {
+              "tp": 21,
+              "gt": 31,
+              "recall": 0.6774193548387096
+            }
+          }
+        },
+        "traffic_light": {
+          "tp": 33,
+          "fp": 29,
+          "gt": 91,
+          "predictions": 62,
+          "crowd_ignored": 0,
+          "missed": 58,
+          "precision": 0.532258064516129,
+          "recall": 0.3626373626373626,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 1,
+              "gt": 22,
+              "recall": 0.045454545454545456
+            },
+            "16-31": {
+              "tp": 6,
+              "gt": 29,
+              "recall": 0.20689655172413793
+            },
+            "32-63": {
+              "tp": 14,
+              "gt": 23,
+              "recall": 0.6086956521739131
+            },
+            "64+": {
+              "tp": 12,
+              "gt": 17,
+              "recall": 0.7058823529411765
+            }
+          }
+        },
+        "stop_sign": {
+          "tp": 11,
+          "fp": 5,
+          "gt": 20,
+          "predictions": 16,
+          "crowd_ignored": 0,
+          "missed": 9,
+          "precision": 0.6875,
+          "recall": 0.55,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 4,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 3,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 0,
+              "gt": 1,
+              "recall": 0.0
+            },
+            "64+": {
+              "tp": 11,
+              "gt": 12,
+              "recall": 0.9166666666666666
+            }
+          }
+        }
+      },
+      "n": 153,
+      "latency": {
+        "n": 153,
+        "p50_ms": 51.538699999582605,
+        "p95_ms": 68.36830000029295
+      },
+      "stages": {},
+      "prediction_file": "runs/m2r/faster_runtime_dev_predictions.json",
+      "prediction_sha256": "f5c7fa74672b1502d7186e9c168135e876a7dbb6b2c184f3825fb2bc7ec17e64",
+      "macro_recall": 0.5725379619836302,
+      "macro_fp_per_frame": 0.1993464052287582,
+      "person_recall": 0.634032634032634,
+      "motorcycle_recall": 0.4583333333333333,
+      "process_peak_rss_bytes": 1514803200,
+      "peak_allocated_bytes": 259899904,
+      "peak_reserved_bytes": 622854144,
+      "device_snapshot_mib": 2937,
+      "device_snapshot_temperature_c": 50,
+      "passes_guards": true
+    }
+  },
+  "original_D0_dev_reproduced_n": 90,
+  "original_D0_dev_ap50_max_delta": 0.00292429617602466,
+  "selected": "faster_runtime",
+  "selection_guard": {
+    "max_person_motorcycle_recall_drop": 0.03,
+    "max_macro_fp_per_frame_increase": 0.35
+  },
+  "faster_weight_sha256": "fb6a3cc702b1df54c18a44b26708cd083614211062d0c36d2ca7bf9270df3533",
+  "method": "Expand dev; AP ranked for exact SSD/Faster, runtime metrics separately. Candidates must meet person, motorcycle and FP guard; prefer recall then p95."
+}
