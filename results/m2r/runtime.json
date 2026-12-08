@@ -1,0 +1,1031 @@
+{
+  "selected_images": [
+    [
+      "coco_confirmation",
+      724
+    ],
+    [
+      "coco_confirmation",
+      155571
+    ],
+    [
+      "coco_confirmation",
+      283038
+    ],
+    [
+      "coco_confirmation",
+      414170
+    ],
+    [
+      "coco_confirmation",
+      579893
+    ],
+    [
+      "gtsdb_confirmation",
+      600
+    ],
+    [
+      "gtsdb_confirmation",
+      672
+    ],
+    [
+      "gtsdb_confirmation",
+      745
+    ],
+    [
+      "gtsdb_confirmation",
+      822
+    ],
+    [
+      "gtsdb_confirmation",
+      896
+    ],
+    [
+      "bosch_confirmation",
+      216
+    ],
+    [
+      "bosch_confirmation",
+      344
+    ],
+    [
+      "bosch_confirmation",
+      1805
+    ],
+    [
+      "bosch_confirmation",
+      4154
+    ],
+    [
+      "bosch_confirmation",
+      5675
+    ]
+  ],
+  "protocol": "15 deterministic confirmation frames in fixed loop; warmup12/samples100 each; FP32.",
+  "receipt": {
+    "cuda": {
+      "m2": {
+        "api": {
+          "warmup": 12,
+          "samples": 100,
+          "p50_ms": 193.19309999991674,
+          "p95_ms": 268.21307999862256,
+          "frames_s_from_mean": 5.043467528371508
+        },
+        "engine": {
+          "warmup": 12,
+          "samples": 100,
+          "p50_ms": 173.75039999933506,
+          "p95_ms": 242.45319999881758,
+          "frames_s_from_mean": 5.57866863053932
+        },
+        "component_ms": {},
+        "resources": {
+          "server_rss_bytes": 1386901504,
+          "server_peak_rss_bytes": 1401167872,
+          "peak_allocated_bytes": 98558464,
+          "peak_reserved_bytes": 144703488,
+          "device_snapshot_mib": 2125,
+          "temperature_c": 52
+        },
+        "max_boxes": 9,
+        "registry": {
+          "sign": {
+            "model_id": "sign-recognition-gtsrb-m1-v1",
+            "status": "ready",
+            "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+            "labels": [
+              "Speed limit 20",
+              "Speed limit 30",
+              "Speed limit 50",
+              "Speed limit 60",
+              "Speed limit 70",
+              "Speed limit 80",
+              "End speed limit 80",
+              "Speed limit 100",
+              "Speed limit 120",
+              "No passing",
+              "No passing for heavy vehicles",
+              "Right-of-way at next intersection",
+              "Priority road",
+              "Yield",
+              "Stop",
+              "No vehicles",
+              "Heavy vehicles prohibited",
+              "No entry",
+              "General caution",
+              "Curve left",
+              "Curve right",
+              "Double curve",
+              "Bumpy road",
+              "Slippery road",
+              "Road narrows on right",
+              "Road work",
+              "Traffic signals",
+              "Pedestrians",
+              "Children crossing",
+              "Bicycles crossing",
+              "Beware of ice or snow",
+              "Wild animals crossing",
+              "End speed and passing restrictions",
+              "Turn right ahead",
+              "Turn left ahead",
+              "Ahead only",
+              "Ahead or right",
+              "Ahead or left",
+              "Keep right",
+              "Keep left",
+              "Roundabout mandatory",
+              "End no passing",
+              "End no passing for heavy vehicles"
+            ],
+            "preprocess": {
+              "color": "RGB",
+              "size": [
+                64,
+                64
+              ],
+              "resize": "bilinear",
+              "roi": "provided",
+              "normalization": {
+                "mean": [
+                  0.35608083257482875,
+                  0.3154333606324796,
+                  0.33185733449647237
+                ],
+                "std": [
+                  0.27337356310973693,
+                  0.2563165451051321,
+                  0.26504354975194955
+                ]
+              }
+            },
+            "architecture_id": "residual-signcnn-v2",
+            "experiment": "E3",
+            "seed": 44
+          },
+          "light": {
+            "status": "ready",
+            "model_id": "carla-lightcnn-m2-v1",
+            "architecture": "conv-bn-relu-16-32-64",
+            "sha256": "7d5344b40d6ce6931b4226b93be6bb99b6382fe594b8ea8d254bb68768fd4b6b",
+            "labels": [
+              "red",
+              "yellow",
+              "green",
+              "unknown",
+              "not_traffic_light"
+            ],
+            "threshold": 0.45,
+            "preprocess": {
+              "rgb": true,
+              "size_hw": [
+                64,
+                32
+              ],
+              "resize": "PIL bilinear",
+              "normalization": {
+                "mean": [
+                  0.4589635314350791,
+                  0.3619643945126199,
+                  0.1774913562254442
+                ],
+                "std": [
+                  0.27054718372520914,
+                  0.24345183421365185,
+                  0.18478649141042633
+                ]
+              }
+            },
+            "device": "cuda"
+          },
+          "full_frame": {
+            "status": "ready",
+            "device": "cuda",
+            "available_categories": [
+              "person",
+              "bicycle",
+              "car",
+              "motorcycle",
+              "bus",
+              "truck",
+              "traffic_light",
+              "traffic_sign"
+            ],
+            "profile": "m2",
+            "detectors": {
+              "d0": {
+                "model_id": "torchvision-ssdlite320-coco-v1",
+                "sha256": "a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+                "input_wh": [
+                  320,
+                  320
+                ]
+              },
+              "d1": {
+                "model_id": "mobilenet-v3-small-center-sign-m2-v1",
+                "sha256": "b767871c9358279745654638c5501ca708162a05fbcc01dd01eac8fb1d0b74dd",
+                "input_wh": [
+                  640,
+                  384
+                ]
+              }
+            },
+            "thresholds": {
+              "person": 0.15,
+              "bicycle": 0.4,
+              "car": 0.15,
+              "motorcycle": 0.2,
+              "bus": 0.65,
+              "truck": 0.65,
+              "traffic_light": 0.2,
+              "stop_sign": 0.3,
+              "traffic_sign": 0.4,
+              "fine_sign": 0.9
+            }
+          }
+        },
+        "checks": {
+          "real_full_frame": 200,
+          "sign": 200,
+          "light": 200,
+          "malformed": 422,
+          "GT_field": 422,
+          "duplicate": 409,
+          "session_isolation": "PASS",
+          "reset": "PASS",
+          "source_gap_timestamps": "PASS",
+          "stale_host_capture": "PASS",
+          "future_host_capture": 422,
+          "real_admission_200": 4,
+          "real_admission_503": 4
+        }
+      },
+      "m2r": {
+        "api": {
+          "warmup": 12,
+          "samples": 100,
+          "p50_ms": 199.3121000004976,
+          "p95_ms": 257.04939500037653,
+          "frames_s_from_mean": 5.0440329702822195
+        },
+        "engine": {
+          "warmup": 12,
+          "samples": 100,
+          "p50_ms": 176.31155000071885,
+          "p95_ms": 227.92786999943928,
+          "frames_s_from_mean": 5.627880986143071
+        },
+        "component_ms": {
+          "general": {
+            "warmup": 12,
+            "samples": 100,
+            "p50_ms": 63.64419999954407,
+            "p95_ms": 83.11094500013496,
+            "frames_s_from_mean": 15.790345893038781
+          },
+          "sign_detector": {
+            "warmup": 12,
+            "samples": 100,
+            "p50_ms": 44.18034999980591,
+            "p95_ms": 63.44414499953927,
+            "frames_s_from_mean": 22.177304310113033
+          },
+          "light_detector": {
+            "warmup": 12,
+            "samples": 100,
+            "p50_ms": 62.359799999285315,
+            "p95_ms": 92.93262000164759,
+            "frames_s_from_mean": 15.636086473915217
+          },
+          "traffic_light_classification": {
+            "warmup": 12,
+            "samples": 34,
+            "p50_ms": 4.053149999890593,
+            "p95_ms": 5.332775000078981,
+            "frames_s_from_mean": 258.42621474330207
+          },
+          "traffic_sign_classification": {
+            "warmup": 12,
+            "samples": 53,
+            "p50_ms": 6.380900000294787,
+            "p95_ms": 10.127380000267294,
+            "frames_s_from_mean": 147.34857362032903
+          }
+        },
+        "resources": {
+          "server_rss_bytes": 1439498240,
+          "server_peak_rss_bytes": 1571717120,
+          "peak_allocated_bytes": 273214976,
+          "peak_reserved_bytes": 694157312,
+          "device_snapshot_mib": 2755,
+          "temperature_c": 55
+        },
+        "max_boxes": 14,
+        "registry": {
+          "sign": {
+            "model_id": "sign-recognition-gtsrb-m1-v1",
+            "status": "ready",
+            "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+            "labels": [
+              "Speed limit 20",
+              "Speed limit 30",
+              "Speed limit 50",
+              "Speed limit 60",
+              "Speed limit 70",
+              "Speed limit 80",
+              "End speed limit 80",
+              "Speed limit 100",
+              "Speed limit 120",
+              "No passing",
+              "No passing for heavy vehicles",
+              "Right-of-way at next intersection",
+              "Priority road",
+              "Yield",
+              "Stop",
+              "No vehicles",
+              "Heavy vehicles prohibited",
+              "No entry",
+              "General caution",
+              "Curve left",
+              "Curve right",
+              "Double curve",
+              "Bumpy road",
+              "Slippery road",
+              "Road narrows on right",
+              "Road work",
+              "Traffic signals",
+              "Pedestrians",
+              "Children crossing",
+              "Bicycles crossing",
+              "Beware of ice or snow",
+              "Wild animals crossing",
+              "End speed and passing restrictions",
+              "Turn right ahead",
+              "Turn left ahead",
+              "Ahead only",
+              "Ahead or right",
+              "Ahead or left",
+              "Keep right",
+              "Keep left",
+              "Roundabout mandatory",
+              "End no passing",
+              "End no passing for heavy vehicles"
+            ],
+            "preprocess": {
+              "color": "RGB",
+              "size": [
+                64,
+                64
+              ],
+              "resize": "bilinear",
+              "roi": "provided",
+              "normalization": {
+                "mean": [
+                  0.35608083257482875,
+                  0.3154333606324796,
+                  0.33185733449647237
+                ],
+                "std": [
+                  0.27337356310973693,
+                  0.2563165451051321,
+                  0.26504354975194955
+                ]
+              }
+            },
+            "architecture_id": "residual-signcnn-v2",
+            "experiment": "E3",
+            "seed": 44
+          },
+          "light": {
+            "status": "ready",
+            "model_id": "lightcnn-bosch-r3b",
+            "sha256": "ab07a8c656b3b4abae75dea0c1b74ffba8c0acd3c7a22abb38b8ff93e9ca17e4",
+            "device": "cuda",
+            "labels": [
+              "red",
+              "yellow",
+              "green",
+              "unknown",
+              "not_traffic_light"
+            ],
+            "preprocess": {
+              "size_hw": [
+                64,
+                32
+              ],
+              "resize": "PIL bilinear",
+              "normalization": {
+                "mean": [
+                  0.4589635314350791,
+                  0.3619643945126199,
+                  0.1774913562254442
+                ],
+                "std": [
+                  0.27054718372520914,
+                  0.24345183421365185,
+                  0.18478649141042633
+                ]
+              }
+            },
+            "threshold": 0.95
+          },
+          "full_frame": {
+            "status": "ready",
+            "available_categories": [
+              "person",
+              "bicycle",
+              "car",
+              "motorcycle",
+              "bus",
+              "truck",
+              "traffic_light",
+              "traffic_sign"
+            ],
+            "profile": "m2r",
+            "device": "cuda",
+            "precision": "FP32",
+            "models": {
+              "sign": {
+                "path": "checkpoints/m1/sign.pt",
+                "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c"
+              },
+              "general": {
+                "path": "datasets/downloads/m2r/fasterrcnn_mobilenet_v3_large_fpn-fb6a3cc7.pth",
+                "sha256": "fb6a3cc702b1df54c18a44b26708cd083614211062d0c36d2ca7bf9270df3533"
+              },
+              "sign_detector": {
+                "path": "checkpoints/m2r/r2b.pt",
+                "sha256": "d1282f29b3e008ad88eb203d073264e9674c23cd6176d531c751ff2451fc6df2"
+              },
+              "light": {
+                "path": "checkpoints/m2r/light_seed44.pt",
+                "sha256": "ab07a8c656b3b4abae75dea0c1b74ffba8c0acd3c7a22abb38b8ff93e9ca17e4"
+              },
+              "light_detector": {
+                "path": "checkpoints/m2r/r3a.pt",
+                "sha256": "f41ec20b601ecace04b7cb5f3259f918ae241196c0c2b37ba93e5609cb382064"
+              }
+            },
+            "model_versions": [
+              "torchvision-fasterrcnn-mobilenetv3-large-fpn-coco-v1",
+              "center-sign-r2b",
+              "center-light-r3a",
+              "sign-recognition-gtsrb-m1-v1",
+              "lightcnn-bosch-r3b"
+            ],
+            "thresholds": {
+              "person": 0.5,
+              "bicycle": 0.65,
+              "car": 0.5,
+              "motorcycle": 0.65,
+              "bus": 0.5,
+              "truck": 0.65,
+              "traffic_light": 0.4,
+              "stop_sign": 0.5,
+              "traffic_sign": 0.4,
+              "fine_sign": 0.9
+            },
+            "transforms": {
+              "general": {
+                "short_side_px": 800,
+                "long_side_limit_px": 1333,
+                "resize": "torchvision",
+                "rank_floor": 0.005,
+                "runtime_floor": 0.12
+              },
+              "sign_detector": {
+                "input_wh": [
+                  960,
+                  576
+                ],
+                "resize": "centered RGB letterbox"
+              },
+              "light_detector": {
+                "input_wh": [
+                  704,
+                  704
+                ],
+                "width_fraction": 0.56,
+                "overlap_fraction": 0.12,
+                "resize": "centered RGB letterbox",
+                "classwise_nms_iou": 0.45
+              },
+              "sign_classifier": {
+                "crop_wh": [
+                  64,
+                  64
+                ],
+                "preprocess": "unchanged frozen M1"
+              },
+              "light_classifier": {
+                "crop_wh": [
+                  32,
+                  64
+                ],
+                "preprocess": "frozen CARLA RGB stats"
+              }
+            },
+            "roi_caps": {
+              "traffic_light": 16,
+              "traffic_sign": 16
+            }
+          }
+        },
+        "checks": {
+          "real_full_frame": 200,
+          "sign": 200,
+          "light": 200,
+          "malformed": 422,
+          "GT_field": 422,
+          "duplicate": 409,
+          "session_isolation": "PASS",
+          "reset": "PASS",
+          "source_gap_timestamps": "PASS",
+          "stale_host_capture": "PASS",
+          "future_host_capture": 422,
+          "real_admission_200": 4,
+          "real_admission_503": 4
+        }
+      }
+    },
+    "cpu": {
+      "m2": {
+        "api": {
+          "warmup": 12,
+          "samples": 100,
+          "p50_ms": 233.4686000003785,
+          "p95_ms": 301.7825600000833,
+          "frames_s_from_mean": 4.39365293775393
+        },
+        "engine": {
+          "warmup": 12,
+          "samples": 100,
+          "p50_ms": 216.16129999983968,
+          "p95_ms": 273.28155499990316,
+          "frames_s_from_mean": 4.747365886059773
+        },
+        "component_ms": {},
+        "resources": {
+          "server_rss_bytes": 675639296,
+          "server_peak_rss_bytes": 717570048
+        },
+        "max_boxes": 9,
+        "registry": {
+          "sign": {
+            "model_id": "sign-recognition-gtsrb-m1-v1",
+            "status": "ready",
+            "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+            "labels": [
+              "Speed limit 20",
+              "Speed limit 30",
+              "Speed limit 50",
+              "Speed limit 60",
+              "Speed limit 70",
+              "Speed limit 80",
+              "End speed limit 80",
+              "Speed limit 100",
+              "Speed limit 120",
+              "No passing",
+              "No passing for heavy vehicles",
+              "Right-of-way at next intersection",
+              "Priority road",
+              "Yield",
+              "Stop",
+              "No vehicles",
+              "Heavy vehicles prohibited",
+              "No entry",
+              "General caution",
+              "Curve left",
+              "Curve right",
+              "Double curve",
+              "Bumpy road",
+              "Slippery road",
+              "Road narrows on right",
+              "Road work",
+              "Traffic signals",
+              "Pedestrians",
+              "Children crossing",
+              "Bicycles crossing",
+              "Beware of ice or snow",
+              "Wild animals crossing",
+              "End speed and passing restrictions",
+              "Turn right ahead",
+              "Turn left ahead",
+              "Ahead only",
+              "Ahead or right",
+              "Ahead or left",
+              "Keep right",
+              "Keep left",
+              "Roundabout mandatory",
+              "End no passing",
+              "End no passing for heavy vehicles"
+            ],
+            "preprocess": {
+              "color": "RGB",
+              "size": [
+                64,
+                64
+              ],
+              "resize": "bilinear",
+              "roi": "provided",
+              "normalization": {
+                "mean": [
+                  0.35608083257482875,
+                  0.3154333606324796,
+                  0.33185733449647237
+                ],
+                "std": [
+                  0.27337356310973693,
+                  0.2563165451051321,
+                  0.26504354975194955
+                ]
+              }
+            },
+            "architecture_id": "residual-signcnn-v2",
+            "experiment": "E3",
+            "seed": 44
+          },
+          "light": {
+            "status": "ready",
+            "model_id": "carla-lightcnn-m2-v1",
+            "architecture": "conv-bn-relu-16-32-64",
+            "sha256": "7d5344b40d6ce6931b4226b93be6bb99b6382fe594b8ea8d254bb68768fd4b6b",
+            "labels": [
+              "red",
+              "yellow",
+              "green",
+              "unknown",
+              "not_traffic_light"
+            ],
+            "threshold": 0.45,
+            "preprocess": {
+              "rgb": true,
+              "size_hw": [
+                64,
+                32
+              ],
+              "resize": "PIL bilinear",
+              "normalization": {
+                "mean": [
+                  0.4589635314350791,
+                  0.3619643945126199,
+                  0.1774913562254442
+                ],
+                "std": [
+                  0.27054718372520914,
+                  0.24345183421365185,
+                  0.18478649141042633
+                ]
+              }
+            },
+            "device": "cpu"
+          },
+          "full_frame": {
+            "status": "ready",
+            "device": "cpu",
+            "available_categories": [
+              "person",
+              "bicycle",
+              "car",
+              "motorcycle",
+              "bus",
+              "truck",
+              "traffic_light",
+              "traffic_sign"
+            ],
+            "profile": "m2",
+            "detectors": {
+              "d0": {
+                "model_id": "torchvision-ssdlite320-coco-v1",
+                "sha256": "a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2",
+                "input_wh": [
+                  320,
+                  320
+                ]
+              },
+              "d1": {
+                "model_id": "mobilenet-v3-small-center-sign-m2-v1",
+                "sha256": "b767871c9358279745654638c5501ca708162a05fbcc01dd01eac8fb1d0b74dd",
+                "input_wh": [
+                  640,
+                  384
+                ]
+              }
+            },
+            "thresholds": {
+              "person": 0.15,
+              "bicycle": 0.4,
+              "car": 0.15,
+              "motorcycle": 0.2,
+              "bus": 0.65,
+              "truck": 0.65,
+              "traffic_light": 0.2,
+              "stop_sign": 0.3,
+              "traffic_sign": 0.4,
+              "fine_sign": 0.9
+            }
+          }
+        },
+        "checks": {
+          "real_full_frame": 200,
+          "sign": 200,
+          "light": 200,
+          "malformed": 422,
+          "GT_field": 422,
+          "duplicate": 409,
+          "session_isolation": "PASS",
+          "reset": "PASS",
+          "source_gap_timestamps": "PASS",
+          "stale_host_capture": "PASS",
+          "future_host_capture": 422,
+          "real_admission_200": 4,
+          "real_admission_503": 4
+        }
+      },
+      "m2r": {
+        "api": {
+          "warmup": 12,
+          "samples": 100,
+          "p50_ms": 1557.1376499992766,
+          "p95_ms": 1892.354824999984,
+          "frames_s_from_mean": 0.6748489934104002
+        },
+        "engine": {
+          "warmup": 12,
+          "samples": 100,
+          "p50_ms": 1536.4859500004968,
+          "p95_ms": 1859.1293450016565,
+          "frames_s_from_mean": 0.6829721052549094
+        },
+        "component_ms": {
+          "general": {
+            "warmup": 12,
+            "samples": 100,
+            "p50_ms": 1245.8680499994443,
+            "p95_ms": 1507.0794650003334,
+            "frames_s_from_mean": 0.8721759243380104
+          },
+          "sign_detector": {
+            "warmup": 12,
+            "samples": 100,
+            "p50_ms": 106.0762999995859,
+            "p95_ms": 152.5487199984127,
+            "frames_s_from_mean": 8.920422861231803
+          },
+          "light_detector": {
+            "warmup": 12,
+            "samples": 100,
+            "p50_ms": 189.6216999994067,
+            "p95_ms": 261.3580449988149,
+            "frames_s_from_mean": 5.027728172256099
+          },
+          "traffic_light_classification": {
+            "warmup": 12,
+            "samples": 34,
+            "p50_ms": 2.89009999960399,
+            "p95_ms": 5.758954998873378,
+            "frames_s_from_mean": 308.3623330208135
+          },
+          "traffic_sign_classification": {
+            "warmup": 12,
+            "samples": 53,
+            "p50_ms": 8.401799999774084,
+            "p95_ms": 20.5151999991358,
+            "frames_s_from_mean": 101.14526979914774
+          }
+        },
+        "resources": {
+          "server_rss_bytes": 1127550976,
+          "server_peak_rss_bytes": 1176715264
+        },
+        "max_boxes": 14,
+        "registry": {
+          "sign": {
+            "model_id": "sign-recognition-gtsrb-m1-v1",
+            "status": "ready",
+            "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+            "labels": [
+              "Speed limit 20",
+              "Speed limit 30",
+              "Speed limit 50",
+              "Speed limit 60",
+              "Speed limit 70",
+              "Speed limit 80",
+              "End speed limit 80",
+              "Speed limit 100",
+              "Speed limit 120",
+              "No passing",
+              "No passing for heavy vehicles",
+              "Right-of-way at next intersection",
+              "Priority road",
+              "Yield",
+              "Stop",
+              "No vehicles",
+              "Heavy vehicles prohibited",
+              "No entry",
+              "General caution",
+              "Curve left",
+              "Curve right",
+              "Double curve",
+              "Bumpy road",
+              "Slippery road",
+              "Road narrows on right",
+              "Road work",
+              "Traffic signals",
+              "Pedestrians",
+              "Children crossing",
+              "Bicycles crossing",
+              "Beware of ice or snow",
+              "Wild animals crossing",
+              "End speed and passing restrictions",
+              "Turn right ahead",
+              "Turn left ahead",
+              "Ahead only",
+              "Ahead or right",
+              "Ahead or left",
+              "Keep right",
+              "Keep left",
+              "Roundabout mandatory",
+              "End no passing",
+              "End no passing for heavy vehicles"
+            ],
+            "preprocess": {
+              "color": "RGB",
+              "size": [
+                64,
+                64
+              ],
+              "resize": "bilinear",
+              "roi": "provided",
+              "normalization": {
+                "mean": [
+                  0.35608083257482875,
+                  0.3154333606324796,
+                  0.33185733449647237
+                ],
+                "std": [
+                  0.27337356310973693,
+                  0.2563165451051321,
+                  0.26504354975194955
+                ]
+              }
+            },
+            "architecture_id": "residual-signcnn-v2",
+            "experiment": "E3",
+            "seed": 44
+          },
+          "light": {
+            "status": "ready",
+            "model_id": "lightcnn-bosch-r3b",
+            "sha256": "ab07a8c656b3b4abae75dea0c1b74ffba8c0acd3c7a22abb38b8ff93e9ca17e4",
+            "device": "cpu",
+            "labels": [
+              "red",
+              "yellow",
+              "green",
+              "unknown",
+              "not_traffic_light"
+            ],
+            "preprocess": {
+              "size_hw": [
+                64,
+                32
+              ],
+              "resize": "PIL bilinear",
+              "normalization": {
+                "mean": [
+                  0.4589635314350791,
+                  0.3619643945126199,
+                  0.1774913562254442
+                ],
+                "std": [
+                  0.27054718372520914,
+                  0.24345183421365185,
+                  0.18478649141042633
+                ]
+              }
+            },
+            "threshold": 0.95
+          },
+          "full_frame": {
+            "status": "ready",
+            "available_categories": [
+              "person",
+              "bicycle",
+              "car",
+              "motorcycle",
+              "bus",
+              "truck",
+              "traffic_light",
+              "traffic_sign"
+            ],
+            "profile": "m2r",
+            "device": "cpu",
+            "precision": "FP32",
+            "models": {
+              "sign": {
+                "path": "checkpoints/m1/sign.pt",
+                "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c"
+              },
+              "general": {
+                "path": "datasets/downloads/m2r/fasterrcnn_mobilenet_v3_large_fpn-fb6a3cc7.pth",
+                "sha256": "fb6a3cc702b1df54c18a44b26708cd083614211062d0c36d2ca7bf9270df3533"
+              },
+              "sign_detector": {
+                "path": "checkpoints/m2r/r2b.pt",
+                "sha256": "d1282f29b3e008ad88eb203d073264e9674c23cd6176d531c751ff2451fc6df2"
+              },
+              "light": {
+                "path": "checkpoints/m2r/light_seed44.pt",
+                "sha256": "ab07a8c656b3b4abae75dea0c1b74ffba8c0acd3c7a22abb38b8ff93e9ca17e4"
+              },
+              "light_detector": {
+                "path": "checkpoints/m2r/r3a.pt",
+                "sha256": "f41ec20b601ecace04b7cb5f3259f918ae241196c0c2b37ba93e5609cb382064"
+              }
+            },
+            "model_versions": [
+              "torchvision-fasterrcnn-mobilenetv3-large-fpn-coco-v1",
+              "center-sign-r2b",
+              "center-light-r3a",
+              "sign-recognition-gtsrb-m1-v1",
+              "lightcnn-bosch-r3b"
+            ],
+            "thresholds": {
+              "person": 0.5,
+              "bicycle": 0.65,
+              "car": 0.5,
+              "motorcycle": 0.65,
+              "bus": 0.5,
+              "truck": 0.65,
+              "traffic_light": 0.4,
+              "stop_sign": 0.5,
+              "traffic_sign": 0.4,
+              "fine_sign": 0.9
+            },
+            "transforms": {
+              "general": {
+                "short_side_px": 800,
+                "long_side_limit_px": 1333,
+                "resize": "torchvision",
+                "rank_floor": 0.005,
+                "runtime_floor": 0.12
+              },
+              "sign_detector": {
+                "input_wh": [
+                  960,
+                  576
+                ],
+                "resize": "centered RGB letterbox"
+              },
+              "light_detector": {
+                "input_wh": [
+                  704,
+                  704
+                ],
+                "width_fraction": 0.56,
+                "overlap_fraction": 0.12,
+                "resize": "centered RGB letterbox",
+                "classwise_nms_iou": 0.45
+              },
+              "sign_classifier": {
+                "crop_wh": [
+                  64,
+                  64
+                ],
+                "preprocess": "unchanged frozen M1"
+              },
+              "light_classifier": {
+                "crop_wh": [
+                  32,
+                  64
+                ],
+                "preprocess": "frozen CARLA RGB stats"
+              }
+            },
+            "roi_caps": {
+              "traffic_light": 16,
+              "traffic_sign": 16
+            }
+          }
+        },
+        "checks": {
+          "real_full_frame": 200,
+          "sign": 200,
+          "light": 200,
+          "malformed": 422,
+          "GT_field": 422,
+          "duplicate": 409,
+          "session_isolation": "PASS",
+          "reset": "PASS",
+          "source_gap_timestamps": "PASS",
+          "stale_host_capture": "PASS",
+          "future_host_capture": 422,
+          "real_admission_200": 4,
+          "real_admission_503": 4
+        }
+      }
+    }
+  }
+}

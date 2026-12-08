@@ -1,0 +1,38 @@
+{
+  "scope": "Device-wide NVIDIA WDDM samples from late R2a through R2b, R3a, evaluation and live smoke, sampled every second.",
+  "sample_count": 2151,
+  "first_sample": "2026/12/08 12:24:35.189",
+  "last_sample": "2026/12/08 13:00:46.657",
+  "total_mib": 4096,
+  "max_sampled_used_mib": 3677,
+  "max_sampled_c": 65,
+  "device_headroom_mib_at_max_sample": 419,
+  "transfer_required": false,
+  "scope_of_decision": "All fixed CUDA workloads completed. CPU full-frame variant is functional and has materially higher latency.",
+  "stages": {
+    "r2a": {
+      "seconds": 190.22608099999889,
+      "peak_reserved_bytes": 197132288,
+      "peak_allocated_bytes": 177705984,
+      "peak_rss_bytes": 2215600128
+    },
+    "r2b": {
+      "seconds": 461.85251029999927,
+      "peak_reserved_bytes": 442499072,
+      "peak_allocated_bytes": 390960128,
+      "peak_rss_bytes": 2410090496
+    },
+    "r3a": {
+      "seconds": 580.2159520000032,
+      "peak_reserved_bytes": 396361728,
+      "peak_allocated_bytes": 358729728,
+      "peak_rss_bytes": 2370621440
+    },
+    "light_adaptation": {
+      "seconds": 27.0687519000021,
+      "peak_reserved_bytes": 127926272,
+      "peak_allocated_bytes": 114732032,
+      "peak_rss_bytes": 1189511168
+    }
+  }
+}

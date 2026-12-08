@@ -29,7 +29,7 @@ Chỉ nghiên cứu trong mô phỏng; không phải hệ thống điều khiể
 6. [M0 — task bootstrap và kiểm chứng khả thi](docs/tasks/M0_BOOTSTRAP.md)
 7. [M1 — task nghiên cứu phân loại biển báo](docs/tasks/M1_SIGN_RECOGNITION.md)
 
-**Trạng thái nhánh: STOP_FOR_M2_REVIEW.** [M2 handoff](docs/handoffs/M2_HANDOFF.md) · [Kiểm định độc lập M1](docs/reviews/M1_INDEPENDENT_REVIEW.md) · [M1 handoff](docs/handoffs/M1_HANDOFF.md).
+**Trạng thái nhánh: STOP_FOR_M2_R_REVIEW.** [M2-R handoff](docs/handoffs/M2_R_HANDOFF.md) · [Kiểm định độc lập M2](docs/reviews/M2_INDEPENDENT_REVIEW.md) · [M2 handoff](docs/handoffs/M2_HANDOFF.md).
 
 [Execution profile — laptop first, desktop fallback](docs/EXECUTION_PROFILE.md).
 

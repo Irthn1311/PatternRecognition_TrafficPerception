@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "source": "project3_ml/notebooks/m2r_refinement.ipynb",
+  "executed": {
+    "path": "runs/m2r/m2r.executed.ipynb",
+    "sha256": "a65cf250512ed7d7c2adf53106c9fd8d6d52e59f2762aae70d0a57562b1a1953",
+    "size_bytes": 87377
+  }
+}

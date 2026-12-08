@@ -1,0 +1,1368 @@
+{
+  "state": "STOP_FOR_M2_R_REVIEW",
+  "spec_commit": "d666fdda3c1539c1295b16465d07f177c411fc8b",
+  "baseline_m2_commit": "c3e88364c37cae7e1d355f44df2aeb7cf3773ef2",
+  "freeze_commit": "c195a8f587eae595ce2350780df81cf2a2df040d",
+  "freeze_sha256": "196810db8e4e15d43d61009380a6c09aef144f057df0cc3df7ee746672fc4dbd",
+  "criteria_execution": {
+    "R0": "PASS",
+    "R1": "PASS",
+    "R2": "PASS",
+    "R3": "PASS",
+    "R4": "PASS",
+    "R5": "PASS"
+  },
+  "decisions": {
+    "general": {
+      "improvement_confirmed": true,
+      "macro_recall_improved": true,
+      "macro_ap50_improved": true,
+      "engineering_objective": "PASS"
+    },
+    "sign": {
+      "ap50_improved": true,
+      "ap50_95_improved": true,
+      "e2e_precision_improved": true,
+      "e2e_recall_improved": true,
+      "engineering_objective": "FAIL"
+    },
+    "light": {
+      "ap50_improved": true,
+      "ap50_95_improved": true,
+      "e2e_precision_improved": true,
+      "e2e_recall_improved": true,
+      "engineering_objective": "FAIL"
+    }
+  },
+  "paired_improvement": {
+    "general": "IMPROVEMENT_CONFIRMED",
+    "sign": "IMPROVEMENT_CONFIRMED",
+    "light": "IMPROVEMENT_CONFIRMED"
+  },
+  "gates": {
+    "functional": "PASS",
+    "M3_IMAGE_API_READY": "READY",
+    "M4_SIMULATOR_PERCEPTION": "NOT_RUN",
+    "M5_PERCEPTION_CONTROL": "BLOCKED",
+    "engineering_quality": "PARTIAL"
+  },
+  "transfer": "NONE",
+  "confirmation_n": {
+    "coco": 162,
+    "gtsdb": 120,
+    "bosch": 84
+  },
+  "model_choices": {
+    "general": "faster_runtime",
+    "sign": "r2b",
+    "light_detector": true,
+    "lightcnn_adapted": true,
+    "sign_baseline_ap": 0.3107959525087985,
+    "sign_candidate_ap": 0.7519117352844792,
+    "light_baseline_ap": {
+      "ap50": 0.005554616363221119,
+      "ap50_95": 0.001325156823663126
+    },
+    "light_candidate_ap": 0.5490841510931367,
+    "lightcnn_baseline_f1": 0.5578730367688736,
+    "lightcnn_candidate_f1": 0.8794553135638407,
+    "lightcnn_dev_gate": true
+  },
+  "metrics": {
+    "R0": {
+      "general": {
+        "macro_recall": 0.3423904737396831,
+        "macro_ap50": 0.38803577875032536,
+        "macro_fp_per_frame": 0.5493827160493827,
+        "person_recall": 0.37662337662337664,
+        "motorcycle_recall": 0.4642857142857143
+      },
+      "sign": {
+        "AP": {
+          "ap50": 0.23723569229701685,
+          "ap50_95": 0.053085780807627464
+        },
+        "e2e": {
+          "compatible_gt": 135,
+          "localized_compatible": 31,
+          "fine_accepted": 24,
+          "correct": 24,
+          "predictions": 57,
+          "missing_or_wrong": 111,
+          "wrong_or_unmatched": 33,
+          "localization_recall": 0.22962962962962963,
+          "conditional_accuracy": 1.0,
+          "conditional_coverage": 0.7741935483870968,
+          "end_to_end_recall": 0.17777777777777778,
+          "end_to_end_precision": 0.42105263157894735,
+          "accepted_predictions_all": 28,
+          "accepted_precision_all": 0.8571428571428571,
+          "accepted_off_or_unsupported": 0,
+          "excluded_incompatible_gt": 0,
+          "ignored_matched_incompatible": 0,
+          "red_as_green": 0,
+          "red_gt": 0,
+          "matched_confusion": {
+            "Road narrows on right->Road narrows on right": 1,
+            "Priority road->Priority road": 1,
+            "No passing->unknown": 1,
+            "Bumpy road->Bumpy road": 1,
+            "Speed limit 70->Speed limit 70": 2,
+            "Speed limit 30->Speed limit 30": 5,
+            "Stop->Stop": 2,
+            "Children crossing->Children crossing": 1,
+            "Slippery road->Slippery road": 2,
+            "Speed limit 80->Speed limit 80": 3,
+            "Speed limit 100->unknown": 1,
+            "Speed limit 100->Speed limit 100": 1,
+            "Speed limit 120->Speed limit 120": 1,
+            "Yield->Yield": 1,
+            "Keep right->Keep right": 1,
+            "Speed limit 30->unknown": 2,
+            "Speed limit 50->Speed limit 50": 2,
+            "Speed limit 80->unknown": 1,
+            "No passing for heavy vehicles->unknown": 1,
+            "Speed limit 70->unknown": 1
+          },
+          "per_label": {
+            "Beware of ice or snow": {
+              "gt": 1
+            },
+            "End no passing for heavy vehicles": {
+              "gt": 1
+            },
+            "Road narrows on right": {
+              "gt": 2,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Priority road": {
+              "gt": 11,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Speed limit 70": {
+              "gt": 14,
+              "localized": 3,
+              "fine_correct": 2
+            },
+            "No passing for heavy vehicles": {
+              "gt": 6,
+              "localized": 1,
+              "fine_correct": 0
+            },
+            "Keep right": {
+              "gt": 10,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "No entry": {
+              "gt": 2
+            },
+            "No passing": {
+              "gt": 1,
+              "localized": 1,
+              "fine_correct": 0
+            },
+            "Bumpy road": {
+              "gt": 4,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "End speed and passing restrictions": {
+              "gt": 1
+            },
+            "Speed limit 30": {
+              "gt": 13,
+              "localized": 7,
+              "fine_correct": 5
+            },
+            "Yield": {
+              "gt": 15,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Road work": {
+              "gt": 3
+            },
+            "Ahead only": {
+              "gt": 1
+            },
+            "No vehicles": {
+              "gt": 2
+            },
+            "Heavy vehicles prohibited": {
+              "gt": 1
+            },
+            "Speed limit 50": {
+              "gt": 5,
+              "localized": 2,
+              "fine_correct": 2
+            },
+            "Slippery road": {
+              "gt": 4,
+              "localized": 2,
+              "fine_correct": 2
+            },
+            "Stop": {
+              "gt": 5,
+              "localized": 2,
+              "fine_correct": 2
+            },
+            "Children crossing": {
+              "gt": 3,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Keep left": {
+              "gt": 2
+            },
+            "Speed limit 60": {
+              "gt": 1
+            },
+            "Speed limit 80": {
+              "gt": 7,
+              "localized": 4,
+              "fine_correct": 3
+            },
+            "Speed limit 100": {
+              "gt": 3,
+              "localized": 2,
+              "fine_correct": 1
+            },
+            "Speed limit 120": {
+              "gt": 4,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Right-of-way at next intersection": {
+              "gt": 5
+            },
+            "General caution": {
+              "gt": 2
+            },
+            "Turn right ahead": {
+              "gt": 1
+            },
+            "Roundabout mandatory": {
+              "gt": 2
+            },
+            "Traffic signals": {
+              "gt": 2
+            },
+            "Ahead or right": {
+              "gt": 1
+            }
+          },
+          "per_width": {
+            "32+": {
+              "gt": 92,
+              "localized": 26,
+              "fine_correct": 20
+            },
+            "16-31": {
+              "gt": 43,
+              "localized": 5,
+              "fine_correct": 4
+            }
+          },
+          "box_localization_strata": {
+            "aspect": {
+              "compact": {
+                "tp": 31,
+                "gt": 135,
+                "recall": 0.22962962962962963
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 20,
+                "gt": 59,
+                "recall": 0.3389830508474576
+              },
+              "32+": {
+                "tp": 5,
+                "gt": 18,
+                "recall": 0.2777777777777778
+              },
+              "8-15": {
+                "tp": 6,
+                "gt": 58,
+                "recall": 0.10344827586206896
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 19,
+                "gt": 59,
+                "recall": 0.3220338983050847
+              },
+              "32+": {
+                "tp": 6,
+                "gt": 24,
+                "recall": 0.25
+              },
+              "8-15": {
+                "tp": 6,
+                "gt": 52,
+                "recall": 0.11538461538461539
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 5,
+                "gt": 48,
+                "recall": 0.10416666666666667
+              },
+              "32+": {
+                "tp": 26,
+                "gt": 87,
+                "recall": 0.2988505747126437
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 5,
+                "gt": 43,
+                "recall": 0.11627906976744186
+              },
+              "32+": {
+                "tp": 26,
+                "gt": 92,
+                "recall": 0.2826086956521739
+              }
+            }
+          }
+        }
+      },
+      "light": {
+        "AP": {
+          "ap50": 0.005172871082748551,
+          "ap50_95": 0.0009133267122352511
+        },
+        "e2e": {
+          "compatible_gt": 78,
+          "localized_compatible": 4,
+          "fine_accepted": 0,
+          "correct": 0,
+          "predictions": 197,
+          "missing_or_wrong": 78,
+          "wrong_or_unmatched": 197,
+          "localization_recall": 0.05128205128205128,
+          "conditional_accuracy": null,
+          "conditional_coverage": 0.0,
+          "end_to_end_recall": 0.0,
+          "end_to_end_precision": 0.0,
+          "accepted_predictions_all": 27,
+          "accepted_precision_all": 0.0,
+          "accepted_off_or_unsupported": 0,
+          "excluded_incompatible_gt": 14,
+          "ignored_matched_incompatible": 0,
+          "red_as_green": 0,
+          "red_gt": 5,
+          "matched_confusion": {
+            "green->unknown": 4
+          },
+          "per_label": {
+            "green": {
+              "gt": 73,
+              "localized": 4,
+              "fine_correct": 0
+            },
+            "red": {
+              "gt": 5
+            }
+          },
+          "per_width": {
+            "<8": {
+              "gt": 18
+            },
+            "8-15": {
+              "gt": 24
+            },
+            "16-31": {
+              "gt": 36,
+              "localized": 4,
+              "fine_correct": 0
+            }
+          },
+          "box_localization_strata": {
+            "aspect": {
+              "thin": {
+                "tp": 4,
+                "gt": 92,
+                "recall": 0.043478260869565216
+              }
+            },
+            "input_min_side": {
+              "<8": {
+                "tp": 4,
+                "gt": 92,
+                "recall": 0.043478260869565216
+              }
+            },
+            "input_width": {
+              "<8": {
+                "tp": 4,
+                "gt": 92,
+                "recall": 0.043478260869565216
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 4,
+                "gt": 36,
+                "recall": 0.1111111111111111
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 25,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 31,
+                "recall": 0.0
+              }
+            },
+            "occlusion": {
+              "occluded": {
+                "tp": 0,
+                "gt": 8,
+                "recall": 0.0
+              },
+              "visible": {
+                "tp": 4,
+                "gt": 84,
+                "recall": 0.047619047619047616
+              }
+            },
+            "state": {
+              "green": {
+                "tp": 4,
+                "gt": 73,
+                "recall": 0.0547945205479452
+              },
+              "off": {
+                "tp": 0,
+                "gt": 14,
+                "recall": 0.0
+              },
+              "red": {
+                "tp": 0,
+                "gt": 5,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 4,
+                "gt": 36,
+                "recall": 0.1111111111111111
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 25,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 31,
+                "recall": 0.0
+              }
+            }
+          }
+        },
+        "oracle_f1": 0.8261278195488722,
+        "oracle_operating": {
+          "threshold": 0.45,
+          "n": 92,
+          "accepted": 64,
+          "coverage": 0.6956521739130435,
+          "accepted_accuracy": 0.984375,
+          "actionable_gt": 78,
+          "actionable_correct": 63,
+          "actionable_recall": 0.8076923076923077,
+          "false_accept_non_actionable": 1,
+          "non_actionable_gt": 14,
+          "red_as_green": 0,
+          "red_gt": 5,
+          "yellow_correct": 0,
+          "yellow_gt": 0
+        }
+      }
+    },
+    "refined": {
+      "general": {
+        "macro_recall": 0.4944049640813267,
+        "macro_ap50": 0.5954682090770971,
+        "macro_fp_per_frame": 0.22325102880658435,
+        "person_recall": 0.577922077922078,
+        "motorcycle_recall": 0.5119047619047619
+      },
+      "sign": {
+        "AP": {
+          "ap50": 0.7682811528289494,
+          "ap50_95": 0.31597395871617323
+        },
+        "e2e": {
+          "compatible_gt": 135,
+          "localized_compatible": 93,
+          "fine_accepted": 79,
+          "correct": 79,
+          "predictions": 117,
+          "missing_or_wrong": 56,
+          "wrong_or_unmatched": 38,
+          "localization_recall": 0.6888888888888889,
+          "conditional_accuracy": 1.0,
+          "conditional_coverage": 0.8494623655913979,
+          "end_to_end_recall": 0.5851851851851851,
+          "end_to_end_precision": 0.6752136752136753,
+          "accepted_predictions_all": 84,
+          "accepted_precision_all": 0.9404761904761905,
+          "accepted_off_or_unsupported": 0,
+          "excluded_incompatible_gt": 0,
+          "ignored_matched_incompatible": 0,
+          "red_as_green": 0,
+          "red_gt": 0,
+          "matched_confusion": {
+            "Beware of ice or snow->Beware of ice or snow": 1,
+            "End no passing for heavy vehicles->unknown": 1,
+            "Road narrows on right->Road narrows on right": 1,
+            "Speed limit 70->Speed limit 70": 10,
+            "No passing for heavy vehicles->unknown": 1,
+            "No entry->No entry": 2,
+            "Keep right->Keep right": 6,
+            "No passing->No passing": 1,
+            "End speed and passing restrictions->End speed and passing restrictions": 1,
+            "Speed limit 30->Speed limit 30": 8,
+            "Speed limit 30->unknown": 3,
+            "Road work->Road work": 2,
+            "Heavy vehicles prohibited->Heavy vehicles prohibited": 1,
+            "Speed limit 50->Speed limit 50": 4,
+            "Bumpy road->unknown": 2,
+            "Slippery road->Slippery road": 4,
+            "Stop->Stop": 4,
+            "Priority road->unknown": 1,
+            "Yield->Yield": 6,
+            "Children crossing->Children crossing": 2,
+            "Speed limit 60->Speed limit 60": 1,
+            "Speed limit 80->Speed limit 80": 5,
+            "Speed limit 100->Speed limit 100": 3,
+            "Priority road->Priority road": 5,
+            "No passing for heavy vehicles->No passing for heavy vehicles": 4,
+            "Speed limit 120->Speed limit 120": 2,
+            "Speed limit 120->unknown": 1,
+            "Right-of-way at next intersection->Right-of-way at next intersection": 3,
+            "Keep left->unknown": 1,
+            "Road narrows on right->unknown": 1,
+            "General caution->unknown": 1,
+            "Children crossing->unknown": 1,
+            "Turn right ahead->Turn right ahead": 1,
+            "Roundabout mandatory->unknown": 1,
+            "General caution->General caution": 1,
+            "No vehicles->No vehicles": 1
+          },
+          "per_label": {
+            "Beware of ice or snow": {
+              "gt": 1,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "End no passing for heavy vehicles": {
+              "gt": 1,
+              "localized": 1,
+              "fine_correct": 0
+            },
+            "Road narrows on right": {
+              "gt": 2,
+              "localized": 2,
+              "fine_correct": 1
+            },
+            "Priority road": {
+              "gt": 11,
+              "localized": 6,
+              "fine_correct": 5
+            },
+            "Speed limit 70": {
+              "gt": 14,
+              "localized": 10,
+              "fine_correct": 10
+            },
+            "No passing for heavy vehicles": {
+              "gt": 6,
+              "localized": 5,
+              "fine_correct": 4
+            },
+            "Keep right": {
+              "gt": 10,
+              "localized": 6,
+              "fine_correct": 6
+            },
+            "No entry": {
+              "gt": 2,
+              "localized": 2,
+              "fine_correct": 2
+            },
+            "No passing": {
+              "gt": 1,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Bumpy road": {
+              "gt": 4,
+              "localized": 2,
+              "fine_correct": 0
+            },
+            "End speed and passing restrictions": {
+              "gt": 1,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Speed limit 30": {
+              "gt": 13,
+              "localized": 11,
+              "fine_correct": 8
+            },
+            "Yield": {
+              "gt": 15,
+              "localized": 6,
+              "fine_correct": 6
+            },
+            "Road work": {
+              "gt": 3,
+              "localized": 2,
+              "fine_correct": 2
+            },
+            "Ahead only": {
+              "gt": 1
+            },
+            "No vehicles": {
+              "gt": 2,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Heavy vehicles prohibited": {
+              "gt": 1,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Speed limit 50": {
+              "gt": 5,
+              "localized": 4,
+              "fine_correct": 4
+            },
+            "Slippery road": {
+              "gt": 4,
+              "localized": 4,
+              "fine_correct": 4
+            },
+            "Stop": {
+              "gt": 5,
+              "localized": 4,
+              "fine_correct": 4
+            },
+            "Children crossing": {
+              "gt": 3,
+              "localized": 3,
+              "fine_correct": 2
+            },
+            "Keep left": {
+              "gt": 2,
+              "localized": 1,
+              "fine_correct": 0
+            },
+            "Speed limit 60": {
+              "gt": 1,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Speed limit 80": {
+              "gt": 7,
+              "localized": 5,
+              "fine_correct": 5
+            },
+            "Speed limit 100": {
+              "gt": 3,
+              "localized": 3,
+              "fine_correct": 3
+            },
+            "Speed limit 120": {
+              "gt": 4,
+              "localized": 3,
+              "fine_correct": 2
+            },
+            "Right-of-way at next intersection": {
+              "gt": 5,
+              "localized": 3,
+              "fine_correct": 3
+            },
+            "General caution": {
+              "gt": 2,
+              "localized": 2,
+              "fine_correct": 1
+            },
+            "Turn right ahead": {
+              "gt": 1,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Roundabout mandatory": {
+              "gt": 2,
+              "localized": 1,
+              "fine_correct": 0
+            },
+            "Traffic signals": {
+              "gt": 2
+            },
+            "Ahead or right": {
+              "gt": 1
+            }
+          },
+          "per_width": {
+            "32+": {
+              "gt": 92,
+              "localized": 79,
+              "fine_correct": 67
+            },
+            "16-31": {
+              "gt": 43,
+              "localized": 14,
+              "fine_correct": 12
+            }
+          },
+          "box_localization_strata": {
+            "aspect": {
+              "compact": {
+                "tp": 93,
+                "gt": 135,
+                "recall": 0.6888888888888889
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 53,
+                "gt": 80,
+                "recall": 0.6625
+              },
+              "32+": {
+                "tp": 39,
+                "gt": 44,
+                "recall": 0.8863636363636364
+              },
+              "8-15": {
+                "tp": 1,
+                "gt": 11,
+                "recall": 0.09090909090909091
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 51,
+                "gt": 77,
+                "recall": 0.6623376623376623
+              },
+              "32+": {
+                "tp": 41,
+                "gt": 47,
+                "recall": 0.8723404255319149
+              },
+              "8-15": {
+                "tp": 1,
+                "gt": 11,
+                "recall": 0.09090909090909091
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 17,
+                "gt": 48,
+                "recall": 0.3541666666666667
+              },
+              "32+": {
+                "tp": 76,
+                "gt": 87,
+                "recall": 0.8735632183908046
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 14,
+                "gt": 43,
+                "recall": 0.32558139534883723
+              },
+              "32+": {
+                "tp": 79,
+                "gt": 92,
+                "recall": 0.8586956521739131
+              }
+            }
+          }
+        }
+      },
+      "light": {
+        "AP": {
+          "ap50": 0.4470568570437253,
+          "ap50_95": 0.09995185277175445
+        },
+        "e2e": {
+          "compatible_gt": 78,
+          "localized_compatible": 36,
+          "fine_accepted": 36,
+          "correct": 36,
+          "predictions": 72,
+          "missing_or_wrong": 42,
+          "wrong_or_unmatched": 36,
+          "localization_recall": 0.46153846153846156,
+          "conditional_accuracy": 1.0,
+          "conditional_coverage": 1.0,
+          "end_to_end_recall": 0.46153846153846156,
+          "end_to_end_precision": 0.5,
+          "accepted_predictions_all": 60,
+          "accepted_precision_all": 0.6,
+          "accepted_off_or_unsupported": 0,
+          "excluded_incompatible_gt": 14,
+          "ignored_matched_incompatible": 0,
+          "red_as_green": 0,
+          "red_gt": 5,
+          "matched_confusion": {
+            "green->green": 36
+          },
+          "per_label": {
+            "green": {
+              "gt": 73,
+              "localized": 36,
+              "fine_correct": 36
+            },
+            "red": {
+              "gt": 5
+            }
+          },
+          "per_width": {
+            "<8": {
+              "gt": 18,
+              "localized": 2,
+              "fine_correct": 2
+            },
+            "8-15": {
+              "gt": 24,
+              "localized": 10,
+              "fine_correct": 10
+            },
+            "16-31": {
+              "gt": 36,
+              "localized": 24,
+              "fine_correct": 24
+            }
+          },
+          "box_localization_strata": {
+            "aspect": {
+              "thin": {
+                "tp": 36,
+                "gt": 92,
+                "recall": 0.391304347826087
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 23,
+                "gt": 35,
+                "recall": 0.6571428571428571
+              },
+              "8-15": {
+                "tp": 11,
+                "gt": 26,
+                "recall": 0.4230769230769231
+              },
+              "<8": {
+                "tp": 2,
+                "gt": 31,
+                "recall": 0.06451612903225806
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 23,
+                "gt": 35,
+                "recall": 0.6571428571428571
+              },
+              "8-15": {
+                "tp": 11,
+                "gt": 26,
+                "recall": 0.4230769230769231
+              },
+              "<8": {
+                "tp": 2,
+                "gt": 31,
+                "recall": 0.06451612903225806
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 24,
+                "gt": 36,
+                "recall": 0.6666666666666666
+              },
+              "8-15": {
+                "tp": 10,
+                "gt": 25,
+                "recall": 0.4
+              },
+              "<8": {
+                "tp": 2,
+                "gt": 31,
+                "recall": 0.06451612903225806
+              }
+            },
+            "occlusion": {
+              "occluded": {
+                "tp": 0,
+                "gt": 8,
+                "recall": 0.0
+              },
+              "visible": {
+                "tp": 36,
+                "gt": 84,
+                "recall": 0.42857142857142855
+              }
+            },
+            "state": {
+              "green": {
+                "tp": 36,
+                "gt": 73,
+                "recall": 0.4931506849315068
+              },
+              "off": {
+                "tp": 0,
+                "gt": 14,
+                "recall": 0.0
+              },
+              "red": {
+                "tp": 0,
+                "gt": 5,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 24,
+                "gt": 36,
+                "recall": 0.6666666666666666
+              },
+              "8-15": {
+                "tp": 10,
+                "gt": 25,
+                "recall": 0.4
+              },
+              "<8": {
+                "tp": 2,
+                "gt": 31,
+                "recall": 0.06451612903225806
+              }
+            }
+          }
+        },
+        "oracle_f1": 1.0,
+        "oracle_operating": {
+          "threshold": 0.95,
+          "n": 92,
+          "accepted": 64,
+          "coverage": 0.6956521739130435,
+          "accepted_accuracy": 1.0,
+          "actionable_gt": 78,
+          "actionable_correct": 64,
+          "actionable_recall": 0.8205128205128205,
+          "false_accept_non_actionable": 0,
+          "non_actionable_gt": 14,
+          "red_as_green": 0,
+          "red_gt": 5,
+          "yellow_correct": 0,
+          "yellow_gt": 0
+        }
+      }
+    }
+  },
+  "http_p95_ms": {
+    "cuda": {
+      "m2": 268.21307999862256,
+      "m2r": 257.04939500037653
+    },
+    "cpu": {
+      "m2": 301.7825600000833,
+      "m2r": 1892.354824999984
+    }
+  },
+  "scoped_limits": {
+    "real_red_green_transition_latency": "NOT_RUN; no compatible events on locked clips",
+    "annotated_track_identity": "NOT_RUN; no persistent GT track IDs",
+    "unified_detector": "NOT_RUN; dedicated detectors preserved for incomplete domain labels",
+    "bosch_confirmation_yellow": "NOT_AVAILABLE; zero compatible instances",
+    "bosch_confirmation_red_localized": 0,
+    "simulator_live_8hz": "PARTIAL; warm smoke sent 16 of 24 slots, not used for model selection"
+  },
+  "evidence_precision": "Paired FP32 on same laptop, fixed cohorts; preprocessing per adapter.",
+  "published_evidence": [
+    {
+      "path": "results/m2r/acquisition.json",
+      "sha256": "30189f62c4df08f6ac7905d68647395618d967675469333d3c4b3c8e05576892",
+      "size_bytes": 6205
+    },
+    {
+      "path": "results/m2r/baseline_development.json",
+      "sha256": "3f404f8eb4368937df4b51bd31e2480ef18664656acda12dfce216f167b143ec",
+      "size_bytes": 7917
+    },
+    {
+      "path": "results/m2r/cohorts.json",
+      "sha256": "4a1ce1f5f8eff8770690165524e9707c5506263cafc63c00b5281e3996d4908c",
+      "size_bytes": 29210
+    },
+    {
+      "path": "results/m2r/confirmation.json",
+      "sha256": "cd0a2a955bc8929eea1d315152b02220f61f1ba5936845366b6c409c6923c7a5",
+      "size_bytes": 138719
+    },
+    {
+      "path": "results/m2r/data_audit.json",
+      "sha256": "dc257701a2c7c03ec01a07db151e730d87960aa619b4b1ef8b8c08a5f95d2e9b",
+      "size_bytes": 6415
+    },
+    {
+      "path": "results/m2r/fine_development.json",
+      "sha256": "d896c64dbbce32071aa1ac4b7d687e57bf0f72640167092d1d583e969a4c6f4b",
+      "size_bytes": 27023
+    },
+    {
+      "path": "results/m2r/freeze.json",
+      "sha256": "196810db8e4e15d43d61009380a6c09aef144f057df0cc3df7ee746672fc4dbd",
+      "size_bytes": 4482
+    },
+    {
+      "path": "results/m2r/general.json",
+      "sha256": "05b26e582f411c8a694991296e78ebe231cffcdd8e439d1c6766c53b9a28fe1f",
+      "size_bytes": 35481
+    },
+    {
+      "path": "results/m2r/light_adaptation.json",
+      "sha256": "76899bc7754d324fa0756f5282d73a28217c6b962ae05cb4fb3c81c66a8cbdce",
+      "size_bytes": 48061
+    },
+    {
+      "path": "results/m2r/notebook.json",
+      "sha256": "c09aee2219c9f8f58faad8e096dcad8345968012a7b1a7ee81a1c26ceb1fb8b1",
+      "size_bytes": 251
+    },
+    {
+      "path": "results/m2r/preflight.json",
+      "sha256": "f47fc2e130ecfdc4afe45eed33829fc170ba333c78cf448cce3314cefbbefe5a",
+      "size_bytes": 971
+    },
+    {
+      "path": "results/m2r/r2a.json",
+      "sha256": "01548473d9eb2c8447d2c5d486a7adb4fc2542f8f356b03e0b01466563e0cee1",
+      "size_bytes": 8621
+    },
+    {
+      "path": "results/m2r/r2b.json",
+      "sha256": "27749ac569ba096e85e4ad049de30d41f246a9162ada1345d57dab60b834f8d4",
+      "size_bytes": 11348
+    },
+    {
+      "path": "results/m2r/r3a.json",
+      "sha256": "f31e05ee0a2cc6775fdcc06c30e44a0af5e5510917d6cd5aad117f4748ae5bcf",
+      "size_bytes": 7596
+    },
+    {
+      "path": "results/m2r/regression.json",
+      "sha256": "fb19754570ea64384fff7ac948ab978e65eeb727c77a4a9cff6a853c10df16b2",
+      "size_bytes": 743
+    },
+    {
+      "path": "results/m2r/render_smoke.json",
+      "sha256": "b721b324bdb4e9d8f3fde70fd314a8bca529a2cd902c3c701853b196e26d2846",
+      "size_bytes": 8223
+    },
+    {
+      "path": "results/m2r/render_smoke_warm.json",
+      "sha256": "9cfd2db0b485efbde76e672df4de5432d7cad821b0e9e7ed4ec77f780d65a270",
+      "size_bytes": 14856
+    },
+    {
+      "path": "results/m2r/resources.json",
+      "sha256": "44336203cff61422947f597d1a429d6dc383800583f4cc3ece8432f72c584ca5",
+      "size_bytes": 1247
+    },
+    {
+      "path": "results/m2r/runtime.json",
+      "sha256": "eb3f313daac17339b734fa6798b216439a2a3c7fc9529bb8a9134e95646a4636",
+      "size_bytes": 31027
+    }
+  ],
+  "local_evidence": [
+    {
+      "path": "checkpoints/m1/sign.pt",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "size_bytes": 1340737
+    },
+    {
+      "path": "datasets/downloads/m2r/fasterrcnn_mobilenet_v3_large_fpn-fb6a3cc7.pth",
+      "sha256": "fb6a3cc702b1df54c18a44b26708cd083614211062d0c36d2ca7bf9270df3533",
+      "size_bytes": 77844807
+    },
+    {
+      "path": "checkpoints/m2r/r2b.pt",
+      "sha256": "d1282f29b3e008ad88eb203d073264e9674c23cd6176d531c751ff2451fc6df2",
+      "size_bytes": 877015
+    },
+    {
+      "path": "checkpoints/m2r/light_seed44.pt",
+      "sha256": "ab07a8c656b3b4abae75dea0c1b74ffba8c0acd3c7a22abb38b8ff93e9ca17e4",
+      "size_bytes": 107881
+    },
+    {
+      "path": "checkpoints/m2r/r3a.pt",
+      "sha256": "f41ec20b601ecace04b7cb5f3259f918ae241196c0c2b37ba93e5609cb382064",
+      "size_bytes": 877015
+    },
+    {
+      "path": "datasets/processed/m2r/gtsdb_train.json",
+      "sha256": "9afe62fc4a698306f3ea3ccf5987773d7b4e6446c405a66e6629e2a69b4fcc14",
+      "size_bytes": 189072
+    },
+    {
+      "path": "datasets/processed/m2r/gtsdb_dev.json",
+      "sha256": "a43a2b81667ee2e785986a26a8bca24c77ac2c9c45faef1d92902c047ad33150",
+      "size_bytes": 52430
+    },
+    {
+      "path": "datasets/processed/m2r/coco_dev.json",
+      "sha256": "02f8a7d03966ce12b061d601e5152d42e644a0c7a00161277e18b8b1dfaa850a",
+      "size_bytes": 256209
+    },
+    {
+      "path": "datasets/processed/m2r/bosch_train.json",
+      "sha256": "9e5d243d119273daa345402728058e02350370ac716e37befc7d2fc904d64629",
+      "size_bytes": 558690
+    },
+    {
+      "path": "datasets/processed/m2r/bosch_dev.json",
+      "sha256": "7bd3857d73686fac124c4113b61f7874413e55c357869ac469f583f0ed65c617",
+      "size_bytes": 109646
+    },
+    {
+      "path": "datasets/processed/m2r/gtsdb_confirmation.json",
+      "sha256": "7718240c83e8c9a012df80c0b86bd79c99cfe890a98586e624637559ec48bfa9",
+      "size_bytes": 63582
+    },
+    {
+      "path": "runs/m2r/R0_gtsdb_confirmation_predictions.json",
+      "sha256": "a5d59d7753d26df775b1f8e9cfeea22f1721591b11b89587db55d1ebb250f56b",
+      "size_bytes": 2408209
+    },
+    {
+      "path": "datasets/processed/m2r/coco_confirmation.json",
+      "sha256": "e35fa3ac5eeda9acb4b050ea310b75b14e57c6dd9d5e7cf2292e18007cc2feeb",
+      "size_bytes": 277001
+    },
+    {
+      "path": "runs/m2r/R0_coco_confirmation_predictions.json",
+      "sha256": "449175be51f32882e2cdfe863dbcadf5416a0b0118e8fb67a6df9bc9baba8651",
+      "size_bytes": 6125616
+    },
+    {
+      "path": "datasets/processed/m2r/bosch_confirmation.json",
+      "sha256": "47abed450cb21d6c865705c0b8180c079a2c6c0dc1498dc832ef037c30064808",
+      "size_bytes": 53708
+    },
+    {
+      "path": "runs/m2r/R0_bosch_confirmation_predictions.json",
+      "sha256": "b1b302d1222d081687302550d7743db141430f7ced1751a03c5014486416a120",
+      "size_bytes": 4760421
+    },
+    {
+      "path": "runs/m2r/refined_gtsdb_confirmation_predictions.json",
+      "sha256": "6baf26639e71368d3c364e7e9020a9408d5d9cdb48c3e0e6044b5a772a188770",
+      "size_bytes": 2155068
+    },
+    {
+      "path": "runs/m2r/refined_coco_confirmation_predictions.json",
+      "sha256": "40b5fe1a0480f6ecfa9a1b9a76fc3ccce09cce908fa97892bbb14c9f76a27e42",
+      "size_bytes": 829874
+    },
+    {
+      "path": "runs/m2r/refined_bosch_confirmation_predictions.json",
+      "sha256": "3b8357506428d9b4928f1eaa0f33c094bc7d5ee08b68053ac249d64292e94f96",
+      "size_bytes": 2435764
+    },
+    {
+      "path": "checkpoints/m2r/r2a.pt",
+      "sha256": "78ade215e66a3658816af2872b1a8059e29a5bd6283648c54260619a959cd396",
+      "size_bytes": 877015
+    },
+    {
+      "path": "runs/m2r/r2a_targets.png",
+      "sha256": "2118b72960babe9eb307bbd43ddffb36de7326fc3ae472952f4c1a9c72b11f27",
+      "size_bytes": 681653
+    },
+    {
+      "path": "runs/m2r/r2a_development_predictions.json",
+      "sha256": "967aa6000d6ca56818786bc746f5f6fe66cf3c5a8d64b611aff49fbef7a6e3af",
+      "size_bytes": 1325920
+    },
+    {
+      "path": "runs/m2r/r2b_targets.png",
+      "sha256": "62ef9b2449872b41f1b448d8c2affaf0e6157a490478b7b50a50eb5a552d01d9",
+      "size_bytes": 694668
+    },
+    {
+      "path": "runs/m2r/r2b_development_predictions.json",
+      "sha256": "01bcb5f66f67d5539803b5d943742464c9a5f0211eb614251a23e3dd21ff2160",
+      "size_bytes": 1327868
+    },
+    {
+      "path": "runs/m2r/r3a_targets.png",
+      "sha256": "c00995c8bd2f05430d9585b883a6f56145353e86ca62d59bddc987e1ebd82335",
+      "size_bytes": 322979
+    },
+    {
+      "path": "runs/m2r/r3a_development_predictions.json",
+      "sha256": "0d85e1c063be3b9e925d16dcecbda8e65e041a589a0fc3ba66e9330b4f426b6e",
+      "size_bytes": 2478064
+    },
+    {
+      "path": "checkpoints/m2r/light_seed42.pt",
+      "sha256": "cd1e545c0b0cce02e71b7d8f1995ba3d0a90f9ea1a6538042c7bf91582d2b8f9",
+      "size_bytes": 107881
+    },
+    {
+      "path": "checkpoints/m2r/light_seed43.pt",
+      "sha256": "497ea9a4ff8b4f49dbc4a424364df95daa3c3b0735789276a51109dd461be2e6",
+      "size_bytes": 107881
+    },
+    {
+      "path": "runs/m2r/faster_ranked_dev_predictions.json",
+      "sha256": "04cb633446c32873b0ad541a0c67b2b45a09dd19a135b357806418e62dbea3cd",
+      "size_bytes": 3175205
+    },
+    {
+      "path": "runs/m2r/faster_runtime_dev_predictions.json",
+      "sha256": "f5c7fa74672b1502d7186e9c168135e876a7dbb6b2c184f3825fb2bc7ec17e64",
+      "size_bytes": 676404
+    },
+    {
+      "path": "runs/m2r/refined_coco_ranked_predictions.json",
+      "sha256": "1f71071198c7b29b59963948919876e4762457d7b90d4558723eace400cd2fb4",
+      "size_bytes": 3276049
+    },
+    {
+      "path": "runs/m2r/ssd_exact_dev_predictions.json",
+      "sha256": "b1cea073b30efaf4c742f0c91a52f3e826e74515517bdc31e1a15b2815198b7f",
+      "size_bytes": 5274531
+    },
+    {
+      "path": "runs/m2r/ssd_optimized_dev_predictions.json",
+      "sha256": "170911adad9d87ff4a7f89729a48d98c2ac00753a9ff281fe002052a78a38503",
+      "size_bytes": 922048
+    },
+    {
+      "path": "runs/m2r/R0_bosch_development_full_frame.json",
+      "sha256": "31832853432522b39e27f459db5871b2401bdd3b3b1977f3b977baa50991ff5e",
+      "size_bytes": 403281
+    },
+    {
+      "path": "runs/m2r/R0_gtsdb_development_full_frame.json",
+      "sha256": "3e38d3b23575dde4d3348beacf4e10421e48f07a749402e95789ab607e2ff734",
+      "size_bytes": 268658
+    },
+    {
+      "path": "runs/m2r/refined_bosch_development_full_frame.json",
+      "sha256": "09d4771274b70fec126b9fd0e174ff256868d1951f6d8405abd30d2ff1ed6413",
+      "size_bytes": 280946
+    },
+    {
+      "path": "runs/m2r/refined_gtsdb_development_full_frame.json",
+      "sha256": "482af90e59d929420d6dbc3d988e2ffdc30381f082dfa6d7a2d8a7a06cbf8e1e",
+      "size_bytes": 141743
+    },
+    {
+      "path": "runs/m2r/R0_bosch_dev_frame_2066.png",
+      "sha256": "3edb00e504b879541d913693194391b2f83b6f64eb4e6b4e74b671c77f132d63",
+      "size_bytes": 1194999
+    },
+    {
+      "path": "runs/m2r/R0_bosch_dev_frame_3838.png",
+      "sha256": "7b3e62011a0ab83161f0948b98ba574bafe42f7f2ed46b7e7f0b8d106a7ad0de",
+      "size_bytes": 1220588
+    },
+    {
+      "path": "runs/m2r/R0_gtsdb_dev_frame_146.png",
+      "sha256": "a3d89d798c455310efb633176ce3c13b5479188b5c98bb4c39defc4065ff0355",
+      "size_bytes": 1240568
+    },
+    {
+      "path": "runs/m2r/R0_gtsdb_dev_frame_432.png",
+      "sha256": "b0a7a7274a590844619e7e0dfa0ae7dea2b49c5f0cde7d2d9d5906b48602619c",
+      "size_bytes": 1472681
+    },
+    {
+      "path": "runs/m2r/refined_bosch_dev_frame_2066.png",
+      "sha256": "c7c681af9f19dfee8eeec18e9e925a327678f9b1bb6a37944a2efc0b02680a30",
+      "size_bytes": 1193649
+    },
+    {
+      "path": "runs/m2r/refined_bosch_dev_frame_3838.png",
+      "sha256": "5bbf3988075abefef96c01c12128162547fac84176c93340a5b9b942800f9e14",
+      "size_bytes": 1220711
+    },
+    {
+      "path": "runs/m2r/refined_gtsdb_dev_frame_146.png",
+      "sha256": "e405358c98f4eb035e7227e481b26801fb34f5fcdf0b88b684f238bc81a80ed8",
+      "size_bytes": 1245533
+    },
+    {
+      "path": "runs/m2r/refined_gtsdb_dev_frame_432.png",
+      "sha256": "5e9c6f22582bb00f8d7e29a329942e9371938d76f910e3103c155b0f25effe39",
+      "size_bytes": 1473069
+    },
+    {
+      "path": "runs/m2r/light_console.log",
+      "sha256": "69c000416a8c2f3692babecbaf93ed39e6152a2f9b98806753dcce4d052afba9",
+      "size_bytes": 1394
+    },
+    {
+      "path": "runs/m2r/r2a_console.log",
+      "sha256": "b7b266e5957020a47945fb69327e1c91be075d537663b91c2a5616357c94d85b",
+      "size_bytes": 10908
+    },
+    {
+      "path": "runs/m2r/r2b_console.log",
+      "sha256": "5f41347913fe4174fc34767bdb56749678fee4528a5468b2c1bf18350fd73a5a",
+      "size_bytes": 15268
+    },
+    {
+      "path": "runs/m2r/r3a_console.log",
+      "sha256": "6a984a929e8c4d16687920e7950eee2a0d3bbb0a853b03d3e7c134b50dd6df0c",
+      "size_bytes": 9112
+    },
+    {
+      "path": "runs/m2r/m2_exact_light_dev.json",
+      "sha256": "58431c3b3e4137819509e1bd7b6a978761d0256e1dbe29c46dcb86e294c16cf4",
+      "size_bytes": 5120274
+    },
+    {
+      "path": "runs/m2r/m2_exact_sign_dev.json",
+      "sha256": "49f498b934d949c989fbe36a7a7d126ed5653c31b278a8198b391de76038e70a",
+      "size_bytes": 1440142
+    },
+    {
+      "path": "runs/m2r/gpu_telemetry.csv",
+      "sha256": "74f442d6539a22f635ced9e70408ea63a59a9bbf078ece30e431bb1905bc30c5",
+      "size_bytes": 96360
+    },
+    {
+      "path": "runs/m2r/m2r.executed.ipynb",
+      "sha256": "a65cf250512ed7d7c2adf53106c9fd8d6d52e59f2762aae70d0a57562b1a1953",
+      "size_bytes": 87377
+    }
+  ]
+}

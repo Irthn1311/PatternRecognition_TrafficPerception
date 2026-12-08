@@ -1,0 +1,5167 @@
+{
+  "freeze_commit": "c195a8f587eae595ce2350780df81cf2a2df040d",
+  "freeze_sha256": "196810db8e4e15d43d61009380a6c09aef144f057df0cc3df7ee746672fc4dbd",
+  "precision": "FP32",
+  "device": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "elapsed_s": 186.29005959999995,
+  "cohort_counts": {
+    "coco": 162,
+    "gtsdb": 120,
+    "bosch": 84
+  },
+  "paired": {
+    "R0": {
+      "coco": {
+        "frames": 162,
+        "ap": {
+          "person": {
+            "ap50": 0.34196605362600907,
+            "ap50_95": 0.1718095178295866
+          },
+          "bicycle": {
+            "ap50": 0.39360705516945305,
+            "ap50_95": 0.23475006187286554
+          },
+          "car": {
+            "ap50": 0.17886239941722734,
+            "ap50_95": 0.08626682538521285
+          },
+          "motorcycle": {
+            "ap50": 0.509802159374221,
+            "ap50_95": 0.25253806517054433
+          },
+          "bus": {
+            "ap50": 0.6426293170336117,
+            "ap50_95": 0.5000840113521484
+          },
+          "truck": {
+            "ap50": 0.26134768788143004,
+            "ap50_95": 0.16863711433487943
+          },
+          "traffic_light": {
+            "ap50": 0.10694991166060591,
+            "ap50_95": 0.04506514814863188
+          },
+          "stop_sign": {
+            "ap50": 0.5650159973980592,
+            "ap50_95": 0.45891538891922057
+          }
+        },
+        "operating": {
+          "person": {
+            "tp": 174,
+            "fp": 412,
+            "gt": 462,
+            "predictions": 586,
+            "crowd_ignored": 82,
+            "missed": 288,
+            "precision": 0.29692832764505117,
+            "recall": 0.37662337662337664,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 1,
+                "gt": 60,
+                "recall": 0.016666666666666666
+              },
+              "16-31": {
+                "tp": 5,
+                "gt": 66,
+                "recall": 0.07575757575757576
+              },
+              "32-63": {
+                "tp": 18,
+                "gt": 124,
+                "recall": 0.14516129032258066
+              },
+              "64+": {
+                "tp": 150,
+                "gt": 212,
+                "recall": 0.7075471698113207
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 269,
+              "proposal_iou_lt_02": 89,
+              "proposal_iou_02_to_05": 104
+            }
+          },
+          "bicycle": {
+            "tp": 16,
+            "fp": 3,
+            "gt": 50,
+            "predictions": 19,
+            "crowd_ignored": 0,
+            "missed": 34,
+            "precision": 0.8421052631578947,
+            "recall": 0.32,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 2,
+                "recall": 0.0
+              },
+              "16-31": {
+                "tp": 0,
+                "gt": 5,
+                "recall": 0.0
+              },
+              "32-63": {
+                "tp": 0,
+                "gt": 9,
+                "recall": 0.0
+              },
+              "64+": {
+                "tp": 16,
+                "gt": 34,
+                "recall": 0.47058823529411764
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 24,
+              "proposal_iou_lt_02": 23,
+              "proposal_iou_02_to_05": 3
+            }
+          },
+          "car": {
+            "tp": 47,
+            "fp": 102,
+            "gt": 219,
+            "predictions": 149,
+            "crowd_ignored": 7,
+            "missed": 172,
+            "precision": 0.31543624161073824,
+            "recall": 0.2146118721461187,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 45,
+                "recall": 0.0
+              },
+              "16-31": {
+                "tp": 1,
+                "gt": 58,
+                "recall": 0.017241379310344827
+              },
+              "32-63": {
+                "tp": 12,
+                "gt": 63,
+                "recall": 0.19047619047619047
+              },
+              "64+": {
+                "tp": 34,
+                "gt": 53,
+                "recall": 0.6415094339622641
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_02_to_05": 53,
+              "proposal_iou_ge_05": 87,
+              "proposal_iou_lt_02": 79
+            }
+          },
+          "motorcycle": {
+            "tp": 39,
+            "fp": 15,
+            "gt": 84,
+            "predictions": 54,
+            "crowd_ignored": 29,
+            "missed": 45,
+            "precision": 0.7222222222222222,
+            "recall": 0.4642857142857143,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              },
+              "16-31": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              },
+              "32-63": {
+                "tp": 0,
+                "gt": 11,
+                "recall": 0.0
+              },
+              "64+": {
+                "tp": 39,
+                "gt": 68,
+                "recall": 0.5735294117647058
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 53,
+              "proposal_iou_02_to_05": 16,
+              "proposal_iou_lt_02": 15
+            }
+          },
+          "bus": {
+            "tp": 17,
+            "fp": 1,
+            "gt": 31,
+            "predictions": 18,
+            "crowd_ignored": 0,
+            "missed": 14,
+            "precision": 0.9444444444444444,
+            "recall": 0.5483870967741935,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 0,
+                "recall": null
+              },
+              "16-31": {
+                "tp": 0,
+                "gt": 3,
+                "recall": 0.0
+              },
+              "32-63": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              },
+              "64+": {
+                "tp": 17,
+                "gt": 27,
+                "recall": 0.6296296296296297
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_lt_02": 8,
+              "proposal_iou_02_to_05": 2,
+              "proposal_iou_ge_05": 21
+            }
+          },
+          "truck": {
+            "tp": 9,
+            "fp": 1,
+            "gt": 69,
+            "predictions": 10,
+            "crowd_ignored": 0,
+            "missed": 60,
+            "precision": 0.9,
+            "recall": 0.13043478260869565,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              },
+              "16-31": {
+                "tp": 0,
+                "gt": 16,
+                "recall": 0.0
+              },
+              "32-63": {
+                "tp": 0,
+                "gt": 14,
+                "recall": 0.0
+              },
+              "64+": {
+                "tp": 9,
+                "gt": 38,
+                "recall": 0.23684210526315788
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 29,
+              "proposal_iou_lt_02": 34,
+              "proposal_iou_02_to_05": 6
+            }
+          },
+          "traffic_light": {
+            "tp": 15,
+            "fp": 59,
+            "gt": 100,
+            "predictions": 74,
+            "crowd_ignored": 0,
+            "missed": 85,
+            "precision": 0.20270270270270271,
+            "recall": 0.15,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 30,
+                "recall": 0.0
+              },
+              "16-31": {
+                "tp": 1,
+                "gt": 27,
+                "recall": 0.037037037037037035
+              },
+              "32-63": {
+                "tp": 6,
+                "gt": 32,
+                "recall": 0.1875
+              },
+              "64+": {
+                "tp": 8,
+                "gt": 11,
+                "recall": 0.7272727272727273
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 39,
+              "proposal_iou_lt_02": 31,
+              "proposal_iou_02_to_05": 30
+            }
+          },
+          "stop_sign": {
+            "tp": 11,
+            "fp": 3,
+            "gt": 23,
+            "predictions": 14,
+            "crowd_ignored": 0,
+            "missed": 12,
+            "precision": 0.7857142857142857,
+            "recall": 0.4782608695652174,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              },
+              "16-31": {
+                "tp": 0,
+                "gt": 2,
+                "recall": 0.0
+              },
+              "32-63": {
+                "tp": 0,
+                "gt": 9,
+                "recall": 0.0
+              },
+              "64+": {
+                "tp": 11,
+                "gt": 11,
+                "recall": 1.0
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 15,
+              "proposal_iou_lt_02": 8
+            }
+          }
+        },
+        "sizes": {
+          "person": {
+            "aspect": {
+              "compact": {
+                "tp": 57,
+                "gt": 193,
+                "recall": 0.29533678756476683
+              },
+              "thin": {
+                "tp": 117,
+                "gt": 269,
+                "recall": 0.4349442379182156
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 42,
+                "gt": 105,
+                "recall": 0.4
+              },
+              "32+": {
+                "tp": 98,
+                "gt": 114,
+                "recall": 0.8596491228070176
+              },
+              "8-15": {
+                "tp": 26,
+                "gt": 111,
+                "recall": 0.23423423423423423
+              },
+              "<8": {
+                "tp": 8,
+                "gt": 132,
+                "recall": 0.06060606060606061
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 42,
+                "gt": 106,
+                "recall": 0.39622641509433965
+              },
+              "32+": {
+                "tp": 98,
+                "gt": 117,
+                "recall": 0.8376068376068376
+              },
+              "8-15": {
+                "tp": 26,
+                "gt": 109,
+                "recall": 0.23853211009174313
+              },
+              "<8": {
+                "tp": 8,
+                "gt": 130,
+                "recall": 0.06153846153846154
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 30,
+                "gt": 114,
+                "recall": 0.2631578947368421
+              },
+              "32+": {
+                "tp": 134,
+                "gt": 197,
+                "recall": 0.6802030456852792
+              },
+              "8-15": {
+                "tp": 10,
+                "gt": 92,
+                "recall": 0.10869565217391304
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 59,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 31,
+                "gt": 115,
+                "recall": 0.26956521739130435
+              },
+              "32+": {
+                "tp": 134,
+                "gt": 199,
+                "recall": 0.6733668341708543
+              },
+              "8-15": {
+                "tp": 9,
+                "gt": 92,
+                "recall": 0.09782608695652174
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 56,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 18,
+                "tp": 0,
+                "fp": 2,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 80,
+                "tp": 140,
+                "fp": 365,
+                "gt": 415
+              },
+              "annotated_1_to_4": {
+                "frames": 64,
+                "tp": 34,
+                "fp": 45,
+                "gt": 47
+              }
+            }
+          },
+          "bicycle": {
+            "aspect": {
+              "compact": {
+                "tp": 16,
+                "gt": 38,
+                "recall": 0.42105263157894735
+              },
+              "thin": {
+                "tp": 0,
+                "gt": 12,
+                "recall": 0.0
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 0,
+                "gt": 8,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 16,
+                "gt": 26,
+                "recall": 0.6153846153846154
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 11,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 5,
+                "recall": 0.0
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 0,
+                "gt": 7,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 16,
+                "gt": 28,
+                "recall": 0.5714285714285714
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 10,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 5,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 0,
+                "gt": 13,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 16,
+                "gt": 31,
+                "recall": 0.5161290322580645
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 5,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 0,
+                "gt": 11,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 16,
+                "gt": 34,
+                "recall": 0.47058823529411764
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 18,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 80,
+                "tp": 8,
+                "fp": 1,
+                "gt": 37
+              },
+              "annotated_1_to_4": {
+                "frames": 64,
+                "tp": 8,
+                "fp": 2,
+                "gt": 13
+              }
+            }
+          },
+          "car": {
+            "aspect": {
+              "compact": {
+                "tp": 30,
+                "gt": 141,
+                "recall": 0.2127659574468085
+              },
+              "thin": {
+                "tp": 17,
+                "gt": 78,
+                "recall": 0.21794871794871795
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 16,
+                "gt": 45,
+                "recall": 0.35555555555555557
+              },
+              "32+": {
+                "tp": 27,
+                "gt": 33,
+                "recall": 0.8181818181818182
+              },
+              "8-15": {
+                "tp": 4,
+                "gt": 77,
+                "recall": 0.05194805194805195
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 64,
+                "recall": 0.0
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 9,
+                "gt": 54,
+                "recall": 0.16666666666666666
+              },
+              "32+": {
+                "tp": 38,
+                "gt": 61,
+                "recall": 0.6229508196721312
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 65,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 39,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 6,
+                "gt": 67,
+                "recall": 0.08955223880597014
+              },
+              "32+": {
+                "tp": 40,
+                "gt": 65,
+                "recall": 0.6153846153846154
+              },
+              "8-15": {
+                "tp": 1,
+                "gt": 66,
+                "recall": 0.015151515151515152
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 21,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 1,
+                "gt": 65,
+                "recall": 0.015384615384615385
+              },
+              "32+": {
+                "tp": 46,
+                "gt": 106,
+                "recall": 0.4339622641509434
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 44,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 18,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 80,
+                "tp": 43,
+                "fp": 98,
+                "gt": 207
+              },
+              "annotated_1_to_4": {
+                "frames": 64,
+                "tp": 4,
+                "fp": 4,
+                "gt": 12
+              }
+            }
+          },
+          "motorcycle": {
+            "aspect": {
+              "compact": {
+                "tp": 37,
+                "gt": 72,
+                "recall": 0.5138888888888888
+              },
+              "thin": {
+                "tp": 2,
+                "gt": 12,
+                "recall": 0.16666666666666666
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 3,
+                "gt": 19,
+                "recall": 0.15789473684210525
+              },
+              "32+": {
+                "tp": 36,
+                "gt": 53,
+                "recall": 0.6792452830188679
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 6,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 6,
+                "recall": 0.0
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 3,
+                "gt": 16,
+                "recall": 0.1875
+              },
+              "32+": {
+                "tp": 36,
+                "gt": 59,
+                "recall": 0.6101694915254238
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 5,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 0,
+                "gt": 8,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 39,
+                "gt": 70,
+                "recall": 0.5571428571428572
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 2,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 39,
+                "gt": 75,
+                "recall": 0.52
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 18,
+                "tp": 0,
+                "fp": 1,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 80,
+                "tp": 31,
+                "fp": 14,
+                "gt": 70
+              },
+              "annotated_1_to_4": {
+                "frames": 64,
+                "tp": 8,
+                "fp": 0,
+                "gt": 14
+              }
+            }
+          },
+          "bus": {
+            "aspect": {
+              "compact": {
+                "tp": 14,
+                "gt": 20,
+                "recall": 0.7
+              },
+              "thin": {
+                "tp": 3,
+                "gt": 11,
+                "recall": 0.2727272727272727
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 0,
+                "gt": 5,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 17,
+                "gt": 22,
+                "recall": 0.7727272727272727
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 0,
+                "gt": 2,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 17,
+                "gt": 26,
+                "recall": 0.6538461538461539
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 3,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 0,
+                "gt": 5,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 17,
+                "gt": 25,
+                "recall": 0.68
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 0,
+                "gt": 3,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 17,
+                "gt": 28,
+                "recall": 0.6071428571428571
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 18,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 80,
+                "tp": 13,
+                "fp": 1,
+                "gt": 26
+              },
+              "annotated_1_to_4": {
+                "frames": 64,
+                "tp": 4,
+                "fp": 0,
+                "gt": 5
+              }
+            }
+          },
+          "truck": {
+            "aspect": {
+              "compact": {
+                "tp": 6,
+                "gt": 46,
+                "recall": 0.13043478260869565
+              },
+              "thin": {
+                "tp": 3,
+                "gt": 23,
+                "recall": 0.13043478260869565
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 0,
+                "gt": 20,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 9,
+                "gt": 26,
+                "recall": 0.34615384615384615
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 20,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 3,
+                "recall": 0.0
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 0,
+                "gt": 17,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 9,
+                "gt": 36,
+                "recall": 0.25
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 14,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 2,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 0,
+                "gt": 20,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 9,
+                "gt": 40,
+                "recall": 0.225
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 8,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 0,
+                "gt": 15,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 9,
+                "gt": 52,
+                "recall": 0.17307692307692307
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 2,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 18,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 80,
+                "tp": 4,
+                "fp": 1,
+                "gt": 55
+              },
+              "annotated_1_to_4": {
+                "frames": 64,
+                "tp": 5,
+                "fp": 0,
+                "gt": 14
+              }
+            }
+          },
+          "traffic_light": {
+            "aspect": {
+              "compact": {
+                "tp": 12,
+                "gt": 56,
+                "recall": 0.21428571428571427
+              },
+              "thin": {
+                "tp": 3,
+                "gt": 44,
+                "recall": 0.06818181818181818
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 3,
+                "gt": 7,
+                "recall": 0.42857142857142855
+              },
+              "32+": {
+                "tp": 7,
+                "gt": 8,
+                "recall": 0.875
+              },
+              "8-15": {
+                "tp": 4,
+                "gt": 29,
+                "recall": 0.13793103448275862
+              },
+              "<8": {
+                "tp": 1,
+                "gt": 56,
+                "recall": 0.017857142857142856
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 3,
+                "gt": 8,
+                "recall": 0.375
+              },
+              "32+": {
+                "tp": 7,
+                "gt": 8,
+                "recall": 0.875
+              },
+              "8-15": {
+                "tp": 4,
+                "gt": 30,
+                "recall": 0.13333333333333333
+              },
+              "<8": {
+                "tp": 1,
+                "gt": 54,
+                "recall": 0.018518518518518517
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 5,
+                "gt": 24,
+                "recall": 0.20833333333333334
+              },
+              "32+": {
+                "tp": 9,
+                "gt": 11,
+                "recall": 0.8181818181818182
+              },
+              "8-15": {
+                "tp": 1,
+                "gt": 44,
+                "recall": 0.022727272727272728
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 21,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 5,
+                "gt": 27,
+                "recall": 0.18518518518518517
+              },
+              "32+": {
+                "tp": 9,
+                "gt": 12,
+                "recall": 0.75
+              },
+              "8-15": {
+                "tp": 1,
+                "gt": 41,
+                "recall": 0.024390243902439025
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 20,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 18,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 80,
+                "tp": 12,
+                "fp": 58,
+                "gt": 90
+              },
+              "annotated_1_to_4": {
+                "frames": 64,
+                "tp": 3,
+                "fp": 1,
+                "gt": 10
+              }
+            }
+          },
+          "stop_sign": {
+            "aspect": {
+              "compact": {
+                "tp": 11,
+                "gt": 22,
+                "recall": 0.5
+              },
+              "thin": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 0,
+                "gt": 7,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 11,
+                "gt": 13,
+                "recall": 0.8461538461538461
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 2,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 0,
+                "gt": 7,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 11,
+                "gt": 13,
+                "recall": 0.8461538461538461
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 2,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 0,
+                "gt": 3,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 11,
+                "gt": 19,
+                "recall": 0.5789473684210527
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 0,
+                "gt": 3,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 11,
+                "gt": 19,
+                "recall": 0.5789473684210527
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 18,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 80,
+                "tp": 2,
+                "fp": 0,
+                "gt": 6
+              },
+              "annotated_1_to_4": {
+                "frames": 64,
+                "tp": 9,
+                "fp": 3,
+                "gt": 17
+              }
+            }
+          }
+        },
+        "predictions": {
+          "path": "runs/m2r/R0_coco_confirmation_predictions.json",
+          "sha256": "449175be51f32882e2cdfe863dbcadf5416a0b0118e8fb67a6df9bc9baba8651"
+        },
+        "manifest": {
+          "path": "datasets/processed/m2r/coco_confirmation.json",
+          "sha256": "e35fa3ac5eeda9acb4b050ea310b75b14e57c6dd9d5e7cf2292e18007cc2feeb"
+        }
+      },
+      "gtsdb": {
+        "frames": 120,
+        "ap": {
+          "traffic_sign": {
+            "ap50": 0.23723569229701685,
+            "ap50_95": 0.053085780807627464
+          }
+        },
+        "operating": {
+          "traffic_sign": {
+            "tp": 32,
+            "fp": 25,
+            "gt": 135,
+            "predictions": 57,
+            "crowd_ignored": 0,
+            "missed": 103,
+            "precision": 0.5614035087719298,
+            "recall": 0.23703703703703705,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 0,
+                "recall": null
+              },
+              "16-31": {
+                "tp": 5,
+                "gt": 43,
+                "recall": 0.11627906976744186
+              },
+              "32-63": {
+                "tp": 20,
+                "gt": 64,
+                "recall": 0.3125
+              },
+              "64+": {
+                "tp": 7,
+                "gt": 28,
+                "recall": 0.25
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_02_to_05": 57,
+              "proposal_iou_ge_05": 63,
+              "proposal_iou_lt_02": 15
+            }
+          }
+        },
+        "sizes": {
+          "traffic_sign": {
+            "aspect": {
+              "compact": {
+                "tp": 32,
+                "gt": 135,
+                "recall": 0.23703703703703705
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 21,
+                "gt": 59,
+                "recall": 0.3559322033898305
+              },
+              "32+": {
+                "tp": 5,
+                "gt": 18,
+                "recall": 0.2777777777777778
+              },
+              "8-15": {
+                "tp": 6,
+                "gt": 58,
+                "recall": 0.10344827586206896
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 20,
+                "gt": 59,
+                "recall": 0.3389830508474576
+              },
+              "32+": {
+                "tp": 6,
+                "gt": 24,
+                "recall": 0.25
+              },
+              "8-15": {
+                "tp": 6,
+                "gt": 52,
+                "recall": 0.11538461538461539
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 5,
+                "gt": 48,
+                "recall": 0.10416666666666667
+              },
+              "32+": {
+                "tp": 27,
+                "gt": 87,
+                "recall": 0.3103448275862069
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 5,
+                "gt": 43,
+                "recall": 0.11627906976744186
+              },
+              "32+": {
+                "tp": 27,
+                "gt": 92,
+                "recall": 0.29347826086956524
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 27,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 0,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_1_to_4": {
+                "frames": 93,
+                "tp": 32,
+                "fp": 25,
+                "gt": 135
+              }
+            }
+          }
+        },
+        "end_to_end": {
+          "compatible_gt": 135,
+          "localized_compatible": 31,
+          "fine_accepted": 24,
+          "correct": 24,
+          "predictions": 57,
+          "missing_or_wrong": 111,
+          "wrong_or_unmatched": 33,
+          "localization_recall": 0.22962962962962963,
+          "conditional_accuracy": 1.0,
+          "conditional_coverage": 0.7741935483870968,
+          "end_to_end_recall": 0.17777777777777778,
+          "end_to_end_precision": 0.42105263157894735,
+          "accepted_predictions_all": 28,
+          "accepted_precision_all": 0.8571428571428571,
+          "accepted_off_or_unsupported": 0,
+          "excluded_incompatible_gt": 0,
+          "ignored_matched_incompatible": 0,
+          "red_as_green": 0,
+          "red_gt": 0,
+          "matched_confusion": {
+            "Road narrows on right->Road narrows on right": 1,
+            "Priority road->Priority road": 1,
+            "No passing->unknown": 1,
+            "Bumpy road->Bumpy road": 1,
+            "Speed limit 70->Speed limit 70": 2,
+            "Speed limit 30->Speed limit 30": 5,
+            "Stop->Stop": 2,
+            "Children crossing->Children crossing": 1,
+            "Slippery road->Slippery road": 2,
+            "Speed limit 80->Speed limit 80": 3,
+            "Speed limit 100->unknown": 1,
+            "Speed limit 100->Speed limit 100": 1,
+            "Speed limit 120->Speed limit 120": 1,
+            "Yield->Yield": 1,
+            "Keep right->Keep right": 1,
+            "Speed limit 30->unknown": 2,
+            "Speed limit 50->Speed limit 50": 2,
+            "Speed limit 80->unknown": 1,
+            "No passing for heavy vehicles->unknown": 1,
+            "Speed limit 70->unknown": 1
+          },
+          "per_label": {
+            "Beware of ice or snow": {
+              "gt": 1
+            },
+            "End no passing for heavy vehicles": {
+              "gt": 1
+            },
+            "Road narrows on right": {
+              "gt": 2,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Priority road": {
+              "gt": 11,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Speed limit 70": {
+              "gt": 14,
+              "localized": 3,
+              "fine_correct": 2
+            },
+            "No passing for heavy vehicles": {
+              "gt": 6,
+              "localized": 1,
+              "fine_correct": 0
+            },
+            "Keep right": {
+              "gt": 10,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "No entry": {
+              "gt": 2
+            },
+            "No passing": {
+              "gt": 1,
+              "localized": 1,
+              "fine_correct": 0
+            },
+            "Bumpy road": {
+              "gt": 4,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "End speed and passing restrictions": {
+              "gt": 1
+            },
+            "Speed limit 30": {
+              "gt": 13,
+              "localized": 7,
+              "fine_correct": 5
+            },
+            "Yield": {
+              "gt": 15,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Road work": {
+              "gt": 3
+            },
+            "Ahead only": {
+              "gt": 1
+            },
+            "No vehicles": {
+              "gt": 2
+            },
+            "Heavy vehicles prohibited": {
+              "gt": 1
+            },
+            "Speed limit 50": {
+              "gt": 5,
+              "localized": 2,
+              "fine_correct": 2
+            },
+            "Slippery road": {
+              "gt": 4,
+              "localized": 2,
+              "fine_correct": 2
+            },
+            "Stop": {
+              "gt": 5,
+              "localized": 2,
+              "fine_correct": 2
+            },
+            "Children crossing": {
+              "gt": 3,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Keep left": {
+              "gt": 2
+            },
+            "Speed limit 60": {
+              "gt": 1
+            },
+            "Speed limit 80": {
+              "gt": 7,
+              "localized": 4,
+              "fine_correct": 3
+            },
+            "Speed limit 100": {
+              "gt": 3,
+              "localized": 2,
+              "fine_correct": 1
+            },
+            "Speed limit 120": {
+              "gt": 4,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Right-of-way at next intersection": {
+              "gt": 5
+            },
+            "General caution": {
+              "gt": 2
+            },
+            "Turn right ahead": {
+              "gt": 1
+            },
+            "Roundabout mandatory": {
+              "gt": 2
+            },
+            "Traffic signals": {
+              "gt": 2
+            },
+            "Ahead or right": {
+              "gt": 1
+            }
+          },
+          "per_width": {
+            "32+": {
+              "gt": 92,
+              "localized": 26,
+              "fine_correct": 20
+            },
+            "16-31": {
+              "gt": 43,
+              "localized": 5,
+              "fine_correct": 4
+            }
+          },
+          "box_localization_strata": {
+            "aspect": {
+              "compact": {
+                "tp": 31,
+                "gt": 135,
+                "recall": 0.22962962962962963
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 20,
+                "gt": 59,
+                "recall": 0.3389830508474576
+              },
+              "32+": {
+                "tp": 5,
+                "gt": 18,
+                "recall": 0.2777777777777778
+              },
+              "8-15": {
+                "tp": 6,
+                "gt": 58,
+                "recall": 0.10344827586206896
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 19,
+                "gt": 59,
+                "recall": 0.3220338983050847
+              },
+              "32+": {
+                "tp": 6,
+                "gt": 24,
+                "recall": 0.25
+              },
+              "8-15": {
+                "tp": 6,
+                "gt": 52,
+                "recall": 0.11538461538461539
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 5,
+                "gt": 48,
+                "recall": 0.10416666666666667
+              },
+              "32+": {
+                "tp": 26,
+                "gt": 87,
+                "recall": 0.2988505747126437
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 5,
+                "gt": 43,
+                "recall": 0.11627906976744186
+              },
+              "32+": {
+                "tp": 26,
+                "gt": 92,
+                "recall": 0.2826086956521739
+              }
+            }
+          }
+        },
+        "oracle": {
+          "total": 135,
+          "accepted": 132,
+          "correct": 132
+        },
+        "predictions": {
+          "path": "runs/m2r/R0_gtsdb_confirmation_predictions.json",
+          "sha256": "a5d59d7753d26df775b1f8e9cfeea22f1721591b11b89587db55d1ebb250f56b"
+        },
+        "manifest": {
+          "path": "datasets/processed/m2r/gtsdb_confirmation.json",
+          "sha256": "7718240c83e8c9a012df80c0b86bd79c99cfe890a98586e624637559ec48bfa9"
+        }
+      },
+      "bosch": {
+        "frames": 84,
+        "ap": {
+          "traffic_light": {
+            "ap50": 0.005172871082748551,
+            "ap50_95": 0.0009133267122352511
+          }
+        },
+        "operating": {
+          "traffic_light": {
+            "tp": 6,
+            "fp": 191,
+            "gt": 92,
+            "predictions": 197,
+            "crowd_ignored": 0,
+            "missed": 86,
+            "precision": 0.030456852791878174,
+            "recall": 0.06521739130434782,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 10,
+                "recall": 0.0
+              },
+              "16-31": {
+                "tp": 0,
+                "gt": 19,
+                "recall": 0.0
+              },
+              "32-63": {
+                "tp": 1,
+                "gt": 45,
+                "recall": 0.022222222222222223
+              },
+              "64+": {
+                "tp": 5,
+                "gt": 18,
+                "recall": 0.2777777777777778
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_lt_02": 43,
+              "proposal_iou_02_to_05": 41,
+              "proposal_iou_ge_05": 8
+            }
+          }
+        },
+        "sizes": {
+          "traffic_light": {
+            "aspect": {
+              "thin": {
+                "tp": 6,
+                "gt": 92,
+                "recall": 0.06521739130434782
+              }
+            },
+            "input_min_side": {
+              "<8": {
+                "tp": 6,
+                "gt": 92,
+                "recall": 0.06521739130434782
+              }
+            },
+            "input_width": {
+              "<8": {
+                "tp": 6,
+                "gt": 92,
+                "recall": 0.06521739130434782
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 6,
+                "gt": 36,
+                "recall": 0.16666666666666666
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 25,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 31,
+                "recall": 0.0
+              }
+            },
+            "occlusion": {
+              "occluded": {
+                "tp": 0,
+                "gt": 8,
+                "recall": 0.0
+              },
+              "visible": {
+                "tp": 6,
+                "gt": 84,
+                "recall": 0.07142857142857142
+              }
+            },
+            "state": {
+              "green": {
+                "tp": 6,
+                "gt": 73,
+                "recall": 0.0821917808219178
+              },
+              "off": {
+                "tp": 0,
+                "gt": 14,
+                "recall": 0.0
+              },
+              "red": {
+                "tp": 0,
+                "gt": 5,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 6,
+                "gt": 36,
+                "recall": 0.16666666666666666
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 25,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 31,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 24,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 0,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_1_to_4": {
+                "frames": 60,
+                "tp": 6,
+                "fp": 191,
+                "gt": 92
+              }
+            }
+          }
+        },
+        "end_to_end": {
+          "compatible_gt": 78,
+          "localized_compatible": 4,
+          "fine_accepted": 0,
+          "correct": 0,
+          "predictions": 197,
+          "missing_or_wrong": 78,
+          "wrong_or_unmatched": 197,
+          "localization_recall": 0.05128205128205128,
+          "conditional_accuracy": null,
+          "conditional_coverage": 0.0,
+          "end_to_end_recall": 0.0,
+          "end_to_end_precision": 0.0,
+          "accepted_predictions_all": 27,
+          "accepted_precision_all": 0.0,
+          "accepted_off_or_unsupported": 0,
+          "excluded_incompatible_gt": 14,
+          "ignored_matched_incompatible": 0,
+          "red_as_green": 0,
+          "red_gt": 5,
+          "matched_confusion": {
+            "green->unknown": 4
+          },
+          "per_label": {
+            "green": {
+              "gt": 73,
+              "localized": 4,
+              "fine_correct": 0
+            },
+            "red": {
+              "gt": 5
+            }
+          },
+          "per_width": {
+            "<8": {
+              "gt": 18
+            },
+            "8-15": {
+              "gt": 24
+            },
+            "16-31": {
+              "gt": 36,
+              "localized": 4,
+              "fine_correct": 0
+            }
+          },
+          "box_localization_strata": {
+            "aspect": {
+              "thin": {
+                "tp": 4,
+                "gt": 92,
+                "recall": 0.043478260869565216
+              }
+            },
+            "input_min_side": {
+              "<8": {
+                "tp": 4,
+                "gt": 92,
+                "recall": 0.043478260869565216
+              }
+            },
+            "input_width": {
+              "<8": {
+                "tp": 4,
+                "gt": 92,
+                "recall": 0.043478260869565216
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 4,
+                "gt": 36,
+                "recall": 0.1111111111111111
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 25,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 31,
+                "recall": 0.0
+              }
+            },
+            "occlusion": {
+              "occluded": {
+                "tp": 0,
+                "gt": 8,
+                "recall": 0.0
+              },
+              "visible": {
+                "tp": 4,
+                "gt": 84,
+                "recall": 0.047619047619047616
+              }
+            },
+            "state": {
+              "green": {
+                "tp": 4,
+                "gt": 73,
+                "recall": 0.0547945205479452
+              },
+              "off": {
+                "tp": 0,
+                "gt": 14,
+                "recall": 0.0
+              },
+              "red": {
+                "tp": 0,
+                "gt": 5,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 4,
+                "gt": 36,
+                "recall": 0.1111111111111111
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 25,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 31,
+                "recall": 0.0
+              }
+            }
+          }
+        },
+        "oracle": {
+          "compatible_support": [
+            "red",
+            "green"
+          ],
+          "raw_compatible": {
+            "n": 78,
+            "accuracy": 0.8076923076923077,
+            "confusion": [
+              [
+                3,
+                0,
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                60,
+                0,
+                13
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_green": 0,
+            "false_red": 0,
+            "unsafe_red_as_green": 0,
+            "false_accept_unknown_or_negative": 0,
+            "per_class": {
+              "red": {
+                "precision": 1.0,
+                "recall": 0.6,
+                "f1": 0.75,
+                "support": 5
+              },
+              "yellow": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              },
+              "green": {
+                "precision": 1.0,
+                "recall": 0.821917808219178,
+                "f1": 0.9022556390977443,
+                "support": 73
+              },
+              "unknown": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              },
+              "not_traffic_light": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              }
+            },
+            "compatible_3class_macro_f1": 0.8261278195488722
+          },
+          "all_labeled_raw": {
+            "n": 92,
+            "accuracy": 0.6847826086956522,
+            "macro_f1": 0.3291044776119403,
+            "confusion": [
+              [
+                3,
+                0,
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                60,
+                0,
+                13
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                13
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_green": 1,
+            "false_red": 0,
+            "unsafe_red_as_green": 0,
+            "false_accept_unknown_or_negative": 1,
+            "per_class": {
+              "red": {
+                "precision": 1.0,
+                "recall": 0.6,
+                "f1": 0.75,
+                "support": 5
+              },
+              "yellow": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              },
+              "green": {
+                "precision": 0.9836065573770492,
+                "recall": 0.821917808219178,
+                "f1": 0.8955223880597015,
+                "support": 73
+              },
+              "unknown": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 14
+              },
+              "not_traffic_light": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              }
+            }
+          },
+          "operating": {
+            "threshold": 0.45,
+            "n": 92,
+            "accepted": 64,
+            "coverage": 0.6956521739130435,
+            "accepted_accuracy": 0.984375,
+            "actionable_gt": 78,
+            "actionable_correct": 63,
+            "actionable_recall": 0.8076923076923077,
+            "false_accept_non_actionable": 1,
+            "non_actionable_gt": 14,
+            "red_as_green": 0,
+            "red_gt": 5,
+            "yellow_correct": 0,
+            "yellow_gt": 0
+          }
+        },
+        "temporal": {
+          "clip-216": {
+            "frames": 6,
+            "compatible_gt": 0,
+            "tracked_detections": 4,
+            "track_instances": 3,
+            "states": {
+              "raw": {
+                "state_matches": 0,
+                "abstained": 0,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              },
+              "filtered": {
+                "state_matches": 0,
+                "abstained": 0,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              }
+            },
+            "direct_transition_observed_delays_ms": {
+              "red_to_green": {
+                "raw": [],
+                "filtered": []
+              },
+              "green_to_red": {
+                "raw": [],
+                "filtered": []
+              }
+            },
+            "direct_transition_gt_counts_iou_proxy": {
+              "red_to_green": 0,
+              "green_to_red": 0
+            },
+            "tracking_identity_metrics": "NOT_RUN; no annotated track IDs",
+            "missed_or_censored": {
+              "red_to_green": {
+                "raw": 0,
+                "filtered": 0
+              },
+              "green_to_red": {
+                "raw": 0,
+                "filtered": 0
+              }
+            },
+            "source_rate_hz": 15,
+            "sampled_rate_hz": 7.5
+          },
+          "clip-336": {
+            "frames": 6,
+            "compatible_gt": 6,
+            "tracked_detections": 12,
+            "track_instances": 9,
+            "states": {
+              "raw": {
+                "state_matches": 0,
+                "abstained": 6,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              },
+              "filtered": {
+                "state_matches": 0,
+                "abstained": 6,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              }
+            },
+            "direct_transition_observed_delays_ms": {
+              "red_to_green": {
+                "raw": [],
+                "filtered": []
+              },
+              "green_to_red": {
+                "raw": [],
+                "filtered": []
+              }
+            },
+            "direct_transition_gt_counts_iou_proxy": {
+              "red_to_green": 0,
+              "green_to_red": 0
+            },
+            "tracking_identity_metrics": "NOT_RUN; no annotated track IDs",
+            "missed_or_censored": {
+              "red_to_green": {
+                "raw": 0,
+                "filtered": 0
+              },
+              "green_to_red": {
+                "raw": 0,
+                "filtered": 0
+              }
+            },
+            "source_rate_hz": 15,
+            "sampled_rate_hz": 7.5
+          },
+          "clip-1188": {
+            "frames": 6,
+            "compatible_gt": 11,
+            "tracked_detections": 11,
+            "track_instances": 3,
+            "states": {
+              "raw": {
+                "state_matches": 0,
+                "abstained": 11,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              },
+              "filtered": {
+                "state_matches": 0,
+                "abstained": 11,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              }
+            },
+            "direct_transition_observed_delays_ms": {
+              "red_to_green": {
+                "raw": [],
+                "filtered": []
+              },
+              "green_to_red": {
+                "raw": [],
+                "filtered": []
+              }
+            },
+            "direct_transition_gt_counts_iou_proxy": {
+              "red_to_green": 0,
+              "green_to_red": 0
+            },
+            "tracking_identity_metrics": "NOT_RUN; no annotated track IDs",
+            "missed_or_censored": {
+              "red_to_green": {
+                "raw": 0,
+                "filtered": 0
+              },
+              "green_to_red": {
+                "raw": 0,
+                "filtered": 0
+              }
+            },
+            "source_rate_hz": 15,
+            "sampled_rate_hz": 7.5
+          },
+          "clip-1800": {
+            "frames": 6,
+            "compatible_gt": 8,
+            "tracked_detections": 62,
+            "track_instances": 24,
+            "states": {
+              "raw": {
+                "state_matches": 0,
+                "abstained": 8,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              },
+              "filtered": {
+                "state_matches": 0,
+                "abstained": 8,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              }
+            },
+            "direct_transition_observed_delays_ms": {
+              "red_to_green": {
+                "raw": [],
+                "filtered": []
+              },
+              "green_to_red": {
+                "raw": [],
+                "filtered": []
+              }
+            },
+            "direct_transition_gt_counts_iou_proxy": {
+              "red_to_green": 0,
+              "green_to_red": 0
+            },
+            "tracking_identity_metrics": "NOT_RUN; no annotated track IDs",
+            "missed_or_censored": {
+              "red_to_green": {
+                "raw": 0,
+                "filtered": 0
+              },
+              "green_to_red": {
+                "raw": 0,
+                "filtered": 0
+              }
+            },
+            "source_rate_hz": 15,
+            "sampled_rate_hz": 7.5
+          },
+          "clip-3948": {
+            "frames": 6,
+            "compatible_gt": 6,
+            "tracked_detections": 257,
+            "track_instances": 144,
+            "states": {
+              "raw": {
+                "state_matches": 0,
+                "abstained": 6,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              },
+              "filtered": {
+                "state_matches": 0,
+                "abstained": 6,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              }
+            },
+            "direct_transition_observed_delays_ms": {
+              "red_to_green": {
+                "raw": [],
+                "filtered": []
+              },
+              "green_to_red": {
+                "raw": [],
+                "filtered": []
+              }
+            },
+            "direct_transition_gt_counts_iou_proxy": {
+              "red_to_green": 0,
+              "green_to_red": 0
+            },
+            "tracking_identity_metrics": "NOT_RUN; no annotated track IDs",
+            "missed_or_censored": {
+              "red_to_green": {
+                "raw": 0,
+                "filtered": 0
+              },
+              "green_to_red": {
+                "raw": 0,
+                "filtered": 0
+              }
+            },
+            "source_rate_hz": 15,
+            "sampled_rate_hz": 7.5
+          },
+          "clip-4152": {
+            "frames": 6,
+            "compatible_gt": 0,
+            "tracked_detections": 29,
+            "track_instances": 10,
+            "states": {
+              "raw": {
+                "state_matches": 0,
+                "abstained": 0,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              },
+              "filtered": {
+                "state_matches": 0,
+                "abstained": 0,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              }
+            },
+            "direct_transition_observed_delays_ms": {
+              "red_to_green": {
+                "raw": [],
+                "filtered": []
+              },
+              "green_to_red": {
+                "raw": [],
+                "filtered": []
+              }
+            },
+            "direct_transition_gt_counts_iou_proxy": {
+              "red_to_green": 0,
+              "green_to_red": 0
+            },
+            "tracking_identity_metrics": "NOT_RUN; no annotated track IDs",
+            "missed_or_censored": {
+              "red_to_green": {
+                "raw": 0,
+                "filtered": 0
+              },
+              "green_to_red": {
+                "raw": 0,
+                "filtered": 0
+              }
+            },
+            "source_rate_hz": 15,
+            "sampled_rate_hz": 7.5
+          },
+          "clip-5664": {
+            "frames": 6,
+            "compatible_gt": 8,
+            "tracked_detections": 43,
+            "track_instances": 14,
+            "states": {
+              "raw": {
+                "state_matches": 0,
+                "abstained": 8,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              },
+              "filtered": {
+                "state_matches": 0,
+                "abstained": 8,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              }
+            },
+            "direct_transition_observed_delays_ms": {
+              "red_to_green": {
+                "raw": [],
+                "filtered": []
+              },
+              "green_to_red": {
+                "raw": [],
+                "filtered": []
+              }
+            },
+            "direct_transition_gt_counts_iou_proxy": {
+              "red_to_green": 0,
+              "green_to_red": 0
+            },
+            "tracking_identity_metrics": "NOT_RUN; no annotated track IDs",
+            "missed_or_censored": {
+              "red_to_green": {
+                "raw": 0,
+                "filtered": 0
+              },
+              "green_to_red": {
+                "raw": 0,
+                "filtered": 0
+              }
+            },
+            "source_rate_hz": 15,
+            "sampled_rate_hz": 7.5
+          }
+        },
+        "predictions": {
+          "path": "runs/m2r/R0_bosch_confirmation_predictions.json",
+          "sha256": "b1b302d1222d081687302550d7743db141430f7ced1751a03c5014486416a120"
+        },
+        "manifest": {
+          "path": "datasets/processed/m2r/bosch_confirmation.json",
+          "sha256": "47abed450cb21d6c865705c0b8180c079a2c6c0dc1498dc832ef037c30064808"
+        }
+      },
+      "resources": {
+        "process_peak_rss_bytes": 1477677056,
+        "peak_allocated_bytes": 98272256,
+        "peak_reserved_bytes": 295698432,
+        "device_snapshot_mib": 2709,
+        "device_snapshot_temperature_c": 50
+      }
+    },
+    "refined": {
+      "coco": {
+        "frames": 162,
+        "ap": {
+          "person": {
+            "ap50": 0.6327715279080752,
+            "ap50_95": 0.3449106027793064
+          },
+          "bicycle": {
+            "ap50": 0.5158123299549995,
+            "ap50_95": 0.285539142895613
+          },
+          "car": {
+            "ap50": 0.4948738685770723,
+            "ap50_95": 0.2727172148138955
+          },
+          "motorcycle": {
+            "ap50": 0.6732143638712904,
+            "ap50_95": 0.3407098982048257
+          },
+          "bus": {
+            "ap50": 0.7551714325217026,
+            "ap50_95": 0.5667511801661077
+          },
+          "truck": {
+            "ap50": 0.5009657316294425,
+            "ap50_95": 0.26851516781846935
+          },
+          "traffic_light": {
+            "ap50": 0.4403373345484072,
+            "ap50_95": 0.1604173523933453
+          },
+          "stop_sign": {
+            "ap50": 0.762398699035058,
+            "ap50_95": 0.6706897706882434
+          }
+        },
+        "operating": {
+          "person": {
+            "tp": 267,
+            "fp": 112,
+            "gt": 462,
+            "predictions": 379,
+            "crowd_ignored": 55,
+            "missed": 195,
+            "precision": 0.7044854881266491,
+            "recall": 0.577922077922078,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 4,
+                "gt": 60,
+                "recall": 0.06666666666666667
+              },
+              "16-31": {
+                "tp": 12,
+                "gt": 66,
+                "recall": 0.18181818181818182
+              },
+              "32-63": {
+                "tp": 64,
+                "gt": 124,
+                "recall": 0.5161290322580645
+              },
+              "64+": {
+                "tp": 187,
+                "gt": 212,
+                "recall": 0.8820754716981132
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 333,
+              "proposal_iou_lt_02": 61,
+              "proposal_iou_02_to_05": 68
+            }
+          },
+          "bicycle": {
+            "tp": 18,
+            "fp": 3,
+            "gt": 50,
+            "predictions": 21,
+            "crowd_ignored": 0,
+            "missed": 32,
+            "precision": 0.8571428571428571,
+            "recall": 0.36,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 2,
+                "recall": 0.0
+              },
+              "16-31": {
+                "tp": 1,
+                "gt": 5,
+                "recall": 0.2
+              },
+              "32-63": {
+                "tp": 2,
+                "gt": 9,
+                "recall": 0.2222222222222222
+              },
+              "64+": {
+                "tp": 15,
+                "gt": 34,
+                "recall": 0.4411764705882353
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 27,
+              "proposal_iou_02_to_05": 7,
+              "proposal_iou_lt_02": 16
+            }
+          },
+          "car": {
+            "tp": 103,
+            "fp": 73,
+            "gt": 219,
+            "predictions": 176,
+            "crowd_ignored": 32,
+            "missed": 116,
+            "precision": 0.5852272727272727,
+            "recall": 0.4703196347031963,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 5,
+                "gt": 45,
+                "recall": 0.1111111111111111
+              },
+              "16-31": {
+                "tp": 23,
+                "gt": 58,
+                "recall": 0.39655172413793105
+              },
+              "32-63": {
+                "tp": 38,
+                "gt": 63,
+                "recall": 0.6031746031746031
+              },
+              "64+": {
+                "tp": 37,
+                "gt": 53,
+                "recall": 0.6981132075471698
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_lt_02": 52,
+              "proposal_iou_ge_05": 141,
+              "proposal_iou_02_to_05": 26
+            }
+          },
+          "motorcycle": {
+            "tp": 43,
+            "fp": 8,
+            "gt": 84,
+            "predictions": 51,
+            "crowd_ignored": 10,
+            "missed": 41,
+            "precision": 0.8431372549019608,
+            "recall": 0.5119047619047619,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              },
+              "16-31": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              },
+              "32-63": {
+                "tp": 1,
+                "gt": 11,
+                "recall": 0.09090909090909091
+              },
+              "64+": {
+                "tp": 42,
+                "gt": 68,
+                "recall": 0.6176470588235294
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 63,
+              "proposal_iou_02_to_05": 13,
+              "proposal_iou_lt_02": 8
+            }
+          },
+          "bus": {
+            "tp": 23,
+            "fp": 13,
+            "gt": 31,
+            "predictions": 36,
+            "crowd_ignored": 0,
+            "missed": 8,
+            "precision": 0.6388888888888888,
+            "recall": 0.7419354838709677,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 0,
+                "recall": null
+              },
+              "16-31": {
+                "tp": 1,
+                "gt": 3,
+                "recall": 0.3333333333333333
+              },
+              "32-63": {
+                "tp": 1,
+                "gt": 1,
+                "recall": 1.0
+              },
+              "64+": {
+                "tp": 21,
+                "gt": 27,
+                "recall": 0.7777777777777778
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 26,
+              "proposal_iou_lt_02": 5
+            }
+          },
+          "truck": {
+            "tp": 21,
+            "fp": 8,
+            "gt": 69,
+            "predictions": 29,
+            "crowd_ignored": 0,
+            "missed": 48,
+            "precision": 0.7241379310344828,
+            "recall": 0.30434782608695654,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              },
+              "16-31": {
+                "tp": 1,
+                "gt": 16,
+                "recall": 0.0625
+              },
+              "32-63": {
+                "tp": 1,
+                "gt": 14,
+                "recall": 0.07142857142857142
+              },
+              "64+": {
+                "tp": 19,
+                "gt": 38,
+                "recall": 0.5
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_02_to_05": 6,
+              "proposal_iou_ge_05": 48,
+              "proposal_iou_lt_02": 15
+            }
+          },
+          "traffic_light": {
+            "tp": 48,
+            "fp": 54,
+            "gt": 100,
+            "predictions": 102,
+            "crowd_ignored": 0,
+            "missed": 52,
+            "precision": 0.47058823529411764,
+            "recall": 0.48,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 1,
+                "gt": 30,
+                "recall": 0.03333333333333333
+              },
+              "16-31": {
+                "tp": 15,
+                "gt": 27,
+                "recall": 0.5555555555555556
+              },
+              "32-63": {
+                "tp": 23,
+                "gt": 32,
+                "recall": 0.71875
+              },
+              "64+": {
+                "tp": 9,
+                "gt": 11,
+                "recall": 0.8181818181818182
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_02_to_05": 17,
+              "proposal_iou_lt_02": 26,
+              "proposal_iou_ge_05": 57
+            }
+          },
+          "stop_sign": {
+            "tp": 17,
+            "fp": 4,
+            "gt": 23,
+            "predictions": 21,
+            "crowd_ignored": 0,
+            "missed": 6,
+            "precision": 0.8095238095238095,
+            "recall": 0.7391304347826086,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              },
+              "16-31": {
+                "tp": 0,
+                "gt": 2,
+                "recall": 0.0
+              },
+              "32-63": {
+                "tp": 6,
+                "gt": 9,
+                "recall": 0.6666666666666666
+              },
+              "64+": {
+                "tp": 11,
+                "gt": 11,
+                "recall": 1.0
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 19,
+              "proposal_iou_lt_02": 4
+            }
+          }
+        },
+        "sizes": {
+          "person": {
+            "aspect": {
+              "compact": {
+                "tp": 93,
+                "gt": 193,
+                "recall": 0.48186528497409326
+              },
+              "thin": {
+                "tp": 174,
+                "gt": 269,
+                "recall": 0.6468401486988847
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 33,
+                "gt": 98,
+                "recall": 0.336734693877551
+              },
+              "32+": {
+                "tp": 232,
+                "gt": 303,
+                "recall": 0.7656765676567657
+              },
+              "8-15": {
+                "tp": 2,
+                "gt": 52,
+                "recall": 0.038461538461538464
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 9,
+                "recall": 0.0
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 33,
+                "gt": 96,
+                "recall": 0.34375
+              },
+              "32+": {
+                "tp": 232,
+                "gt": 307,
+                "recall": 0.755700325732899
+              },
+              "8-15": {
+                "tp": 2,
+                "gt": 52,
+                "recall": 0.038461538461538464
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 7,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 68,
+                "gt": 114,
+                "recall": 0.5964912280701754
+              },
+              "32+": {
+                "tp": 169,
+                "gt": 197,
+                "recall": 0.8578680203045685
+              },
+              "8-15": {
+                "tp": 27,
+                "gt": 92,
+                "recall": 0.29347826086956524
+              },
+              "<8": {
+                "tp": 3,
+                "gt": 59,
+                "recall": 0.05084745762711865
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 67,
+                "gt": 115,
+                "recall": 0.5826086956521739
+              },
+              "32+": {
+                "tp": 170,
+                "gt": 199,
+                "recall": 0.8542713567839196
+              },
+              "8-15": {
+                "tp": 27,
+                "gt": 92,
+                "recall": 0.29347826086956524
+              },
+              "<8": {
+                "tp": 3,
+                "gt": 56,
+                "recall": 0.05357142857142857
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 18,
+                "tp": 0,
+                "fp": 2,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 80,
+                "tp": 229,
+                "fp": 98,
+                "gt": 415
+              },
+              "annotated_1_to_4": {
+                "frames": 64,
+                "tp": 38,
+                "fp": 12,
+                "gt": 47
+              }
+            }
+          },
+          "bicycle": {
+            "aspect": {
+              "compact": {
+                "tp": 17,
+                "gt": 38,
+                "recall": 0.4473684210526316
+              },
+              "thin": {
+                "tp": 1,
+                "gt": 12,
+                "recall": 0.08333333333333333
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 0,
+                "gt": 6,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 18,
+                "gt": 43,
+                "recall": 0.4186046511627907
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 0,
+                "gt": 6,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 18,
+                "gt": 43,
+                "recall": 0.4186046511627907
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 3,
+                "gt": 13,
+                "recall": 0.23076923076923078
+              },
+              "32+": {
+                "tp": 15,
+                "gt": 31,
+                "recall": 0.4838709677419355
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 5,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 3,
+                "gt": 11,
+                "recall": 0.2727272727272727
+              },
+              "32+": {
+                "tp": 15,
+                "gt": 34,
+                "recall": 0.4411764705882353
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 18,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 80,
+                "tp": 10,
+                "fp": 2,
+                "gt": 37
+              },
+              "annotated_1_to_4": {
+                "frames": 64,
+                "tp": 8,
+                "fp": 1,
+                "gt": 13
+              }
+            }
+          },
+          "car": {
+            "aspect": {
+              "compact": {
+                "tp": 76,
+                "gt": 141,
+                "recall": 0.5390070921985816
+              },
+              "thin": {
+                "tp": 27,
+                "gt": 78,
+                "recall": 0.34615384615384615
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 16,
+                "gt": 70,
+                "recall": 0.22857142857142856
+              },
+              "32+": {
+                "tp": 87,
+                "gt": 124,
+                "recall": 0.7016129032258065
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 22,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 3,
+                "recall": 0.0
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 5,
+                "gt": 44,
+                "recall": 0.11363636363636363
+              },
+              "32+": {
+                "tp": 98,
+                "gt": 167,
+                "recall": 0.5868263473053892
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 8,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 35,
+                "gt": 67,
+                "recall": 0.5223880597014925
+              },
+              "32+": {
+                "tp": 52,
+                "gt": 65,
+                "recall": 0.8
+              },
+              "8-15": {
+                "tp": 16,
+                "gt": 66,
+                "recall": 0.24242424242424243
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 21,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 27,
+                "gt": 65,
+                "recall": 0.4153846153846154
+              },
+              "32+": {
+                "tp": 71,
+                "gt": 106,
+                "recall": 0.6698113207547169
+              },
+              "8-15": {
+                "tp": 5,
+                "gt": 44,
+                "recall": 0.11363636363636363
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 18,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 80,
+                "tp": 95,
+                "fp": 63,
+                "gt": 207
+              },
+              "annotated_1_to_4": {
+                "frames": 64,
+                "tp": 8,
+                "fp": 10,
+                "gt": 12
+              }
+            }
+          },
+          "motorcycle": {
+            "aspect": {
+              "compact": {
+                "tp": 40,
+                "gt": 72,
+                "recall": 0.5555555555555556
+              },
+              "thin": {
+                "tp": 3,
+                "gt": 12,
+                "recall": 0.25
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 0,
+                "gt": 2,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 43,
+                "gt": 78,
+                "recall": 0.5512820512820513
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 43,
+                "gt": 79,
+                "recall": 0.5443037974683544
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 0,
+                "gt": 8,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 43,
+                "gt": 70,
+                "recall": 0.6142857142857143
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 2,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 43,
+                "gt": 75,
+                "recall": 0.5733333333333334
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 18,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 80,
+                "tp": 33,
+                "fp": 7,
+                "gt": 70
+              },
+              "annotated_1_to_4": {
+                "frames": 64,
+                "tp": 10,
+                "fp": 1,
+                "gt": 14
+              }
+            }
+          },
+          "bus": {
+            "aspect": {
+              "compact": {
+                "tp": 17,
+                "gt": 20,
+                "recall": 0.85
+              },
+              "thin": {
+                "tp": 6,
+                "gt": 11,
+                "recall": 0.5454545454545454
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 0,
+                "gt": 3,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 23,
+                "gt": 28,
+                "recall": 0.8214285714285714
+              }
+            },
+            "input_width": {
+              "32+": {
+                "tp": 23,
+                "gt": 31,
+                "recall": 0.7419354838709677
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 1,
+                "gt": 5,
+                "recall": 0.2
+              },
+              "32+": {
+                "tp": 22,
+                "gt": 25,
+                "recall": 0.88
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 1,
+                "gt": 3,
+                "recall": 0.3333333333333333
+              },
+              "32+": {
+                "tp": 22,
+                "gt": 28,
+                "recall": 0.7857142857142857
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 18,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 80,
+                "tp": 19,
+                "fp": 11,
+                "gt": 26
+              },
+              "annotated_1_to_4": {
+                "frames": 64,
+                "tp": 4,
+                "fp": 2,
+                "gt": 5
+              }
+            }
+          },
+          "truck": {
+            "aspect": {
+              "compact": {
+                "tp": 12,
+                "gt": 46,
+                "recall": 0.2608695652173913
+              },
+              "thin": {
+                "tp": 9,
+                "gt": 23,
+                "recall": 0.391304347826087
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 1,
+                "gt": 11,
+                "recall": 0.09090909090909091
+              },
+              "32+": {
+                "tp": 20,
+                "gt": 57,
+                "recall": 0.3508771929824561
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 0,
+                "gt": 5,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 21,
+                "gt": 64,
+                "recall": 0.328125
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 4,
+                "gt": 20,
+                "recall": 0.2
+              },
+              "32+": {
+                "tp": 17,
+                "gt": 40,
+                "recall": 0.425
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 8,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 1,
+                "gt": 15,
+                "recall": 0.06666666666666667
+              },
+              "32+": {
+                "tp": 20,
+                "gt": 52,
+                "recall": 0.38461538461538464
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 2,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 18,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 80,
+                "tp": 16,
+                "fp": 7,
+                "gt": 55
+              },
+              "annotated_1_to_4": {
+                "frames": 64,
+                "tp": 5,
+                "fp": 1,
+                "gt": 14
+              }
+            }
+          },
+          "traffic_light": {
+            "aspect": {
+              "compact": {
+                "tp": 22,
+                "gt": 56,
+                "recall": 0.39285714285714285
+              },
+              "thin": {
+                "tp": 26,
+                "gt": 44,
+                "recall": 0.5909090909090909
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 19,
+                "gt": 44,
+                "recall": 0.4318181818181818
+              },
+              "32+": {
+                "tp": 24,
+                "gt": 32,
+                "recall": 0.75
+              },
+              "8-15": {
+                "tp": 5,
+                "gt": 18,
+                "recall": 0.2777777777777778
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 6,
+                "recall": 0.0
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 18,
+                "gt": 40,
+                "recall": 0.45
+              },
+              "32+": {
+                "tp": 25,
+                "gt": 37,
+                "recall": 0.6756756756756757
+              },
+              "8-15": {
+                "tp": 5,
+                "gt": 18,
+                "recall": 0.2777777777777778
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 5,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 18,
+                "gt": 24,
+                "recall": 0.75
+              },
+              "32+": {
+                "tp": 9,
+                "gt": 11,
+                "recall": 0.8181818181818182
+              },
+              "8-15": {
+                "tp": 19,
+                "gt": 44,
+                "recall": 0.4318181818181818
+              },
+              "<8": {
+                "tp": 2,
+                "gt": 21,
+                "recall": 0.09523809523809523
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 18,
+                "gt": 27,
+                "recall": 0.6666666666666666
+              },
+              "32+": {
+                "tp": 9,
+                "gt": 12,
+                "recall": 0.75
+              },
+              "8-15": {
+                "tp": 19,
+                "gt": 41,
+                "recall": 0.4634146341463415
+              },
+              "<8": {
+                "tp": 2,
+                "gt": 20,
+                "recall": 0.1
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 18,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 80,
+                "tp": 42,
+                "fp": 48,
+                "gt": 90
+              },
+              "annotated_1_to_4": {
+                "frames": 64,
+                "tp": 6,
+                "fp": 6,
+                "gt": 10
+              }
+            }
+          },
+          "stop_sign": {
+            "aspect": {
+              "compact": {
+                "tp": 16,
+                "gt": 22,
+                "recall": 0.7272727272727273
+              },
+              "thin": {
+                "tp": 1,
+                "gt": 1,
+                "recall": 1.0
+              }
+            },
+            "input_min_side": {
+              "32+": {
+                "tp": 17,
+                "gt": 22,
+                "recall": 0.7727272727272727
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "input_width": {
+              "32+": {
+                "tp": 17,
+                "gt": 22,
+                "recall": 0.7727272727272727
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 1,
+                "gt": 3,
+                "recall": 0.3333333333333333
+              },
+              "32+": {
+                "tp": 16,
+                "gt": 19,
+                "recall": 0.8421052631578947
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 1,
+                "gt": 3,
+                "recall": 0.3333333333333333
+              },
+              "32+": {
+                "tp": 16,
+                "gt": 19,
+                "recall": 0.8421052631578947
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 18,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 80,
+                "tp": 4,
+                "fp": 1,
+                "gt": 6
+              },
+              "annotated_1_to_4": {
+                "frames": 64,
+                "tp": 13,
+                "fp": 3,
+                "gt": 17
+              }
+            }
+          }
+        },
+        "operating_floor_ap": {
+          "person": {
+            "ap50": 0.6156932583593646,
+            "ap50_95": 0.33859510823260985
+          },
+          "bicycle": {
+            "ap50": 0.48597771769464454,
+            "ap50_95": 0.27495886844376016
+          },
+          "car": {
+            "ap50": 0.4868174427210411,
+            "ap50_95": 0.26958669587957174
+          },
+          "motorcycle": {
+            "ap50": 0.6463419610261304,
+            "ap50_95": 0.33020602553203565
+          },
+          "bus": {
+            "ap50": 0.7401193069617521,
+            "ap50_95": 0.5632837862803172
+          },
+          "truck": {
+            "ap50": 0.4842325729956796,
+            "ap50_95": 0.26095342575051045
+          },
+          "traffic_light": {
+            "ap50": 0.4298847365449453,
+            "ap50_95": 0.15805834387009812
+          },
+          "stop_sign": {
+            "ap50": 0.762398699035058,
+            "ap50_95": 0.6706897706882434
+          }
+        },
+        "predictions": {
+          "path": "runs/m2r/refined_coco_confirmation_predictions.json",
+          "sha256": "40b5fe1a0480f6ecfa9a1b9a76fc3ccce09cce908fa97892bbb14c9f76a27e42"
+        },
+        "manifest": {
+          "path": "datasets/processed/m2r/coco_confirmation.json",
+          "sha256": "e35fa3ac5eeda9acb4b050ea310b75b14e57c6dd9d5e7cf2292e18007cc2feeb"
+        }
+      },
+      "gtsdb": {
+        "frames": 120,
+        "ap": {
+          "traffic_sign": {
+            "ap50": 0.7682811528289494,
+            "ap50_95": 0.31597395871617323
+          }
+        },
+        "operating": {
+          "traffic_sign": {
+            "tp": 89,
+            "fp": 21,
+            "gt": 135,
+            "predictions": 110,
+            "crowd_ignored": 0,
+            "missed": 46,
+            "precision": 0.8090909090909091,
+            "recall": 0.6592592592592592,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 0,
+                "recall": null
+              },
+              "16-31": {
+                "tp": 14,
+                "gt": 43,
+                "recall": 0.32558139534883723
+              },
+              "32-63": {
+                "tp": 54,
+                "gt": 64,
+                "recall": 0.84375
+              },
+              "64+": {
+                "tp": 21,
+                "gt": 28,
+                "recall": 0.75
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 122,
+              "proposal_iou_02_to_05": 12,
+              "proposal_iou_lt_02": 1
+            }
+          }
+        },
+        "sizes": {
+          "traffic_sign": {
+            "aspect": {
+              "compact": {
+                "tp": 89,
+                "gt": 135,
+                "recall": 0.6592592592592592
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 52,
+                "gt": 80,
+                "recall": 0.65
+              },
+              "32+": {
+                "tp": 36,
+                "gt": 44,
+                "recall": 0.8181818181818182
+              },
+              "8-15": {
+                "tp": 1,
+                "gt": 11,
+                "recall": 0.09090909090909091
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 50,
+                "gt": 77,
+                "recall": 0.6493506493506493
+              },
+              "32+": {
+                "tp": 38,
+                "gt": 47,
+                "recall": 0.8085106382978723
+              },
+              "8-15": {
+                "tp": 1,
+                "gt": 11,
+                "recall": 0.09090909090909091
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 17,
+                "gt": 48,
+                "recall": 0.3541666666666667
+              },
+              "32+": {
+                "tp": 72,
+                "gt": 87,
+                "recall": 0.8275862068965517
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 14,
+                "gt": 43,
+                "recall": 0.32558139534883723
+              },
+              "32+": {
+                "tp": 75,
+                "gt": 92,
+                "recall": 0.8152173913043478
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 27,
+                "tp": 0,
+                "fp": 2,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 0,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_1_to_4": {
+                "frames": 93,
+                "tp": 89,
+                "fp": 19,
+                "gt": 135
+              }
+            }
+          }
+        },
+        "end_to_end": {
+          "compatible_gt": 135,
+          "localized_compatible": 93,
+          "fine_accepted": 79,
+          "correct": 79,
+          "predictions": 117,
+          "missing_or_wrong": 56,
+          "wrong_or_unmatched": 38,
+          "localization_recall": 0.6888888888888889,
+          "conditional_accuracy": 1.0,
+          "conditional_coverage": 0.8494623655913979,
+          "end_to_end_recall": 0.5851851851851851,
+          "end_to_end_precision": 0.6752136752136753,
+          "accepted_predictions_all": 84,
+          "accepted_precision_all": 0.9404761904761905,
+          "accepted_off_or_unsupported": 0,
+          "excluded_incompatible_gt": 0,
+          "ignored_matched_incompatible": 0,
+          "red_as_green": 0,
+          "red_gt": 0,
+          "matched_confusion": {
+            "Beware of ice or snow->Beware of ice or snow": 1,
+            "End no passing for heavy vehicles->unknown": 1,
+            "Road narrows on right->Road narrows on right": 1,
+            "Speed limit 70->Speed limit 70": 10,
+            "No passing for heavy vehicles->unknown": 1,
+            "No entry->No entry": 2,
+            "Keep right->Keep right": 6,
+            "No passing->No passing": 1,
+            "End speed and passing restrictions->End speed and passing restrictions": 1,
+            "Speed limit 30->Speed limit 30": 8,
+            "Speed limit 30->unknown": 3,
+            "Road work->Road work": 2,
+            "Heavy vehicles prohibited->Heavy vehicles prohibited": 1,
+            "Speed limit 50->Speed limit 50": 4,
+            "Bumpy road->unknown": 2,
+            "Slippery road->Slippery road": 4,
+            "Stop->Stop": 4,
+            "Priority road->unknown": 1,
+            "Yield->Yield": 6,
+            "Children crossing->Children crossing": 2,
+            "Speed limit 60->Speed limit 60": 1,
+            "Speed limit 80->Speed limit 80": 5,
+            "Speed limit 100->Speed limit 100": 3,
+            "Priority road->Priority road": 5,
+            "No passing for heavy vehicles->No passing for heavy vehicles": 4,
+            "Speed limit 120->Speed limit 120": 2,
+            "Speed limit 120->unknown": 1,
+            "Right-of-way at next intersection->Right-of-way at next intersection": 3,
+            "Keep left->unknown": 1,
+            "Road narrows on right->unknown": 1,
+            "General caution->unknown": 1,
+            "Children crossing->unknown": 1,
+            "Turn right ahead->Turn right ahead": 1,
+            "Roundabout mandatory->unknown": 1,
+            "General caution->General caution": 1,
+            "No vehicles->No vehicles": 1
+          },
+          "per_label": {
+            "Beware of ice or snow": {
+              "gt": 1,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "End no passing for heavy vehicles": {
+              "gt": 1,
+              "localized": 1,
+              "fine_correct": 0
+            },
+            "Road narrows on right": {
+              "gt": 2,
+              "localized": 2,
+              "fine_correct": 1
+            },
+            "Priority road": {
+              "gt": 11,
+              "localized": 6,
+              "fine_correct": 5
+            },
+            "Speed limit 70": {
+              "gt": 14,
+              "localized": 10,
+              "fine_correct": 10
+            },
+            "No passing for heavy vehicles": {
+              "gt": 6,
+              "localized": 5,
+              "fine_correct": 4
+            },
+            "Keep right": {
+              "gt": 10,
+              "localized": 6,
+              "fine_correct": 6
+            },
+            "No entry": {
+              "gt": 2,
+              "localized": 2,
+              "fine_correct": 2
+            },
+            "No passing": {
+              "gt": 1,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Bumpy road": {
+              "gt": 4,
+              "localized": 2,
+              "fine_correct": 0
+            },
+            "End speed and passing restrictions": {
+              "gt": 1,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Speed limit 30": {
+              "gt": 13,
+              "localized": 11,
+              "fine_correct": 8
+            },
+            "Yield": {
+              "gt": 15,
+              "localized": 6,
+              "fine_correct": 6
+            },
+            "Road work": {
+              "gt": 3,
+              "localized": 2,
+              "fine_correct": 2
+            },
+            "Ahead only": {
+              "gt": 1
+            },
+            "No vehicles": {
+              "gt": 2,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Heavy vehicles prohibited": {
+              "gt": 1,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Speed limit 50": {
+              "gt": 5,
+              "localized": 4,
+              "fine_correct": 4
+            },
+            "Slippery road": {
+              "gt": 4,
+              "localized": 4,
+              "fine_correct": 4
+            },
+            "Stop": {
+              "gt": 5,
+              "localized": 4,
+              "fine_correct": 4
+            },
+            "Children crossing": {
+              "gt": 3,
+              "localized": 3,
+              "fine_correct": 2
+            },
+            "Keep left": {
+              "gt": 2,
+              "localized": 1,
+              "fine_correct": 0
+            },
+            "Speed limit 60": {
+              "gt": 1,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Speed limit 80": {
+              "gt": 7,
+              "localized": 5,
+              "fine_correct": 5
+            },
+            "Speed limit 100": {
+              "gt": 3,
+              "localized": 3,
+              "fine_correct": 3
+            },
+            "Speed limit 120": {
+              "gt": 4,
+              "localized": 3,
+              "fine_correct": 2
+            },
+            "Right-of-way at next intersection": {
+              "gt": 5,
+              "localized": 3,
+              "fine_correct": 3
+            },
+            "General caution": {
+              "gt": 2,
+              "localized": 2,
+              "fine_correct": 1
+            },
+            "Turn right ahead": {
+              "gt": 1,
+              "localized": 1,
+              "fine_correct": 1
+            },
+            "Roundabout mandatory": {
+              "gt": 2,
+              "localized": 1,
+              "fine_correct": 0
+            },
+            "Traffic signals": {
+              "gt": 2
+            },
+            "Ahead or right": {
+              "gt": 1
+            }
+          },
+          "per_width": {
+            "32+": {
+              "gt": 92,
+              "localized": 79,
+              "fine_correct": 67
+            },
+            "16-31": {
+              "gt": 43,
+              "localized": 14,
+              "fine_correct": 12
+            }
+          },
+          "box_localization_strata": {
+            "aspect": {
+              "compact": {
+                "tp": 93,
+                "gt": 135,
+                "recall": 0.6888888888888889
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 53,
+                "gt": 80,
+                "recall": 0.6625
+              },
+              "32+": {
+                "tp": 39,
+                "gt": 44,
+                "recall": 0.8863636363636364
+              },
+              "8-15": {
+                "tp": 1,
+                "gt": 11,
+                "recall": 0.09090909090909091
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 51,
+                "gt": 77,
+                "recall": 0.6623376623376623
+              },
+              "32+": {
+                "tp": 41,
+                "gt": 47,
+                "recall": 0.8723404255319149
+              },
+              "8-15": {
+                "tp": 1,
+                "gt": 11,
+                "recall": 0.09090909090909091
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 17,
+                "gt": 48,
+                "recall": 0.3541666666666667
+              },
+              "32+": {
+                "tp": 76,
+                "gt": 87,
+                "recall": 0.8735632183908046
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 14,
+                "gt": 43,
+                "recall": 0.32558139534883723
+              },
+              "32+": {
+                "tp": 79,
+                "gt": 92,
+                "recall": 0.8586956521739131
+              }
+            }
+          }
+        },
+        "oracle": {
+          "total": 135,
+          "accepted": 132,
+          "correct": 132
+        },
+        "predictions": {
+          "path": "runs/m2r/refined_gtsdb_confirmation_predictions.json",
+          "sha256": "6baf26639e71368d3c364e7e9020a9408d5d9cdb48c3e0e6044b5a772a188770"
+        },
+        "manifest": {
+          "path": "datasets/processed/m2r/gtsdb_confirmation.json",
+          "sha256": "7718240c83e8c9a012df80c0b86bd79c99cfe890a98586e624637559ec48bfa9"
+        }
+      },
+      "bosch": {
+        "frames": 84,
+        "ap": {
+          "traffic_light": {
+            "ap50": 0.4470568570437253,
+            "ap50_95": 0.09995185277175445
+          }
+        },
+        "operating": {
+          "traffic_light": {
+            "tp": 43,
+            "fp": 29,
+            "gt": 92,
+            "predictions": 72,
+            "crowd_ignored": 0,
+            "missed": 49,
+            "precision": 0.5972222222222222,
+            "recall": 0.4673913043478261,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 1,
+                "gt": 10,
+                "recall": 0.1
+              },
+              "16-31": {
+                "tp": 3,
+                "gt": 19,
+                "recall": 0.15789473684210525
+              },
+              "32-63": {
+                "tp": 33,
+                "gt": 45,
+                "recall": 0.7333333333333333
+              },
+              "64+": {
+                "tp": 6,
+                "gt": 18,
+                "recall": 0.3333333333333333
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_02_to_05": 34,
+              "proposal_iou_lt_02": 7,
+              "proposal_iou_ge_05": 51
+            }
+          }
+        },
+        "sizes": {
+          "traffic_light": {
+            "aspect": {
+              "thin": {
+                "tp": 43,
+                "gt": 92,
+                "recall": 0.4673913043478261
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 23,
+                "gt": 35,
+                "recall": 0.6571428571428571
+              },
+              "8-15": {
+                "tp": 16,
+                "gt": 26,
+                "recall": 0.6153846153846154
+              },
+              "<8": {
+                "tp": 4,
+                "gt": 31,
+                "recall": 0.12903225806451613
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 23,
+                "gt": 35,
+                "recall": 0.6571428571428571
+              },
+              "8-15": {
+                "tp": 16,
+                "gt": 26,
+                "recall": 0.6153846153846154
+              },
+              "<8": {
+                "tp": 4,
+                "gt": 31,
+                "recall": 0.12903225806451613
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 24,
+                "gt": 36,
+                "recall": 0.6666666666666666
+              },
+              "8-15": {
+                "tp": 15,
+                "gt": 25,
+                "recall": 0.6
+              },
+              "<8": {
+                "tp": 4,
+                "gt": 31,
+                "recall": 0.12903225806451613
+              }
+            },
+            "occlusion": {
+              "occluded": {
+                "tp": 0,
+                "gt": 8,
+                "recall": 0.0
+              },
+              "visible": {
+                "tp": 43,
+                "gt": 84,
+                "recall": 0.5119047619047619
+              }
+            },
+            "state": {
+              "green": {
+                "tp": 43,
+                "gt": 73,
+                "recall": 0.589041095890411
+              },
+              "off": {
+                "tp": 0,
+                "gt": 14,
+                "recall": 0.0
+              },
+              "red": {
+                "tp": 0,
+                "gt": 5,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 24,
+                "gt": 36,
+                "recall": 0.6666666666666666
+              },
+              "8-15": {
+                "tp": 15,
+                "gt": 25,
+                "recall": 0.6
+              },
+              "<8": {
+                "tp": 4,
+                "gt": 31,
+                "recall": 0.12903225806451613
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 24,
+                "tp": 0,
+                "fp": 3,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 0,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_1_to_4": {
+                "frames": 60,
+                "tp": 43,
+                "fp": 26,
+                "gt": 92
+              }
+            }
+          }
+        },
+        "end_to_end": {
+          "compatible_gt": 78,
+          "localized_compatible": 36,
+          "fine_accepted": 36,
+          "correct": 36,
+          "predictions": 72,
+          "missing_or_wrong": 42,
+          "wrong_or_unmatched": 36,
+          "localization_recall": 0.46153846153846156,
+          "conditional_accuracy": 1.0,
+          "conditional_coverage": 1.0,
+          "end_to_end_recall": 0.46153846153846156,
+          "end_to_end_precision": 0.5,
+          "accepted_predictions_all": 60,
+          "accepted_precision_all": 0.6,
+          "accepted_off_or_unsupported": 0,
+          "excluded_incompatible_gt": 14,
+          "ignored_matched_incompatible": 0,
+          "red_as_green": 0,
+          "red_gt": 5,
+          "matched_confusion": {
+            "green->green": 36
+          },
+          "per_label": {
+            "green": {
+              "gt": 73,
+              "localized": 36,
+              "fine_correct": 36
+            },
+            "red": {
+              "gt": 5
+            }
+          },
+          "per_width": {
+            "<8": {
+              "gt": 18,
+              "localized": 2,
+              "fine_correct": 2
+            },
+            "8-15": {
+              "gt": 24,
+              "localized": 10,
+              "fine_correct": 10
+            },
+            "16-31": {
+              "gt": 36,
+              "localized": 24,
+              "fine_correct": 24
+            }
+          },
+          "box_localization_strata": {
+            "aspect": {
+              "thin": {
+                "tp": 36,
+                "gt": 92,
+                "recall": 0.391304347826087
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 23,
+                "gt": 35,
+                "recall": 0.6571428571428571
+              },
+              "8-15": {
+                "tp": 11,
+                "gt": 26,
+                "recall": 0.4230769230769231
+              },
+              "<8": {
+                "tp": 2,
+                "gt": 31,
+                "recall": 0.06451612903225806
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 23,
+                "gt": 35,
+                "recall": 0.6571428571428571
+              },
+              "8-15": {
+                "tp": 11,
+                "gt": 26,
+                "recall": 0.4230769230769231
+              },
+              "<8": {
+                "tp": 2,
+                "gt": 31,
+                "recall": 0.06451612903225806
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 24,
+                "gt": 36,
+                "recall": 0.6666666666666666
+              },
+              "8-15": {
+                "tp": 10,
+                "gt": 25,
+                "recall": 0.4
+              },
+              "<8": {
+                "tp": 2,
+                "gt": 31,
+                "recall": 0.06451612903225806
+              }
+            },
+            "occlusion": {
+              "occluded": {
+                "tp": 0,
+                "gt": 8,
+                "recall": 0.0
+              },
+              "visible": {
+                "tp": 36,
+                "gt": 84,
+                "recall": 0.42857142857142855
+              }
+            },
+            "state": {
+              "green": {
+                "tp": 36,
+                "gt": 73,
+                "recall": 0.4931506849315068
+              },
+              "off": {
+                "tp": 0,
+                "gt": 14,
+                "recall": 0.0
+              },
+              "red": {
+                "tp": 0,
+                "gt": 5,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 24,
+                "gt": 36,
+                "recall": 0.6666666666666666
+              },
+              "8-15": {
+                "tp": 10,
+                "gt": 25,
+                "recall": 0.4
+              },
+              "<8": {
+                "tp": 2,
+                "gt": 31,
+                "recall": 0.06451612903225806
+              }
+            }
+          }
+        },
+        "oracle": {
+          "compatible_support": [
+            "red",
+            "green"
+          ],
+          "raw_compatible": {
+            "n": 78,
+            "accuracy": 1.0,
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                73,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_green": 0,
+            "false_red": 0,
+            "unsafe_red_as_green": 0,
+            "false_accept_unknown_or_negative": 0,
+            "per_class": {
+              "red": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 5
+              },
+              "yellow": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              },
+              "green": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 73
+              },
+              "unknown": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              },
+              "not_traffic_light": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              }
+            },
+            "compatible_3class_macro_f1": 1.0
+          },
+          "all_labeled_raw": {
+            "n": 92,
+            "accuracy": 0.8478260869565217,
+            "macro_f1": 0.3848101265822785,
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                73,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                12,
+                0,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "false_green": 12,
+            "false_red": 0,
+            "unsafe_red_as_green": 0,
+            "false_accept_unknown_or_negative": 12,
+            "per_class": {
+              "red": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 5
+              },
+              "yellow": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              },
+              "green": {
+                "precision": 0.8588235294117647,
+                "recall": 1.0,
+                "f1": 0.9240506329113924,
+                "support": 73
+              },
+              "unknown": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 14
+              },
+              "not_traffic_light": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 0
+              }
+            }
+          },
+          "operating": {
+            "threshold": 0.95,
+            "n": 92,
+            "accepted": 64,
+            "coverage": 0.6956521739130435,
+            "accepted_accuracy": 1.0,
+            "actionable_gt": 78,
+            "actionable_correct": 64,
+            "actionable_recall": 0.8205128205128205,
+            "false_accept_non_actionable": 0,
+            "non_actionable_gt": 14,
+            "red_as_green": 0,
+            "red_gt": 5,
+            "yellow_correct": 0,
+            "yellow_gt": 0
+          }
+        },
+        "temporal": {
+          "clip-216": {
+            "frames": 6,
+            "compatible_gt": 0,
+            "tracked_detections": 25,
+            "track_instances": 7,
+            "states": {
+              "raw": {
+                "state_matches": 0,
+                "abstained": 0,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              },
+              "filtered": {
+                "state_matches": 0,
+                "abstained": 0,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              }
+            },
+            "direct_transition_observed_delays_ms": {
+              "red_to_green": {
+                "raw": [],
+                "filtered": []
+              },
+              "green_to_red": {
+                "raw": [],
+                "filtered": []
+              }
+            },
+            "direct_transition_gt_counts_iou_proxy": {
+              "red_to_green": 0,
+              "green_to_red": 0
+            },
+            "tracking_identity_metrics": "NOT_RUN; no annotated track IDs",
+            "missed_or_censored": {
+              "red_to_green": {
+                "raw": 0,
+                "filtered": 0
+              },
+              "green_to_red": {
+                "raw": 0,
+                "filtered": 0
+              }
+            },
+            "source_rate_hz": 15,
+            "sampled_rate_hz": 7.5
+          },
+          "clip-336": {
+            "frames": 6,
+            "compatible_gt": 6,
+            "tracked_detections": 12,
+            "track_instances": 6,
+            "states": {
+              "raw": {
+                "state_matches": 1,
+                "abstained": 5,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              },
+              "filtered": {
+                "state_matches": 0,
+                "abstained": 6,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              }
+            },
+            "direct_transition_observed_delays_ms": {
+              "red_to_green": {
+                "raw": [],
+                "filtered": []
+              },
+              "green_to_red": {
+                "raw": [],
+                "filtered": []
+              }
+            },
+            "direct_transition_gt_counts_iou_proxy": {
+              "red_to_green": 0,
+              "green_to_red": 0
+            },
+            "tracking_identity_metrics": "NOT_RUN; no annotated track IDs",
+            "missed_or_censored": {
+              "red_to_green": {
+                "raw": 0,
+                "filtered": 0
+              },
+              "green_to_red": {
+                "raw": 0,
+                "filtered": 0
+              }
+            },
+            "source_rate_hz": 15,
+            "sampled_rate_hz": 7.5
+          },
+          "clip-1188": {
+            "frames": 6,
+            "compatible_gt": 11,
+            "tracked_detections": 34,
+            "track_instances": 12,
+            "states": {
+              "raw": {
+                "state_matches": 4,
+                "abstained": 7,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 1
+              },
+              "filtered": {
+                "state_matches": 2,
+                "abstained": 9,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 1
+              }
+            },
+            "direct_transition_observed_delays_ms": {
+              "red_to_green": {
+                "raw": [],
+                "filtered": []
+              },
+              "green_to_red": {
+                "raw": [],
+                "filtered": []
+              }
+            },
+            "direct_transition_gt_counts_iou_proxy": {
+              "red_to_green": 0,
+              "green_to_red": 0
+            },
+            "tracking_identity_metrics": "NOT_RUN; no annotated track IDs",
+            "missed_or_censored": {
+              "red_to_green": {
+                "raw": 0,
+                "filtered": 0
+              },
+              "green_to_red": {
+                "raw": 0,
+                "filtered": 0
+              }
+            },
+            "source_rate_hz": 15,
+            "sampled_rate_hz": 7.5
+          },
+          "clip-1800": {
+            "frames": 6,
+            "compatible_gt": 8,
+            "tracked_detections": 82,
+            "track_instances": 28,
+            "states": {
+              "raw": {
+                "state_matches": 6,
+                "abstained": 2,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              },
+              "filtered": {
+                "state_matches": 0,
+                "abstained": 8,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              }
+            },
+            "direct_transition_observed_delays_ms": {
+              "red_to_green": {
+                "raw": [],
+                "filtered": []
+              },
+              "green_to_red": {
+                "raw": [],
+                "filtered": []
+              }
+            },
+            "direct_transition_gt_counts_iou_proxy": {
+              "red_to_green": 0,
+              "green_to_red": 0
+            },
+            "tracking_identity_metrics": "NOT_RUN; no annotated track IDs",
+            "missed_or_censored": {
+              "red_to_green": {
+                "raw": 0,
+                "filtered": 0
+              },
+              "green_to_red": {
+                "raw": 0,
+                "filtered": 0
+              }
+            },
+            "source_rate_hz": 15,
+            "sampled_rate_hz": 7.5
+          },
+          "clip-3948": {
+            "frames": 6,
+            "compatible_gt": 6,
+            "tracked_detections": 32,
+            "track_instances": 26,
+            "states": {
+              "raw": {
+                "state_matches": 0,
+                "abstained": 6,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              },
+              "filtered": {
+                "state_matches": 0,
+                "abstained": 6,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              }
+            },
+            "direct_transition_observed_delays_ms": {
+              "red_to_green": {
+                "raw": [],
+                "filtered": []
+              },
+              "green_to_red": {
+                "raw": [],
+                "filtered": []
+              }
+            },
+            "direct_transition_gt_counts_iou_proxy": {
+              "red_to_green": 0,
+              "green_to_red": 0
+            },
+            "tracking_identity_metrics": "NOT_RUN; no annotated track IDs",
+            "missed_or_censored": {
+              "red_to_green": {
+                "raw": 0,
+                "filtered": 0
+              },
+              "green_to_red": {
+                "raw": 0,
+                "filtered": 0
+              }
+            },
+            "source_rate_hz": 15,
+            "sampled_rate_hz": 7.5
+          },
+          "clip-4152": {
+            "frames": 6,
+            "compatible_gt": 0,
+            "tracked_detections": 59,
+            "track_instances": 16,
+            "states": {
+              "raw": {
+                "state_matches": 0,
+                "abstained": 0,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              },
+              "filtered": {
+                "state_matches": 0,
+                "abstained": 0,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 0
+              }
+            },
+            "direct_transition_observed_delays_ms": {
+              "red_to_green": {
+                "raw": [],
+                "filtered": []
+              },
+              "green_to_red": {
+                "raw": [],
+                "filtered": []
+              }
+            },
+            "direct_transition_gt_counts_iou_proxy": {
+              "red_to_green": 0,
+              "green_to_red": 0
+            },
+            "tracking_identity_metrics": "NOT_RUN; no annotated track IDs",
+            "missed_or_censored": {
+              "red_to_green": {
+                "raw": 0,
+                "filtered": 0
+              },
+              "green_to_red": {
+                "raw": 0,
+                "filtered": 0
+              }
+            },
+            "source_rate_hz": 15,
+            "sampled_rate_hz": 7.5
+          },
+          "clip-5664": {
+            "frames": 6,
+            "compatible_gt": 8,
+            "tracked_detections": 72,
+            "track_instances": 25,
+            "states": {
+              "raw": {
+                "state_matches": 6,
+                "abstained": 2,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 5
+              },
+              "filtered": {
+                "state_matches": 4,
+                "abstained": 4,
+                "wrong_accept": 0,
+                "observed_flicker": 0,
+                "consecutive_valid_labels": 3
+              }
+            },
+            "direct_transition_observed_delays_ms": {
+              "red_to_green": {
+                "raw": [],
+                "filtered": []
+              },
+              "green_to_red": {
+                "raw": [],
+                "filtered": []
+              }
+            },
+            "direct_transition_gt_counts_iou_proxy": {
+              "red_to_green": 0,
+              "green_to_red": 0
+            },
+            "tracking_identity_metrics": "NOT_RUN; no annotated track IDs",
+            "missed_or_censored": {
+              "red_to_green": {
+                "raw": 0,
+                "filtered": 0
+              },
+              "green_to_red": {
+                "raw": 0,
+                "filtered": 0
+              }
+            },
+            "source_rate_hz": 15,
+            "sampled_rate_hz": 7.5
+          }
+        },
+        "predictions": {
+          "path": "runs/m2r/refined_bosch_confirmation_predictions.json",
+          "sha256": "3b8357506428d9b4928f1eaa0f33c094bc7d5ee08b68053ac249d64292e94f96"
+        },
+        "manifest": {
+          "path": "datasets/processed/m2r/bosch_confirmation.json",
+          "sha256": "47abed450cb21d6c865705c0b8180c079a2c6c0dc1498dc832ef037c30064808"
+        }
+      },
+      "resources": {
+        "process_peak_rss_bytes": 1794830336,
+        "peak_allocated_bytes": 273214976,
+        "peak_reserved_bytes": 702545920,
+        "device_snapshot_mib": 3024,
+        "device_snapshot_temperature_c": 54
+      }
+    }
+  },
+  "recall_intervals": {
+    "coco": {
+      "groups": 162,
+      "baseline_tp": [
+        174,
+        16,
+        47,
+        39,
+        17,
+        9,
+        11
+      ],
+      "refined_tp": [
+        267,
+        18,
+        103,
+        43,
+        23,
+        21,
+        17
+      ],
+      "gt": [
+        462,
+        50,
+        219,
+        84,
+        31,
+        69,
+        23
+      ],
+      "observed_delta": 0.1675652153238933,
+      "method": "paired percentile bootstrap over dataset grouping proxies",
+      "replicates": 2000,
+      "interval95": [
+        0.1187720969295406,
+        0.2175382499202796
+      ],
+      "classes": [
+        "person",
+        "bicycle",
+        "car",
+        "motorcycle",
+        "bus",
+        "truck",
+        "stop_sign"
+      ]
+    },
+    "gtsdb": {
+      "groups": 30,
+      "baseline_tp": [
+        32
+      ],
+      "refined_tp": [
+        89
+      ],
+      "gt": [
+        135
+      ],
+      "observed_delta": 0.4222222222222222,
+      "method": "paired percentile bootstrap over dataset grouping proxies",
+      "replicates": 2000,
+      "interval95": [
+        0.3230769230769231,
+        0.5142857142857142
+      ],
+      "classes": [
+        "traffic_sign"
+      ]
+    },
+    "bosch": {
+      "groups": 7,
+      "baseline_tp": [
+        6
+      ],
+      "refined_tp": [
+        43
+      ],
+      "gt": [
+        92
+      ],
+      "observed_delta": 0.40217391304347827,
+      "method": "descriptive; fewer than ten source blocks",
+      "classes": [
+        "traffic_light"
+      ]
+    }
+  }
+}

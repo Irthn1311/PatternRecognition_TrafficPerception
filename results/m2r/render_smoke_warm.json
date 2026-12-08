@@ -1,0 +1,622 @@
+{
+  "status": "PASS",
+  "scope": "Render-only smoke, one stationary camera; labels recorded after inference.",
+  "schedule": [
+    "red",
+    "green",
+    "yellow",
+    "red"
+  ],
+  "requested_hz": 8.0,
+  "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+  "frames_sent": 16,
+  "frames_dropped_before_capture": 8,
+  "render_changed_pixels": [
+    910,
+    900,
+    916
+  ],
+  "readback_to_client_ms_p50": 188.00000000010186,
+  "readback_to_client_ms_p95": 234.24999999997453,
+  "device_snapshot_mib": [
+    3586
+  ],
+  "stale_responses": 0,
+  "elapsed_s": 16.23400000000038,
+  "profile": "m2r",
+  "device": "cuda",
+  "records": [
+    {
+      "frame_id": 1,
+      "color_truth": "red",
+      "projected_box": [
+        360,
+        29,
+        392,
+        116
+      ],
+      "render_ms": 15.99999999962165,
+      "readback_to_client_ms": 218.0000000007567,
+      "timing": {
+        "clock_domain": "host_monotonic",
+        "source_timestamp_s": 9880.25,
+        "server_received_monotonic_s": 9880.296,
+        "server_processed_monotonic_s": 9880.468,
+        "capture_age_s": 0.2180000000007567,
+        "stale_for_fusion": false
+      },
+      "temporal": [],
+      "light_detections": []
+    },
+    {
+      "frame_id": 2,
+      "color_truth": "red",
+      "projected_box": [
+        360,
+        29,
+        392,
+        116
+      ],
+      "render_ms": 15.99999999962165,
+      "readback_to_client_ms": 186.99999999989814,
+      "timing": {
+        "clock_domain": "host_monotonic",
+        "source_timestamp_s": 9880.484,
+        "server_received_monotonic_s": 9880.515,
+        "server_processed_monotonic_s": 9880.671,
+        "capture_age_s": 0.18699999999989814,
+        "stale_for_fusion": false
+      },
+      "temporal": [],
+      "light_detections": []
+    },
+    {
+      "frame_id": 3,
+      "dropped_before_capture": true,
+      "color_truth": "red"
+    },
+    {
+      "frame_id": 4,
+      "color_truth": "red",
+      "projected_box": [
+        360,
+        29,
+        392,
+        116
+      ],
+      "render_ms": 15.99999999962165,
+      "readback_to_client_ms": 156.00000000085856,
+      "timing": {
+        "clock_domain": "host_monotonic",
+        "source_timestamp_s": 9880.687,
+        "server_received_monotonic_s": 9880.718,
+        "server_processed_monotonic_s": 9880.843,
+        "capture_age_s": 0.15600000000085856,
+        "stale_for_fusion": false
+      },
+      "temporal": [],
+      "light_detections": []
+    },
+    {
+      "frame_id": 5,
+      "color_truth": "red",
+      "projected_box": [
+        360,
+        29,
+        392,
+        116
+      ],
+      "render_ms": 0.0,
+      "readback_to_client_ms": 188.00000000010186,
+      "timing": {
+        "clock_domain": "host_monotonic",
+        "source_timestamp_s": 9880.843,
+        "server_received_monotonic_s": 9880.875,
+        "server_processed_monotonic_s": 9881.031,
+        "capture_age_s": 0.18800000000010186,
+        "stale_for_fusion": false
+      },
+      "temporal": [],
+      "light_detections": []
+    },
+    {
+      "frame_id": 6,
+      "dropped_before_capture": true,
+      "color_truth": "red"
+    },
+    {
+      "frame_id": 7,
+      "color_truth": "green",
+      "projected_box": [
+        360,
+        29,
+        392,
+        116
+      ],
+      "render_ms": 15.99999999962165,
+      "readback_to_client_ms": 234.00000000037835,
+      "timing": {
+        "clock_domain": "host_monotonic",
+        "source_timestamp_s": 9881.062,
+        "server_received_monotonic_s": 9881.109,
+        "server_processed_monotonic_s": 9881.296,
+        "capture_age_s": 0.23400000000037835,
+        "stale_for_fusion": false
+      },
+      "temporal": [
+        {
+          "track_id": "0",
+          "label": null,
+          "observed": true,
+          "status": "unknown",
+          "accepted_observations": 1,
+          "clock_s": 9881.062,
+          "evidence_span_s": 0.0
+        }
+      ],
+      "light_detections": [
+        {
+          "bbox_xyxy_px": [
+            369,
+            71,
+            383,
+            107
+          ],
+          "coarse_class": "traffic_light",
+          "detector_score": 0.6864427328109741,
+          "classifier_status": "known",
+          "classifier_label": "green",
+          "classifier_score": 0.9852795600891113,
+          "model_id": "center-light-r3a",
+          "track_id": "0",
+          "calibrated_range": null
+        }
+      ]
+    },
+    {
+      "frame_id": 8,
+      "dropped_before_capture": true,
+      "color_truth": "green"
+    },
+    {
+      "frame_id": 9,
+      "color_truth": "green",
+      "projected_box": [
+        360,
+        29,
+        392,
+        116
+      ],
+      "render_ms": 15.99999999962165,
+      "readback_to_client_ms": 202.9999999995198,
+      "timing": {
+        "clock_domain": "host_monotonic",
+        "source_timestamp_s": 9881.312,
+        "server_received_monotonic_s": 9881.343,
+        "server_processed_monotonic_s": 9881.515,
+        "capture_age_s": 0.2029999999995198,
+        "stale_for_fusion": false
+      },
+      "temporal": [
+        {
+          "track_id": "0",
+          "label": null,
+          "observed": true,
+          "status": "unknown",
+          "accepted_observations": 2,
+          "clock_s": 9881.312,
+          "evidence_span_s": 0.25
+        }
+      ],
+      "light_detections": [
+        {
+          "bbox_xyxy_px": [
+            369,
+            71,
+            383,
+            107
+          ],
+          "coarse_class": "traffic_light",
+          "detector_score": 0.6864427328109741,
+          "classifier_status": "known",
+          "classifier_label": "green",
+          "classifier_score": 0.9852795600891113,
+          "model_id": "center-light-r3a",
+          "track_id": "0",
+          "calibrated_range": null
+        }
+      ]
+    },
+    {
+      "frame_id": 10,
+      "color_truth": "green",
+      "projected_box": [
+        360,
+        29,
+        392,
+        116
+      ],
+      "render_ms": 16.00000000144064,
+      "readback_to_client_ms": 186.99999999989814,
+      "timing": {
+        "clock_domain": "host_monotonic",
+        "source_timestamp_s": 9881.531,
+        "server_received_monotonic_s": 9881.546,
+        "server_processed_monotonic_s": 9881.718,
+        "capture_age_s": 0.18699999999989814,
+        "stale_for_fusion": false
+      },
+      "temporal": [
+        {
+          "track_id": "0",
+          "label": "green",
+          "observed": true,
+          "status": "known",
+          "accepted_observations": 3,
+          "clock_s": 9881.531,
+          "evidence_span_s": 0.4690000000009604
+        }
+      ],
+      "light_detections": [
+        {
+          "bbox_xyxy_px": [
+            369,
+            71,
+            383,
+            107
+          ],
+          "coarse_class": "traffic_light",
+          "detector_score": 0.6864427328109741,
+          "classifier_status": "known",
+          "classifier_label": "green",
+          "classifier_score": 0.9852795600891113,
+          "model_id": "center-light-r3a",
+          "track_id": "0",
+          "calibrated_range": null
+        }
+      ]
+    },
+    {
+      "frame_id": 11,
+      "dropped_before_capture": true,
+      "color_truth": "green"
+    },
+    {
+      "frame_id": 12,
+      "color_truth": "green",
+      "projected_box": [
+        360,
+        29,
+        392,
+        116
+      ],
+      "render_ms": 15.99999999962165,
+      "readback_to_client_ms": 140.99999999962165,
+      "timing": {
+        "clock_domain": "host_monotonic",
+        "source_timestamp_s": 9881.734,
+        "server_received_monotonic_s": 9881.734,
+        "server_processed_monotonic_s": 9881.875,
+        "capture_age_s": 0.14099999999962165,
+        "stale_for_fusion": false
+      },
+      "temporal": [
+        {
+          "track_id": "0",
+          "label": "green",
+          "observed": true,
+          "status": "known",
+          "accepted_observations": 4,
+          "clock_s": 9881.734,
+          "evidence_span_s": 0.6720000000004802
+        }
+      ],
+      "light_detections": [
+        {
+          "bbox_xyxy_px": [
+            369,
+            71,
+            383,
+            107
+          ],
+          "coarse_class": "traffic_light",
+          "detector_score": 0.6864427328109741,
+          "classifier_status": "known",
+          "classifier_label": "green",
+          "classifier_score": 0.9852795600891113,
+          "model_id": "center-light-r3a",
+          "track_id": "0",
+          "calibrated_range": null
+        }
+      ]
+    },
+    {
+      "frame_id": 13,
+      "color_truth": "yellow",
+      "projected_box": [
+        360,
+        29,
+        392,
+        116
+      ],
+      "render_ms": 93.0000000007567,
+      "readback_to_client_ms": 234.9999999987631,
+      "timing": {
+        "clock_domain": "host_monotonic",
+        "source_timestamp_s": 9881.968,
+        "server_received_monotonic_s": 9882.0,
+        "server_processed_monotonic_s": 9882.187,
+        "capture_age_s": 0.21899999999914144,
+        "stale_for_fusion": false
+      },
+      "temporal": [
+        {
+          "track_id": "0",
+          "label": null,
+          "observed": false,
+          "status": "unknown"
+        }
+      ],
+      "light_detections": []
+    },
+    {
+      "frame_id": 14,
+      "dropped_before_capture": true,
+      "color_truth": "yellow"
+    },
+    {
+      "frame_id": 15,
+      "color_truth": "yellow",
+      "projected_box": [
+        360,
+        29,
+        392,
+        116
+      ],
+      "render_ms": 0.0,
+      "readback_to_client_ms": 186.99999999989814,
+      "timing": {
+        "clock_domain": "host_monotonic",
+        "source_timestamp_s": 9882.203,
+        "server_received_monotonic_s": 9882.234,
+        "server_processed_monotonic_s": 9882.39,
+        "capture_age_s": 0.18699999999989814,
+        "stale_for_fusion": false
+      },
+      "temporal": [
+        {
+          "track_id": "0",
+          "label": null,
+          "observed": false,
+          "status": "unknown"
+        }
+      ],
+      "light_detections": []
+    },
+    {
+      "frame_id": 16,
+      "dropped_before_capture": true,
+      "color_truth": "yellow"
+    },
+    {
+      "frame_id": 17,
+      "color_truth": "yellow",
+      "projected_box": [
+        360,
+        29,
+        392,
+        116
+      ],
+      "render_ms": 0.0,
+      "readback_to_client_ms": 219.00000000096043,
+      "timing": {
+        "clock_domain": "host_monotonic",
+        "source_timestamp_s": 9882.39,
+        "server_received_monotonic_s": 9882.421,
+        "server_processed_monotonic_s": 9882.609,
+        "capture_age_s": 0.21900000000096043,
+        "stale_for_fusion": false
+      },
+      "temporal": [
+        {
+          "track_id": "0",
+          "label": null,
+          "observed": false,
+          "status": "unknown"
+        }
+      ],
+      "light_detections": []
+    },
+    {
+      "frame_id": 18,
+      "color_truth": "yellow",
+      "projected_box": [
+        360,
+        29,
+        392,
+        116
+      ],
+      "render_ms": 15.99999999962165,
+      "readback_to_client_ms": 202.9999999995198,
+      "timing": {
+        "clock_domain": "host_monotonic",
+        "source_timestamp_s": 9882.625,
+        "server_received_monotonic_s": 9882.656,
+        "server_processed_monotonic_s": 9882.812,
+        "capture_age_s": 0.18699999999989814,
+        "stale_for_fusion": false
+      },
+      "temporal": [
+        {
+          "track_id": "0",
+          "label": null,
+          "observed": false,
+          "status": "unknown"
+        }
+      ],
+      "light_detections": []
+    },
+    {
+      "frame_id": 19,
+      "color_truth": "red",
+      "projected_box": [
+        360,
+        29,
+        392,
+        116
+      ],
+      "render_ms": 15.000000001236913,
+      "readback_to_client_ms": 188.00000000010186,
+      "timing": {
+        "clock_domain": "host_monotonic",
+        "source_timestamp_s": 9882.843,
+        "server_received_monotonic_s": 9882.875,
+        "server_processed_monotonic_s": 9883.031,
+        "capture_age_s": 0.18800000000010186,
+        "stale_for_fusion": false
+      },
+      "temporal": [],
+      "light_detections": []
+    },
+    {
+      "frame_id": 20,
+      "color_truth": "red",
+      "projected_box": [
+        360,
+        29,
+        392,
+        116
+      ],
+      "render_ms": 14.999999999417923,
+      "readback_to_client_ms": 156.9999999992433,
+      "timing": {
+        "clock_domain": "host_monotonic",
+        "source_timestamp_s": 9883.046,
+        "server_received_monotonic_s": 9883.062,
+        "server_processed_monotonic_s": 9883.203,
+        "capture_age_s": 0.1569999999992433,
+        "stale_for_fusion": false
+      },
+      "temporal": [],
+      "light_detections": []
+    },
+    {
+      "frame_id": 21,
+      "dropped_before_capture": true,
+      "color_truth": "red"
+    },
+    {
+      "frame_id": 22,
+      "color_truth": "red",
+      "projected_box": [
+        360,
+        29,
+        392,
+        116
+      ],
+      "render_ms": 15.000000001236913,
+      "readback_to_client_ms": 156.9999999992433,
+      "timing": {
+        "clock_domain": "host_monotonic",
+        "source_timestamp_s": 9883.218,
+        "server_received_monotonic_s": 9883.25,
+        "server_processed_monotonic_s": 9883.375,
+        "capture_age_s": 0.1569999999992433,
+        "stale_for_fusion": false
+      },
+      "temporal": [],
+      "light_detections": []
+    },
+    {
+      "frame_id": 23,
+      "color_truth": "red",
+      "projected_box": [
+        360,
+        29,
+        392,
+        116
+      ],
+      "render_ms": 14.999999999417923,
+      "readback_to_client_ms": 203.00000000133878,
+      "timing": {
+        "clock_domain": "host_monotonic",
+        "source_timestamp_s": 9883.39,
+        "server_received_monotonic_s": 9883.421,
+        "server_processed_monotonic_s": 9883.593,
+        "capture_age_s": 0.20300000000133878,
+        "stale_for_fusion": false
+      },
+      "temporal": [],
+      "light_detections": []
+    },
+    {
+      "frame_id": 24,
+      "dropped_before_capture": true,
+      "color_truth": "red"
+    }
+  ],
+  "server_warmup_development_ids": [
+    [
+      "coco_images",
+      1532
+    ],
+    [
+      "coco_images",
+      2923
+    ],
+    [
+      "coco_images",
+      7816
+    ],
+    [
+      "coco_images",
+      11197
+    ],
+    [
+      "gtsdb",
+      10
+    ],
+    [
+      "gtsdb",
+      11
+    ],
+    [
+      "gtsdb",
+      12
+    ],
+    [
+      "gtsdb",
+      13
+    ],
+    [
+      "bosch_train",
+      183
+    ],
+    [
+      "bosch_train",
+      188
+    ],
+    [
+      "bosch_train",
+      189
+    ],
+    [
+      "bosch_train",
+      221
+    ]
+  ],
+  "server_warmup_http_latency_ms": [
+    7537.857500001337,
+    360.031500000332,
+    323.79539999965345,
+    249.1345000016736,
+    411.1747999995714,
+    231.78750000079162,
+    259.789699999601,
+    327.02380000046105,
+    327.1666999989975,
+    246.96509999921545,
+    220.0340999988839,
+    231.26310000043304
+  ]
+}
