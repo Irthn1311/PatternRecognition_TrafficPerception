@@ -1,0 +1,711 @@
+{
+  "timestamp_utc": "2026-12-08T09:20:58.503224+00:00",
+  "dataset": {
+    "train": "coco_train_4k",
+    "train_images": 4000,
+    "val": "coco_dev_1k",
+    "val_images": 1000
+  },
+  "protocol": {
+    "arch": "tpnet-s",
+    "resolution": [
+      640,
+      384
+    ],
+    "epochs": 40,
+    "batch_size": 32,
+    "lr": 0.0015
+  },
+  "pilot_throughput": {
+    "resolution": [
+      640,
+      384
+    ],
+    "precision": "bf16",
+    "batches": {
+      "batch_8": {
+        "batch_size": 8,
+        "images": 256,
+        "elapsed_sec": 3.96,
+        "samples_per_sec": 64.65,
+        "peak_allocated_mib": 1521.86,
+        "peak_reserved_mib": 1696.0
+      },
+      "batch_16": {
+        "batch_size": 16,
+        "images": 256,
+        "elapsed_sec": 3.771,
+        "samples_per_sec": 67.89,
+        "peak_allocated_mib": 3007.31,
+        "peak_reserved_mib": 3338.0
+      },
+      "batch_32": {
+        "batch_size": 32,
+        "images": 256,
+        "elapsed_sec": 3.551,
+        "samples_per_sec": 72.09,
+        "peak_allocated_mib": 5949.56,
+        "peak_reserved_mib": 6554.0
+      }
+    }
+  },
+  "screening_seed42": {
+    "T0": {
+      "seed": 42,
+      "params": 2113668,
+      "macs": 2712698880,
+      "elapsed_sec": 1223.02,
+      "peak_allocated_mib": 5402.71,
+      "peak_reserved_mib": 6554.0,
+      "best_epoch": 39,
+      "assignment_stats": {
+        "total_gt": 28534,
+        "matched_gt": 28365,
+        "unmatched_gt": 169,
+        "coverage_rate": 0.9940772411859536,
+        "collision_rate": 0.005922758814046401,
+        "collisions": 169,
+        "unresolvable_short_side": 2663,
+        "total_positives": 28365,
+        "avg_positives_per_matched_gt": 1.0,
+        "per_level_gt": {
+          "0": 28534,
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "per_level_positives": {
+          "0": 28365,
+          "1": 0,
+          "2": 0,
+          "3": 0
+        }
+      },
+      "metrics": {
+        "macro_ap50": 0.08927,
+        "macro_ap50_95": 0.03051,
+        "macro_recall": 0.20171,
+        "macro_precision": 0.19311,
+        "per_class_ap50": {
+          "person": 0.18698,
+          "bicycle": 0.01572,
+          "car": 0.12714,
+          "motorcycle": 0.05771,
+          "bus": 0.11209,
+          "truck": 0.036
+        },
+        "per_class_recall": {
+          "person": 0.20496,
+          "bicycle": 0.13688,
+          "car": 0.18902,
+          "motorcycle": 0.23338,
+          "bus": 0.26304,
+          "truck": 0.18295
+        },
+        "per_class_precision": {
+          "person": 0.37527,
+          "bicycle": 0.05596,
+          "car": 0.26825,
+          "motorcycle": 0.13356,
+          "bus": 0.24008,
+          "truck": 0.08555
+        },
+        "thresholds": {
+          "person": 0.2,
+          "bicycle": 0.1,
+          "car": 0.2,
+          "motorcycle": 0.1,
+          "bus": 0.1,
+          "truck": 0.1
+        }
+      },
+      "checkpoint": "checkpoints/m2h/h3/t0_s42_best.pt",
+      "checkpoint_sha256": "30b8d8046db3e59d139f929bd61ece5937ac56200ce3069fb659b2b39ae83305"
+    },
+    "T1": {
+      "seed": 42,
+      "params": 2113668,
+      "macs": 2810757120,
+      "elapsed_sec": 1864.18,
+      "peak_allocated_mib": 5947.05,
+      "peak_reserved_mib": 6554.0,
+      "best_epoch": 34,
+      "assignment_stats": {
+        "total_gt": 28534,
+        "matched_gt": 28253,
+        "unmatched_gt": 281,
+        "coverage_rate": 0.9901520992500176,
+        "collision_rate": 0.009847900749982477,
+        "collisions": 281,
+        "unresolvable_short_side": 2803,
+        "total_positives": 28253,
+        "avg_positives_per_matched_gt": 1.0,
+        "per_level_gt": {
+          "0": 12444,
+          "1": 6883,
+          "2": 4874,
+          "3": 4333
+        },
+        "per_level_positives": {
+          "0": 12362,
+          "1": 6810,
+          "2": 4810,
+          "3": 4271
+        }
+      },
+      "metrics": {
+        "macro_ap50": 0.22785,
+        "macro_ap50_95": 0.09478,
+        "macro_recall": 0.33946,
+        "macro_precision": 0.2828,
+        "per_class_ap50": {
+          "person": 0.32623,
+          "bicycle": 0.0887,
+          "car": 0.24947,
+          "motorcycle": 0.206,
+          "bus": 0.37548,
+          "truck": 0.12121
+        },
+        "per_class_recall": {
+          "person": 0.41446,
+          "bicycle": 0.18841,
+          "car": 0.37803,
+          "motorcycle": 0.38405,
+          "bus": 0.4587,
+          "truck": 0.21314
+        },
+        "per_class_precision": {
+          "person": 0.338,
+          "bicycle": 0.19864,
+          "car": 0.27688,
+          "motorcycle": 0.23529,
+          "bus": 0.44142,
+          "truck": 0.20654
+        },
+        "thresholds": {
+          "person": 0.2,
+          "bicycle": 0.2,
+          "car": 0.2,
+          "motorcycle": 0.2,
+          "bus": 0.2,
+          "truck": 0.2
+        }
+      },
+      "checkpoint": "checkpoints/m2h/h3/t1_s42_best.pt",
+      "checkpoint_sha256": "25f742fb3dc39d6bf257a86fb870ee64632060b5a2f24a562f003d78c9e64175"
+    },
+    "T2": {
+      "seed": 42,
+      "params": 2113668,
+      "macs": 2810757120,
+      "elapsed_sec": 1868.45,
+      "peak_allocated_mib": 5947.05,
+      "peak_reserved_mib": 6554.0,
+      "best_epoch": 29,
+      "assignment_stats": {
+        "total_gt": 28534,
+        "matched_gt": 28253,
+        "unmatched_gt": 281,
+        "coverage_rate": 0.9901520992500176,
+        "collision_rate": 0.009847900749982477,
+        "collisions": 281,
+        "unresolvable_short_side": 2663,
+        "total_positives": 28253,
+        "avg_positives_per_matched_gt": 1.0,
+        "per_level_gt": {
+          "0": 12516,
+          "1": 6860,
+          "2": 4845,
+          "3": 4313
+        },
+        "per_level_positives": {
+          "0": 12434,
+          "1": 6787,
+          "2": 4781,
+          "3": 4251
+        }
+      },
+      "metrics": {
+        "macro_ap50": 0.23572,
+        "macro_ap50_95": 0.09828,
+        "macro_recall": 0.34053,
+        "macro_precision": 0.27856,
+        "per_class_ap50": {
+          "person": 0.31579,
+          "bicycle": 0.09378,
+          "car": 0.23407,
+          "motorcycle": 0.2485,
+          "bus": 0.3835,
+          "truck": 0.13866
+        },
+        "per_class_recall": {
+          "person": 0.3937,
+          "bicycle": 0.18841,
+          "car": 0.37457,
+          "motorcycle": 0.39439,
+          "bus": 0.44348,
+          "truck": 0.24867
+        },
+        "per_class_precision": {
+          "person": 0.34788,
+          "bicycle": 0.1708,
+          "car": 0.25858,
+          "motorcycle": 0.26888,
+          "bus": 0.41046,
+          "truck": 0.21472
+        },
+        "thresholds": {
+          "person": 0.2,
+          "bicycle": 0.2,
+          "car": 0.2,
+          "motorcycle": 0.2,
+          "bus": 0.2,
+          "truck": 0.2
+        }
+      },
+      "checkpoint": "checkpoints/m2h/h3/t2_s42_best.pt",
+      "checkpoint_sha256": "8ad6242b2e2eb5e90540fb3c0a79dfcf4be99df2615262fac4a8777ce62d52a5"
+    },
+    "T3": {
+      "seed": 42,
+      "params": 2113668,
+      "macs": 2810757120,
+      "elapsed_sec": 1844.62,
+      "peak_allocated_mib": 5947.05,
+      "peak_reserved_mib": 6554.0,
+      "best_epoch": 29,
+      "assignment_stats": {
+        "total_gt": 28534,
+        "matched_gt": 28534,
+        "unmatched_gt": 0,
+        "coverage_rate": 1.0,
+        "collision_rate": 0.009812854839840192,
+        "collisions": 280,
+        "unresolvable_short_side": 2663,
+        "total_positives": 85598,
+        "avg_positives_per_matched_gt": 2.999859816359431,
+        "per_level_gt": {
+          "0": 12516,
+          "1": 6860,
+          "2": 4845,
+          "3": 4313
+        },
+        "per_level_positives": {
+          "0": 37544,
+          "1": 20580,
+          "2": 14535,
+          "3": 12939
+        }
+      },
+      "metrics": {
+        "macro_ap50": 0.26706,
+        "macro_ap50_95": 0.11702,
+        "macro_recall": 0.33503,
+        "macro_precision": 0.32812,
+        "per_class_ap50": {
+          "person": 0.32143,
+          "bicycle": 0.11794,
+          "car": 0.2649,
+          "motorcycle": 0.30048,
+          "bus": 0.43615,
+          "truck": 0.16144
+        },
+        "per_class_recall": {
+          "person": 0.34932,
+          "bicycle": 0.17552,
+          "car": 0.35896,
+          "motorcycle": 0.37518,
+          "bus": 0.48478,
+          "truck": 0.26643
+        },
+        "per_class_precision": {
+          "person": 0.42361,
+          "bicycle": 0.21976,
+          "car": 0.29642,
+          "motorcycle": 0.3175,
+          "bus": 0.47146,
+          "truck": 0.24
+        },
+        "thresholds": {
+          "person": 0.2,
+          "bicycle": 0.2,
+          "car": 0.2,
+          "motorcycle": 0.2,
+          "bus": 0.2,
+          "truck": 0.2
+        }
+      },
+      "checkpoint": "checkpoints/m2h/h3/t3_s42_best.pt",
+      "checkpoint_sha256": "8b9271238bfdaf50fc1875257dd76ca950a42978be31e066f6acd3966a5f1439"
+    }
+  },
+  "selected_best_variant": "T3",
+  "multiseed_runs": {
+    "T0": [
+      {
+        "seed": 42,
+        "params": 2113668,
+        "macs": 2712698880,
+        "elapsed_sec": 1223.02,
+        "peak_allocated_mib": 5402.71,
+        "peak_reserved_mib": 6554.0,
+        "best_epoch": 39,
+        "assignment_stats": {
+          "total_gt": 28534,
+          "matched_gt": 28365,
+          "unmatched_gt": 169,
+          "coverage_rate": 0.9940772411859536,
+          "collision_rate": 0.005922758814046401,
+          "collisions": 169,
+          "unresolvable_short_side": 2663,
+          "total_positives": 28365,
+          "avg_positives_per_matched_gt": 1.0,
+          "per_level_gt": {
+            "0": 28534,
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "per_level_positives": {
+            "0": 28365,
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "metrics": {
+          "macro_ap50": 0.08927,
+          "macro_ap50_95": 0.03051,
+          "macro_recall": 0.20171,
+          "macro_precision": 0.19311,
+          "per_class_ap50": {
+            "person": 0.18698,
+            "bicycle": 0.01572,
+            "car": 0.12714,
+            "motorcycle": 0.05771,
+            "bus": 0.11209,
+            "truck": 0.036
+          },
+          "per_class_recall": {
+            "person": 0.20496,
+            "bicycle": 0.13688,
+            "car": 0.18902,
+            "motorcycle": 0.23338,
+            "bus": 0.26304,
+            "truck": 0.18295
+          },
+          "per_class_precision": {
+            "person": 0.37527,
+            "bicycle": 0.05596,
+            "car": 0.26825,
+            "motorcycle": 0.13356,
+            "bus": 0.24008,
+            "truck": 0.08555
+          },
+          "thresholds": {
+            "person": 0.2,
+            "bicycle": 0.1,
+            "car": 0.2,
+            "motorcycle": 0.1,
+            "bus": 0.1,
+            "truck": 0.1
+          }
+        },
+        "checkpoint": "checkpoints/m2h/h3/t0_s42_best.pt",
+        "checkpoint_sha256": "30b8d8046db3e59d139f929bd61ece5937ac56200ce3069fb659b2b39ae83305"
+      },
+      {
+        "seed": 43,
+        "elapsed_sec": 1186.66,
+        "peak_reserved_mib": 6554.0,
+        "best_epoch": 39,
+        "metrics": {
+          "macro_ap50": 0.09737,
+          "macro_ap50_95": 0.03495,
+          "macro_recall": 0.22633,
+          "macro_precision": 0.20884,
+          "per_class_ap50": {
+            "person": 0.18265,
+            "bicycle": 0.02377,
+            "car": 0.12877,
+            "motorcycle": 0.05881,
+            "bus": 0.1545,
+            "truck": 0.03572
+          },
+          "per_class_recall": {
+            "person": 0.19661,
+            "bicycle": 0.1562,
+            "car": 0.20809,
+            "motorcycle": 0.3353,
+            "bus": 0.27174,
+            "truck": 0.19005
+          },
+          "per_class_precision": {
+            "person": 0.37472,
+            "bicycle": 0.0725,
+            "car": 0.28302,
+            "motorcycle": 0.12479,
+            "bus": 0.3012,
+            "truck": 0.09683
+          },
+          "thresholds": {
+            "person": 0.2,
+            "bicycle": 0.1,
+            "car": 0.2,
+            "motorcycle": 0.05,
+            "bus": 0.1,
+            "truck": 0.1
+          }
+        },
+        "checkpoint": "checkpoints/m2h/h3/t0_s43_best.pt",
+        "checkpoint_sha256": "a24be2c749392b9bfecbb328af50010371229343700b0c50f52d399c4a88323a"
+      },
+      {
+        "seed": 44,
+        "elapsed_sec": 1192.76,
+        "peak_reserved_mib": 6554.0,
+        "best_epoch": 39,
+        "metrics": {
+          "macro_ap50": 0.09686,
+          "macro_ap50_95": 0.03393,
+          "macro_recall": 0.21462,
+          "macro_precision": 0.22634,
+          "per_class_ap50": {
+            "person": 0.19205,
+            "bicycle": 0.03223,
+            "car": 0.11688,
+            "motorcycle": 0.05263,
+            "bus": 0.15683,
+            "truck": 0.03054
+          },
+          "per_class_recall": {
+            "person": 0.1854,
+            "bicycle": 0.19646,
+            "car": 0.17457,
+            "motorcycle": 0.31315,
+            "bus": 0.23696,
+            "truck": 0.18117
+          },
+          "per_class_precision": {
+            "person": 0.43215,
+            "bicycle": 0.0846,
+            "car": 0.302,
+            "motorcycle": 0.1195,
+            "bus": 0.33232,
+            "truck": 0.08748
+          },
+          "thresholds": {
+            "person": 0.2,
+            "bicycle": 0.1,
+            "car": 0.2,
+            "motorcycle": 0.05,
+            "bus": 0.1,
+            "truck": 0.1
+          }
+        },
+        "checkpoint": "checkpoints/m2h/h3/t0_s44_best.pt",
+        "checkpoint_sha256": "fea1f0ac24a1d4f9da02750cf32f77087b482440dc2ff5613eb8743e2c8b48d8"
+      }
+    ],
+    "T3": [
+      {
+        "seed": 42,
+        "params": 2113668,
+        "macs": 2810757120,
+        "elapsed_sec": 1844.62,
+        "peak_allocated_mib": 5947.05,
+        "peak_reserved_mib": 6554.0,
+        "best_epoch": 29,
+        "assignment_stats": {
+          "total_gt": 28534,
+          "matched_gt": 28534,
+          "unmatched_gt": 0,
+          "coverage_rate": 1.0,
+          "collision_rate": 0.009812854839840192,
+          "collisions": 280,
+          "unresolvable_short_side": 2663,
+          "total_positives": 85598,
+          "avg_positives_per_matched_gt": 2.999859816359431,
+          "per_level_gt": {
+            "0": 12516,
+            "1": 6860,
+            "2": 4845,
+            "3": 4313
+          },
+          "per_level_positives": {
+            "0": 37544,
+            "1": 20580,
+            "2": 14535,
+            "3": 12939
+          }
+        },
+        "metrics": {
+          "macro_ap50": 0.26706,
+          "macro_ap50_95": 0.11702,
+          "macro_recall": 0.33503,
+          "macro_precision": 0.32812,
+          "per_class_ap50": {
+            "person": 0.32143,
+            "bicycle": 0.11794,
+            "car": 0.2649,
+            "motorcycle": 0.30048,
+            "bus": 0.43615,
+            "truck": 0.16144
+          },
+          "per_class_recall": {
+            "person": 0.34932,
+            "bicycle": 0.17552,
+            "car": 0.35896,
+            "motorcycle": 0.37518,
+            "bus": 0.48478,
+            "truck": 0.26643
+          },
+          "per_class_precision": {
+            "person": 0.42361,
+            "bicycle": 0.21976,
+            "car": 0.29642,
+            "motorcycle": 0.3175,
+            "bus": 0.47146,
+            "truck": 0.24
+          },
+          "thresholds": {
+            "person": 0.2,
+            "bicycle": 0.2,
+            "car": 0.2,
+            "motorcycle": 0.2,
+            "bus": 0.2,
+            "truck": 0.2
+          }
+        },
+        "checkpoint": "checkpoints/m2h/h3/t3_s42_best.pt",
+        "checkpoint_sha256": "8b9271238bfdaf50fc1875257dd76ca950a42978be31e066f6acd3966a5f1439"
+      },
+      {
+        "seed": 43,
+        "elapsed_sec": 1848.08,
+        "peak_reserved_mib": 6554.0,
+        "best_epoch": 24,
+        "metrics": {
+          "macro_ap50": 0.27587,
+          "macro_ap50_95": 0.1246,
+          "macro_recall": 0.30655,
+          "macro_precision": 0.40102,
+          "per_class_ap50": {
+            "person": 0.33728,
+            "bicycle": 0.1436,
+            "car": 0.25686,
+            "motorcycle": 0.29842,
+            "bus": 0.48723,
+            "truck": 0.13185
+          },
+          "per_class_recall": {
+            "person": 0.34025,
+            "bicycle": 0.16425,
+            "car": 0.28324,
+            "motorcycle": 0.35451,
+            "bus": 0.42174,
+            "truck": 0.27531
+          },
+          "per_class_precision": {
+            "person": 0.48094,
+            "bicycle": 0.28732,
+            "car": 0.43134,
+            "motorcycle": 0.31332,
+            "bus": 0.71587,
+            "truck": 0.17735
+          },
+          "thresholds": {
+            "person": 0.2,
+            "bicycle": 0.2,
+            "car": 0.2,
+            "motorcycle": 0.2,
+            "bus": 0.2,
+            "truck": 0.15
+          }
+        },
+        "checkpoint": "checkpoints/m2h/h3/t3_s43_best.pt",
+        "checkpoint_sha256": "fdb5bb5c286262158a4db8f5c4cdae6badfb81d8da189c16427a112f7380f0b1"
+      },
+      {
+        "seed": 44,
+        "elapsed_sec": 1873.76,
+        "peak_reserved_mib": 6554.0,
+        "best_epoch": 34,
+        "metrics": {
+          "macro_ap50": 0.27789,
+          "macro_ap50_95": 0.12286,
+          "macro_recall": 0.32629,
+          "macro_precision": 0.36425,
+          "per_class_ap50": {
+            "person": 0.35076,
+            "bicycle": 0.11674,
+            "car": 0.26823,
+            "motorcycle": 0.28087,
+            "bus": 0.49627,
+            "truck": 0.15447
+          },
+          "per_class_recall": {
+            "person": 0.38583,
+            "bicycle": 0.16908,
+            "car": 0.33699,
+            "motorcycle": 0.36928,
+            "bus": 0.48696,
+            "truck": 0.20959
+          },
+          "per_class_precision": {
+            "person": 0.42778,
+            "bicycle": 0.28846,
+            "car": 0.33583,
+            "motorcycle": 0.34771,
+            "bus": 0.52582,
+            "truck": 0.25991
+          },
+          "thresholds": {
+            "person": 0.2,
+            "bicycle": 0.2,
+            "car": 0.2,
+            "motorcycle": 0.2,
+            "bus": 0.2,
+            "truck": 0.2
+          }
+        },
+        "checkpoint": "checkpoints/m2h/h3/t3_s44_best.pt",
+        "checkpoint_sha256": "157e580fb26bc80aa160a5bdc4fc303b096bf14c115fc9bd4983d51ba7002772"
+      }
+    ]
+  },
+  "multiseed_summary": {
+    "T0": {
+      "n_seeds": 3,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "macro_ap50_mean": 0.0945,
+      "macro_ap50_sd": 0.00454,
+      "macro_ap50_95_mean": 0.03313,
+      "macro_ap50_95_sd": 0.00233,
+      "macro_recall_mean": 0.21422,
+      "macro_recall_sd": 0.01231,
+      "macro_precision_mean": 0.20943,
+      "macro_precision_sd": 0.01662
+    },
+    "T3": {
+      "n_seeds": 3,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "macro_ap50_mean": 0.27361,
+      "macro_ap50_sd": 0.00576,
+      "macro_ap50_95_mean": 0.12149,
+      "macro_ap50_95_sd": 0.00397,
+      "macro_recall_mean": 0.32262,
+      "macro_recall_sd": 0.01459,
+      "macro_precision_mean": 0.36446,
+      "macro_precision_sd": 0.03645
+    }
+  }
+}
