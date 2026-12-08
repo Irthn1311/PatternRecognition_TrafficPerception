@@ -1,0 +1,44 @@
+{
+  "timestamp_utc": "2026-12-08T09:01:08.999828+00:00",
+  "status": "PASS",
+  "architecture_profile": {
+    "tpnet_s_p2": {
+      "params": 2113668,
+      "gmac_640x384": 2.7127,
+      "gmac_960x576": 6.1036,
+      "gmac_1280x768": 10.8508
+    },
+    "tpnet_s": {
+      "params": 2113668,
+      "gmac_640x384": 2.8108,
+      "gmac_960x576": 6.3242,
+      "gmac_1280x768": 11.243
+    },
+    "tpnet_m": {
+      "params": 4917452,
+      "gmac_640x384": 7.3569,
+      "gmac_960x576": 16.5531,
+      "gmac_1280x768": 29.4278
+    }
+  },
+  "tiny_overfit": {
+    "images": 24,
+    "annotated_images": 20,
+    "empty_images": 4,
+    "total_gt_boxes": 33,
+    "initial_train_loss": 8.12414,
+    "final_train_loss": 0.05131,
+    "final_train_ap50": 1.0,
+    "final_train_ap50_95": 0.9703,
+    "overfit_pass": true,
+    "elapsed_sec": 14.03,
+    "peak_allocated_mib": 1627.5,
+    "peak_reserved_mib": 2180.0
+  },
+  "resume_check": {
+    "steps_after_phase1_60ep": 180,
+    "steps_after_phase2_100ep": 300,
+    "epochs_completed": 100,
+    "resume_pass": true
+  }
+}

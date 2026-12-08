@@ -1,0 +1,13 @@
+{
+  "timestamp_utc": "2026-12-08T08:59:17.080987+00:00",
+  "source_commit": "42df852572de1f52b1b37864001f5d1ad05d24d4",
+  "target_branch": "feat/m2-h-tpnet",
+  "target_commit": "4b41d274eea9c5abb8da86427f684237163631f6",
+  "core_zip_sha256": "74a823e35d160e909ba6335ba0ba4567070e637e0963da6e8c1f67517febe0be",
+  "dataset_zip_sha256": "34238d073bde051fed259782bd1bc3bb4fb5c1584194f2d1452a370c0bdbef79",
+  "files_written": 8007,
+  "tracked_preserved": 83,
+  "path_mapping_required": false,
+  "path_mapping_note": "All restored manifest paths are POSIX-relative under repo root; no Windows drive paths found.",
+  "critical_artifacts_status": "PASS"
+}

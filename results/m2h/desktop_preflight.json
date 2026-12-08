@@ -1,0 +1,71 @@
+{
+  "timestamp_utc": "2026-12-08T08:59:12.261919+00:00",
+  "execution_profile": "DESKTOP_5060TI_LINUX",
+  "git_branch": "feat/m2-h-tpnet",
+  "git_head": "4b41d274eea9c5abb8da86427f684237163631f6",
+  "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "python_version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "cpu_count_logical": 20,
+  "ram_total_gib": 31.1,
+  "ram_available_gib": 27.22,
+  "disk_total_gib": 392.65,
+  "disk_free_gib": 78.76,
+  "nvidia_smi": "NVIDIA GeForce RTX 5060 Ti, 595.99.02, 16311 MiB, 15270 MiB, 39",
+  "cuda_probe": {
+    "device_name": "NVIDIA GeForce RTX 5060 Ti",
+    "total_vram_mib": 15841.3,
+    "compute_capability": [
+      12,
+      0
+    ],
+    "bf16_supported": true,
+    "torch_version": "2.9.1+cu128",
+    "torchvision_version": "0.24.1+cu128",
+    "torch_cuda_version": "12.8",
+    "arch_list": [
+      "sm_70",
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "cuda_nms_keep": [
+      0,
+      2
+    ],
+    "forward_backward_modes": {
+      "fp32": {
+        "supported": true,
+        "loss": 161.35662841796875,
+        "loss_finite": true,
+        "grads_finite": true,
+        "param_max_delta": 0.001003265380859375,
+        "param_changed": true,
+        "peak_allocated_mib": 414.57,
+        "peak_reserved_mib": 492.0
+      },
+      "amp_bf16": {
+        "supported": true,
+        "loss": 161.3165283203125,
+        "loss_finite": true,
+        "grads_finite": true,
+        "param_max_delta": 0.001003265380859375,
+        "param_changed": true,
+        "peak_allocated_mib": 402.64,
+        "peak_reserved_mib": 514.0
+      },
+      "amp_fp16": {
+        "supported": true,
+        "loss": 161.32046508789062,
+        "loss_finite": true,
+        "grads_finite": false,
+        "param_max_delta": 0.0,
+        "param_changed": false,
+        "peak_allocated_mib": 402.55,
+        "peak_reserved_mib": 514.0
+      }
+    }
+  }
+}

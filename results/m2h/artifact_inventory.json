@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "critical_artifacts": {
+    "m1_sign_e3_seed44": {
+      "path": "checkpoints/m1/sign.pt",
+      "exists": true,
+      "expected_sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "actual_sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "match": true,
+      "bytes": 1340737
+    },
+    "m2r_sign_r2b": {
+      "path": "checkpoints/m2r/r2b.pt",
+      "exists": true,
+      "expected_sha256": "d1282f29b3e008ad88eb203d073264e9674c23cd6176d531c751ff2451fc6df2",
+      "actual_sha256": "d1282f29b3e008ad88eb203d073264e9674c23cd6176d531c751ff2451fc6df2",
+      "match": true,
+      "bytes": 877015
+    },
+    "m2r_light_r3a": {
+      "path": "checkpoints/m2r/r3a.pt",
+      "exists": true,
+      "expected_sha256": "f41ec20b601ecace04b7cb5f3259f918ae241196c0c2b37ba93e5609cb382064",
+      "actual_sha256": "f41ec20b601ecace04b7cb5f3259f918ae241196c0c2b37ba93e5609cb382064",
+      "match": true,
+      "bytes": 877015
+    },
+    "m2r_lightcnn_seed44": {
+      "path": "checkpoints/m2r/light_seed44.pt",
+      "exists": true,
+      "expected_sha256": "ab07a8c656b3b4abae75dea0c1b74ffba8c0acd3c7a22abb38b8ff93e9ca17e4",
+      "actual_sha256": "ab07a8c656b3b4abae75dea0c1b74ffba8c0acd3c7a22abb38b8ff93e9ca17e4",
+      "match": true,
+      "bytes": 107881
+    },
+    "m2r_fasterrcnn_ref": {
+      "path": "datasets/downloads/m2r/fasterrcnn_mobilenet_v3_large_fpn-fb6a3cc7.pth",
+      "exists": true,
+      "expected_sha256": "fb6a3cc702b1df54c18a44b26708cd083614211062d0c36d2ca7bf9270df3533",
+      "actual_sha256": "fb6a3cc702b1df54c18a44b26708cd083614211062d0c36d2ca7bf9270df3533",
+      "match": true,
+      "bytes": 77844807
+    },
+    "m2_d1_freeze": {
+      "path": "checkpoints/m2/d1.pt",
+      "exists": true,
+      "expected_sha256": "b767871c9358279745654638c5501ca708162a05fbcc01dd01eac8fb1d0b74dd",
+      "actual_sha256": "b767871c9358279745654638c5501ca708162a05fbcc01dd01eac8fb1d0b74dd",
+      "match": true,
+      "bytes": 877529
+    },
+    "m2_d1_pilot": {
+      "path": "checkpoints/m2/d1_candidate14.pt",
+      "exists": true,
+      "expected_sha256": "20c82371398611cdad59ac312f2640b7f7a944addeac8691e2cc1072cb2860a7",
+      "actual_sha256": "20c82371398611cdad59ac312f2640b7f7a944addeac8691e2cc1072cb2860a7",
+      "match": true,
+      "bytes": 877529
+    }
+  },
+  "historical_summaries": {
+    "m0": {
+      "exists": true,
+      "sha256": "f723b9e6d2d88257373c96f3adccca377b680f1b960ec004e0ef41c482a66aca"
+    },
+    "m1": {
+      "exists": true,
+      "sha256": "ca3643e746b54f423bd974839e48c943789c53ee7808ff5494e281c6d4e71a73"
+    },
+    "m2": {
+      "exists": true,
+      "sha256": "3c6a458d57154158d1182e09e5e3b75adf440ef77d71d1053cb04b74ac2acdfd"
+    },
+    "m2r": {
+      "exists": true,
+      "sha256": "50b64a6181911f0d1e7e7e869158df37cd436bdbf35d818fb488cb8a9567d861"
+    }
+  },
+  "m2r_cuda_bundle_load_ok": true,
+  "m2r_cuda_bundle_load_error": null
+}

@@ -72,12 +72,15 @@ def load_traffic(app):
     app.state.light = None
     app.state.full_frame = None
     profile = os.environ.get("TRAFFIC_PERCEPTION_PROFILE", "m2")
-    app.state.sessions = Sessions(refined=profile == "m2r")
+    app.state.sessions = Sessions(refined=profile in {"m2r", "m2h"})
     app.state.admission = BoundedSemaphore(4)
     status = {"light": {"status": "missing"}, "full_frame": {"status": "missing", "available_categories": []}}
     app.state.traffic_status = status
     if profile == "m2r":
         load_refined(app, status)
+        return
+    if profile == "m2h":
+        load_tpnet(app, status)
         return
     if profile != "m2":
         status["full_frame"].update(status="unavailable", profile=profile)
@@ -157,6 +160,42 @@ def load_refined(app, status):
                                     available_categories=config["full_frame_categories"], models=config["models"],
                                     model_versions=config["model_versions"], thresholds=config["thresholds"],
                                     transforms=config.get("transforms", {}), roi_caps=config.get("roi_caps", {}))
+    except (ImportError, OSError, ValueError, TypeError, RuntimeError, KeyError, AttributeError,
+            EOFError, pickle.UnpicklingError):
+        status["light"]["status"] = status["full_frame"]["status"] = "unavailable"
+
+
+def load_tpnet(app, status):
+    status["full_frame"]["profile"] = "m2h"
+    path = Path(os.environ.get("TRAFFIC_M2H_FREEZE", "results/m2h/freeze.json"))
+    if not path.exists():
+        return
+    try:
+        import torch
+        from perception_core.light import LIGHT_LABELS
+        from perception_core.tpnet_runtime import build_tpnet_engine
+
+        config = json.loads(path.read_text(encoding="utf-8"))
+        device = os.environ.get("TRAFFIC_M2_DEVICE", "cuda" if torch.cuda.is_available() else "cpu")
+        if device not in {"cpu", "cuda"} or (device == "cuda" and not torch.cuda.is_available()):
+            raise ValueError("Requested device unavailable")
+        if not app.state.bundle or config["models"]["sign"]["sha256"] != app.state.model_status["sha256"]:
+            raise ValueError("TPNet profile requires the frozen M1 sign model")
+        sign, stats = app.state.bundle
+        engine = build_tpnet_engine(config, device, sign, stats)
+        app.state.full_frame, app.state.light = engine, engine.light
+        status["light"] = {
+            "status": "ready", "model_id": config["model_versions"][-1],
+            "sha256": config["models"]["light"]["sha256"], "device": device, "labels": LIGHT_LABELS,
+            "preprocess": {"size_hw": [64, 32], "resize": "PIL bilinear", "normalization": engine.light.stats},
+            "threshold": engine.light.threshold,
+        }
+        status["full_frame"].update(
+            status="ready", device=device, precision=config["precision"],
+            available_categories=config["full_frame_categories"], models=config["models"],
+            model_versions=config["model_versions"], thresholds=config["thresholds"],
+            roi_caps=config.get("roi_caps", {}), scratch_primary=True,
+        )
     except (ImportError, OSError, ValueError, TypeError, RuntimeError, KeyError, AttributeError,
             EOFError, pickle.UnpicklingError):
         status["light"]["status"] = status["full_frame"]["status"] = "unavailable"
