@@ -1,0 +1,416 @@
+{
+  "cpu": {
+    "direct": {
+      "backend": "cpu",
+      "precision": "FP32",
+      "batch": 1,
+      "model_pipeline": {
+        "warmup": 12,
+        "samples": 100,
+        "p50_ms": 183.65589999984877,
+        "p95_ms": 238.29547000000275,
+        "frames_s_from_mean": 5.244722281859451
+      },
+      "process_rss_bytes": 692318208,
+      "process_peak_rss_bytes": 708894720
+    },
+    "api": {
+      "status": "PASS",
+      "http_loopback": {
+        "warmup": 12,
+        "samples": 100,
+        "p50_ms": 188.48344999969413,
+        "p95_ms": 259.401340000295,
+        "frames_s_from_mean": 5.078084821636647
+      },
+      "candidate_families": [
+        "person",
+        "bicycle",
+        "car",
+        "motorcycle",
+        "bus",
+        "truck",
+        "traffic_light",
+        "stop_sign",
+        "gtsdb_sign",
+        "bosch_light",
+        "coco_empty_0",
+        "coco_empty_1",
+        "coco_empty_2"
+      ],
+      "examples": {
+        "person": {
+          "source_id": 177015,
+          "source_sha256": "13bc4db7ed2ac2612fd03cbb25a597712f99cf1e44784d4abde5aca47f6999c7",
+          "detections": 3,
+          "classes": [
+            "person"
+          ],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cpu_person.png",
+          "overlay_sha256": "52c90ced9a0b802096d954f71cdd3456e5264c1a8e4b61b88c47d8d31b639de4"
+        },
+        "bicycle": {
+          "source_id": 228436,
+          "source_sha256": "6d819938ee8cee9e1db68e26d24d668aa8f4b1365b1ad2c7d072a7435cfa9778",
+          "detections": 3,
+          "classes": [
+            "bicycle",
+            "car"
+          ],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cpu_bicycle.png",
+          "overlay_sha256": "1b6d48a68c637af1498d3e6d97f4fea22d3b1ba4e481321ec0924c35477abe3b"
+        },
+        "car": {
+          "source_id": 407083,
+          "source_sha256": "04a0a063f7f2348a1d18b705903d22f12ef242b5076f6a2580a3242bbb3a8d2a",
+          "detections": 2,
+          "classes": [
+            "person"
+          ],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cpu_car.png",
+          "overlay_sha256": "5a57891a1a1d1b8b44940de53a8a496593ee13d5b4528ff45a07eaa040a81987"
+        },
+        "motorcycle": {
+          "source_id": 491213,
+          "source_sha256": "b9f186905d79293541967dae1b13c0b45f01a7eec0904226cfde2fa358689548",
+          "detections": 3,
+          "classes": [
+            "car",
+            "motorcycle"
+          ],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cpu_motorcycle.png",
+          "overlay_sha256": "233acc2330731e601fc608744072631158b0326a8ad68cca45ecd6c2eb762080"
+        },
+        "bus": {
+          "source_id": 463199,
+          "source_sha256": "eabc38a2ae22262952cc2c406be88cbc61e7d62b33d613ed040778d60064330f",
+          "detections": 9,
+          "classes": [
+            "person"
+          ],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cpu_bus.png",
+          "overlay_sha256": "210b906bfbed64b5a17b17ebb245128584ffcce8bb19c3bbdc15a949fde4b5d6"
+        },
+        "truck": {
+          "source_id": 272049,
+          "source_sha256": "edcce591803494f25d75b861d799a3df9b664069773fcab5bbfbd7937058d417",
+          "detections": 1,
+          "classes": [
+            "truck"
+          ],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cpu_truck.png",
+          "overlay_sha256": "ea48847791f7e6918e987034552bdb9ee4977bf9ddab754037946af7254fb815"
+        },
+        "traffic_light": {
+          "source_id": 309391,
+          "source_sha256": "8ed212a0ffcf1b3d5f1fb307839030fb41aed1ff7488845a3bed02e386474082",
+          "detections": 11,
+          "classes": [
+            "bus",
+            "car",
+            "person",
+            "traffic_light"
+          ],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cpu_traffic_light.png",
+          "overlay_sha256": "ed77544d0fa08f87bee460ac99c1f759d403ec1f3c6f6e016788c94b8ee3114f"
+        },
+        "stop_sign": {
+          "source_id": 191471,
+          "source_sha256": "9e0d6d66e9d3db64282d7f1a57fdc56cbe6723707fdca5428130c2bcb1ffc877",
+          "detections": 1,
+          "classes": [
+            "traffic_sign"
+          ],
+          "known_fine_labels": [
+            "Stop"
+          ],
+          "overlay": "runs/m2/overlay_cpu_stop_sign.png",
+          "overlay_sha256": "7b17b14ac097189062ef2176dc57c93e883358835da90af466267db7c9440d2a"
+        },
+        "gtsdb_sign": {
+          "source_id": 755,
+          "source_sha256": "759c07a5593beff536896d71fb89b7b92b26046fc6f7cb730c9acbbb7af151f9",
+          "detections": 31,
+          "classes": [
+            "car",
+            "person",
+            "traffic_light",
+            "traffic_sign"
+          ],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cpu_gtsdb_sign.png",
+          "overlay_sha256": "a24a4e0675ae6a38730ae1d7ca144cb1c736d3f33a5dcdaf86d8d36fd16e3e6e"
+        },
+        "bosch_light": {
+          "source_id": 4534,
+          "source_sha256": "f0196a3c5f9021ebaeb18d2d46bf990ac37a4bdc7f1584894e626b527662609a",
+          "detections": 9,
+          "classes": [
+            "car",
+            "person"
+          ],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cpu_bosch_light.png",
+          "overlay_sha256": "834e7c1abdf0976629c049fca52c718ef339be5462763c7bfff640393c6929b9"
+        },
+        "coco_empty_0": {
+          "source_id": 45472,
+          "source_sha256": "0e7a75145b74abbf6e26aa3ab0bafa2f2625d4e8014c7bd4ae938c12e08a8131",
+          "detections": 1,
+          "classes": [
+            "traffic_sign"
+          ],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cpu_coco_empty_0.png",
+          "overlay_sha256": "a9007372a35d6151bc6419f37ba8c70f076b372231063af2835b114232340510"
+        },
+        "coco_empty_1": {
+          "source_id": 60449,
+          "source_sha256": "df8750575b6d080eff58ab42be4ac1790e6555722a06d7354d45ab5aff2cd469",
+          "detections": 0,
+          "classes": [],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cpu_coco_empty_1.png",
+          "overlay_sha256": "92c459fb2ff2284223ab23f642c1689e83a018707f7004c4f7e1c50c80ad1a95"
+        },
+        "coco_empty_2": {
+          "source_id": 66926,
+          "source_sha256": "68cf3d08920d93d449224cdfbbdc5bd1ca85f877e037b8649bb5d2745c442b9f",
+          "detections": 0,
+          "classes": [],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cpu_coco_empty_2.png",
+          "overlay_sha256": "24fc85061efbbfe087d68bd978e24be0dabd0d3eee8461e442cba87a03e1c0be"
+        }
+      },
+      "connections": "127.0.0.1, persistent HTTP",
+      "checks": {
+        "full_frame": 200,
+        "light_roi": 200,
+        "sign_m1": 200,
+        "malformed": 422,
+        "over_limit": 413,
+        "unexpected_gt": 422,
+        "duplicate_frame": 409,
+        "concurrent_episode_isolation": "PASS",
+        "explicit_reset": "PASS"
+      }
+    }
+  },
+  "cuda": {
+    "direct": {
+      "backend": "cuda",
+      "precision": "FP32",
+      "batch": 1,
+      "model_pipeline": {
+        "warmup": 12,
+        "samples": 100,
+        "p50_ms": 155.3569000002426,
+        "p95_ms": 214.54018500076018,
+        "frames_s_from_mean": 6.265392424521076
+      },
+      "process_rss_bytes": 1469362176,
+      "process_peak_rss_bytes": 1480245248,
+      "peak_allocated_bytes": 85785600,
+      "peak_reserved_bytes": 167772160,
+      "device_wide_snapshot_mib": 2358,
+      "temperature_snapshot_c": 51
+    },
+    "api": {
+      "status": "PASS",
+      "http_loopback": {
+        "warmup": 12,
+        "samples": 100,
+        "p50_ms": 160.72929999972985,
+        "p95_ms": 222.30266500046127,
+        "frames_s_from_mean": 6.088075864779516
+      },
+      "candidate_families": [
+        "person",
+        "bicycle",
+        "car",
+        "motorcycle",
+        "bus",
+        "truck",
+        "traffic_light",
+        "stop_sign",
+        "gtsdb_sign",
+        "bosch_light",
+        "coco_empty_0",
+        "coco_empty_1",
+        "coco_empty_2"
+      ],
+      "examples": {
+        "person": {
+          "source_id": 177015,
+          "source_sha256": "13bc4db7ed2ac2612fd03cbb25a597712f99cf1e44784d4abde5aca47f6999c7",
+          "detections": 3,
+          "classes": [
+            "person"
+          ],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cuda_person.png",
+          "overlay_sha256": "a85763b03cd5897db3484721984d8633bd94c6f3a9b9c78ea90eb0bb32e9528b"
+        },
+        "bicycle": {
+          "source_id": 228436,
+          "source_sha256": "6d819938ee8cee9e1db68e26d24d668aa8f4b1365b1ad2c7d072a7435cfa9778",
+          "detections": 3,
+          "classes": [
+            "bicycle",
+            "car"
+          ],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cuda_bicycle.png",
+          "overlay_sha256": "1b6d48a68c637af1498d3e6d97f4fea22d3b1ba4e481321ec0924c35477abe3b"
+        },
+        "car": {
+          "source_id": 407083,
+          "source_sha256": "04a0a063f7f2348a1d18b705903d22f12ef242b5076f6a2580a3242bbb3a8d2a",
+          "detections": 2,
+          "classes": [
+            "person"
+          ],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cuda_car.png",
+          "overlay_sha256": "5a57891a1a1d1b8b44940de53a8a496593ee13d5b4528ff45a07eaa040a81987"
+        },
+        "motorcycle": {
+          "source_id": 491213,
+          "source_sha256": "b9f186905d79293541967dae1b13c0b45f01a7eec0904226cfde2fa358689548",
+          "detections": 3,
+          "classes": [
+            "car",
+            "motorcycle"
+          ],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cuda_motorcycle.png",
+          "overlay_sha256": "233acc2330731e601fc608744072631158b0326a8ad68cca45ecd6c2eb762080"
+        },
+        "bus": {
+          "source_id": 463199,
+          "source_sha256": "eabc38a2ae22262952cc2c406be88cbc61e7d62b33d613ed040778d60064330f",
+          "detections": 9,
+          "classes": [
+            "person"
+          ],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cuda_bus.png",
+          "overlay_sha256": "aedf1fa952a18d0158072f6f1b2a2abb796a234cae7e7d894bc5e09b249463c0"
+        },
+        "truck": {
+          "source_id": 272049,
+          "source_sha256": "edcce591803494f25d75b861d799a3df9b664069773fcab5bbfbd7937058d417",
+          "detections": 1,
+          "classes": [
+            "truck"
+          ],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cuda_truck.png",
+          "overlay_sha256": "ea48847791f7e6918e987034552bdb9ee4977bf9ddab754037946af7254fb815"
+        },
+        "traffic_light": {
+          "source_id": 309391,
+          "source_sha256": "8ed212a0ffcf1b3d5f1fb307839030fb41aed1ff7488845a3bed02e386474082",
+          "detections": 10,
+          "classes": [
+            "bus",
+            "car",
+            "person",
+            "traffic_light"
+          ],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cuda_traffic_light.png",
+          "overlay_sha256": "ec2b48746a9e1b08be31f38bbaf07d87133da1837245fe036b13efa534318c39"
+        },
+        "stop_sign": {
+          "source_id": 191471,
+          "source_sha256": "9e0d6d66e9d3db64282d7f1a57fdc56cbe6723707fdca5428130c2bcb1ffc877",
+          "detections": 1,
+          "classes": [
+            "traffic_sign"
+          ],
+          "known_fine_labels": [
+            "Stop"
+          ],
+          "overlay": "runs/m2/overlay_cuda_stop_sign.png",
+          "overlay_sha256": "7b17b14ac097189062ef2176dc57c93e883358835da90af466267db7c9440d2a"
+        },
+        "gtsdb_sign": {
+          "source_id": 755,
+          "source_sha256": "759c07a5593beff536896d71fb89b7b92b26046fc6f7cb730c9acbbb7af151f9",
+          "detections": 31,
+          "classes": [
+            "car",
+            "person",
+            "traffic_light",
+            "traffic_sign"
+          ],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cuda_gtsdb_sign.png",
+          "overlay_sha256": "b170e8ceb08c4449caccea0349b6505894c6e3e2b44acc1aa9c024b59164faa9"
+        },
+        "bosch_light": {
+          "source_id": 4534,
+          "source_sha256": "f0196a3c5f9021ebaeb18d2d46bf990ac37a4bdc7f1584894e626b527662609a",
+          "detections": 9,
+          "classes": [
+            "car",
+            "person"
+          ],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cuda_bosch_light.png",
+          "overlay_sha256": "834e7c1abdf0976629c049fca52c718ef339be5462763c7bfff640393c6929b9"
+        },
+        "coco_empty_0": {
+          "source_id": 45472,
+          "source_sha256": "0e7a75145b74abbf6e26aa3ab0bafa2f2625d4e8014c7bd4ae938c12e08a8131",
+          "detections": 1,
+          "classes": [
+            "traffic_sign"
+          ],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cuda_coco_empty_0.png",
+          "overlay_sha256": "a9007372a35d6151bc6419f37ba8c70f076b372231063af2835b114232340510"
+        },
+        "coco_empty_1": {
+          "source_id": 60449,
+          "source_sha256": "df8750575b6d080eff58ab42be4ac1790e6555722a06d7354d45ab5aff2cd469",
+          "detections": 0,
+          "classes": [],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cuda_coco_empty_1.png",
+          "overlay_sha256": "92c459fb2ff2284223ab23f642c1689e83a018707f7004c4f7e1c50c80ad1a95"
+        },
+        "coco_empty_2": {
+          "source_id": 66926,
+          "source_sha256": "68cf3d08920d93d449224cdfbbdc5bd1ca85f877e037b8649bb5d2745c442b9f",
+          "detections": 0,
+          "classes": [],
+          "known_fine_labels": [],
+          "overlay": "runs/m2/overlay_cuda_coco_empty_2.png",
+          "overlay_sha256": "24fc85061efbbfe087d68bd978e24be0dabd0d3eee8461e442cba87a03e1c0be"
+        }
+      },
+      "connections": "127.0.0.1, persistent HTTP",
+      "checks": {
+        "full_frame": 200,
+        "light_roi": 200,
+        "sign_m1": 200,
+        "malformed": 422,
+        "over_limit": 413,
+        "unexpected_gt": 422,
+        "duplicate_frame": 409,
+        "concurrent_episode_isolation": "PASS",
+        "explicit_reset": "PASS"
+      }
+    }
+  }
+}

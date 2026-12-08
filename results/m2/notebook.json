@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "source": "project3_ml/notebooks/m2_traffic_perception.ipynb",
+  "executed": {
+    "path": "runs/m2/m2_traffic_perception.executed.ipynb",
+    "bytes": 2349005,
+    "sha256": "a5ea82b9b9fbe17e0d5ec5175237dec15bde7022674ead17fd8fbd38c749e284"
+  },
+  "executed_code_cells": 4,
+  "freeze_commit": "da52302aab548f657c55af508bc41e2a101cc5e8"
+}

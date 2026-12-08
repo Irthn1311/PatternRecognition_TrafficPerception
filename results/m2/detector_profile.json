@@ -1,0 +1,40 @@
+{
+  "freeze_sha256": "1801ef5b5fc69fca1e4977d4f6a194744f6b2964b4acf60527390055a0b2df8b",
+  "precision": "FP32",
+  "batch": 1,
+  "timing_scope": "Preprocess, model, postprocess and synchronized results. Decode and HTTP excluded.",
+  "results": {
+    "cpu": {
+      "D0_320x320": {
+        "warmup": 12,
+        "samples": 100,
+        "p50_ms": 130.78649999988556,
+        "p95_ms": 175.884154999585,
+        "frames_s_from_mean": 7.44630186900883
+      },
+      "D1_640x384": {
+        "warmup": 12,
+        "samples": 100,
+        "p50_ms": 26.558449999811273,
+        "p95_ms": 56.27908499973273,
+        "frames_s_from_mean": 28.75247138277403
+      }
+    },
+    "cuda": {
+      "D0_320x320": {
+        "warmup": 12,
+        "samples": 100,
+        "p50_ms": 108.81025000026057,
+        "p95_ms": 151.9500749999224,
+        "frames_s_from_mean": 9.351694175358537
+      },
+      "D1_640x384": {
+        "warmup": 12,
+        "samples": 100,
+        "p50_ms": 26.682550000259653,
+        "p95_ms": 34.055229999876246,
+        "frames_s_from_mean": 36.777495526820644
+      }
+    }
+  }
+}

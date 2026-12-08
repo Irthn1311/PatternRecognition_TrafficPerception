@@ -1,0 +1,4785 @@
+{
+  "freeze_commit": "da52302aab548f657c55af508bc41e2a101cc5e8",
+  "freeze_sha256": "1801ef5b5fc69fca1e4977d4f6a194744f6b2964b4acf60527390055a0b2df8b",
+  "device": "cuda",
+  "precision": "FP32",
+  "carla": {
+    "holdout": "CARLA prefix-disjoint in-domain proxy",
+    "L0": {
+      "n": 2961,
+      "accuracy": 0.3667679837892604,
+      "macro_f1": 0.3817088774087011,
+      "confusion": [
+        [
+          493,
+          158,
+          0,
+          120,
+          43
+        ],
+        [
+          0,
+          23,
+          0,
+          25,
+          0
+        ],
+        [
+          0,
+          28,
+          106,
+          60,
+          40
+        ],
+        [
+          0,
+          120,
+          0,
+          394,
+          256
+        ],
+        [
+          4,
+          116,
+          0,
+          905,
+          70
+        ]
+      ],
+      "false_green": 0,
+      "false_red": 4,
+      "unsafe_red_as_green": 0,
+      "false_accept_unknown_or_negative": 240,
+      "per_class": {
+        "red": {
+          "precision": 0.9919517102615694,
+          "recall": 0.6056511056511057,
+          "f1": 0.7520976353928299,
+          "support": 814
+        },
+        "yellow": {
+          "precision": 0.051685393258426963,
+          "recall": 0.4791666666666667,
+          "f1": 0.09330628803245436,
+          "support": 48
+        },
+        "green": {
+          "precision": 1.0,
+          "recall": 0.452991452991453,
+          "f1": 0.6235294117647059,
+          "support": 234
+        },
+        "unknown": {
+          "precision": 0.261968085106383,
+          "recall": 0.5116883116883116,
+          "f1": 0.3465259454705365,
+          "support": 770
+        },
+        "not_traffic_light": {
+          "precision": 0.17114914425427874,
+          "recall": 0.0639269406392694,
+          "f1": 0.09308510638297872,
+          "support": 1095
+        }
+      }
+    },
+    "L1": [
+      {
+        "seed": 42,
+        "raw": {
+          "n": 2961,
+          "accuracy": 0.9702803107058426,
+          "macro_f1": 0.8895565575351776,
+          "confusion": [
+            [
+              787,
+              0,
+              1,
+              21,
+              5
+            ],
+            [
+              2,
+              21,
+              2,
+              23,
+              0
+            ],
+            [
+              0,
+              1,
+              224,
+              8,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              754,
+              7
+            ],
+            [
+              0,
+              2,
+              0,
+              6,
+              1087
+            ]
+          ],
+          "false_green": 7,
+          "false_red": 4,
+          "unsafe_red_as_green": 1,
+          "false_accept_unknown_or_negative": 11,
+          "per_class": {
+            "red": {
+              "precision": 0.9949431099873578,
+              "recall": 0.9668304668304668,
+              "f1": 0.9806853582554517,
+              "support": 814
+            },
+            "yellow": {
+              "precision": 0.7777777777777778,
+              "recall": 0.4375,
+              "f1": 0.56,
+              "support": 48
+            },
+            "green": {
+              "precision": 0.9696969696969697,
+              "recall": 0.9572649572649573,
+              "f1": 0.9634408602150538,
+              "support": 234
+            },
+            "unknown": {
+              "precision": 0.9285714285714286,
+              "recall": 0.9792207792207792,
+              "f1": 0.9532237673830595,
+              "support": 770
+            },
+            "not_traffic_light": {
+              "precision": 0.9881818181818182,
+              "recall": 0.9926940639269406,
+              "f1": 0.9904328018223235,
+              "support": 1095
+            }
+          }
+        },
+        "operating": {
+          "threshold": 0.45,
+          "coverage": 0.3492063492063492,
+          "accepted_accuracy": 0.995164410058027,
+          "false_accept": 4,
+          "red_as_green": 1
+        }
+      },
+      {
+        "seed": 43,
+        "raw": {
+          "n": 2961,
+          "accuracy": 0.972306653157717,
+          "macro_f1": 0.9172446198033045,
+          "confusion": [
+            [
+              781,
+              0,
+              1,
+              27,
+              5
+            ],
+            [
+              0,
+              27,
+              0,
+              21,
+              0
+            ],
+            [
+              0,
+              1,
+              225,
+              7,
+              1
+            ],
+            [
+              0,
+              2,
+              4,
+              758,
+              6
+            ],
+            [
+              2,
+              0,
+              0,
+              5,
+              1088
+            ]
+          ],
+          "false_green": 5,
+          "false_red": 2,
+          "unsafe_red_as_green": 1,
+          "false_accept_unknown_or_negative": 8,
+          "per_class": {
+            "red": {
+              "precision": 0.9974457215836526,
+              "recall": 0.9594594594594594,
+              "f1": 0.9780839073262367,
+              "support": 814
+            },
+            "yellow": {
+              "precision": 0.9,
+              "recall": 0.5625,
+              "f1": 0.6923076923076923,
+              "support": 48
+            },
+            "green": {
+              "precision": 0.9782608695652174,
+              "recall": 0.9615384615384616,
+              "f1": 0.9698275862068966,
+              "support": 234
+            },
+            "unknown": {
+              "precision": 0.9266503667481663,
+              "recall": 0.9844155844155844,
+              "f1": 0.9546599496221663,
+              "support": 770
+            },
+            "not_traffic_light": {
+              "precision": 0.9890909090909091,
+              "recall": 0.993607305936073,
+              "f1": 0.9913439635535307,
+              "support": 1095
+            }
+          }
+        },
+        "operating": {
+          "threshold": 0.45,
+          "coverage": 0.3512326916582236,
+          "accepted_accuracy": 0.9913461538461539,
+          "false_accept": 8,
+          "red_as_green": 1
+        }
+      },
+      {
+        "seed": 44,
+        "raw": {
+          "n": 2961,
+          "accuracy": 0.9638635596082404,
+          "macro_f1": 0.8752911700393632,
+          "confusion": [
+            [
+              779,
+              0,
+              1,
+              29,
+              5
+            ],
+            [
+              0,
+              19,
+              0,
+              29,
+              0
+            ],
+            [
+              0,
+              1,
+              206,
+              27,
+              0
+            ],
+            [
+              0,
+              3,
+              1,
+              762,
+              4
+            ],
+            [
+              1,
+              0,
+              0,
+              6,
+              1088
+            ]
+          ],
+          "false_green": 2,
+          "false_red": 1,
+          "unsafe_red_as_green": 1,
+          "false_accept_unknown_or_negative": 5,
+          "per_class": {
+            "red": {
+              "precision": 0.9987179487179487,
+              "recall": 0.957002457002457,
+              "f1": 0.9774153074027604,
+              "support": 814
+            },
+            "yellow": {
+              "precision": 0.8260869565217391,
+              "recall": 0.3958333333333333,
+              "f1": 0.5352112676056338,
+              "support": 48
+            },
+            "green": {
+              "precision": 0.9903846153846154,
+              "recall": 0.8803418803418803,
+              "f1": 0.9321266968325792,
+              "support": 234
+            },
+            "unknown": {
+              "precision": 0.8933177022274326,
+              "recall": 0.9896103896103896,
+              "f1": 0.9390018484288355,
+              "support": 770
+            },
+            "not_traffic_light": {
+              "precision": 0.99179580674567,
+              "recall": 0.993607305936073,
+              "f1": 0.9927007299270073,
+              "support": 1095
+            }
+          }
+        },
+        "operating": {
+          "threshold": 0.45,
+          "coverage": 0.34008780817291456,
+          "accepted_accuracy": 0.9960278053624627,
+          "false_accept": 2,
+          "red_as_green": 1
+        }
+      }
+    ],
+    "L1_macro_f1_mean": 0.8940307824592818,
+    "L1_macro_f1_sample_sd": 0.021331596360270214
+  },
+  "detection": {
+    "D0": {
+      "images": 198,
+      "AP": {
+        "person": {
+          "ap50": 0.3206783043318639,
+          "ap50_95": 0.15555145192418757
+        },
+        "bicycle": {
+          "ap50": 0.2669801705274723,
+          "ap50_95": 0.12078917295212929
+        },
+        "car": {
+          "ap50": 0.20405875079081404,
+          "ap50_95": 0.10190504183360363
+        },
+        "motorcycle": {
+          "ap50": 0.34207158845446356,
+          "ap50_95": 0.19839349489987118
+        },
+        "bus": {
+          "ap50": 0.517801588343443,
+          "ap50_95": 0.38336987099125747
+        },
+        "truck": {
+          "ap50": 0.24990824933015415,
+          "ap50_95": 0.15717332176620308
+        },
+        "traffic_light": {
+          "ap50": 0.04686196838624535,
+          "ap50_95": 0.019364974089878615
+        },
+        "stop_sign": {
+          "ap50": 0.471947194719472,
+          "ap50_95": 0.40379537953795386
+        }
+      },
+      "operating": {
+        "person": {
+          "tp": 244,
+          "fp": 325,
+          "gt": 721,
+          "predictions": 569,
+          "crowd_ignored": 210,
+          "missed": 477,
+          "precision": 0.4288224956063269,
+          "recall": 0.33841886269070737,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 82,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 5,
+              "gt": 168,
+              "recall": 0.02976190476190476
+            },
+            "32-63": {
+              "tp": 28,
+              "gt": 179,
+              "recall": 0.1564245810055866
+            },
+            "64+": {
+              "tp": 211,
+              "gt": 292,
+              "recall": 0.7226027397260274
+            }
+          }
+        },
+        "bicycle": {
+          "tp": 15,
+          "fp": 1,
+          "gt": 88,
+          "predictions": 16,
+          "crowd_ignored": 2,
+          "missed": 73,
+          "precision": 0.9375,
+          "recall": 0.17045454545454544,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 7,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 14,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 0,
+              "gt": 22,
+              "recall": 0.0
+            },
+            "64+": {
+              "tp": 15,
+              "gt": 45,
+              "recall": 0.3333333333333333
+            }
+          }
+        },
+        "car": {
+          "tp": 94,
+          "fp": 286,
+          "gt": 394,
+          "predictions": 380,
+          "crowd_ignored": 6,
+          "missed": 300,
+          "precision": 0.24736842105263157,
+          "recall": 0.23857868020304568,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 53,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 3,
+              "gt": 99,
+              "recall": 0.030303030303030304
+            },
+            "32-63": {
+              "tp": 22,
+              "gt": 122,
+              "recall": 0.18032786885245902
+            },
+            "64+": {
+              "tp": 69,
+              "gt": 120,
+              "recall": 0.575
+            }
+          }
+        },
+        "motorcycle": {
+          "tp": 29,
+          "fp": 27,
+          "gt": 87,
+          "predictions": 56,
+          "crowd_ignored": 0,
+          "missed": 58,
+          "precision": 0.5178571428571429,
+          "recall": 0.3333333333333333,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 5,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 12,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 1,
+              "gt": 24,
+              "recall": 0.041666666666666664
+            },
+            "64+": {
+              "tp": 28,
+              "gt": 46,
+              "recall": 0.6086956521739131
+            }
+          }
+        },
+        "bus": {
+          "tp": 26,
+          "fp": 1,
+          "gt": 73,
+          "predictions": 27,
+          "crowd_ignored": 0,
+          "missed": 47,
+          "precision": 0.9629629629629629,
+          "recall": 0.3561643835616438,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 0,
+              "recall": null
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 5,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 0,
+              "gt": 11,
+              "recall": 0.0
+            },
+            "64+": {
+              "tp": 26,
+              "gt": 57,
+              "recall": 0.45614035087719296
+            }
+          }
+        },
+        "truck": {
+          "tp": 11,
+          "fp": 4,
+          "gt": 79,
+          "predictions": 15,
+          "crowd_ignored": 0,
+          "missed": 68,
+          "precision": 0.7333333333333333,
+          "recall": 0.13924050632911392,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 5,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 9,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 0,
+              "gt": 26,
+              "recall": 0.0
+            },
+            "64+": {
+              "tp": 11,
+              "gt": 39,
+              "recall": 0.28205128205128205
+            }
+          }
+        },
+        "traffic_light": {
+          "tp": 19,
+          "fp": 106,
+          "gt": 176,
+          "predictions": 125,
+          "crowd_ignored": 0,
+          "missed": 157,
+          "precision": 0.152,
+          "recall": 0.10795454545454546,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 56,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 11,
+              "gt": 74,
+              "recall": 0.14864864864864866
+            },
+            "32-63": {
+              "tp": 4,
+              "gt": 37,
+              "recall": 0.10810810810810811
+            },
+            "64+": {
+              "tp": 4,
+              "gt": 9,
+              "recall": 0.4444444444444444
+            }
+          }
+        },
+        "stop_sign": {
+          "tp": 10,
+          "fp": 0,
+          "gt": 25,
+          "predictions": 10,
+          "crowd_ignored": 0,
+          "missed": 15,
+          "precision": 1.0,
+          "recall": 0.4,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 5,
+              "recall": 0.0
+            },
+            "16-31": {
+              "tp": 0,
+              "gt": 5,
+              "recall": 0.0
+            },
+            "32-63": {
+              "tp": 0,
+              "gt": 4,
+              "recall": 0.0
+            },
+            "64+": {
+              "tp": 10,
+              "gt": 11,
+              "recall": 0.9090909090909091
+            }
+          }
+        }
+      }
+    },
+    "D1": {
+      "images": 64,
+      "AP": {
+        "traffic_sign": {
+          "ap50": 0.3352159663625345,
+          "ap50_95": 0.084557964424147
+        }
+      },
+      "operating": {
+        "traffic_sign": {
+          "tp": 24,
+          "fp": 19,
+          "gt": 77,
+          "predictions": 43,
+          "crowd_ignored": 0,
+          "missed": 53,
+          "precision": 0.5581395348837209,
+          "recall": 0.3116883116883117,
+          "recall_by_max_side": {
+            "<16": {
+              "tp": 0,
+              "gt": 0,
+              "recall": null
+            },
+            "16-31": {
+              "tp": 3,
+              "gt": 18,
+              "recall": 0.16666666666666666
+            },
+            "32-63": {
+              "tp": 18,
+              "gt": 48,
+              "recall": 0.375
+            },
+            "64+": {
+              "tp": 3,
+              "gt": 11,
+              "recall": 0.2727272727272727
+            }
+          }
+        }
+      }
+    },
+    "gtsdb_full_pipeline": {
+      "compatible_gt": 77,
+      "localized_compatible": 23,
+      "localization_recall": 0.2987012987012987,
+      "conditional_accepted_accuracy": 1.0,
+      "conditional_coverage": 0.782608695652174,
+      "end_to_end_tp": 18,
+      "end_to_end_recall": 0.23376623376623376,
+      "end_to_end_precision": 0.4186046511627907,
+      "total_relevant_detections": 43,
+      "ignored_matched_incompatible": 0,
+      "missing_or_wrong": 59,
+      "wrong_or_unmatched_predictions": 25,
+      "oracle": {
+        "gt": 77,
+        "accepted": 77,
+        "correct": 77,
+        "accuracy_at_coverage": 1.0,
+        "coverage": 1.0
+      },
+      "errors": [
+        {
+          "source_id": 605,
+          "truth": "Speed limit 70",
+          "prediction": null,
+          "detector_score": 0.6718882322311401,
+          "classifier_score": 0.35328567028045654
+        },
+        {
+          "source_id": 671,
+          "truth": "Traffic signals",
+          "prediction": null,
+          "detector_score": 0.6154054999351501,
+          "classifier_score": 0.8532936573028564
+        },
+        {
+          "source_id": 834,
+          "truth": "Speed limit 30",
+          "prediction": null,
+          "detector_score": 0.43706363439559937,
+          "classifier_score": 0.7323558330535889
+        },
+        {
+          "source_id": 839,
+          "truth": "No passing",
+          "prediction": null,
+          "detector_score": 0.4531944692134857,
+          "classifier_score": 0.38830065727233887
+        },
+        {
+          "source_id": 854,
+          "truth": "Speed limit 50",
+          "prediction": null,
+          "detector_score": 0.7357203960418701,
+          "classifier_score": 0.7166439294815063
+        }
+      ]
+    }
+  },
+  "bosch": {
+    "oracle": {
+      "L0": {
+        "n": 54,
+        "accuracy": 0.5185185185185185,
+        "confusion": [
+          [
+            1,
+            9,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            17,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            10,
+            7,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "false_green": 0,
+        "false_red": 0,
+        "unsafe_red_as_green": 0,
+        "false_accept_unknown_or_negative": 0,
+        "per_class": {
+          "red": {
+            "precision": 1.0,
+            "recall": 0.05555555555555555,
+            "f1": 0.10526315789473684,
+            "support": 18
+          },
+          "yellow": {
+            "precision": 0.6538461538461539,
+            "recall": 0.9444444444444444,
+            "f1": 0.7727272727272727,
+            "support": 18
+          },
+          "green": {
+            "precision": 1.0,
+            "recall": 0.5555555555555556,
+            "f1": 0.7142857142857143,
+            "support": 18
+          },
+          "unknown": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "not_traffic_light": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "compatible_3class_macro_f1": 0.5307587149692413
+      },
+      "L1": {
+        "n": 54,
+        "accuracy": 0.48148148148148145,
+        "confusion": [
+          [
+            6,
+            0,
+            0,
+            0,
+            12
+          ],
+          [
+            3,
+            6,
+            0,
+            0,
+            9
+          ],
+          [
+            0,
+            0,
+            14,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "false_green": 0,
+        "false_red": 3,
+        "unsafe_red_as_green": 0,
+        "false_accept_unknown_or_negative": 0,
+        "per_class": {
+          "red": {
+            "precision": 0.6666666666666666,
+            "recall": 0.3333333333333333,
+            "f1": 0.4444444444444444,
+            "support": 18
+          },
+          "yellow": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "support": 18
+          },
+          "green": {
+            "precision": 1.0,
+            "recall": 0.7777777777777778,
+            "f1": 0.875,
+            "support": 18
+          },
+          "unknown": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "not_traffic_light": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "compatible_3class_macro_f1": 0.6064814814814815
+      },
+      "L1_operating": {
+        "threshold": 0.45,
+        "coverage": 0.5185185185185185,
+        "accepted_accuracy": 0.9285714285714286,
+        "false_accept": 0,
+        "red_as_green": 0
+      },
+      "denominator": 54,
+      "scope": "Compatible red/yellow/green crops from official sequence, balanced cohort"
+    },
+    "full_pipeline": {
+      "compatible_gt": 139,
+      "localized_compatible": 1,
+      "localization_recall": 0.007194244604316547,
+      "conditional_accepted_accuracy": 1.0,
+      "conditional_coverage": 1.0,
+      "end_to_end_tp": 1,
+      "end_to_end_recall": 0.007194244604316547,
+      "end_to_end_precision": 0.125,
+      "total_relevant_detections": 8,
+      "ignored_matched_incompatible": 0,
+      "missing_or_wrong": 138,
+      "wrong_or_unmatched_predictions": 7,
+      "oracle": {
+        "L0": {
+          "n": 54,
+          "accuracy": 0.5185185185185185,
+          "confusion": [
+            [
+              1,
+              9,
+              0,
+              8,
+              0
+            ],
+            [
+              0,
+              17,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              7,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "false_green": 0,
+          "false_red": 0,
+          "unsafe_red_as_green": 0,
+          "false_accept_unknown_or_negative": 0,
+          "per_class": {
+            "red": {
+              "precision": 1.0,
+              "recall": 0.05555555555555555,
+              "f1": 0.10526315789473684,
+              "support": 18
+            },
+            "yellow": {
+              "precision": 0.6538461538461539,
+              "recall": 0.9444444444444444,
+              "f1": 0.7727272727272727,
+              "support": 18
+            },
+            "green": {
+              "precision": 1.0,
+              "recall": 0.5555555555555556,
+              "f1": 0.7142857142857143,
+              "support": 18
+            },
+            "unknown": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            },
+            "not_traffic_light": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            }
+          },
+          "compatible_3class_macro_f1": 0.5307587149692413
+        },
+        "L1": {
+          "n": 54,
+          "accuracy": 0.48148148148148145,
+          "confusion": [
+            [
+              6,
+              0,
+              0,
+              0,
+              12
+            ],
+            [
+              3,
+              6,
+              0,
+              0,
+              9
+            ],
+            [
+              0,
+              0,
+              14,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "false_green": 0,
+          "false_red": 3,
+          "unsafe_red_as_green": 0,
+          "false_accept_unknown_or_negative": 0,
+          "per_class": {
+            "red": {
+              "precision": 0.6666666666666666,
+              "recall": 0.3333333333333333,
+              "f1": 0.4444444444444444,
+              "support": 18
+            },
+            "yellow": {
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1": 0.5,
+              "support": 18
+            },
+            "green": {
+              "precision": 1.0,
+              "recall": 0.7777777777777778,
+              "f1": 0.875,
+              "support": 18
+            },
+            "unknown": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            },
+            "not_traffic_light": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            }
+          },
+          "compatible_3class_macro_f1": 0.6064814814814815
+        },
+        "L1_operating": {
+          "threshold": 0.45,
+          "coverage": 0.5185185185185185,
+          "accepted_accuracy": 0.9285714285714286,
+          "false_accept": 0,
+          "red_as_green": 0
+        },
+        "denominator": 54,
+        "scope": "Compatible red/yellow/green crops from official sequence, balanced cohort"
+      },
+      "errors": []
+    },
+    "tracking": {
+      "yellow_context": {
+        "scope": "Contiguous official Bosch frames at nominal 15 FPS. GT identity not provided.",
+        "full_frame": {
+          "frames": 20,
+          "compatible_gt": 40,
+          "tracked_detections": 176,
+          "track_instances": 22,
+          "states": {
+            "raw": {
+              "state_matches": 0,
+              "abstained": 40,
+              "wrong_accept": 0,
+              "observed_flicker": 0,
+              "consecutive_valid_labels": 0
+            },
+            "filtered": {
+              "state_matches": 0,
+              "abstained": 40,
+              "wrong_accept": 0,
+              "observed_flicker": 0,
+              "consecutive_valid_labels": 0
+            }
+          },
+          "direct_transition_observed_delays_ms": {
+            "red_to_green": {
+              "raw": [],
+              "filtered": []
+            },
+            "green_to_red": {
+              "raw": [],
+              "filtered": []
+            }
+          },
+          "direct_transition_gt_counts_iou_proxy": {
+            "red_to_green": 0,
+            "green_to_red": 0
+          },
+          "tracking_identity_metrics": "NOT_RUN; no annotated track IDs"
+        },
+        "oracle_localization_diagnostic": {
+          "frames": 20,
+          "compatible_gt": 40,
+          "tracked_detections": 40,
+          "track_instances": 2,
+          "states": {
+            "raw": {
+              "state_matches": 7,
+              "abstained": 28,
+              "wrong_accept": 5,
+              "observed_flicker": 2,
+              "consecutive_valid_labels": 4
+            },
+            "filtered": {
+              "state_matches": 1,
+              "abstained": 34,
+              "wrong_accept": 5,
+              "observed_flicker": 0,
+              "consecutive_valid_labels": 1
+            }
+          },
+          "direct_transition_observed_delays_ms": {
+            "red_to_green": {
+              "raw": [],
+              "filtered": []
+            },
+            "green_to_red": {
+              "raw": [],
+              "filtered": []
+            }
+          },
+          "direct_transition_gt_counts_iou_proxy": {
+            "red_to_green": 0,
+            "green_to_red": 0
+          },
+          "tracking_identity_metrics": "NOT_RUN; no annotated track IDs"
+        },
+        "series": [
+          {
+            "index": 6452,
+            "gt": [
+              {
+                "xyxy": [
+                  419.625,
+                  300.5,
+                  428.0,
+                  320.625
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  854.75,
+                  299.75,
+                  861.625,
+                  316.125
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "car",
+                "bbox": [
+                  200,
+                  343,
+                  406,
+                  486
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "car",
+                "bbox": [
+                  912,
+                  351,
+                  1201,
+                  482
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "2",
+                "class": "car",
+                "bbox": [
+                  10,
+                  330,
+                  204,
+                  481
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "3",
+                "class": "car",
+                "bbox": [
+                  346,
+                  347,
+                  483,
+                  463
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "4",
+                "class": "car",
+                "bbox": [
+                  631,
+                  352,
+                  750,
+                  431
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "5",
+                "class": "car",
+                "bbox": [
+                  1192,
+                  340,
+                  1280,
+                  577
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "6",
+                "class": "car",
+                "bbox": [
+                  760,
+                  351,
+                  836,
+                  399
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "7",
+                "class": "car",
+                "bbox": [
+                  375,
+                  350,
+                  500,
+                  437
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6453,
+            "gt": [
+              {
+                "xyxy": [
+                  417.125,
+                  300.375,
+                  425.5,
+                  321.25
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  854.5,
+                  300.25,
+                  862.125,
+                  318.125
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "car",
+                "bbox": [
+                  179,
+                  341,
+                  399,
+                  491
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "car",
+                "bbox": [
+                  906,
+                  348,
+                  1224,
+                  491
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "2",
+                "class": "car",
+                "bbox": [
+                  6,
+                  331,
+                  195,
+                  479
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "8",
+                "class": "car",
+                "bbox": [
+                  810,
+                  353,
+                  949,
+                  437
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "4",
+                "class": "car",
+                "bbox": [
+                  631,
+                  352,
+                  750,
+                  431
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "9",
+                "class": "car",
+                "bbox": [
+                  511,
+                  353,
+                  595,
+                  409
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "6",
+                "class": "car",
+                "bbox": [
+                  757,
+                  354,
+                  830,
+                  400
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6454,
+            "gt": [
+              {
+                "xyxy": [
+                  415.875,
+                  301.625,
+                  423.75,
+                  323.125
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  855.375,
+                  299.375,
+                  861.875,
+                  317.375
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "car",
+                "bbox": [
+                  159,
+                  339,
+                  395,
+                  501
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "car",
+                "bbox": [
+                  933,
+                  348,
+                  1263,
+                  495
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "2",
+                "class": "car",
+                "bbox": [
+                  8,
+                  335,
+                  186,
+                  484
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "4",
+                "class": "car",
+                "bbox": [
+                  623,
+                  353,
+                  742,
+                  438
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "3",
+                "class": "car",
+                "bbox": [
+                  354,
+                  352,
+                  481,
+                  462
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "9",
+                "class": "car",
+                "bbox": [
+                  506,
+                  353,
+                  595,
+                  411
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "8",
+                "class": "car",
+                "bbox": [
+                  813,
+                  354,
+                  952,
+                  435
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "10",
+                "class": "car",
+                "bbox": [
+                  1001,
+                  366,
+                  1166,
+                  430
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6455,
+            "gt": [
+              {
+                "xyxy": [
+                  413.25,
+                  302.75,
+                  421.5,
+                  323.625
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  855.75,
+                  299.875,
+                  862.375,
+                  319.375
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "car",
+                "bbox": [
+                  150,
+                  340,
+                  391,
+                  502
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "car",
+                "bbox": [
+                  918,
+                  351,
+                  1267,
+                  503
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "2",
+                "class": "car",
+                "bbox": [
+                  5,
+                  334,
+                  191,
+                  493
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "11",
+                "class": "car",
+                "bbox": [
+                  37,
+                  331,
+                  275,
+                  500
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "3",
+                "class": "car",
+                "bbox": [
+                  363,
+                  353,
+                  489,
+                  460
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "4",
+                "class": "car",
+                "bbox": [
+                  625,
+                  355,
+                  742,
+                  437
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "8",
+                "class": "car",
+                "bbox": [
+                  806,
+                  356,
+                  947,
+                  435
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "6",
+                "class": "car",
+                "bbox": [
+                  773,
+                  354,
+                  846,
+                  402
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6456,
+            "gt": [
+              {
+                "xyxy": [
+                  410.5,
+                  304.0,
+                  418.125,
+                  324.125
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  857.25,
+                  300.625,
+                  863.0,
+                  318.625
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "car",
+                "bbox": [
+                  143,
+                  341,
+                  389,
+                  502
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "car",
+                "bbox": [
+                  930,
+                  350,
+                  1272,
+                  507
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "2",
+                "class": "car",
+                "bbox": [
+                  7,
+                  333,
+                  188,
+                  501
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "12",
+                "class": "car",
+                "bbox": [
+                  259,
+                  346,
+                  424,
+                  479
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "11",
+                "class": "car",
+                "bbox": [
+                  51,
+                  333,
+                  304,
+                  508
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "3",
+                "class": "car",
+                "bbox": [
+                  362,
+                  353,
+                  489,
+                  458
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "4",
+                "class": "car",
+                "bbox": [
+                  629,
+                  358,
+                  734,
+                  433
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "8",
+                "class": "car",
+                "bbox": [
+                  804,
+                  357,
+                  951,
+                  435
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "9",
+                "class": "car",
+                "bbox": [
+                  507,
+                  355,
+                  600,
+                  425
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "13",
+                "class": "car",
+                "bbox": [
+                  636,
+                  362,
+                  685,
+                  401
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "14",
+                "class": "car",
+                "bbox": [
+                  596,
+                  359,
+                  651,
+                  406
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6457,
+            "gt": [
+              {
+                "xyxy": [
+                  408.375,
+                  306.0,
+                  416.625,
+                  325.125
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  857.125,
+                  302.0,
+                  863.375,
+                  319.75
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "car",
+                "bbox": [
+                  114,
+                  345,
+                  367,
+                  512
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "car",
+                "bbox": [
+                  931,
+                  349,
+                  1272,
+                  513
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "2",
+                "class": "car",
+                "bbox": [
+                  2,
+                  336,
+                  182,
+                  505
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "12",
+                "class": "car",
+                "bbox": [
+                  304,
+                  356,
+                  424,
+                  475
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "11",
+                "class": "car",
+                "bbox": [
+                  41,
+                  331,
+                  284,
+                  513
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "4",
+                "class": "car",
+                "bbox": [
+                  626,
+                  360,
+                  735,
+                  434
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "3",
+                "class": "car",
+                "bbox": [
+                  357,
+                  356,
+                  480,
+                  457
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "13",
+                "class": "car",
+                "bbox": [
+                  638,
+                  362,
+                  689,
+                  400
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "15",
+                "class": "car",
+                "bbox": [
+                  908,
+                  356,
+                  1124,
+                  472
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6458,
+            "gt": [
+              {
+                "xyxy": [
+                  405.875,
+                  306.25,
+                  413.5,
+                  326.25
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  857.75,
+                  302.375,
+                  864.0,
+                  319.75
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "car",
+                "bbox": [
+                  97,
+                  344,
+                  356,
+                  515
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "car",
+                "bbox": [
+                  938,
+                  352,
+                  1271,
+                  517
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "2",
+                "class": "car",
+                "bbox": [
+                  1,
+                  339,
+                  171,
+                  507
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "3",
+                "class": "car",
+                "bbox": [
+                  341,
+                  349,
+                  487,
+                  467
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "12",
+                "class": "car",
+                "bbox": [
+                  169,
+                  354,
+                  405,
+                  486
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "4",
+                "class": "car",
+                "bbox": [
+                  623,
+                  358,
+                  743,
+                  435
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "8",
+                "class": "car",
+                "bbox": [
+                  876,
+                  359,
+                  1011,
+                  452
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "9",
+                "class": "car",
+                "bbox": [
+                  506,
+                  357,
+                  595,
+                  426
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "15",
+                "class": "car",
+                "bbox": [
+                  914,
+                  354,
+                  1104,
+                  469
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "10",
+                "class": "car",
+                "bbox": [
+                  1001,
+                  364,
+                  1133,
+                  419
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6459,
+            "gt": [
+              {
+                "xyxy": [
+                  402.375,
+                  303.375,
+                  411.25,
+                  323.0
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  858.0,
+                  301.875,
+                  864.625,
+                  319.125
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "car",
+                "bbox": [
+                  78,
+                  343,
+                  353,
+                  520
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "car",
+                "bbox": [
+                  942,
+                  344,
+                  1274,
+                  514
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "2",
+                "class": "car",
+                "bbox": [
+                  0,
+                  334,
+                  165,
+                  501
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "16",
+                "class": "car",
+                "bbox": [
+                  317,
+                  357,
+                  440,
+                  468
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "8",
+                "class": "car",
+                "bbox": [
+                  858,
+                  353,
+                  1018,
+                  454
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "4",
+                "class": "car",
+                "bbox": [
+                  624,
+                  356,
+                  742,
+                  435
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "3",
+                "class": "car",
+                "bbox": [
+                  347,
+                  355,
+                  481,
+                  454
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "15",
+                "class": "car",
+                "bbox": [
+                  911,
+                  352,
+                  1102,
+                  467
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "10",
+                "class": "car",
+                "bbox": [
+                  1006,
+                  366,
+                  1153,
+                  423
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "17",
+                "class": "car",
+                "bbox": [
+                  800,
+                  353,
+                  949,
+                  437
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6460,
+            "gt": [
+              {
+                "xyxy": [
+                  401.75,
+                  302.125,
+                  409.0,
+                  324.625
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  858.375,
+                  300.5,
+                  865.0,
+                  318.0
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "car",
+                "bbox": [
+                  53,
+                  341,
+                  343,
+                  525
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "car",
+                "bbox": [
+                  960,
+                  353,
+                  1274,
+                  510
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "16",
+                "class": "car",
+                "bbox": [
+                  326,
+                  355,
+                  454,
+                  466
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "4",
+                "class": "car",
+                "bbox": [
+                  623,
+                  356,
+                  742,
+                  434
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "15",
+                "class": "car",
+                "bbox": [
+                  918,
+                  354,
+                  1095,
+                  467
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "8",
+                "class": "car",
+                "bbox": [
+                  861,
+                  354,
+                  1020,
+                  454
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "12",
+                "class": "car",
+                "bbox": [
+                  147,
+                  344,
+                  382,
+                  501
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "17",
+                "class": "car",
+                "bbox": [
+                  800,
+                  353,
+                  951,
+                  436
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6461,
+            "gt": [
+              {
+                "xyxy": [
+                  399.125,
+                  302.875,
+                  406.625,
+                  322.5
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  859.375,
+                  298.625,
+                  866.5,
+                  316.625
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "car",
+                "bbox": [
+                  44,
+                  341,
+                  350,
+                  530
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "car",
+                "bbox": [
+                  961,
+                  351,
+                  1271,
+                  507
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "16",
+                "class": "car",
+                "bbox": [
+                  329,
+                  355,
+                  458,
+                  464
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "8",
+                "class": "car",
+                "bbox": [
+                  835,
+                  339,
+                  1038,
+                  443
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "15",
+                "class": "car",
+                "bbox": [
+                  911,
+                  347,
+                  1092,
+                  463
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "17",
+                "class": "car",
+                "bbox": [
+                  799,
+                  351,
+                  965,
+                  440
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "4",
+                "class": "car",
+                "bbox": [
+                  627,
+                  361,
+                  738,
+                  435
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "12",
+                "class": "car",
+                "bbox": [
+                  182,
+                  353,
+                  367,
+                  516
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "18",
+                "class": "car",
+                "bbox": [
+                  1098,
+                  351,
+                  1275,
+                  517
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6462,
+            "gt": [
+              {
+                "xyxy": [
+                  397.25,
+                  302.0,
+                  404.375,
+                  320.75
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  859.875,
+                  296.75,
+                  867.25,
+                  313.875
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "car",
+                "bbox": [
+                  4,
+                  341,
+                  337,
+                  538
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "car",
+                "bbox": [
+                  970,
+                  348,
+                  1256,
+                  494
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "18",
+                "class": "car",
+                "bbox": [
+                  1078,
+                  340,
+                  1273,
+                  505
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "16",
+                "class": "car",
+                "bbox": [
+                  330,
+                  356,
+                  458,
+                  459
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "10",
+                "class": "car",
+                "bbox": [
+                  990,
+                  353,
+                  1221,
+                  447
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "8",
+                "class": "car",
+                "bbox": [
+                  833,
+                  339,
+                  1031,
+                  443
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "15",
+                "class": "car",
+                "bbox": [
+                  918,
+                  347,
+                  1103,
+                  464
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "17",
+                "class": "car",
+                "bbox": [
+                  801,
+                  351,
+                  958,
+                  440
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6463,
+            "gt": [
+              {
+                "xyxy": [
+                  393.75,
+                  299.625,
+                  402.375,
+                  319.75
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  860.625,
+                  294.375,
+                  867.5,
+                  312.0
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "car",
+                "bbox": [
+                  6,
+                  337,
+                  323,
+                  544
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "car",
+                "bbox": [
+                  988,
+                  345,
+                  1246,
+                  496
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "18",
+                "class": "car",
+                "bbox": [
+                  1077,
+                  349,
+                  1277,
+                  526
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "16",
+                "class": "car",
+                "bbox": [
+                  322,
+                  351,
+                  456,
+                  458
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "15",
+                "class": "car",
+                "bbox": [
+                  895,
+                  338,
+                  1078,
+                  444
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "17",
+                "class": "car",
+                "bbox": [
+                  794,
+                  349,
+                  951,
+                  438
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "4",
+                "class": "car",
+                "bbox": [
+                  628,
+                  352,
+                  753,
+                  432
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "10",
+                "class": "car",
+                "bbox": [
+                  1000,
+                  352,
+                  1214,
+                  445
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "8",
+                "class": "car",
+                "bbox": [
+                  831,
+                  335,
+                  1015,
+                  431
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6464,
+            "gt": [
+              {
+                "xyxy": [
+                  392.25,
+                  298.0,
+                  399.375,
+                  317.625
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  861.0,
+                  292.25,
+                  868.875,
+                  309.625
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "car",
+                "bbox": [
+                  3,
+                  333,
+                  314,
+                  551
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "car",
+                "bbox": [
+                  994,
+                  342,
+                  1257,
+                  500
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "16",
+                "class": "car",
+                "bbox": [
+                  315,
+                  350,
+                  446,
+                  460
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "15",
+                "class": "car",
+                "bbox": [
+                  899,
+                  331,
+                  1071,
+                  444
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "17",
+                "class": "car",
+                "bbox": [
+                  792,
+                  344,
+                  953,
+                  440
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "4",
+                "class": "car",
+                "bbox": [
+                  629,
+                  348,
+                  756,
+                  429
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "18",
+                "class": "car",
+                "bbox": [
+                  1084,
+                  340,
+                  1273,
+                  535
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "8",
+                "class": "car",
+                "bbox": [
+                  828,
+                  329,
+                  1025,
+                  436
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6465,
+            "gt": [
+              {
+                "xyxy": [
+                  389.75,
+                  296.5,
+                  397.5,
+                  317.75
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  862.625,
+                  292.25,
+                  869.5,
+                  311.625
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "car",
+                "bbox": [
+                  4,
+                  335,
+                  313,
+                  556
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "car",
+                "bbox": [
+                  1001,
+                  343,
+                  1262,
+                  495
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "16",
+                "class": "car",
+                "bbox": [
+                  290,
+                  345,
+                  445,
+                  468
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "15",
+                "class": "car",
+                "bbox": [
+                  903,
+                  331,
+                  1075,
+                  447
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "17",
+                "class": "car",
+                "bbox": [
+                  794,
+                  342,
+                  956,
+                  441
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "4",
+                "class": "car",
+                "bbox": [
+                  625,
+                  355,
+                  741,
+                  434
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "8",
+                "class": "car",
+                "bbox": [
+                  837,
+                  338,
+                  1045,
+                  455
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "18",
+                "class": "car",
+                "bbox": [
+                  1078,
+                  349,
+                  1275,
+                  538
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "10",
+                "class": "car",
+                "bbox": [
+                  952,
+                  332,
+                  1171,
+                  455
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6466,
+            "gt": [
+              {
+                "xyxy": [
+                  386.375,
+                  298.375,
+                  395.5,
+                  322.5
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  862.75,
+                  292.125,
+                  870.125,
+                  311.75
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "car",
+                "bbox": [
+                  4,
+                  335,
+                  296,
+                  559
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "car",
+                "bbox": [
+                  1004,
+                  343,
+                  1269,
+                  502
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "16",
+                "class": "car",
+                "bbox": [
+                  290,
+                  346,
+                  438,
+                  470
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "17",
+                "class": "car",
+                "bbox": [
+                  800,
+                  343,
+                  958,
+                  441
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "15",
+                "class": "car",
+                "bbox": [
+                  913,
+                  331,
+                  1083,
+                  448
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "4",
+                "class": "car",
+                "bbox": [
+                  632,
+                  354,
+                  755,
+                  433
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "19",
+                "class": "car",
+                "bbox": [
+                  431,
+                  342,
+                  535,
+                  424
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "20",
+                "class": "car",
+                "bbox": [
+                  493,
+                  341,
+                  594,
+                  415
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6467,
+            "gt": [
+              {
+                "xyxy": [
+                  384.125,
+                  301.0,
+                  393.375,
+                  324.25
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  864.125,
+                  293.125,
+                  870.5,
+                  313.5
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "car",
+                "bbox": [
+                  5,
+                  338,
+                  290,
+                  578
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "car",
+                "bbox": [
+                  1013,
+                  342,
+                  1273,
+                  507
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "16",
+                "class": "car",
+                "bbox": [
+                  275,
+                  346,
+                  439,
+                  478
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "10",
+                "class": "car",
+                "bbox": [
+                  949,
+                  333,
+                  1197,
+                  472
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "17",
+                "class": "car",
+                "bbox": [
+                  796,
+                  336,
+                  960,
+                  441
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "15",
+                "class": "car",
+                "bbox": [
+                  928,
+                  330,
+                  1113,
+                  459
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "4",
+                "class": "car",
+                "bbox": [
+                  634,
+                  355,
+                  754,
+                  433
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "8",
+                "class": "car",
+                "bbox": [
+                  819,
+                  337,
+                  1026,
+                  458
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "19",
+                "class": "car",
+                "bbox": [
+                  426,
+                  343,
+                  535,
+                  426
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6468,
+            "gt": [
+              {
+                "xyxy": [
+                  381.125,
+                  302.125,
+                  389.625,
+                  323.625
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  864.5,
+                  294.375,
+                  871.25,
+                  313.5
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "car",
+                "bbox": [
+                  1,
+                  341,
+                  283,
+                  589
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "car",
+                "bbox": [
+                  1030,
+                  345,
+                  1277,
+                  505
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "16",
+                "class": "car",
+                "bbox": [
+                  270,
+                  345,
+                  438,
+                  480
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "10",
+                "class": "car",
+                "bbox": [
+                  943,
+                  332,
+                  1155,
+                  471
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "17",
+                "class": "car",
+                "bbox": [
+                  788,
+                  335,
+                  967,
+                  443
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "21",
+                "class": "car",
+                "bbox": [
+                  327,
+                  349,
+                  469,
+                  475
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "4",
+                "class": "car",
+                "bbox": [
+                  633,
+                  354,
+                  755,
+                  434
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "8",
+                "class": "car",
+                "bbox": [
+                  816,
+                  339,
+                  1018,
+                  462
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "15",
+                "class": "car",
+                "bbox": [
+                  995,
+                  333,
+                  1221,
+                  449
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "19",
+                "class": "car",
+                "bbox": [
+                  426,
+                  346,
+                  533,
+                  428
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6469,
+            "gt": [
+              {
+                "xyxy": [
+                  378.375,
+                  302.125,
+                  387.875,
+                  323.0
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  865.625,
+                  295.75,
+                  871.625,
+                  314.625
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "1",
+                "class": "car",
+                "bbox": [
+                  1045,
+                  344,
+                  1280,
+                  520
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "16",
+                "class": "car",
+                "bbox": [
+                  250,
+                  346,
+                  438,
+                  481
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "0",
+                "class": "car",
+                "bbox": [
+                  5,
+                  338,
+                  269,
+                  592
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "10",
+                "class": "car",
+                "bbox": [
+                  943,
+                  329,
+                  1142,
+                  473
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "17",
+                "class": "car",
+                "bbox": [
+                  796,
+                  332,
+                  974,
+                  445
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "4",
+                "class": "car",
+                "bbox": [
+                  621,
+                  355,
+                  743,
+                  437
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "20",
+                "class": "car",
+                "bbox": [
+                  497,
+                  351,
+                  594,
+                  418
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "21",
+                "class": "car",
+                "bbox": [
+                  316,
+                  347,
+                  474,
+                  475
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "15",
+                "class": "car",
+                "bbox": [
+                  996,
+                  325,
+                  1224,
+                  477
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6470,
+            "gt": [
+              {
+                "xyxy": [
+                  376.0,
+                  302.5,
+                  386.0,
+                  324.75
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  866.25,
+                  296.5,
+                  873.125,
+                  315.25
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "1",
+                "class": "car",
+                "bbox": [
+                  1064,
+                  346,
+                  1280,
+                  523
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "16",
+                "class": "car",
+                "bbox": [
+                  235,
+                  348,
+                  429,
+                  482
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "10",
+                "class": "car",
+                "bbox": [
+                  961,
+                  328,
+                  1163,
+                  473
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "0",
+                "class": "car",
+                "bbox": [
+                  6,
+                  334,
+                  259,
+                  584
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "15",
+                "class": "car",
+                "bbox": [
+                  1023,
+                  336,
+                  1227,
+                  504
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "8",
+                "class": "car",
+                "bbox": [
+                  808,
+                  340,
+                  1003,
+                  464
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "4",
+                "class": "car",
+                "bbox": [
+                  616,
+                  354,
+                  746,
+                  439
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "20",
+                "class": "car",
+                "bbox": [
+                  495,
+                  352,
+                  596,
+                  420
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "21",
+                "class": "car",
+                "bbox": [
+                  342,
+                  354,
+                  475,
+                  467
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6471,
+            "gt": [
+              {
+                "xyxy": [
+                  373.0,
+                  303.125,
+                  383.625,
+                  326.125
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  867.0,
+                  297.125,
+                  873.625,
+                  317.75
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "16",
+                "class": "car",
+                "bbox": [
+                  228,
+                  347,
+                  405,
+                  487
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "car",
+                "bbox": [
+                  1077,
+                  349,
+                  1279,
+                  521
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "10",
+                "class": "car",
+                "bbox": [
+                  956,
+                  329,
+                  1166,
+                  486
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "15",
+                "class": "car",
+                "bbox": [
+                  1005,
+                  330,
+                  1226,
+                  511
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "0",
+                "class": "car",
+                "bbox": [
+                  5,
+                  335,
+                  228,
+                  597
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "8",
+                "class": "car",
+                "bbox": [
+                  806,
+                  342,
+                  1001,
+                  463
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "4",
+                "class": "car",
+                "bbox": [
+                  615,
+                  354,
+                  747,
+                  438
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "20",
+                "class": "car",
+                "bbox": [
+                  500,
+                  356,
+                  599,
+                  421
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "21",
+                "class": "car",
+                "bbox": [
+                  353,
+                  356,
+                  485,
+                  465
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          }
+        ],
+        "oracle_series": [
+          {
+            "index": 6452,
+            "gt": [
+              {
+                "xyxy": [
+                  419.625,
+                  300.5,
+                  428.0,
+                  320.625
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  854.75,
+                  299.75,
+                  861.625,
+                  316.125
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "traffic_light",
+                "bbox": [
+                  419,
+                  300,
+                  428,
+                  321
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "traffic_light",
+                "bbox": [
+                  854,
+                  299,
+                  862,
+                  317
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6453,
+            "gt": [
+              {
+                "xyxy": [
+                  417.125,
+                  300.375,
+                  425.5,
+                  321.25
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  854.5,
+                  300.25,
+                  862.125,
+                  318.125
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "traffic_light",
+                "bbox": [
+                  417,
+                  300,
+                  426,
+                  322
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "traffic_light",
+                "bbox": [
+                  854,
+                  300,
+                  863,
+                  319
+                ],
+                "raw": "red",
+                "filtered": "red"
+              }
+            ]
+          },
+          {
+            "index": 6454,
+            "gt": [
+              {
+                "xyxy": [
+                  415.875,
+                  301.625,
+                  423.75,
+                  323.125
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  855.375,
+                  299.375,
+                  861.875,
+                  317.375
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "traffic_light",
+                "bbox": [
+                  415,
+                  301,
+                  424,
+                  324
+                ],
+                "raw": "yellow",
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "traffic_light",
+                "bbox": [
+                  855,
+                  299,
+                  862,
+                  318
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6455,
+            "gt": [
+              {
+                "xyxy": [
+                  413.25,
+                  302.75,
+                  421.5,
+                  323.625
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  855.75,
+                  299.875,
+                  862.375,
+                  319.375
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "traffic_light",
+                "bbox": [
+                  413,
+                  302,
+                  422,
+                  324
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "traffic_light",
+                "bbox": [
+                  855,
+                  299,
+                  863,
+                  320
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6456,
+            "gt": [
+              {
+                "xyxy": [
+                  410.5,
+                  304.0,
+                  418.125,
+                  324.125
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  857.25,
+                  300.625,
+                  863.0,
+                  318.625
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "traffic_light",
+                "bbox": [
+                  410,
+                  304,
+                  419,
+                  325
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "traffic_light",
+                "bbox": [
+                  857,
+                  300,
+                  863,
+                  319
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6457,
+            "gt": [
+              {
+                "xyxy": [
+                  408.375,
+                  306.0,
+                  416.625,
+                  325.125
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  857.125,
+                  302.0,
+                  863.375,
+                  319.75
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "traffic_light",
+                "bbox": [
+                  408,
+                  306,
+                  417,
+                  326
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "traffic_light",
+                "bbox": [
+                  857,
+                  302,
+                  864,
+                  320
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6458,
+            "gt": [
+              {
+                "xyxy": [
+                  405.875,
+                  306.25,
+                  413.5,
+                  326.25
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  857.75,
+                  302.375,
+                  864.0,
+                  319.75
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "traffic_light",
+                "bbox": [
+                  405,
+                  306,
+                  414,
+                  327
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "traffic_light",
+                "bbox": [
+                  857,
+                  302,
+                  864,
+                  320
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6459,
+            "gt": [
+              {
+                "xyxy": [
+                  402.375,
+                  303.375,
+                  411.25,
+                  323.0
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  858.0,
+                  301.875,
+                  864.625,
+                  319.125
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "traffic_light",
+                "bbox": [
+                  402,
+                  303,
+                  412,
+                  323
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "traffic_light",
+                "bbox": [
+                  858,
+                  301,
+                  865,
+                  320
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6460,
+            "gt": [
+              {
+                "xyxy": [
+                  401.75,
+                  302.125,
+                  409.0,
+                  324.625
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  858.375,
+                  300.5,
+                  865.0,
+                  318.0
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "traffic_light",
+                "bbox": [
+                  401,
+                  302,
+                  409,
+                  325
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "traffic_light",
+                "bbox": [
+                  858,
+                  300,
+                  865,
+                  318
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6461,
+            "gt": [
+              {
+                "xyxy": [
+                  399.125,
+                  302.875,
+                  406.625,
+                  322.5
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  859.375,
+                  298.625,
+                  866.5,
+                  316.625
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "traffic_light",
+                "bbox": [
+                  399,
+                  302,
+                  407,
+                  323
+                ],
+                "raw": "yellow",
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "traffic_light",
+                "bbox": [
+                  859,
+                  298,
+                  867,
+                  317
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6462,
+            "gt": [
+              {
+                "xyxy": [
+                  397.25,
+                  302.0,
+                  404.375,
+                  320.75
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  859.875,
+                  296.75,
+                  867.25,
+                  313.875
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "traffic_light",
+                "bbox": [
+                  397,
+                  302,
+                  405,
+                  321
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "traffic_light",
+                "bbox": [
+                  859,
+                  296,
+                  868,
+                  314
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6463,
+            "gt": [
+              {
+                "xyxy": [
+                  393.75,
+                  299.625,
+                  402.375,
+                  319.75
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  860.625,
+                  294.375,
+                  867.5,
+                  312.0
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "traffic_light",
+                "bbox": [
+                  393,
+                  299,
+                  403,
+                  320
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "traffic_light",
+                "bbox": [
+                  860,
+                  294,
+                  868,
+                  312
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6464,
+            "gt": [
+              {
+                "xyxy": [
+                  392.25,
+                  298.0,
+                  399.375,
+                  317.625
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  861.0,
+                  292.25,
+                  868.875,
+                  309.625
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "traffic_light",
+                "bbox": [
+                  392,
+                  298,
+                  400,
+                  318
+                ],
+                "raw": "yellow",
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "traffic_light",
+                "bbox": [
+                  861,
+                  292,
+                  869,
+                  310
+                ],
+                "raw": "yellow",
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6465,
+            "gt": [
+              {
+                "xyxy": [
+                  389.75,
+                  296.5,
+                  397.5,
+                  317.75
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  862.625,
+                  292.25,
+                  869.5,
+                  311.625
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "traffic_light",
+                "bbox": [
+                  389,
+                  296,
+                  398,
+                  318
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "traffic_light",
+                "bbox": [
+                  862,
+                  292,
+                  870,
+                  312
+                ],
+                "raw": "red",
+                "filtered": "red"
+              }
+            ]
+          },
+          {
+            "index": 6466,
+            "gt": [
+              {
+                "xyxy": [
+                  386.375,
+                  298.375,
+                  395.5,
+                  322.5
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  862.75,
+                  292.125,
+                  870.125,
+                  311.75
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "traffic_light",
+                "bbox": [
+                  386,
+                  298,
+                  396,
+                  323
+                ],
+                "raw": "yellow",
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "traffic_light",
+                "bbox": [
+                  862,
+                  292,
+                  871,
+                  312
+                ],
+                "raw": "red",
+                "filtered": "red"
+              }
+            ]
+          },
+          {
+            "index": 6467,
+            "gt": [
+              {
+                "xyxy": [
+                  384.125,
+                  301.0,
+                  393.375,
+                  324.25
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  864.125,
+                  293.125,
+                  870.5,
+                  313.5
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "traffic_light",
+                "bbox": [
+                  384,
+                  301,
+                  394,
+                  325
+                ],
+                "raw": "red",
+                "filtered": "red"
+              },
+              {
+                "id": "1",
+                "class": "traffic_light",
+                "bbox": [
+                  864,
+                  293,
+                  871,
+                  314
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6468,
+            "gt": [
+              {
+                "xyxy": [
+                  381.125,
+                  302.125,
+                  389.625,
+                  323.625
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  864.5,
+                  294.375,
+                  871.25,
+                  313.5
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "traffic_light",
+                "bbox": [
+                  381,
+                  302,
+                  390,
+                  324
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "traffic_light",
+                "bbox": [
+                  864,
+                  294,
+                  872,
+                  314
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6469,
+            "gt": [
+              {
+                "xyxy": [
+                  378.375,
+                  302.125,
+                  387.875,
+                  323.0
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  865.625,
+                  295.75,
+                  871.625,
+                  314.625
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "traffic_light",
+                "bbox": [
+                  378,
+                  302,
+                  388,
+                  323
+                ],
+                "raw": "yellow",
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "traffic_light",
+                "bbox": [
+                  865,
+                  295,
+                  872,
+                  315
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6470,
+            "gt": [
+              {
+                "xyxy": [
+                  376.0,
+                  302.5,
+                  386.0,
+                  324.75
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  866.25,
+                  296.5,
+                  873.125,
+                  315.25
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "traffic_light",
+                "bbox": [
+                  376,
+                  302,
+                  386,
+                  325
+                ],
+                "raw": "yellow",
+                "filtered": "yellow"
+              },
+              {
+                "id": "1",
+                "class": "traffic_light",
+                "bbox": [
+                  866,
+                  296,
+                  874,
+                  316
+                ],
+                "raw": null,
+                "filtered": null
+              }
+            ]
+          },
+          {
+            "index": 6471,
+            "gt": [
+              {
+                "xyxy": [
+                  373.0,
+                  303.125,
+                  383.625,
+                  326.125
+                ],
+                "label": "yellow"
+              },
+              {
+                "xyxy": [
+                  867.0,
+                  297.125,
+                  873.625,
+                  317.75
+                ],
+                "label": "yellow"
+              }
+            ],
+            "detections": [
+              {
+                "id": "0",
+                "class": "traffic_light",
+                "bbox": [
+                  373,
+                  303,
+                  384,
+                  327
+                ],
+                "raw": null,
+                "filtered": null
+              },
+              {
+                "id": "1",
+                "class": "traffic_light",
+                "bbox": [
+                  867,
+                  297,
+                  874,
+                  318
+                ],
+                "raw": "red",
+                "filtered": "red"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "seconds": 68.25852000000032,
+  "process_peak_rss_bytes": 1473167360,
+  "peak_allocated_bytes": 102130176,
+  "peak_reserved_bytes": 314572800,
+  "device_snapshot_mib": 2491,
+  "device_snapshot_temperature_c": 50
+}

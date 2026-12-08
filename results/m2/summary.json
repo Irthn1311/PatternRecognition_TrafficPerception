@@ -1,0 +1,492 @@
+{
+  "state": "STOP_FOR_M2_REVIEW",
+  "branch": "feat/m2-traffic-perception",
+  "specification_commit": "dfdcf1a25abc9bc2a47340579dac2f3594047947",
+  "freeze_commit": "da52302aab548f657c55af508bc41e2a101cc5e8",
+  "freeze_sha256": "1801ef5b5fc69fca1e4977d4f6a194744f6b2964b4acf60527390055a0b2df8b",
+  "criteria": {
+    "M2.0": "PASS",
+    "M2.1": "PASS",
+    "M2.2": "PASS",
+    "M2.3": "PASS",
+    "M2.4": "PASS",
+    "M2.5": "PASS",
+    "M2.6": "PASS"
+  },
+  "gates": {
+    "M2_CORE_READY": "PASS",
+    "M3_IMAGE_API_READINESS": "READY"
+  },
+  "extended": {
+    "multiseed_light": "PASS",
+    "real_bosch_oracle_eval": "PASS",
+    "bdd100k": "BLOCKED",
+    "D2": "NOT_RUN",
+    "MOT_identity_metrics": "NOT_RUN",
+    "direct_color_transition_delays": "NOT_RUN"
+  },
+  "m1_checkpoint_sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+  "coverage_D0": {
+    "person": {
+      "true_positives": 244,
+      "recall": 0.33841886269070737
+    },
+    "bicycle": {
+      "true_positives": 15,
+      "recall": 0.17045454545454544
+    },
+    "car": {
+      "true_positives": 94,
+      "recall": 0.23857868020304568
+    },
+    "motorcycle": {
+      "true_positives": 29,
+      "recall": 0.3333333333333333
+    },
+    "bus": {
+      "true_positives": 26,
+      "recall": 0.3561643835616438
+    },
+    "truck": {
+      "true_positives": 11,
+      "recall": 0.13924050632911392
+    },
+    "traffic_light": {
+      "true_positives": 19,
+      "recall": 0.10795454545454546
+    },
+    "stop_sign": {
+      "true_positives": 10,
+      "recall": 0.4
+    }
+  },
+  "gtsdb_generic_sign_operating": {
+    "tp": 24,
+    "fp": 19,
+    "gt": 77,
+    "predictions": 43,
+    "crowd_ignored": 0,
+    "missed": 53,
+    "precision": 0.5581395348837209,
+    "recall": 0.3116883116883117,
+    "recall_by_max_side": {
+      "<16": {
+        "tp": 0,
+        "gt": 0,
+        "recall": null
+      },
+      "16-31": {
+        "tp": 3,
+        "gt": 18,
+        "recall": 0.16666666666666666
+      },
+      "32-63": {
+        "tp": 18,
+        "gt": 48,
+        "recall": 0.375
+      },
+      "64+": {
+        "tp": 3,
+        "gt": 11,
+        "recall": 0.2727272727272727
+      }
+    }
+  },
+  "gtsdb_sign_e2e": {
+    "compatible_gt": 77,
+    "localized_compatible": 23,
+    "localization_recall": 0.2987012987012987,
+    "conditional_accepted_accuracy": 1.0,
+    "conditional_coverage": 0.782608695652174,
+    "end_to_end_tp": 18,
+    "end_to_end_recall": 0.23376623376623376,
+    "end_to_end_precision": 0.4186046511627907,
+    "total_relevant_detections": 43,
+    "ignored_matched_incompatible": 0,
+    "missing_or_wrong": 59,
+    "wrong_or_unmatched_predictions": 25,
+    "oracle": {
+      "gt": 77,
+      "accepted": 77,
+      "correct": 77,
+      "accuracy_at_coverage": 1.0,
+      "coverage": 1.0
+    }
+  },
+  "carla": {
+    "L0_f1": 0.3817088774087011,
+    "L1_seed": 43,
+    "L1_selected_f1": 0.9172446198033045,
+    "L1_3seed_mean": 0.8940307824592818,
+    "L1_3seed_sd": 0.021331596360270214,
+    "selected_operating": {
+      "threshold": 0.45,
+      "coverage": 0.3512326916582236,
+      "accepted_accuracy": 0.9913461538461539,
+      "false_accept": 8,
+      "red_as_green": 1
+    }
+  },
+  "Bosch": {
+    "n_oracle": 54,
+    "L0_3class_f1": 0.5307587149692413,
+    "L1_3class_f1": 0.6064814814814815,
+    "full_frame_localized_compatible": 1,
+    "full_frame_compatible_gt": 139,
+    "full_frame_fine_tp": 1,
+    "tracking_predicted_detections": 176
+  },
+  "resources": {
+    "desktop_transfer": "NONE",
+    "D1_epochs": 24,
+    "D1_batch": 4,
+    "D1_train_val_seconds": 111.15023259999998,
+    "D1_pilot_train_val_seconds": 70.14013220000061,
+    "D1_peak_reserved_bytes": 197132288,
+    "L1_total_train_val_seconds": 30.36907859999974,
+    "CPU_api": {
+      "warmup": 12,
+      "samples": 100,
+      "p50_ms": 188.48344999969413,
+      "p95_ms": 259.401340000295,
+      "frames_s_from_mean": 5.078084821636647
+    },
+    "CUDA_api": {
+      "warmup": 12,
+      "samples": 100,
+      "p50_ms": 160.72929999972985,
+      "p95_ms": 222.30266500046127,
+      "frames_s_from_mean": 6.088075864779516
+    },
+    "CPU_pipeline": {
+      "warmup": 12,
+      "samples": 100,
+      "p50_ms": 183.65589999984877,
+      "p95_ms": 238.29547000000275,
+      "frames_s_from_mean": 5.244722281859451
+    },
+    "CUDA_pipeline": {
+      "warmup": 12,
+      "samples": 100,
+      "p50_ms": 155.3569000002426,
+      "p95_ms": 214.54018500076018,
+      "frames_s_from_mean": 6.265392424521076
+    },
+    "CUDA_inference_peak_reserved_bytes": 167772160
+  },
+  "tests": {
+    "status": "PASS",
+    "initial_m1_regression_tests": 27,
+    "total_tests_passed": 35,
+    "warnings": 1,
+    "seconds": 12.45,
+    "command": ".venv-ml/Scripts/python.exe -m pytest -q --disable-warnings",
+    "warning": "Starlette TestClient HTTPX adapter deprecation",
+    "fixtures": "Tracking, class isolation, duplicate/stale handling, reject GT, bbox transform, matching/crowd and unavailable models."
+  },
+  "limits": [
+    "Bounded category-stratified cohorts; COCO original validation used by upstream benchmark.",
+    "CARLA collection prefixes proxy episodes; no driving-sequence independence claim.",
+    "Bosch frame labels without annotated identities; causal temporal claim limited to available events.",
+    "No generic distance, calibrated probability or closed-loop claim."
+  ],
+  "local_artifacts": [
+    {
+      "path": "checkpoints/m1/sign.pt",
+      "bytes": 1340737,
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c"
+    },
+    {
+      "path": "checkpoints/m2/light.pt",
+      "bytes": 106995,
+      "sha256": "7d5344b40d6ce6931b4226b93be6bb99b6382fe594b8ea8d254bb68768fd4b6b"
+    },
+    {
+      "path": "datasets/downloads/m2/ssdlite320_mobilenet_v3_large_coco-a79551df.pth",
+      "bytes": 14069355,
+      "sha256": "a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2"
+    },
+    {
+      "path": "checkpoints/m2/d1.pt",
+      "bytes": 877529,
+      "sha256": "b767871c9358279745654638c5501ca708162a05fbcc01dd01eac8fb1d0b74dd"
+    },
+    {
+      "path": "datasets/processed/m2/carla_manifest.json",
+      "bytes": 8081254,
+      "sha256": "75d2e655f66bc6c5d7dedec2b5b3825dc71ea68e042743b23c734b7b6cdbd590"
+    },
+    {
+      "path": "datasets/processed/m2/gtsdb_manifest.json",
+      "bytes": 131059,
+      "sha256": "9d289f93defa3635ea5ed191ed2e524a7c7e25712573f9f61de318ce6d27e69c"
+    },
+    {
+      "path": "datasets/processed/m2/coco_manifest.json",
+      "bytes": 560239,
+      "sha256": "7ccd1a2717c814b1020bf36dcf517e2bbccf54a62550e9ea4368d66eb8630d61"
+    },
+    {
+      "path": "datasets/processed/m2/bosch_manifest.json",
+      "bytes": 52163,
+      "sha256": "3c0f8372dc810d1d020c3f6eaff56574f3999fe91d63147080596d3f70a003f1"
+    },
+    {
+      "path": "runs/m2/light_seed42.pt",
+      "bytes": 108201,
+      "sha256": "a51f8beb388a28f3dc647abbb4ab569db23d7810ec8847e637f923cfe19245c3"
+    },
+    {
+      "path": "runs/m2/light_seed43.pt",
+      "bytes": 108201,
+      "sha256": "a5df910bbcbd6eb526b550fba0c9ec7a9fa2c50b5a1a3765818f81e34fe8d734"
+    },
+    {
+      "path": "runs/m2/light_seed44.pt",
+      "bytes": 108201,
+      "sha256": "1bfccc56fdc24a9b537ff3037bf002ae0af4ce32c6060913c87a3817337d21cf"
+    },
+    {
+      "path": "runs/m2/overlay_cpu_person.png",
+      "bytes": 696720,
+      "sha256": "52c90ced9a0b802096d954f71cdd3456e5264c1a8e4b61b88c47d8d31b639de4"
+    },
+    {
+      "path": "runs/m2/overlay_cpu_bicycle.png",
+      "bytes": 740963,
+      "sha256": "1b6d48a68c637af1498d3e6d97f4fea22d3b1ba4e481321ec0924c35477abe3b"
+    },
+    {
+      "path": "runs/m2/overlay_cpu_car.png",
+      "bytes": 477441,
+      "sha256": "5a57891a1a1d1b8b44940de53a8a496593ee13d5b4528ff45a07eaa040a81987"
+    },
+    {
+      "path": "runs/m2/overlay_cpu_motorcycle.png",
+      "bytes": 744971,
+      "sha256": "233acc2330731e601fc608744072631158b0326a8ad68cca45ecd6c2eb762080"
+    },
+    {
+      "path": "runs/m2/overlay_cpu_bus.png",
+      "bytes": 548898,
+      "sha256": "210b906bfbed64b5a17b17ebb245128584ffcce8bb19c3bbdc15a949fde4b5d6"
+    },
+    {
+      "path": "runs/m2/overlay_cpu_truck.png",
+      "bytes": 475988,
+      "sha256": "ea48847791f7e6918e987034552bdb9ee4977bf9ddab754037946af7254fb815"
+    },
+    {
+      "path": "runs/m2/overlay_cpu_traffic_light.png",
+      "bytes": 545501,
+      "sha256": "ed77544d0fa08f87bee460ac99c1f759d403ec1f3c6f6e016788c94b8ee3114f"
+    },
+    {
+      "path": "runs/m2/overlay_cpu_stop_sign.png",
+      "bytes": 554555,
+      "sha256": "7b17b14ac097189062ef2176dc57c93e883358835da90af466267db7c9440d2a"
+    },
+    {
+      "path": "runs/m2/overlay_cpu_gtsdb_sign.png",
+      "bytes": 1666951,
+      "sha256": "a24a4e0675ae6a38730ae1d7ca144cb1c736d3f33a5dcdaf86d8d36fd16e3e6e"
+    },
+    {
+      "path": "runs/m2/overlay_cpu_bosch_light.png",
+      "bytes": 1236969,
+      "sha256": "834e7c1abdf0976629c049fca52c718ef339be5462763c7bfff640393c6929b9"
+    },
+    {
+      "path": "runs/m2/overlay_cpu_coco_empty_0.png",
+      "bytes": 584411,
+      "sha256": "a9007372a35d6151bc6419f37ba8c70f076b372231063af2835b114232340510"
+    },
+    {
+      "path": "runs/m2/overlay_cpu_coco_empty_1.png",
+      "bytes": 483150,
+      "sha256": "92c459fb2ff2284223ab23f642c1689e83a018707f7004c4f7e1c50c80ad1a95"
+    },
+    {
+      "path": "runs/m2/overlay_cpu_coco_empty_2.png",
+      "bytes": 417123,
+      "sha256": "24fc85061efbbfe087d68bd978e24be0dabd0d3eee8461e442cba87a03e1c0be"
+    },
+    {
+      "path": "runs/m2/overlay_cuda_person.png",
+      "bytes": 696802,
+      "sha256": "a85763b03cd5897db3484721984d8633bd94c6f3a9b9c78ea90eb0bb32e9528b"
+    },
+    {
+      "path": "runs/m2/overlay_cuda_bicycle.png",
+      "bytes": 740963,
+      "sha256": "1b6d48a68c637af1498d3e6d97f4fea22d3b1ba4e481321ec0924c35477abe3b"
+    },
+    {
+      "path": "runs/m2/overlay_cuda_car.png",
+      "bytes": 477441,
+      "sha256": "5a57891a1a1d1b8b44940de53a8a496593ee13d5b4528ff45a07eaa040a81987"
+    },
+    {
+      "path": "runs/m2/overlay_cuda_motorcycle.png",
+      "bytes": 744971,
+      "sha256": "233acc2330731e601fc608744072631158b0326a8ad68cca45ecd6c2eb762080"
+    },
+    {
+      "path": "runs/m2/overlay_cuda_bus.png",
+      "bytes": 548952,
+      "sha256": "aedf1fa952a18d0158072f6f1b2a2abb796a234cae7e7d894bc5e09b249463c0"
+    },
+    {
+      "path": "runs/m2/overlay_cuda_truck.png",
+      "bytes": 475988,
+      "sha256": "ea48847791f7e6918e987034552bdb9ee4977bf9ddab754037946af7254fb815"
+    },
+    {
+      "path": "runs/m2/overlay_cuda_traffic_light.png",
+      "bytes": 545761,
+      "sha256": "ec2b48746a9e1b08be31f38bbaf07d87133da1837245fe036b13efa534318c39"
+    },
+    {
+      "path": "runs/m2/overlay_cuda_stop_sign.png",
+      "bytes": 554555,
+      "sha256": "7b17b14ac097189062ef2176dc57c93e883358835da90af466267db7c9440d2a"
+    },
+    {
+      "path": "runs/m2/overlay_cuda_gtsdb_sign.png",
+      "bytes": 1666809,
+      "sha256": "b170e8ceb08c4449caccea0349b6505894c6e3e2b44acc1aa9c024b59164faa9"
+    },
+    {
+      "path": "runs/m2/overlay_cuda_bosch_light.png",
+      "bytes": 1236969,
+      "sha256": "834e7c1abdf0976629c049fca52c718ef339be5462763c7bfff640393c6929b9"
+    },
+    {
+      "path": "runs/m2/overlay_cuda_coco_empty_0.png",
+      "bytes": 584411,
+      "sha256": "a9007372a35d6151bc6419f37ba8c70f076b372231063af2835b114232340510"
+    },
+    {
+      "path": "runs/m2/overlay_cuda_coco_empty_1.png",
+      "bytes": 483150,
+      "sha256": "92c459fb2ff2284223ab23f642c1689e83a018707f7004c4f7e1c50c80ad1a95"
+    },
+    {
+      "path": "runs/m2/overlay_cuda_coco_empty_2.png",
+      "bytes": 417123,
+      "sha256": "24fc85061efbbfe087d68bd978e24be0dabd0d3eee8461e442cba87a03e1c0be"
+    },
+    {
+      "path": "runs/m2/m2_traffic_perception.executed.ipynb",
+      "bytes": 2349005,
+      "sha256": "a5ea82b9b9fbe17e0d5ec5175237dec15bde7022674ead17fd8fbd38c749e284"
+    },
+    {
+      "path": "datasets/processed/m2/gtsdb_montage.png",
+      "bytes": 445154,
+      "sha256": "ac294213fa947558402f8179865ec0e2c8e6e54dae1dd6ce7b2574ddf7719532"
+    },
+    {
+      "path": "datasets/processed/m2/coco_montage.png",
+      "bytes": 499743,
+      "sha256": "b4f6da8e1856752dfb28d7c572a2e63f596269d19ad3c02bf9a72b5579dd4a4e"
+    },
+    {
+      "path": "datasets/processed/m2/carla_montage.png",
+      "bytes": 61671,
+      "sha256": "2250ddfcf049a1d718f63375291a0d2ca79af8283ccdbffd1eb20959b117bc15"
+    },
+    {
+      "path": "checkpoints/m2/d1_candidate14.pt",
+      "bytes": 877529,
+      "sha256": "20c82371398611cdad59ac312f2640b7f7a944addeac8691e2cc1072cb2860a7"
+    }
+  ],
+  "published_evidence": [
+    {
+      "path": "results/m2/bosch_data.json",
+      "bytes": 1002,
+      "sha256": "03254884da565cf4bb48601a973dd604e9e581b6fcc8067e21a6eb47bdd5a795"
+    },
+    {
+      "path": "results/m2/carla_data.json",
+      "bytes": 2543,
+      "sha256": "31542d4dc606bb602d383b33378291b4524b35850acc495478e944f7af1d2b0a"
+    },
+    {
+      "path": "results/m2/coco_data.json",
+      "bytes": 2144,
+      "sha256": "cdb09ed00221f482daa85b9d49c7a33b81f901648f1c7a6356c1d8dad9475d3b"
+    },
+    {
+      "path": "results/m2/d0_validation.json",
+      "bytes": 1838,
+      "sha256": "1568a59eacbea231ac95c5f8372a48143fa0391669ab3e6d9323db5770d28e07"
+    },
+    {
+      "path": "results/m2/d1_development_pilot.json",
+      "bytes": 8185,
+      "sha256": "5be02ce9f26b1ad2e334d23cd788b308614b8878b7d227b4fac6a03b46faa2f7"
+    },
+    {
+      "path": "results/m2/d1_validation.json",
+      "bytes": 12131,
+      "sha256": "0458cf77ddd84a08a92360e8d1a60c2f698a99a4d65626fe990bc4f79144a2a8"
+    },
+    {
+      "path": "results/m2/detector_profile.json",
+      "bytes": 1089,
+      "sha256": "6e4027d4f61122d99a5fa331e7aff783c7efc05974a92567cd2aa4b307d6ad70"
+    },
+    {
+      "path": "results/m2/freeze.json",
+      "bytes": 3356,
+      "sha256": "1801ef5b5fc69fca1e4977d4f6a194744f6b2964b4acf60527390055a0b2df8b"
+    },
+    {
+      "path": "results/m2/gtsdb_data.json",
+      "bytes": 3855,
+      "sha256": "7916c4f3e836d3e483339f07bab101b3a032df0f84bd36c09606bf9750612961"
+    },
+    {
+      "path": "results/m2/heldout.json",
+      "bytes": 114691,
+      "sha256": "a14feb40ce3ac7c84ada5c130ea64cb7e511282435fb13f23f119373f1447004"
+    },
+    {
+      "path": "results/m2/integration.json",
+      "bytes": 14391,
+      "sha256": "2aa1e89f100296f37328ba8db1e8a4453e3be7d337da6161f515bc1e30e015f8"
+    },
+    {
+      "path": "results/m2/light_validation.json",
+      "bytes": 18426,
+      "sha256": "ce7fe7d968276f03bb517d2638d7590f4fedd7ff50afba9d615714bb532d6a95"
+    },
+    {
+      "path": "results/m2/notebook.json",
+      "bytes": 363,
+      "sha256": "af6b0574c7e53e12b976a16a0e24ecfd522d0da1a41fab7990a8e324ed6551ea"
+    },
+    {
+      "path": "results/m2/preflight.json",
+      "bytes": 1930,
+      "sha256": "26683d7254eeec6573c3f4ed2d8eb4474cb46e02498e05fb385554bc498fd641"
+    },
+    {
+      "path": "results/m2/sign_rejection.json",
+      "bytes": 2247,
+      "sha256": "2fe71c6b57afd7647dcd04ffa3fa4b8d96fd06fd79d84e65556bab8f63c67ff2"
+    },
+    {
+      "path": "results/m2/sources.json",
+      "bytes": 1892,
+      "sha256": "6c9fe6eff1d147ed7b90d607ffe1d966e1f4ddf3030f6ab3aecb4a950908ae2f"
+    },
+    {
+      "path": "results/m2/tests.json",
+      "bytes": 400,
+      "sha256": "1a94e83a63f26936284201cc99f8c4c7d5b0cef78f67832db87fd6d64c4e1f4a"
+    }
+  ]
+}
