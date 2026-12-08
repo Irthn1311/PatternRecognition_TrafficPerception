@@ -1,5 +1,6 @@
 """Stateless images and bounded episode/source-scoped frame inference."""
 import json
+import math
 import os
 import pickle
 import time
@@ -219,7 +220,12 @@ def register_traffic(app, decode, max_bytes):
         domain = meta.clock_domain or "server_receive"
         source_time = meta.source_timestamp_s
         if meta.source_fps is not None:
-            source_time = meta.frame_id / meta.source_fps
+            try:
+                source_time = meta.frame_id / meta.source_fps
+            except OverflowError as exc:
+                raise HTTPException(422, "Media timestamp exceeds the supported numeric range") from exc
+            if not math.isfinite(source_time):
+                raise HTTPException(422, "Media timestamp exceeds the supported numeric range")
         if domain == "host_monotonic" and source_time > received:
             raise HTTPException(422, "Capture time is ahead of the receiver's host clock")
         stamp = received if source_time is None else source_time

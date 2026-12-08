@@ -4,7 +4,7 @@ from itertools import combinations
 
 from project3_ml.gtsrb import sha256
 from project3_ml.m1.data import read_json, write_json
-from project3_ml.m2r.data import CACHE, LOCAL_PLAN, PLAN, RESULTS, box_size, selected_rows
+from project3_ml.m2r.data import CACHE, LOCAL_PLAN, M2_CACHE, PLAN, RESULTS, box_size, selected_rows
 from project3_ml.m2r.metrics import width_bin
 
 
@@ -41,6 +41,17 @@ def audit():
         former = set(plan["sources"][source]["excluded_old"])
         assert not former & {r["id"] for r in held_out}
         row_checks = {"previously_used_excluded": len(former), "cross_split_exact_sha256_matches": {}}
+        confirmation_key = source+"_confirmation"
+        if confirmation_key in verified:
+            old_rows = read_json(M2_CACHE/f"{source}_manifest.json")
+            if source == "bosch":
+                old_hashes = {row["sha256"] for row in old_rows["images"] if row["index"] in former}
+            else:
+                old_hashes = {row["sha256"] for row in old_rows if row["id"] in former}
+            overlaps = old_hashes & verified[confirmation_key]
+            if overlaps:
+                raise ValueError(f"{source} confirmation duplicates an archived M2 image byte for byte")
+            row_checks["confirmation_exact_sha256_overlap_with_M2"] = len(overlaps)
         for a, b in combinations(source_rows, 2):
             ids_a = {(r["source"], r["id"]) for r in source_rows[a]}
             ids_b = {(r["source"], r["id"]) for r in source_rows[b]}

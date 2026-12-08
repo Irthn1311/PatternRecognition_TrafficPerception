@@ -8,9 +8,9 @@ import numpy as np
 import torch
 
 from perception_core.contracts import FrameIdentity
-from perception_core.detectors import COCO_CLASSES, D0_ID, D0_PATH, D1_PATH, SignDetector
+from perception_core.detectors import D0_ID, D0_PATH, CocoDetector
 from perception_core.refinement import build_refined
-from perception_core.refinement_models import FRCNN_ID, FRCNN_PATH, CenterDetector, FasterDetector
+from perception_core.refinement_models import FRCNN_ID, FRCNN_PATH, faster_mode
 from perception_core.sign_m1 import MODEL_VERSION
 from perception_core.light import LightModel
 from perception_core.tracking import Tracker
@@ -20,6 +20,7 @@ from project3_ml.m1.train import resources
 from project3_ml.m2.det_metrics import coco_ap, match
 from project3_ml.m2.detection_data import read_frame
 from project3_ml.m2.evaluate import bboxes, loaded_engine, sign_label, bosch_label, track_metrics
+from project3_ml.m2.integration import overlay
 from project3_ml.m2.lights import probabilities
 from project3_ml.m2r.data import ACQUISITION, CACHE, CONFIRM_KEYS, PLAN, RESULTS, RUNS, rows, selected_rows, verify_published
 from project3_ml.m2r.general import ALL_CLASSES, safe_baseline
@@ -138,11 +139,21 @@ def freeze():
             ("bosch", bg, "traffic_light", bosch_label,
              ("light" if light_use else "faster" if faster else "ssd") if profile == "refined" else "ssd"),
         ):
-            boxes = {row["id"]: bboxes(engine.analyze(read_frame(row), time_identity(row))) for row in cohort}
+            boxes = {}
+            showcase = {cohort[len(cohort)//3]["id"], cohort[2*len(cohort)//3]["id"]}
+            previews = []
+            for row in cohort:
+                image = read_frame(row)
+                result = engine.analyze(image, time_identity(row))
+                boxes[row["id"]] = bboxes(result)
+                if row["id"] in showcase:
+                    preview = RUNS/f"{profile}_{domain}_dev_frame_{row['id']}.png"
+                    overlay(image, result.model_dump(mode="json")["detections"], preview)
+                    previews.append(file_reference(preview))
             output = RUNS/f"{profile}_{domain}_development_full_frame.json"
             write_json(output, boxes)
             dev_evidence[profile][domain] = {"fine": fine_report(cohort, boxes, family, mapper, source_scale(policy)),
-                                             "predictions": file_reference(output)}
+                                             "predictions": file_reference(output), "previews": previews}
     write_json(RESULTS/"fine_development.json", dev_evidence)
     write_json(FREEZE,config)
     print(config["development_decisions"],flush=True)
@@ -249,12 +260,16 @@ def confirmation(commit):
             report=ranked_report(cohort,ranked,classes,limits,source_scale(resize))
             if domain=="coco" and refined and config["general"] in {"faster_runtime","ssd_optimized"}:
                 report["operating_floor_ap"]=report["ap"]
-                independent=(FasterDetector(FRCNN_PATH,"cuda") if config["general"]=="faster_runtime"
-                             else loaded_engine(baseline,"cuda").d0)
-                ap_preds=detection_predictions(independent,cohort)
+                if config["general"] == "faster_runtime":
+                    faster_mode(detector, False)
+                    try:
+                        ap_preds = detection_predictions(detector, cohort)
+                    finally:
+                        faster_mode(detector, True)
+                else:
+                    ap_preds = detection_predictions(CocoDetector(D0_PATH, "cuda"), cohort)
                 report["ap"]=coco_ap(cohort,ap_preds,classes)
                 write_json(RUNS/f"{label}_{domain}_ranked_predictions.json",ap_preds)
-                del independent
             predictions={"detection":ranked}
             if domain in {"gtsdb","bosch"}:
                 responses={row["id"]:engine.analyze(read_frame(row),time_identity(row)) for row in cohort}
