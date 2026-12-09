@@ -6,6 +6,9 @@ from pathlib import Path
 from fastapi import HTTPException
 from fastapi.responses import FileResponse
 
+from project1_api.final_model import FREEZE, FREEZE_COMMIT, FREEZE_SHA256, MODEL_SOURCE
+from project1_api.final_research import SUMMARY, SUMMARY_SHA256, approved_summary, research_final
+
 ROOT = Path(__file__).resolve().parents[1]
 RUN = "runs/m3"
 LOCAL_BUNDLE = f"{RUN}/samples/m2h_api_smoke"
@@ -29,6 +32,7 @@ H_COMMIT = "fdd44559fad6aad14dafdb5ef43f11e1fecfedef"
 PROFILE_RECEIPTS = {
     "m2h": ("results/m2h/freeze.json", "b0b890f28fc20e33ab9a94231d4725fbac61f56c3cf2782ab76d42d176a897cb",
             H_COMMIT, "results/m2h/summary.json"),
+    "m2f": (FREEZE, FREEZE_SHA256, MODEL_SOURCE, SUMMARY),
 }
 
 
@@ -44,10 +48,15 @@ def active_profile_receipt(runtime):
     frozen = json.loads(raw)
     if frozen["models"] != runtime.get("models") or frozen["model_versions"] != runtime.get("model_versions"):
         raise ValueError("Live model registry differs from approved profile")
-    return {"profile": profile, "commit": revision, "freeze": {"path": freeze, "sha256": expected},
+    receipt = {"profile": profile, "commit": revision, "freeze": {"path": freeze, "sha256": expected},
             "models": {key: value["sha256"] for key, value in frozen["models"].items()},
             "model_versions": frozen["model_versions"], "device": runtime.get("device"),
             "research": {"scope": "historical", "summary_path": research}}
+    if profile == "m2f":
+        approved_summary()
+        receipt["freeze"]["commit"] = FREEZE_COMMIT
+        receipt["research"].update(scope="approved_final", sha256=SUMMARY_SHA256)
+    return receipt
 
 
 def research():
@@ -70,6 +79,10 @@ def research():
             "path": "results/m3/runtime.json", "sha256": hashlib.sha256(data).hexdigest(),
         }
     m1, h, ablation, scaling, data = (records[key] for key in RECEIPTS)
+    try:
+        final = research_final()
+    except (OSError, KeyError, ValueError, TypeError):
+        final = None
     return {
         "source_commit": H_COMMIT, "provenance": provenance,
         "classification": {
@@ -95,18 +108,28 @@ def research():
                     for source in ("coco", "gtsdb", "bosch")},
         "desktop_runtime": h["h6_runtime_cuda"],
         "laptop_runtime": laptop,
+        "final": final,
+        "final_receipts_status": "verified" if final is not None else "unavailable",
     }
 
 
 def register_demo(app):
+    def catalog():
+        if app.state.traffic_status["full_frame"]["profile"] != "m2f":
+            return SAMPLES
+        local = "runs/m3i/samples/m2f_api_smoke"
+        return SAMPLES | {key: (f"{local}/{name}", *SAMPLES[key][1:])
+                          for key, name in (("street", "coco_dev_0.jpg"), ("signs", "gtsdb_dev_0.png"),
+                                            ("signals", "bosch_dev_0.png"))}
+
     @app.get("/demo/samples", tags=["Application"])
     def samples():
         return [{"id": key, "name": title, "kind": kind, "source": source, "url": f"/demo/samples/{key}"}
-                for key, (relative, title, kind, source) in SAMPLES.items() if (ROOT / relative).is_file()]
+                for key, (relative, title, kind, source) in catalog().items() if (ROOT / relative).is_file()]
 
     @app.get("/demo/samples/{sample_id}", tags=["Application"])
     def sample(sample_id: str):
-        item = SAMPLES.get(sample_id)
+        item = catalog().get(sample_id)
         if item is None or not (path := ROOT / item[0]).is_file():
             raise HTTPException(404, "Local sample unavailable")
         return FileResponse(path)

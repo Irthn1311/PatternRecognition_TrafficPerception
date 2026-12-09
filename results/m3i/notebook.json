@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "source": "project3_ml/notebooks/final_course_recognition.ipynb",
+  "source_sha256": "beab0d4d87bd6134457f429afdf6b8fbef2c8ad8c9e2776264df836ceffae773",
+  "executed": "runs/m3i/final_course_recognition.executed.ipynb",
+  "executed_sha256": "e8ae1f5ddde58306baec723628c76fba11e016957abc027a04904a58a357ed81",
+  "kernel": "trafficperception-m3",
+  "python": "3.10.21",
+  "timestamp_utc": "2026-12-09T08:56:45.770900+00:00",
+  "elapsed_s": 33.68741070000033,
+  "code_cells_passed": 6,
+  "training": "NOT_RUN",
+  "target_loss_and_classifier_forward": "PASS",
+  "verified_checkpoints": 5,
+  "inference": {
+    "profile": "m2f",
+    "device": "cpu",
+    "input": "runs\\m3i\\samples\\m2f_api_smoke\\coco_dev_0.jpg",
+    "input_sha256": "477de839e7428e9589ebb75bed16d52277f36bdb347e71d5137eecddf2efb3c9",
+    "model_versions": [
+      "tpnet-m-quality-general-m2f-v1",
+      "tpnet-sign-specialist-v1",
+      "tpnet-light-quality-m2f-v1",
+      "gtsrb-e3-rescnn-s44-v1",
+      "lightcnn-f3-detroi-v1"
+    ],
+    "detections": [
+      {
+        "bbox_xyxy_px": [
+          77,
+          120,
+          545,
+          378
+        ],
+        "coarse_class": "bus",
+        "detector_score": 0.38437625765800476,
+        "classifier_status": "not_run",
+        "classifier_label": null,
+        "classifier_score": null,
+        "model_id": "tpnet-m-quality-m2f-v1",
+        "track_id": null,
+        "calibrated_range": null
+      },
+      {
+        "bbox_xyxy_px": [
+          542,
+          205,
+          638,
+          311
+        ],
+        "coarse_class": "bus",
+        "detector_score": 0.2981747090816498,
+        "classifier_status": "not_run",
+        "classifier_label": null,
+        "classifier_score": null,
+        "model_id": "tpnet-m-quality-m2f-v1",
+        "track_id": null,
+        "calibrated_range": null
+      },
+      {
+        "bbox_xyxy_px": [
+          421,
+          238,
+          437,
+          258
+        ],
+        "coarse_class": "traffic_sign",
+        "detector_score": 0.25339558720588684,
+        "classifier_status": "rejected",
+        "classifier_label": null,
+        "classifier_score": 0.42098912596702576,
+        "model_id": "tpnet-m-t3-v1",
+        "track_id": null,
+        "calibrated_range": null
+      }
+    ],
+    "latency_ms": 5931.036499998299
+  }
+}

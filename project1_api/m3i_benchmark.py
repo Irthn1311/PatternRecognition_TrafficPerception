@@ -48,7 +48,7 @@ def serve(port):
 
 
 @contextmanager
-def server(profile, device="cuda", variant="benchmark", extra=None):
+def server(profile, device="cuda", variant="benchmark", extra=None, cwd=ROOT):
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
@@ -57,11 +57,12 @@ def server(profile, device="cuda", variant="benchmark", extra=None):
     env.pop("TRAFFIC_M2H_FREEZE", None)
     env.pop("TRAFFIC_M2F_FREEZE", None)
     env.update(extra or {})
+    env["PYTHONPATH"] = str(ROOT)
     RUNS.mkdir(parents=True, exist_ok=True)
     with (RUNS / f"{profile}_{device}_{variant}.log").open("w", encoding="utf-8") as log:
         started = time.perf_counter()
         proc = subprocess.Popen([sys.executable, "-m", "project1_api.m3i_benchmark", "--serve", str(port)],
-                                cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
+                                cwd=cwd, env=env, stdout=log, stderr=subprocess.STDOUT)
         try:
             with httpx.Client(base_url=f"http://127.0.0.1:{port}", timeout=120, trust_env=False) as client:
                 for _ in range(470):

@@ -269,10 +269,16 @@ def load_m2f(app, status):
         if device not in {"cpu", "cuda"} or (device == "cuda" and not torch.cuda.is_available()):
             frame.update(status="unavailable", reason="device_unavailable")
             status["light"].update(status="unavailable")
+            if app.state.bundle:
+                app.state.model_status.update(status="unavailable", sha256=None)
+                app.state.bundle = None
             return
     except (ImportError, OSError, RuntimeError):
         frame.update(status="unavailable", reason="runtime_unavailable")
         status["light"].update(status="unavailable")
+        if app.state.bundle:
+            app.state.model_status.update(status="unavailable", sha256=None)
+            app.state.bundle = None
         return
 
     def publish_light(light):
@@ -282,11 +288,19 @@ def load_m2f(app, status):
             "preprocess": {"size_hw": [64, 32], "resize": "PIL bilinear", "normalization": light.stats,
                            "pad_ratio": light.pad_ratio},
             "threshold": light.threshold,
-            "per_state_thresholds": {label: light.per_state[index] for index, label in enumerate(LIGHT_LABELS[:3])},
+            "per_state_thresholds": light.per_state,
+            "per_state_thresholds_by_label": {label: light.per_state[index] for index, label in enumerate(LIGHT_LABELS[:3])},
         }
         app.state.light = light
 
     load_errors = (OSError, ValueError, TypeError, RuntimeError, KeyError, AttributeError, EOFError, pickle.UnpicklingError)
+    if app.state.bundle:
+        try:
+            app.state.bundle[0].to(device).eval()
+            app.state.model_status["device"] = device
+        except RuntimeError:
+            app.state.model_status.update(status="unavailable", sha256=None)
+            app.state.bundle = None
     try:
         if app.state.bundle is None:
             raise ValueError("M2-F requires the verified sign weights")
@@ -294,7 +308,6 @@ def load_m2f(app, status):
         engine = build_m2f_engine(config, device, sign, stats)
         publish_light(engine.light)
         app.state.full_frame = engine
-        app.state.model_status["device"] = device
         frame.update(
             status="ready", device=device, precision=config["precision"],
             available_categories=config["full_frame_categories"], models=config["models"],

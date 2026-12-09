@@ -1,6 +1,7 @@
 import { ArrowUpRight, Boxes, Database, FlaskConical, ShieldCheck } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { object, request, type JsonObject, type Registry, type Runtime } from './api'
+import { FinalResearch } from './FinalResearch'
 import { Busy, ErrorNotice, errorText, numberLabel, percent } from './Panels'
 
 const obj = (value: unknown): JsonObject => object(value) ? value : {}
@@ -94,6 +95,7 @@ export function Research({ registry, connection }: Runtime) {
     {tab === 'registry' ? <RegistryPanel registry={registry} receipt={approved} connected={connection === 'online'}/> : <>
       <ErrorNotice message={error}/>{!data && !error && <Busy>Đang đọc bằng chứng…</Busy>}
       {data && <div className="research-grid">
+        <FinalResearch evidence={object(data.final) ? data.final : null}/>
         <section className="panel research-card wide"><div className="section-heading"><Boxes size={19}/><h2>Pipeline M2-H</h2></div>
           <div className="architecture"><span>RGB &amp; letterbox</span><span>TPNet · backbone residual &amp; FPN P2–P5</span>
             <span>TPNet Sign / Light → SignCNN / LightCNN</span><span>DetectionResult · JSON</span></div>

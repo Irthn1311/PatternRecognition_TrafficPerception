@@ -1,9 +1,12 @@
 import { expect, test, type Page } from '@playwright/test'
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { createServer, request as httpRequest } from 'node:http'
+import type { AddressInfo } from 'node:net'
 import { resolve } from 'node:path'
 
-const output = resolve('../../runs/m3r/screenshots/after')
+const output = resolve('../../runs/m3i/screenshots')
+const profile = process.env.M3I_MODEL_PROFILE ?? 'm2f'
 async function shot(page: Page, name: string, fullPage = false) {
   await mkdir(output, { recursive: true })
   await page.evaluate(() => window.scrollTo(0, 0))
@@ -13,7 +16,7 @@ async function shot(page: Page, name: string, fullPage = false) {
 async function open(page: Page, route: string) {
   await page.goto('/#' + route)
   await expect(page.getByText('API sẵn sàng', { exact: true })).toBeVisible()
-  await expect(page.getByText('m2h · CUDA')).toBeVisible()
+  await expect(page.getByText(profile + ' · CUDA')).toBeVisible()
 }
 
 test('J1 real sign and traffic light ROI', async ({ page }) => {
@@ -144,7 +147,7 @@ test('J4 video from local file, exact frame identity, pause/resume/seek and expo
   expect(calls[6].episode).not.toBe(calls[0].episode)
   const after = await metrics.send('Runtime.getHeapUsage')
   await metrics.detach()
-  await writeFile(resolve(output, '../../video_acceptance.json'), JSON.stringify({
+  await writeFile(resolve(output, '../video_acceptance.json'), JSON.stringify({
     interval_s: .25, accepted_frames: lines[0].received, source_size_wh: lines[0].source_size_wh,
     actual_media_timestamps_s: calls.slice(0, 6).map(row => row.t),
     max_in_flight: high, measured_frames_per_second: lines[0].measured_frames_per_second,
@@ -152,7 +155,7 @@ test('J4 video from local file, exact frame identity, pause/resume/seek and expo
     seek_new_episode: true,
     browser_page_v8_heap_bytes: { before: before.usedSize, after: after.usedSize },
   }) + '\n')
-  await writeFile(resolve(output, '../../video_acceptance.jsonl'), raw)
+  await writeFile(resolve(output, '../video_acceptance.jsonl'), raw)
 })
 
 test('J5 actual research provenance and live registry at high DPI', async ({ browser }) => {
@@ -391,12 +394,13 @@ test('R1 backend-instance change ends old video continuity without renaming old 
   await page.route('**/models', async route => {
     await route.fulfill({ response: await route.fetch({ url: new URL('/models', alternate).href }) })
   })
-  await expect(page.locator('.profile-pill')).toHaveText('m2h · CPU')
+  await expect(page.locator('.profile-pill')).toHaveText(profile + ' · CPU')
   await expect(page.getByText(/1\/2 frame.*Phiên API đã đổi/)).toBeVisible()
-  await expect(page.locator('.scene-meta')).toContainText('m2h · phiên trước')
+  await expect(page.locator('.scene-meta')).toContainText(profile + ' · phiên trước')
   const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'JSON', exact: true }).click()])
   const data = JSON.parse(await readFile((await file.path())!, 'utf8'))
   expect(data.provenance.device).toBe('cuda')
+  expect(data.provenance.profile).toBe(profile)
   await expect(page.getByRole('button', { name: 'Phân tích đoạn' })).toBeEnabled()
 })
 
@@ -421,4 +425,68 @@ test('R2 transient outage while paused keeps video and its accepted episode', as
   const data = JSON.parse(await readFile((await file.path())!, 'utf8'))
   expect(data.segments).toHaveLength(1)
   expect(data.frames[1].response.frame.frame_id).toBe(1)
+})
+
+test('I3 verified final research and active F registry appear in the real application', async ({ page }) => {
+  await open(page, 'research')
+  const receiptResponse = await page.request.get('/demo/profile-receipt')
+  expect(receiptResponse.ok()).toBe(true)
+  const receipt = await receiptResponse.json()
+  expect(receipt.profile).toBe('m2f')
+  expect(receipt.freeze.commit).toBe('3c3c8a819400a2b34b91437be7f6dc9c26ca5562')
+  expect(Object.keys(receipt.models)).toHaveLength(5)
+  await expect(page.getByRole('heading', { name: 'Mô hình cuối M2-F' })).toBeVisible()
+  await expect(page.getByText('29.400', { exact: true })).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Learning curves TPNet-M tổng quát' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'COCO · so sánh trên 600 ảnh confirmation' })).toBeVisible()
+  await expect(page.getByText('Bằng chứng M2-F', { exact: true })).toHaveCount(0)
+  await expect(page.getByText('53,8%', { exact: true })).toBeVisible()
+  await page.getByText('Kết quả theo lớp · M2-H → M2-F', { exact: true }).click()
+  await expect(page.getByText('Xe buýt', { exact: true })).toBeVisible()
+  await shot(page, 'final-research-1366', true)
+  await page.getByRole('button', { name: 'Model registry' }).click()
+  await expect(page.getByText(receipt.models.general, { exact: true })).toBeVisible()
+  await expect(page.getByText('Freeze khớp registry đang chạy', { exact: false })).toBeVisible()
+})
+
+test('I5 actual H rollback keeps the prior F image result until explicit re-analysis', async ({ page }) => {
+  const historical = process.env.M3I_H_API
+  expect(historical).toBeTruthy()
+  const studio = process.env.M3_BROWSER_ORIGIN ?? 'http://127.0.0.1:4193'
+  let backend = studio
+  // Stream the actual multipart body through a loopback switch. CDP interception can omit file-backed bytes.
+  const proxy = createServer((input, output) => {
+    const path = input.url ?? '/'
+    const target = new URL(path, /^\/(models|analyze\/image|demo\/)/.test(path) ? backend : studio)
+    const outgoing = httpRequest(target, { method: input.method, headers: { ...input.headers, host: target.host } }, incoming => {
+      output.writeHead(incoming.statusCode ?? 502, incoming.headers)
+      incoming.pipe(output)
+    })
+    outgoing.on('error', () => { if (!output.headersSent) output.writeHead(502); output.end() })
+    input.pipe(outgoing)
+  })
+  await new Promise<void>(done => proxy.listen(0, '127.0.0.1', done))
+  try {
+    await page.goto('http://127.0.0.1:' + (proxy.address() as AddressInfo).port + '/#image')
+    await expect(page.locator('.profile-pill')).toHaveText('m2f · CUDA')
+    await page.getByLabel('Chọn ảnh').setInputFiles(resolve('../../runs/m3i/samples/m2f_api_smoke/coco_dev_0.jpg'))
+    await page.getByRole('button', { name: 'Phân tích ảnh' }).click()
+    await expect(page.locator('.scene-meta')).toContainText('m2f')
+    const original = await page.locator('.image-plane img').getAttribute('src')
+    backend = historical!
+    await expect(page.locator('.profile-pill')).toHaveText('m2h · CPU')
+    await expect(page.locator('.scene-meta')).toContainText('m2f · phiên trước')
+    await expect(page.locator('.image-plane img')).toHaveAttribute('src', original!)
+    const response = page.waitForResponse(item => item.url().endsWith('/analyze/image') && item.request().method() === 'POST')
+    await page.getByRole('button', { name: 'Phân tích ảnh' }).click()
+    const result = await response
+    expect(result.status()).toBe(200)
+    expect((await result.json()).model_versions).toContain('tpnet-tpnet-m-general-v1')
+    await expect(page.locator('.scene-meta')).toContainText('m2h')
+    await expect(page.locator('.scene-meta')).not.toContainText('phiên trước')
+    await shot(page, 'rollback-h-1366')
+  } finally {
+    proxy.close()
+    proxy.closeAllConnections()
+  }
 })
