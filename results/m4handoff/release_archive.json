@@ -1,13 +1,13 @@
 {
   "status": "PASS",
-  "bytes": 75994642,
-  "sha256": "ffeb46c190f09e0e7f7c26df80307d8b18e548d57610bdb857ed8522bf312284",
+  "bytes": 75994775,
+  "sha256": "fe1eccd47e62597fd63b955ff58ac1b0707bb217f6dd8dc837bcb1f0e922ab7b",
   "payload_files": 508,
-  "payload_bytes": 84217067,
+  "payload_bytes": 84217327,
   "tested_commit": "31c3e356a52eb7e0ca09d07967d4fef3d1808b7b",
   "crc": "PASS",
   "extracted_verified": true,
   "filename": "TrafficPerception_FINAL_TEAM_HANDOFF.zip",
-  "documentation_commit": "f8fa4f7e9c9f79c5670b87a71caaae613bba97b5",
+  "documentation_commit": "dda19efc1d6953a2ac7189087785c81185f30878",
   "scope": "Verified exact final ZIP after extraction; runtime tested on the identical source revision and payloads in the clean candidate"
 }
