@@ -89,9 +89,15 @@ def stage(output, revision, acceptance=None, docs_revision=None):
                 for item in archive.infolist():
                     if not item.is_dir():
                         entry_name(item.filename)
+                        if item.filename in {f"results/m4handoff/{name}" for name in
+                                             ("summary.json", "release_archive.json", "SHA256SUMS.txt")}:
+                            continue  # These Git receipts refer to the outer ZIP.
                         save(output / "project" / item.filename, archive.read(item))
-    starter = (output / "project/docs/TEAM_START_HERE.md").read_text("utf-8").replace("@TESTED_COMMIT@", revision)
-    save(output / "00_START_HERE.md", starter.encode())
+    guide = output / "project/docs/TEAM_START_HERE.md"
+    starter = guide.read_text("utf-8").replace("@TESTED_COMMIT@", revision)
+    guide.write_bytes(starter.encode())
+    save(output / "00_START_HERE.md", starter.replace("(handoffs/M4_FINAL_TEAM_HANDOFF.md)",
+                                                          "(project/docs/handoffs/M4_FINAL_TEAM_HANDOFF.md)").encode())
     copy(output / "project/docs/TEAM_REPORT_SOURCE.md", "TEAM_REPORT_SOURCE.md")
 
     freeze, _, _ = locked_sources()
