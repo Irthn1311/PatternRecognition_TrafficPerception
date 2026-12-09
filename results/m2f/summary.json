@@ -270,10 +270,10 @@
   "notebook": {
     "status": "PASS",
     "source": "project3_ml/notebooks/m2f_final_model.ipynb",
-    "source_sha256": "2cf36cea1174eac85d2741bc7d47046a277ef5391c23d01a3adb47e69bde3b49",
+    "source_sha256": "6cce5befb0b79fd30f26e745d4840ace40408674d9d4c99b51f95f4421f0702a",
     "executed": "runs/m2f/m2f_final_model.executed.ipynb",
-    "executed_sha256": "c81fec98f1af386470c263ec05824317d58962854532a2947065c376db8ae344",
-    "elapsed_sec": 1.78,
+    "executed_sha256": "bcaf639be369f0e3964b7498ae19645e30dd1198cffe55d9a0916c8ae548f25d",
+    "elapsed_sec": 1.35,
     "kernel": "trafficperception-linux",
     "cells": 12
   },
@@ -282,6 +282,11 @@
     "failed": 0
   },
   "published_receipts": {
+    "closure_audit.json": {
+      "path": "results/m2f/closure_audit.json",
+      "sha256": "b2854083ff922356391ab413bf3c9542005d8b93720dc4962725c3f04b5a42eb",
+      "bytes": 5617
+    },
     "confirmation.json": {
       "path": "results/m2f/confirmation.json",
       "sha256": "edbd26829f9929289df593f8c49ee562e2b2858765c1feee0863c630c393fad0",
@@ -307,10 +312,20 @@
       "sha256": "f4b57fc3beade5bcd45c976a942decfe79bc4ff603eb7c21f0a699087ba94827",
       "bytes": 4994
     },
+    "f2_general_curves.csv": {
+      "path": "results/m2f/f2_general_curves.csv",
+      "sha256": "2c23db32baf8db153422d0e508d21937c76961e17abc99a6cd9bb2e94008a71f",
+      "bytes": 3027
+    },
     "f2_general_results.json": {
       "path": "results/m2f/f2_general_results.json",
       "sha256": "0167ef25c9ac0d0ab1ea7ff3482318fccdabd2d79ab29795b18dc86538ee5067",
       "bytes": 2350
+    },
+    "f3_light_curves.csv": {
+      "path": "results/m2f/f3_light_curves.csv",
+      "sha256": "869294f234bedcf7ca0b99a13e1fd5460b33c21324515d8b1ab107f118e3268f",
+      "bytes": 1547
     },
     "f3_light_results.json": {
       "path": "results/m2f/f3_light_results.json",
@@ -324,7 +339,7 @@
     },
     "notebook.json": {
       "path": "results/m2f/notebook.json",
-      "sha256": "2ea1dda41253ac6e42f72f97fc7859c8e6ce48b606bd9a247276b2ef53e484a2",
+      "sha256": "cbb75935c8dfdf3d0b7ae0ae995431d96dfebfb8b78200119dd386b8204f94e5",
       "bytes": 391
     },
     "runtime.json": {
@@ -332,5 +347,6 @@
       "sha256": "9d16992f09d410662f394182598b0ee5c0cd663ab0a2abb7c1aea0196539aaa5",
       "bytes": 2129
     }
-  }
+  },
+  "closure_audit": "PASS"
 }

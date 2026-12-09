@@ -1,10 +1,10 @@
 {
   "status": "PASS",
   "source": "project3_ml/notebooks/m2f_final_model.ipynb",
-  "source_sha256": "2cf36cea1174eac85d2741bc7d47046a277ef5391c23d01a3adb47e69bde3b49",
+  "source_sha256": "6cce5befb0b79fd30f26e745d4840ace40408674d9d4c99b51f95f4421f0702a",
   "executed": "runs/m2f/m2f_final_model.executed.ipynb",
-  "executed_sha256": "c81fec98f1af386470c263ec05824317d58962854532a2947065c376db8ae344",
-  "elapsed_sec": 1.78,
+  "executed_sha256": "bcaf639be369f0e3964b7498ae19645e30dd1198cffe55d9a0916c8ae548f25d",
+  "elapsed_sec": 1.35,
   "kernel": "trafficperception-linux",
   "cells": 12
 }

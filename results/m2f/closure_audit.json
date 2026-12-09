@@ -1,0 +1,132 @@
+{
+  "timestamp_utc": "2026-12-09T08:16:36.483740+00:00",
+  "freeze_commit_verified": "3c3c8a819400a2b34b91437be7f6dc9c26ca5562",
+  "freeze_json_identical_to_git_commit": true,
+  "all_5_checkpoints_match_freeze": true,
+  "all_5_frozen_code_files_match_freeze": true,
+  "cohort_disjointness_pass": true,
+  "overall_closure_status": "PASS",
+  "checkpoints": {
+    "general": {
+      "path": "checkpoints/m2f/tpnet_m_general_f2.pt",
+      "freeze_sha256": "2767231c0bdef6498574216ba16d956e5465f3062259eec02f2c7a6bdd13e1ca",
+      "local_sha256": "2767231c0bdef6498574216ba16d956e5465f3062259eec02f2c7a6bdd13e1ca",
+      "match": true,
+      "bytes": 19711252
+    },
+    "sign_detector": {
+      "path": "checkpoints/m2h/h4/tpnet_sign_1280.pt",
+      "freeze_sha256": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+      "local_sha256": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+      "match": true,
+      "bytes": 19709509
+    },
+    "light_detector": {
+      "path": "checkpoints/m2f/tpnet_light_f3.pt",
+      "freeze_sha256": "ccbebc6e534c7392ebb3eb3968a2f7e3384c88a8a7fcf2c5a3dd86db89ddaf53",
+      "local_sha256": "ccbebc6e534c7392ebb3eb3968a2f7e3384c88a8a7fcf2c5a3dd86db89ddaf53",
+      "match": true,
+      "bytes": 19710800
+    },
+    "sign": {
+      "path": "checkpoints/m1/sign.pt",
+      "freeze_sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "local_sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "match": true,
+      "bytes": 1340737
+    },
+    "light": {
+      "path": "checkpoints/m2f/lightcnn_f3.pt",
+      "freeze_sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318",
+      "local_sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318",
+      "match": true,
+      "bytes": 108111
+    }
+  },
+  "frozen_code": {
+    "perception_core/m2f_runtime.py": {
+      "freeze_sha256": "356d7df6d037865d0a3c38dcd283224c3785bd4cfb83a59f374d2518ac2f9878",
+      "git_commit_sha256": "356d7df6d037865d0a3c38dcd283224c3785bd4cfb83a59f374d2518ac2f9878",
+      "working_tree_sha256": "356d7df6d037865d0a3c38dcd283224c3785bd4cfb83a59f374d2518ac2f9878",
+      "match": true
+    },
+    "perception_core/tpnet_runtime.py": {
+      "freeze_sha256": "7242ed5d09c7b1194f5933ec2df0c3424d170ff135377495df33689ea2e05760",
+      "git_commit_sha256": "7242ed5d09c7b1194f5933ec2df0c3424d170ff135377495df33689ea2e05760",
+      "working_tree_sha256": "7242ed5d09c7b1194f5933ec2df0c3424d170ff135377495df33689ea2e05760",
+      "match": true
+    },
+    "project3_ml/m2f/model_f.py": {
+      "freeze_sha256": "81f0bded4ccd4b9c5cfdd46ed3a4396ab6b581c4135b500da8276cf1699db4c1",
+      "git_commit_sha256": "81f0bded4ccd4b9c5cfdd46ed3a4396ab6b581c4135b500da8276cf1699db4c1",
+      "working_tree_sha256": "81f0bded4ccd4b9c5cfdd46ed3a4396ab6b581c4135b500da8276cf1699db4c1",
+      "match": true
+    },
+    "project3_ml/m2f/f4_confirm.py": {
+      "freeze_sha256": "2145fdb5e7b3279efa2caa82f9d10cfd9e18ba3a93c09020240d6eb43116e8f0",
+      "git_commit_sha256": "2145fdb5e7b3279efa2caa82f9d10cfd9e18ba3a93c09020240d6eb43116e8f0",
+      "working_tree_sha256": "2145fdb5e7b3279efa2caa82f9d10cfd9e18ba3a93c09020240d6eb43116e8f0",
+      "match": true
+    },
+    "project3_ml/m2r/metrics.py": {
+      "freeze_sha256": "86b4ed4a97109e8be15db878097bfe69ad86ab448c9d40adf39d1c6a0cad391a",
+      "git_commit_sha256": "86b4ed4a97109e8be15db878097bfe69ad86ab448c9d40adf39d1c6a0cad391a",
+      "working_tree_sha256": "86b4ed4a97109e8be15db878097bfe69ad86ab448c9d40adf39d1c6a0cad391a",
+      "match": true
+    }
+  },
+  "cohorts": {
+    "source_domain": "COCO train2017 (strictly disjoint partitions; val2017 exhausted 0 untouched images for bicycle/bus/motorcycle after 1,714 prior M2/M2-R/M2-H IDs)",
+    "counts": {
+      "m2h_train": 12000,
+      "m2f_train": 29400,
+      "coco_dev": 1000,
+      "m2f_confirmation": 600
+    },
+    "unique_ids": {
+      "m2h_train": 12000,
+      "m2f_train": 29400,
+      "coco_dev": 1000,
+      "m2f_confirmation": 600
+    },
+    "overlaps": {
+      "m2f_train_vs_dev": 0,
+      "m2f_train_vs_confirm": 0,
+      "m2h_train_vs_confirm": 0,
+      "dev_vs_confirm": 0,
+      "m2h_train_subset_of_m2f_train": true
+    },
+    "disjoint_pass": true,
+    "confirm_plan_sha256_match_freeze": true,
+    "confirm_sources": {
+      "coco_train2017_heldout_disjoint": 600
+    },
+    "confirm_class_boxes": {
+      "bus": 145,
+      "person": 2305,
+      "car": 985,
+      "truck": 238,
+      "motorcycle": 233,
+      "bicycle": 181
+    }
+  },
+  "training_curves": {
+    "f2_general": {
+      "csv_path": "results/m2f/f2_general_curves.csv",
+      "csv_sha256": "2c23db32baf8db153422d0e508d21937c76961e17abc99a6cd9bb2e94008a71f",
+      "epochs_completed": 25,
+      "total_optimizer_steps": 20425,
+      "sum_epoch_sec": 5648.02,
+      "mean_samples_per_sec": 130.62
+    },
+    "f3_light_detector": {
+      "csv_path": "results/m2f/f3_light_curves.csv",
+      "csv_sha256": "869294f234bedcf7ca0b99a13e1fd5460b33c21324515d8b1ab107f118e3268f",
+      "epochs_completed": 12,
+      "total_optimizer_steps": 7164,
+      "sum_epoch_sec": 1497.41,
+      "mean_tiles_per_sec": 154.93,
+      "elapsed_sec_zero_explanation": "f3_light_results.json recorded elapsed_sec=0.0 because the initial run completed all 12 epochs (1497.41s summed across curves.csv) and stopped on a 1-line max(overlaps) tie-break during ROI harvesting; the resumed invocation loaded last.pt at start_epoch=12 == epochs, executing 0 new training epochs before harvesting ROIs and training LightCNN F3."
+    }
+  }
+}

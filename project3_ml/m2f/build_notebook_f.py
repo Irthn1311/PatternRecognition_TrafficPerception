@@ -13,9 +13,9 @@ def build() -> Path:
             "**Đồ án cuối kỳ — Phân tích và Nhận dạng mẫu, Đại học Sài Gòn**\n\n"
             "Chiến dịch tối ưu chất lượng mô hình cuối cùng (Quality-First + Hardware-Aware) kế thừa 100% từ trọng số tự huấn luyện ở M2-H:\n"
             "- **F0**: Tối ưu phần cứng RTX 5060 Ti (`torch.compile` + CPU-worker target assignment + vectorized FP32 loss + fused AdamW → tăng **2.38×** tốc độ, giảm >50% VRAM).\n"
-            "- **F1**: Mở rộng COCO `train2017` lên **30.000 ảnh** qua HTTPS chính thức và pre-register **600 ảnh `val2017` mới hoàn toàn**.\n"
-            "- **F2**: Bổ sung **IoU-Quality Head** (97 tham số) cho **TPNet-M General** và tiếp tục huấn luyện toàn mạng ở `960×576`.\n"
-            "- **F3**: Fine-tune **TPNet-Light** ưu tiên đèn đỏ/vàng/siêu nhỏ + huấn luyện **LightCNN F3** trên ROI thật từ detector + hard negatives.\n"
+            "- **F1**: Mở rộng COCO `train2017` lên **29.400 ảnh train** qua HTTPS chính thức, giữ nguyên **1.000 ảnh dev**, và trích trước **600 ảnh confirmation rời rạc từ COCO `train2017`** (không phải `val2017` do `val2017` đã cạn mẫu `bicycle/bus/motorcycle` sau 1.714 ID lịch sử).\n"
+            "- **F2**: Bổ sung **IoU-Quality Head** (97 tham số) cho **TPNet-M General** và tiếp tục huấn luyện toàn mạng ở `960×576` (25 epoch / 20.425 bước / 5.648,02s).\n"
+            "- **F3**: Fine-tune **TPNet-Light** ưu tiên đèn đỏ/vàng/siêu nhỏ (12 epoch / 7.164 bước / 1.497,41s) + huấn luyện **LightCNN F3** trên ROI thật từ detector + hard negatives.\n"
             "- **Sign**: Giữ nguyên **TPNet-Sign** và **SignCNN E3 seed 44** đã đóng băng (AP50 `99.55%`, E2E Recall/Precision `94.59%`).\n"
             "- **F4–F5**: Đóng băng fail-closed, đánh giá paired trên cohort mới, benchmark **Uvicorn TCP loopback HTTP thật**."
         ),
@@ -45,19 +45,19 @@ def build() -> Path:
             "print(f\"Optimized M2-F ({sel['name']}): {sel['samples_per_sec']} img/s ({sel['speedup_vs_baseline']}x) | VRAM reserved: {sel['peak_reserved_mib']} MiB\")\n"
             "print('\\nPreserved H3 3-seed Ablation (T0 vs T3):', json.dumps(h3['multiseed_summary'], indent=2))"
         ),
-        new_markdown_cell("## 2. F2 — Phân tích lỗi Dev & Quá trình huấn luyện TPNet-M Quality Head trên 30k COCO"),
+        new_markdown_cell("## 2. F2 — Phân tích lỗi Dev & Quá trình huấn luyện TPNet-M Quality Head trên 29.400 ảnh COCO"),
         new_code_cell(
             "print('M2-H Dev score-vs-IoU correlation:', {c: v['score_vs_iou_corr'] for c, v in f2_err['per_class_error_breakdown'].items()})\n"
             "print('F2 General Dev beta sweep:', json.dumps(f2['beta_sweep_dev'], indent=2))\n"
             "print(f\"F2 Selected: beta={f2['selected_qual_beta']} | Dev AP50={f2['dev_macro_ap50']} | Recall={f2['dev_macro_recall']} | Precision={f2['dev_macro_precision']}\")\n\n"
-            "p_csv = Path('runs/m2f/f2_general/curves.csv')\n"
+            "p_csv = Path('results/m2f/f2_general_curves.csv')\n"
             "if p_csv.exists():\n"
             "    rows = list(csv.DictReader(p_csv.open()))\n"
             "    eps = [int(r['epoch']) for r in rows]\n"
             "    fig, axes = plt.subplots(1, 2, figsize=(12, 4))\n"
             "    axes[0].plot(eps, [float(r['train_loss']) for r in rows], label='Total Loss')\n"
             "    axes[0].plot(eps, [float(r['qual_loss']) for r in rows], label='IoU-Quality Loss')\n"
-            "    axes[0].set_title('F2 TPNet-M 30k COCO Training Curves'); axes[0].set_xlabel('Epoch'); axes[0].legend(); axes[0].grid(True, alpha=0.3)\n"
+            "    axes[0].set_title('F2 TPNet-M 29.4k COCO Training Curves'); axes[0].set_xlabel('Epoch'); axes[0].legend(); axes[0].grid(True, alpha=0.3)\n"
             "    veps = [int(r['epoch']) for r in rows if r['val_macro_ap50_b05']]\n"
             "    vaps = [float(r['val_macro_ap50_b05']) for r in rows if r['val_macro_ap50_b05']]\n"
             "    axes[1].plot(veps, vaps, marker='o', label='Val Macro AP50 (beta=0.5)')\n"
