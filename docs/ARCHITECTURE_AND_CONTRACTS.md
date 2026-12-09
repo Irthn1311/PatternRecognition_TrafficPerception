@@ -1,5 +1,9 @@
 # Architecture & contracts v1.1
 
+## M3 contract amendment — 2026-12-09
+
+Project2 React+TypeScript/Vite calls existing Project1 FastAPI through local same-origin proxy; Project3 notebooks use actual own-trained models. UI contract derived from existing /models, /predict/sign, /predict/light, /analyze/image, /analyze/frame; preserve half-open original pixel coordinates, optional status/range/track and source clock, one in-flight frame, no stale overlay, profile metadata from readiness. M2-H now laptop deployment, M2-F runtime+checkpoint+freeze later; no direct frontend checkpoint load, no automatic external fallback. No new simulation world or controller in M3. See docs/tasks/M3_RECOGNITION_APPLICATION.md and docs/M3_PRODUCT_DESIGN.md.
+
 Active amendment: TPNet custom scratch detector with P2–P5, shape-aware/multi-positive ablation, plus frozen SignCNN E3 and own LightCNN. Model registry retains historical M2/M2-R profiles as references. Linux desktop RTX5060Ti16GB primary. SAC+TTC 75d3934 optional later: public 409D preprocessing + temporal delta ->818D; controller must maintain 10Hz and reset temporal state, no fabricated vectors or GT in perception. Action arbitration may restrict longitudinal SAC+TTC action only in separately validated sim scenarios. See current H task; legacy 409D adapter and other proposal text below are historical, not mandate to rebuild RL or current detector.
 
 ## 1. Cấu trúc đích, chưa phải file code đã triển khai

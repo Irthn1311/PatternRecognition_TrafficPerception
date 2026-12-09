@@ -1,4 +1,8 @@
-# Execution profile — DESKTOP_5060TI_LINUX (active)
+# Execution profile — LAPTOP_WINDOWS_APP / DESKTOP_5060TI_LINUX (separate roles)
+
+## M3 application amendment — 2026-12-09 (active on this branch)
+
+User transferred M2-H bundle to laptop and chose Codex for application, Gemini on desktop continues M2-F. Laptop Windows i7-12700H RTX3050Ti4GB (verify actual RAM/env); no heavy training, infer own H models, preserve model quality, validate CUDA/NMS and 4GB headroom, bounded requests/tile batches, CPU fallback explicitly selected. Restore archive manifest/checksums safely from user-provided local path; don't overwrite historical artifacts. Reuse isolated Windows env or pinned compatible new env, no Linux venv copy. M3 branch independent; no checkout/merge or interference with desktop F. Real local TCP API and browser test, record actual device timings; M4 renderer+inference fit later. Historical desktop training profile below remains valid for training, but laptop deployment now required. Follow TASK-04.
 
 User decision 2026-12-08 supersedes laptop-first, transfer-only-on-OOM and return-to-laptop policies in historical M0–M2-R tasks. Preserve historical measurements and artifacts; do not reinterpret them as desktop data. Primary development, training, inference and final demo: Linux desktop, RTX 5060 Ti 16 GB, 32 GB RAM, i5-14600KF (user-provided, verify actual hardware). No requirement to run on RTX3050Ti. No dependency on access to the former laptop after migration.
 

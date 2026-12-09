@@ -1,4 +1,8 @@
-# Master plan v1.1 — TrafficPerception
+# Master plan v1.2-M3 — TrafficPerception
+
+## Cập nhật điều hành M3 — 2026-12-09 (ưu tiên hiện hành trên nhánh ứng dụng)
+
+User quyết định phát triển sản phẩm trên laptop Windows với Codex, desktop Linux RTX5060Ti tiếp tục M2-F độc lập. M3 xuất phát từ M2-H fdd44559, model bundle chuyển về laptop; giữ API/DetectionResult contract ổn định, tích hợp profile M2-F sau khi hoàn thành và kiểm định. Ba project bắt buộc: Python REST API input/output JSON thực, UI gọi API, notebook xây dựng/huấn luyện/đánh giá/chọn model với >=3 thử nghiệm đã có. Báo cáo Word và nộp cuối M6, M3 chuẩn bị evidence. Không retrain, không đa seed, không sửa SAC, M4 world/M5 supervisor sau. M3 task và design là nguồn ưu tiên, các phần lịch sử giữ để truy vết.
 
 ## Cập nhật điều hành 2026-12-08 (ưu tiên hiện hành)
 

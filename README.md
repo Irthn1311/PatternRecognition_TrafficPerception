@@ -29,8 +29,8 @@ Chỉ nghiên cứu trong mô phỏng; không phải hệ thống điều khiể
 6. [M0 — task bootstrap và kiểm chứng khả thi](docs/tasks/M0_BOOTSTRAP.md)
 7. [M1 — task nghiên cứu phân loại biển báo](docs/tasks/M1_SIGN_RECOGNITION.md)
 
-**Trạng thái nhánh: M2_R_FUNCTIONAL_ACCEPTED — QUALITY_PARTIAL — TPNET_READY_TO_START.** [TASK-03H / TPNet](docs/tasks/M2_H_TPNET.md) · [Kiểm định M2-R](docs/reviews/M2_R_INDEPENDENT_REVIEW.md) · [M2-R handoff](docs/handoffs/M2_R_HANDOFF.md) · [Tài liệu nghiên cứu](docs/references/TPNET_RESEARCH_REFERENCES.md).
+**Trạng thái nhánh: M3_READY_TO_START — M2-H model bundle trên laptop, M2-F huấn luyện song song trên desktop.** [TASK-04 / M3](docs/tasks/M3_RECOGNITION_APPLICATION.md) · [Thiết kế sản phẩm](docs/M3_PRODUCT_DESIGN.md) · [M2-H handoff](docs/handoffs/M2_H_HANDOFF.md).
 
 [Execution profile — Linux desktop RTX 5060 Ti 16 GB](docs/EXECUTION_PROFILE.md).
 
-Mốc hiện hành H0–H6: phục hồi artifact, mở rộng dữ liệu, tự xây/train TPNet, ablation, xác nhận độc lập, tích hợp API và Notebook. M3 giao diện sau H; M4–M5 mô phỏng/điều khiển mở rộng. Main và mọi nhánh cũ giữ nguyên.
+M3 trên laptop: khôi phục bộ model M2-H, Project1 REST API thật, Project2 Recognition Application, Project3 notebook và bằng chứng báo cáo. M2-F chạy độc lập trên nhánh riêng, tích hợp sau nghiệm thu. M4/M5 mở rộng mô phỏng. Không merge main hoặc nhánh training.
