@@ -95,6 +95,7 @@ def run(args):
         with exchange.condition:
             actions = list(exchange.actions)
             timeline = list(exchange.timeline)
+            exchange_metrics = dict(exchange.metrics)
         summary = {
             "source_commit": source_commit, "world_source_sha256": world_source_sha256,
             "primary_render_and_encode_ms": world.capture_ms,
@@ -107,7 +108,7 @@ def run(args):
             "last_edge_lanes": [{"index": list(lane.index), "start_xy": vector(lane.position(0, 0)),
                                  "end_xy": vector(lane.position(lane.length, 0))} for lane in lanes],
             "model": registry, "decisions": dict(Counter(row["reason"] for row in actions)),
-            "packets": dict(Counter(row["outcome"] for row in timeline)), "state": exchange.state,
+            "packets": dict(Counter(row["outcome"] for row in timeline)), "state": exchange.state, "exchange_metrics": exchange_metrics,
             "error": exchange.error, "trajectory": world.trajectory, "decision_log": actions,
         }
         image = world.spectator_jpeg()
