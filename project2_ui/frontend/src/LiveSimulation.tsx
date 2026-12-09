@@ -274,6 +274,8 @@ export function LiveSimulation({ journey = false }: { journey?: boolean }) {
         <progress value={telemetry?.progress ?? 0} max={1} aria-label="Tiến độ hành trình"/>
         <span>{Math.round(telemetry?.travelled_m ?? 0)} / {Math.round(telemetry?.route_m ?? 165)} m</span>
         {telemetry?.decision && <strong>{reasons[telemetry.decision.reason] ?? telemetry.decision.reason}</strong>}
+        {telemetry?.outcome && <strong>{telemetry.outcome === 'collision' ? 'Đã va chạm' :
+          telemetry.outcome === 'completed' ? 'Đã đến đích' : 'Tuyến đã kết thúc'}</strong>}
       </div>}
       <div className="live-status" role="status">
         <span className="pill"><Radio size={14}/>{fault ? 'Cầu nối ngoại tuyến' : bridge ? phases[state] : 'Đang kết nối'}</span>

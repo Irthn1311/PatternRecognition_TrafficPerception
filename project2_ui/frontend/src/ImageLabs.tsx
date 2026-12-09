@@ -99,6 +99,11 @@ export function ImageLab({ registry, connection, samples }: Props) {
       <div className="command-row"><UploadButton title="Chọn ảnh" accept={IMAGE_TYPES} onFile={source.choose}/>
         <button className="button primary" disabled={!input || inference.pending || !available} onClick={analyze}>
           <ScanLine size={17}/>{inference.pending ? 'Đang phân tích' : 'Phân tích ảnh'}</button>
+        {samples.some(item => item.kind === 'image') && <button className="button plain" onClick={() => {
+          const gallery = document.getElementById('image-samples')
+          gallery?.focus({ preventScroll: true })
+          gallery?.scrollIntoView({ block: 'nearest' })
+        }}>Xem thư viện mẫu</button>}
         {input && <button className="button plain close-input" onClick={source.clear} aria-label="Bỏ ảnh"><X size={16}/> Bỏ ảnh</button>}
         {inference.pending && <button className="button compact" onClick={inference.cancel}>Hủy yêu cầu</button>}
         {source.loading && <Busy>Đang mở ảnh…</Busy>}
@@ -107,7 +112,8 @@ export function ImageLab({ registry, connection, samples }: Props) {
       {connection === 'online' && !available && <p className="notice">Model toàn cảnh chưa sẵn sàng. Kiểm tra registry trong Nghiên cứu &amp; Model.</p>}
       <PictureStage key={input?.url ?? 'empty'} input={input} rows={rows} selection={selection} canExport={!!result} onDrop={source.choose} />
       {input?.source && <p className="provenance">{input.source}</p>}
-      <section className="sample-section"><h2>Ảnh mẫu</h2>
+      <section className="sample-section" id="image-samples" aria-labelledby="image-samples-title" tabIndex={-1}>
+        <h2 id="image-samples-title">Ảnh mẫu</h2>
         <SampleGallery samples={samples.filter(s => s.kind === 'image')} choose={source.choose} active={input?.sampleId}/>
         {!samples.some(s => s.kind === 'image') && <p className="muted">Chọn ảnh trên thiết bị để bắt đầu.</p>}</section>
     </div>
