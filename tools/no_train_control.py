@@ -31,7 +31,8 @@ def evaluator(world):
         half_y = .5 * (actor.WIDTH * abs(math.cos(a)) + actor.LENGTH * abs(math.sin(a)))
         delta_x = ax - x - ego.LENGTH * .5 - half_x
         lateral = abs(ay - y) - ego.WIDTH * .5 - half_y
-        clearance = math.hypot(max(delta_x, 0.), max(lateral, 0.))
+        longitudinal_separation = abs(ax - x) - ego.LENGTH * .5 - half_x
+        clearance = math.hypot(max(longitudinal_separation, 0.), max(lateral, 0.))
         actors.append({"actor": key, "xy": [ax, ay], "forward_gap_m": delta_x, "lateral_gap_m": lateral,
                        "ahead": ax >= x, "box_clearance_m": clearance})
     return {"ego_xy": [x, y], "actors": actors}
