@@ -30,6 +30,7 @@ def actor_row(actor):
 
 class TracedJourney(journey_world.JourneyWorld):
     def __init__(self, *args, **kwargs):
+        self.capture_ms = []
         super().__init__(*args, **kwargs)
         self.trajectory = [self.pose()]
 
@@ -42,6 +43,12 @@ class TracedJourney(journey_world.JourneyWorld):
         if self.tick % 10 == 0 or self.env.agent.position[0] >= self.finish - 8 or not alive:
             self.trajectory.append(self.pose())
         return alive
+
+    def jpeg(self):
+        started = monotonic()
+        result = super().jpeg()
+        self.capture_ms.append((monotonic() - started) * 1000)
+        return result
 
     def terminal_contacts(self):
         ego = self.env.agent
@@ -90,6 +97,7 @@ def run(args):
             timeline = list(exchange.timeline)
         summary = {
             "source_commit": source_commit, "world_source_sha256": world_source_sha256,
+            "primary_render_and_encode_ms": world.capture_ms,
             "mode": args.mode, "variant": args.variant, "wall_budget_s": args.timeout,
             "wall_s": elapsed, "final": final, "contacts": contacts,
             "crash_flags": {name: bool(getattr(world.env.agent, name)) for name in
