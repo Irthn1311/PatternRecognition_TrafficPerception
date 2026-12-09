@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "milestone": "M3_R_APPLICATION_READY",
+  "pending": "FINAL_MODEL_INTEGRATION_PENDING",
+  "stop": "STOP_FOR_M3_R_REVIEW",
+  "spec_commit": "db87e3337036f429f909a7652365bdc7a2431f27",
+  "source_m3_commit": "f3b9e04d7efdc41c21b43f7e15de5e023d6d09e0",
+  "tested_application_commit": "4213f512fa2515b56c89357c1f808d9b68eede75",
+  "branch": "feat/m3-r-product-polish",
+  "profile": "m2h",
+  "device": "RTX 3050 Ti Laptop 4 GB CUDA",
+  "cpu": "Intel Core i7-12700H",
+  "driver": "576.52",
+  "gates": {
+    "R0": {
+      "status": "PASS",
+      "evidence": [
+        "baseline.json",
+        "visual_audit.md"
+      ]
+    },
+    "R1": {
+      "status": "PASS",
+      "evidence": [
+        "api_acceptance.json",
+        "browser_acceptance.json"
+      ]
+    },
+    "R2": {
+      "status": "PASS",
+      "evidence": [
+        "api_acceptance.json",
+        "browser_acceptance.json"
+      ]
+    },
+    "R3": {
+      "status": "PASS",
+      "evidence": [
+        "visual_audit.md",
+        "visual_package.json"
+      ]
+    },
+    "R4": {
+      "status": "PASS",
+      "evidence": [
+        "fresh_install.json",
+        "api_sample.json"
+      ]
+    },
+    "R5": {
+      "status": "PASS",
+      "evidence": [
+        "api_acceptance.json",
+        "browser_acceptance.json",
+        "visual_package.json"
+      ]
+    }
+  },
+  "tests": {
+    "pytest_passed": 56,
+    "pytest_historical": 51,
+    "vitest_passed": 18,
+    "vitest_historical": 5,
+    "edge_passed": 15,
+    "edge_historical": 8,
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "production_build": "PASS",
+    "uv_pip_check_fresh_env": "PASS"
+  },
+  "frozen_checkpoint_hashes": {
+    "general": "1bc7173397900c6bc6bd7f15914afda4f5fa86411160ee6dd5cac7b9b528fbc0",
+    "sign_detector": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+    "light_detector": "8d49405dcf1ba85a2e17c988d75049c498b58b353acbc30ec750b4f00e0b0b8c",
+    "sign": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+    "light": "cda0d60cd6cb549d39807d03b3c3c0ec9f18a703c7351f531450f3a1c52e38ad"
+  },
+  "h_freeze_sha256": "b0b890f28fc20e33ab9a94231d4725fbac61f56c3cf2782ab76d42d176a897cb",
+  "cuda_parity_cases": 8,
+  "short_image_tcp_median_ms": {
+    "baseline_ms": 972.0869499997207,
+    "m3r_ms": 1117.8200499989543
+  },
+  "fresh_cpu_tcp_ms": 2746.24219999896,
+  "historical_m3_receipt_count": 9,
+  "visual_archive": {
+    "archive": "TrafficPerception_M3R_Visual_Review.zip",
+    "bytes": 14370713,
+    "sha256": "4392f1178ef5db4200ad10cbb156ef212593c2c41017a8ee558d96710373000a",
+    "crc": "PASS",
+    "member_sha256": "PASS",
+    "before_pngs": 12,
+    "after_pngs": 17
+  },
+  "not_run": [
+    "Training",
+    "M2-F integration",
+    "Webcam and live M4",
+    "Final Word course submission"
+  ],
+  "sha256_index": {
+    "results/m3r/api_acceptance.json": {
+      "sha256": "4872cf188a191be6e3a309869f3472f06b56d55f16d34b1842f039c13032aff4",
+      "bytes": 3690
+    },
+    "results/m3r/api_sample.json": {
+      "sha256": "608c00bedfb6160db7d4513dfa25f1b2f017b70d27d847c1f0a045cc86406837",
+      "bytes": 921
+    },
+    "results/m3r/baseline.json": {
+      "sha256": "ce3f699811546a1eb1813686b48d2bbb26eded31845ce0445103de67f0acf1a2",
+      "bytes": 1944
+    },
+    "results/m3r/browser_acceptance.json": {
+      "sha256": "c4bd5e1fba7ad32e88537939c5181d953f65d90c5a7fa84c464bd4cf40626ce5",
+      "bytes": 3922
+    },
+    "results/m3r/fresh_install.json": {
+      "sha256": "19323623c91143972915cf4b200113ca4d34b8cd245e278189919011bb7ca282",
+      "bytes": 375
+    },
+    "results/m3r/visual_audit.md": {
+      "sha256": "d7cbc49f544e4854bdcc077b1ad07b94a0ee01592625fa4c376e14c2600904ae",
+      "bytes": 3692
+    },
+    "results/m3r/visual_package.json": {
+      "sha256": "253f849c20fc91bf121466697ac226c6d6dd3a286ad910f27c50f7fd945ff076",
+      "bytes": 12328
+    }
+  }
+}

@@ -1,0 +1,509 @@
+{
+  "status": "PASS",
+  "bytes": 14370713,
+  "sha256": "4392f1178ef5db4200ad10cbb156ef212593c2c41017a8ee558d96710373000a",
+  "archive": "TrafficPerception_M3R_Visual_Review.zip",
+  "pngs": 29,
+  "member_count": 31,
+  "crc": "PASS",
+  "member_sha256": "PASS",
+  "manifest_sha256": "aab95fa402941f20683231693e5758308420bc8b2e658c976cf738da980914f0",
+  "before_pngs": 12,
+  "after_pngs": 17,
+  "screenshots": [
+    {
+      "path": "before/classification-1366.png",
+      "sha256": "0b3ab90b17efc8a48858c5a726565b319252c383488dfb9941a4623b882e3495",
+      "bytes": 146103,
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1366,
+        768
+      ],
+      "scenario": "classification-1366",
+      "profile": "m2h",
+      "commit": "f3b9e04d7efdc41c21b43f7e15de5e023d6d09e0"
+    },
+    {
+      "path": "before/empty-1024.png",
+      "sha256": "97fcf5c4f97f553f0a348bab9b4df972ca3866e2f31545121bd4c497a3819eca",
+      "bytes": 41709,
+      "viewport_wh": [
+        1024,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1024,
+        768
+      ],
+      "scenario": "empty-1024",
+      "profile": "m2h",
+      "commit": "f3b9e04d7efdc41c21b43f7e15de5e023d6d09e0"
+    },
+    {
+      "path": "before/error-1024.png",
+      "sha256": "399797a6198e977a56afdd3c42e04eae1bd12af35a34a687e996c95a5519e675",
+      "bytes": 43676,
+      "viewport_wh": [
+        1024,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1024,
+        768
+      ],
+      "scenario": "error-1024",
+      "profile": "m2h",
+      "commit": "f3b9e04d7efdc41c21b43f7e15de5e023d6d09e0"
+    },
+    {
+      "path": "before/image-1024.png",
+      "sha256": "3c23e6da039fa2ef5857b5cd80773186b32d5d2872f1e494f5bd653c6b03ab82",
+      "bytes": 422099,
+      "viewport_wh": [
+        1024,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1024,
+        768
+      ],
+      "scenario": "image-1024",
+      "profile": "m2h",
+      "commit": "f3b9e04d7efdc41c21b43f7e15de5e023d6d09e0"
+    },
+    {
+      "path": "before/image-1366.png",
+      "sha256": "ece51cdd87596929c542d95d732d2b4572bc986f4ba991a1526c5fee5ea961e1",
+      "bytes": 440584,
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1366,
+        768
+      ],
+      "scenario": "image-1366",
+      "profile": "m2h",
+      "commit": "f3b9e04d7efdc41c21b43f7e15de5e023d6d09e0"
+    },
+    {
+      "path": "before/image-1920-dpr2.png",
+      "sha256": "536d5bb7fee8a05974796d81af0664a8b607f563c334f08b9f076c282c7c1ecb",
+      "bytes": 1890521,
+      "viewport_wh": [
+        1920,
+        1080
+      ],
+      "dpr": 2,
+      "png_wh": [
+        3840,
+        2160
+      ],
+      "scenario": "image-1920-dpr2",
+      "profile": "m2h",
+      "commit": "f3b9e04d7efdc41c21b43f7e15de5e023d6d09e0"
+    },
+    {
+      "path": "before/light-1366.png",
+      "sha256": "7c28920bcca904bbd772716b3cfb6a4eb71eae5dd8607b68e842fc5f7454ea9a",
+      "bytes": 83805,
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1366,
+        768
+      ],
+      "scenario": "light-1366",
+      "profile": "m2h",
+      "commit": "f3b9e04d7efdc41c21b43f7e15de5e023d6d09e0"
+    },
+    {
+      "path": "before/overview-1920-dpr2.png",
+      "sha256": "6746c164e83eba73727bb3a57aaf070a007b5b4d18e7c503bed7a36340e089d2",
+      "bytes": 2012692,
+      "viewport_wh": [
+        1920,
+        1080
+      ],
+      "dpr": 2,
+      "png_wh": [
+        3840,
+        2160
+      ],
+      "scenario": "overview-1920-dpr2",
+      "profile": "m2h",
+      "commit": "f3b9e04d7efdc41c21b43f7e15de5e023d6d09e0"
+    },
+    {
+      "path": "before/registry-1024.png",
+      "sha256": "d543cc3deee04a5df840aa19c5c026cd3ebceadb56c2640ae70984a260bb1361",
+      "bytes": 61432,
+      "viewport_wh": [
+        1024,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1024,
+        768
+      ],
+      "scenario": "registry-1024",
+      "profile": "m2h",
+      "commit": "f3b9e04d7efdc41c21b43f7e15de5e023d6d09e0"
+    },
+    {
+      "path": "before/research-1920-dpr2.png",
+      "sha256": "b65bc751b91d6faea7e28780e0071fe4e55e71a493a4473f18355322c5283f7b",
+      "bytes": 518919,
+      "viewport_wh": [
+        1920,
+        1080
+      ],
+      "dpr": 2,
+      "png_wh": [
+        3840,
+        3458
+      ],
+      "scenario": "research-1920-dpr2",
+      "profile": "m2h",
+      "commit": "f3b9e04d7efdc41c21b43f7e15de5e023d6d09e0"
+    },
+    {
+      "path": "before/simulation-1366.png",
+      "sha256": "4b100dfb38d7fabd74dd649256d319c1db2bea3e98521ecd57bb03b0b35a89f4",
+      "bytes": 268852,
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1366,
+        768
+      ],
+      "scenario": "simulation-1366",
+      "profile": "m2h",
+      "commit": "f3b9e04d7efdc41c21b43f7e15de5e023d6d09e0"
+    },
+    {
+      "path": "before/video-1366.png",
+      "sha256": "39a67c64ffc5daf7788d67196c3b4f3b2dff6e08eb402f4f0c1c76b980a62ef3",
+      "bytes": 269097,
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1366,
+        768
+      ],
+      "scenario": "video-1366",
+      "profile": "m2h",
+      "commit": "f3b9e04d7efdc41c21b43f7e15de5e023d6d09e0"
+    },
+    {
+      "path": "after/classification-1366.png",
+      "sha256": "0f4319558381fa5978382a0cea2404ad8250f5476e8d58f497e940c44b147ffa",
+      "bytes": 153134,
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1366,
+        768
+      ],
+      "scenario": "classification-1366",
+      "profile": "m2h",
+      "commit": "4213f512fa2515b56c89357c1f808d9b68eede75"
+    },
+    {
+      "path": "after/contract-1024.png",
+      "sha256": "6238a7cf9dd643e2b9b51d2fa6bfd425ab390fe8ac861ac9e3395e38fb16f769",
+      "bytes": 430991,
+      "viewport_wh": [
+        1024,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1024,
+        874
+      ],
+      "scenario": "contract-1024",
+      "profile": "m2h",
+      "commit": "4213f512fa2515b56c89357c1f808d9b68eede75"
+    },
+    {
+      "path": "after/empty-1024.png",
+      "sha256": "128a1fae3b476c3cd6362709dcad6fab97533a967f3e7447409be66653fb8dd3",
+      "bytes": 46298,
+      "viewport_wh": [
+        1024,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1024,
+        768
+      ],
+      "scenario": "empty-1024",
+      "profile": "m2h",
+      "commit": "4213f512fa2515b56c89357c1f808d9b68eede75"
+    },
+    {
+      "path": "after/image-1024.png",
+      "sha256": "73e8872b54630d73424bbf40169a2386aae20c78f792f1a514a459aac2501d46",
+      "bytes": 425472,
+      "viewport_wh": [
+        1024,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1024,
+        768
+      ],
+      "scenario": "image-1024",
+      "profile": "m2h",
+      "commit": "4213f512fa2515b56c89357c1f808d9b68eede75"
+    },
+    {
+      "path": "after/image-1366.png",
+      "sha256": "8bc20a39a626308deb445a96a78a57c6c0f15265ce66ef44fc06b168c4c17b8f",
+      "bytes": 442409,
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1366,
+        768
+      ],
+      "scenario": "image-1366",
+      "profile": "m2h",
+      "commit": "4213f512fa2515b56c89357c1f808d9b68eede75"
+    },
+    {
+      "path": "after/image-1920-dpr2.png",
+      "sha256": "c341589071a26421fa93fa4bfab8b1e44dfe55352588ff8ba5981e5e44abb359",
+      "bytes": 1889041,
+      "viewport_wh": [
+        1920,
+        1080
+      ],
+      "dpr": 2,
+      "png_wh": [
+        3840,
+        2160
+      ],
+      "scenario": "image-1920-dpr2",
+      "profile": "m2h",
+      "commit": "4213f512fa2515b56c89357c1f808d9b68eede75"
+    },
+    {
+      "path": "after/image-inspector-1366.png",
+      "sha256": "5e903d8cb6f0a79e1943a7294b29e0971375e1de61d3d51633c3e1338c8ac632",
+      "bytes": 439072,
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1366,
+        830
+      ],
+      "scenario": "image-inspector-1366",
+      "profile": "m2h",
+      "commit": "4213f512fa2515b56c89357c1f808d9b68eede75"
+    },
+    {
+      "path": "after/image-json-1366.png",
+      "sha256": "210321acd1bc7c1609655243760122351d6e170d3c3b109e79d1c141d6f4215e",
+      "bytes": 454868,
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1366,
+        768
+      ],
+      "scenario": "image-json-1366",
+      "profile": "m2h",
+      "commit": "4213f512fa2515b56c89357c1f808d9b68eede75"
+    },
+    {
+      "path": "after/light-1366.png",
+      "sha256": "dd5ea0bfdf7220aba712aa98117df8dd96b4674340f8fdc5f45640a3ed39c5c7",
+      "bytes": 84505,
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1366,
+        768
+      ],
+      "scenario": "light-1366",
+      "profile": "m2h",
+      "commit": "4213f512fa2515b56c89357c1f808d9b68eede75"
+    },
+    {
+      "path": "after/offline-1024.png",
+      "sha256": "26e2db4f616415d7c7aef7237159428dd0f21b201b3bb890ab8c662ca97bce4a",
+      "bytes": 432655,
+      "viewport_wh": [
+        1024,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1024,
+        874
+      ],
+      "scenario": "offline-1024",
+      "profile": "m2h",
+      "commit": "4213f512fa2515b56c89357c1f808d9b68eede75"
+    },
+    {
+      "path": "after/overview-1920-dpr2.png",
+      "sha256": "776e3a49be65f9fdf5b7531704867a0eb0564401c1a150f48984b43a79361826",
+      "bytes": 1998993,
+      "viewport_wh": [
+        1920,
+        1080
+      ],
+      "dpr": 2,
+      "png_wh": [
+        3840,
+        2160
+      ],
+      "scenario": "overview-1920-dpr2",
+      "profile": "m2h",
+      "commit": "4213f512fa2515b56c89357c1f808d9b68eede75"
+    },
+    {
+      "path": "after/partial-light-1366.png",
+      "sha256": "2d458c9cdf19fec49402e0f1a46904923c74c260cc1c1c0d0a3e4557c7d7ec92",
+      "bytes": 84642,
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1366,
+        768
+      ],
+      "scenario": "partial-light-1366",
+      "profile": "m2h",
+      "commit": "4213f512fa2515b56c89357c1f808d9b68eede75"
+    },
+    {
+      "path": "after/registry-1920-dpr2.png",
+      "sha256": "936b157e013064478b4f6fee0d536930da90f24097a05c877700b429ff8fbe07",
+      "bytes": 254493,
+      "viewport_wh": [
+        1920,
+        1080
+      ],
+      "dpr": 2,
+      "png_wh": [
+        3840,
+        2160
+      ],
+      "scenario": "registry-1920-dpr2",
+      "profile": "m2h",
+      "commit": "4213f512fa2515b56c89357c1f808d9b68eede75"
+    },
+    {
+      "path": "after/replay-1366.png",
+      "sha256": "32e89d30afe605aa7ddc154478a6ea0c411ed860aa006631b6704a04ee4fff8d",
+      "bytes": 275694,
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1366,
+        830
+      ],
+      "scenario": "replay-1366",
+      "profile": "m2h",
+      "commit": "4213f512fa2515b56c89357c1f808d9b68eede75"
+    },
+    {
+      "path": "after/research-1920-dpr2.png",
+      "sha256": "6e4b75932126263feb2af7c05b1cf86c64ba9890090babd615f48aaaea808eca",
+      "bytes": 537082,
+      "viewport_wh": [
+        1920,
+        1080
+      ],
+      "dpr": 2,
+      "png_wh": [
+        3840,
+        3714
+      ],
+      "scenario": "research-1920-dpr2",
+      "profile": "m2h",
+      "commit": "4213f512fa2515b56c89357c1f808d9b68eede75"
+    },
+    {
+      "path": "after/simulation-1366.png",
+      "sha256": "9dcc5bf5a721eebab14c5fb5531611450083a24b0e31dcbf385e2dc7b5b14a09",
+      "bytes": 275591,
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1366,
+        768
+      ],
+      "scenario": "simulation-1366",
+      "profile": "m2h",
+      "commit": "4213f512fa2515b56c89357c1f808d9b68eede75"
+    },
+    {
+      "path": "after/video-1366.png",
+      "sha256": "9a9b402c23d1210686a00b4b79edac86db525b80237c0603f18b2fc37a404600",
+      "bytes": 276150,
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1,
+      "png_wh": [
+        1366,
+        768
+      ],
+      "scenario": "video-1366",
+      "profile": "m2h",
+      "commit": "4213f512fa2515b56c89357c1f808d9b68eede75"
+    }
+  ],
+  "screenshot_code_commit": "4213f512fa2515b56c89357c1f808d9b68eede75"
+}

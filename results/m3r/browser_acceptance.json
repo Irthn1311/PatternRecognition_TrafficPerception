@@ -1,0 +1,136 @@
+{
+  "status": "PASS",
+  "screenshot_code_commit": "4213f512fa2515b56c89357c1f808d9b68eede75",
+  "browser": "Microsoft Edge",
+  "edge_version": "158.0.4370.61",
+  "runner": "Playwright 1.65.2",
+  "frontend": "Production build via Vite loopback preview",
+  "backend": "Uvicorn TCP; M2-H CUDA, isolated partial CPU and actual short TTL CPU runtime",
+  "started_utc": "2026-12-09T08:25:25.972Z",
+  "duration_ms": 77490.719,
+  "passed": 15,
+  "failed": 0,
+  "baseline_journeys": 8,
+  "added_journeys": 7,
+  "cases": [
+    {
+      "name": "J1 real sign and traffic light ROI",
+      "status": "PASS",
+      "duration_ms": 1501
+    },
+    {
+      "name": "J2 actual upload, exact geometric box and linked inspector, JSON and PNG downloads",
+      "status": "PASS",
+      "duration_ms": 5863
+    },
+    {
+      "name": "J3 malformed file, model unavailable through TCP",
+      "status": "PASS",
+      "duration_ms": 797
+    },
+    {
+      "name": "J4 video from local file, exact frame identity, pause/resume/seek and export",
+      "status": "PASS",
+      "duration_ms": 6485
+    },
+    {
+      "name": "J5 actual research provenance and live registry at high DPI",
+      "status": "PASS",
+      "duration_ms": 3543
+    },
+    {
+      "name": "J6 recorded MetaDrive RGB uses frame API and responsive inspector",
+      "status": "PASS",
+      "duration_ms": 2504
+    },
+    {
+      "name": "J7 EXIF-oriented upload and pixel mapping at DPR 2",
+      "status": "PASS",
+      "duration_ms": 3120
+    },
+    {
+      "name": "J8 cancelling a pending real frame cannot replace current results",
+      "status": "PASS",
+      "duration_ms": 3036
+    },
+    {
+      "name": "R1 lost connection and malformed registry preserve the image, selection and filters",
+      "status": "PASS",
+      "duration_ms": 4586
+    },
+    {
+      "name": "R1 partial runtime keeps the verified LightCNN ROI usable",
+      "status": "PASS",
+      "duration_ms": 1097
+    },
+    {
+      "name": "R2 replay shows the exact uploaded snapshots without sending inference",
+      "status": "PASS",
+      "duration_ms": 5023
+    },
+    {
+      "name": "R2 queue saturation fault keeps accepted frames and resumes in a distinct episode",
+      "status": "PASS",
+      "duration_ms": 3606
+    },
+    {
+      "name": "R2 real short-TTL Uvicorn preserves pre-expiry frames and requires a new episode",
+      "status": "PASS",
+      "duration_ms": 23730
+    },
+    {
+      "name": "R1 backend-instance change ends old video continuity without renaming old results",
+      "status": "PASS",
+      "duration_ms": 4104
+    },
+    {
+      "name": "R2 transient outage while paused keeps video and its accepted episode",
+      "status": "PASS",
+      "duration_ms": 4844
+    }
+  ],
+  "video": {
+    "interval_s": 0.25,
+    "accepted_frames": 6,
+    "source_size_wh": [
+      640,
+      360
+    ],
+    "actual_media_timestamps_s": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.25
+    ],
+    "max_in_flight": 1,
+    "measured_frames_per_second": 1.8575276307237214,
+    "exported_bytes": 12823,
+    "sha256": "ee2c8ce057f0fcd3bb463c32e48fb9ce98e7ea35236822d2b886769fcbe9562a",
+    "seek_new_episode": true,
+    "browser_page_v8_heap_bytes": {
+      "before": 4724352,
+      "after": 8563028
+    },
+    "snapshot_bytes": 246494,
+    "scheduled_frames": 6,
+    "dropped_frames": 0,
+    "ram_scope": "V8 JS heap only; compressed snapshot bytes measured separately.",
+    "codec_timing": "Browser currentTime after seek, not decoded PTS."
+  },
+  "fault_injection": [
+    "offline GET /models",
+    "HTTP200 with malformed registry",
+    "one controlled queue-full response"
+  ],
+  "real_workloads": [
+    "original application requests",
+    "MetaDrive recorded RGB",
+    "owned STOP artwork video",
+    "strict TTL and isolated partial models"
+  ],
+  "verified_snapshot_sha256_match": "PASS",
+  "replay_inference_requests": 0,
+  "optional_webcam": "NOT_RUN"
+}

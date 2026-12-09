@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "source_commit": "f3b9e04d7efdc41c21b43f7e15be5e023d6d09e0",
+  "configuration_commit": "db87e3337036f429f909a7652365bdc7a2431f27",
+  "historical_receipt_index": {
+    "results/m3/api_acceptance.json": {
+      "sha256": "13750f97e596b3c27ac7059fd0bb6721165219b34c2f7d4bd9dad4a27b94aaae",
+      "bytes": 651
+    },
+    "results/m3/api_samples.json": {
+      "sha256": "e28114efc1d6db91e5335d6352ac137ad6ccf437041f483f8fc14c941f3d46a1",
+      "bytes": 9928
+    },
+    "results/m3/browser_acceptance.json": {
+      "sha256": "1167e8de227b197d535dc67f3c5f3b800a9f54555e960676db7e18c8779fbecc",
+      "bytes": 5116
+    },
+    "results/m3/model_restore.json": {
+      "sha256": "e211096bbc86a0a7f82e94b1d7490264b8ad527bdbd3fc99d98d30fb8a8ca1b1",
+      "bytes": 4223
+    },
+    "results/m3/notebook.json": {
+      "sha256": "a9cd9bff660bff4adff9f21e7e250673eeece7402ba0afc30915ca6258da494e",
+      "bytes": 799
+    },
+    "results/m3/runtime.json": {
+      "sha256": "11f1530866f814be8c5ae51573f5ee1a92b29d036c76e1055dafecd453ec1889",
+      "bytes": 1581
+    },
+    "results/m3/simulator_concurrency.json": {
+      "sha256": "fa036e27bbac15d7e846d7bafd95c245be71de50f1bcce1a2ccadb96b518cb2c",
+      "bytes": 917
+    },
+    "results/m3/simulator_recording.json": {
+      "sha256": "cca6e9b39e1367e82de06c5d1ed26627a86ad28907b8da607cd68b8676f4bc4a",
+      "bytes": 462
+    },
+    "results/m3/tests.json": {
+      "sha256": "240cf07acc5cf043642def10e082f77ee1750b8c8eee7ce6225479de712a475c",
+      "bytes": 745
+    }
+  },
+  "verified_original_pngs": 8,
+  "additional_real_edge_pngs": 4,
+  "real_cuda_inputs": 8,
+  "baseline_zip": {
+    "name": "TrafficPerception_M3R_Visual_Baseline.zip",
+    "bytes": 6058188,
+    "sha256": "1862b3473ebe590aebca6c3e384efc4f6f36a0b2c83b7071fc478642b3af016f",
+    "manifest_sha256": "dac2da8f00b1187bea93578074728e1da102ce1ce679389d4e921daa67d9eeae",
+    "crc": "PASS",
+    "members": "PASS"
+  }
+}

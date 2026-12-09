@@ -11,7 +11,7 @@ Nhánh `feat/m3-r-product-polish`, đặc tả `db87e3337036f429f909a7652365bdc7
 | R2 · Video | Chế độ strict xử lý TTL/eviction, trùng frame và thay đổi clock domain, với kiểm tra session lại khi nhận kết quả inference. Client cũ tiếp tục dùng giao thức trước. Replay dùng JPEG thật đã gửi, cache 64 MiB JPEG hoặc 300 frame trong một lượt. |
 | R3 · Hiển thị | Nhãn fine và trạng thái trên overlay, D/C riêng, ROI đúng frame và track. PNG giữ lớp/bộ lọc hiển thị; JSON gốc giữ tất cả detection. Kiểm tra trực quan 1366, 1920 và 1024 px. |
 | R4 · Tích hợp | Launcher có `-Profile`, registry có trạng thái từng model. Receipt đang chạy đối chiếu hash freeze và registry. Nghiên cứu giữ metric lịch sử theo cohort và thiết bị. Môi trường Windows mới qua `uv pip check`, inference CPU và kiểm tra restart thật. |
-| R5 · Hồi quy | 56 Python, 18 Vitest, Edge trên Uvicorn TCP, build và rà ảnh trước/sau. 5/5 checkpoint khớp SHA-256. Đối chiếu 8 input CUDA với M3. |
+| R5 · Hồi quy | 56 Python, 18 Vitest và 15 kịch bản Edge trên Uvicorn TCP đều qua. Build, typecheck và lint qua. 5/5 checkpoint khớp SHA-256. Đối chiếu 8 input CUDA với M3. |
 
 [Tổng hợp mốc và hash](../../results/m3r/summary.json) · [TCP/parity](../../results/m3r/api_acceptance.json) · [Browser](../../results/m3r/browser_acceptance.json) · [Visual audit](../../results/m3r/visual_audit.md) · [Ma trận môn học](../M3_COURSE_REQUIREMENT_MATRIX.md).
 
@@ -27,4 +27,4 @@ Phép đo latency ngắn trên sáu ảnh development dùng một warm-up mỗi 
 
 Tích hợp M2-F cần commit đã duyệt, runtime thật, manifest và checkpoint đúng hash. Đưa chúng qua nhánh tích hợp riêng, đăng ký profile và receipt với đường dẫn đã duyệt, rồi chạy lại API, video, notebook và parity theo contract mới. M3-R chưa chạy bundle M2-F. Live webcam, M4, huấn luyện mới và bài Word/ZIP nộp chính thức nằm ngoài nghiệm thu lần này.
 
-Ảnh before/after và ZIP kiểm định lưu local. Bằng chứng fault injection trong Edge chỉ dùng để kích hoạt lỗi kết nối, contract và hàng đợi có kiểm soát. TTL, checkpoint thiếu/sai, parity và dự đoán chạy trên backend thật. [Chỉ mục ZIP](../../results/m3r/visual_package.json).
+ZIP kiểm định lưu local, gồm 12 ảnh before, 17 ảnh after, visual audit và manifest. Đã đọc lại CRC và SHA-256 từng thành phần trong ZIP. Bằng chứng fault injection trong Edge chỉ dùng để kích hoạt lỗi kết nối, contract và hàng đợi có kiểm soát. TTL, checkpoint thiếu/sai, parity và dự đoán chạy trên backend thật. [Chỉ mục ZIP](../../results/m3r/visual_package.json).
