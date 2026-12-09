@@ -254,7 +254,7 @@ export function LiveSimulation({ journey = false }: { journey?: boolean }) {
           disabled={busy || !canStart} onChange={e => setScene(e.target.value)}>
           {Object.entries(sceneNames).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
         </select>
-        {isJourney && <label>Chế độ <select disabled={busy || !canStart}
+        {isJourney && <label className="journey-mode">Chế độ <select disabled={busy || !canStart}
           value={canStart ? mode : bridge?.drive_mode ?? mode} onChange={event => setMode(event.target.value)}>
           <option value="observe">Quan sát theo tuyến</option>
           <option value="synchronous">Điều khiển đồng bộ từ M2-F</option>

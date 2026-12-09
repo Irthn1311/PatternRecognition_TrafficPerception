@@ -199,7 +199,7 @@ function layoutOverlay(input: Picture, rows: BoxRow[], size: number, selected: n
 }
 
 export function PictureStage({ input, rows = [], selection, canExport = false, onDrop, placeholder, overlayEnabled = true,
-  compactLabels = false, title = 'Khung quan sát' }: {
+  compactLabels = true, title = 'Khung quan sát' }: {
   input: Picture | null; rows?: BoxRow[]; selection?: Selection; canExport?: boolean
   onDrop?: (file: File) => void; placeholder?: string; overlayEnabled?: boolean; title?: string; compactLabels?: boolean
 }) {

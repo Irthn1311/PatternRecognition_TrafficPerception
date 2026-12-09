@@ -24,8 +24,8 @@ main { padding-top: clamp(16px, 2.4vw, 32px); }
 .overview-lower { margin-top: 19px; }
 .flow-grid a { min-height: 93px; padding: 13px; }
 .panel, .inspector { box-shadow: 0 3px 8px #172f390c; }
-.score-toggle { display: inline-flex; align-items: center; white-space: nowrap; gap: 4px; color: #ddecf4; font-size: 11px; }
-.score-toggle input { accent-color: #81dbbe; }
+.viewer .viewer-actions > .score-toggle { display: inline-flex; align-items: center; white-space: nowrap; gap: 4px; color: #ddecf4; font-size: 11px; }
+.score-toggle input { margin: 0; accent-color: #81dbbe; }
 .sample-library { min-width: 0; }
 .sample-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; margin: .65rem 0; }
 .sample-filter label { display: inline-flex; align-items: center; gap: 6px; font-size: .83rem; font-weight: 650; }
@@ -53,6 +53,7 @@ main { padding-top: clamp(16px, 2.4vw, 32px); }
 .spectator-controls .button[aria-pressed=true] { color: #143831; background: #a7efd5; border-color: #a7efd5; }
 .journey-status { display: flex; align-items: center; gap: .4rem .8rem; flex-wrap: wrap; color: #234550; }
 .journey-status progress { accent-color: #14685b; width: min(240px, 45%); }
+.live-controls > .journey-mode { display: inline-flex; align-items: center; gap: .5rem; }
 @media (max-width: 1100px) {
   .shell { grid-template-columns: 72px minmax(0, 1fr); }
   .brand { margin: 2px auto 20px; }
