@@ -182,6 +182,12 @@ if __name__ == "__main__":
         assert benchmark
         order = [benchmark[i % len(benchmark)] for i in range(30)]
         parity = [r for r in rows if r["partition"] == "parity"]
+        write(args.output / "protocol.json", {
+            "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+            "worktree_status": subprocess.check_output(["git", "status", "--porcelain"], text=True).splitlines(),
+            "freeze_sha256": FREEZE_SHA256, "manifest_sha256": sha(args.manifest.read_bytes()),
+            "candidate": args.policy, "request_order": [r["id"] for r in order], "block_order": ["AB", "BA", "AB"],
+        })
         baseline, comparisons = {}, []
         for block in range(3):
             arms = ("fp32", args.policy) if block != 1 else (args.policy, "fp32")

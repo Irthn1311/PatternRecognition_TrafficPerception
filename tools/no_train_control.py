@@ -1,7 +1,7 @@
 """Run locked control diagnostics through the real pinned M2-F TCP client."""
 
 import argparse
-from dataclasses import asdict, replace
+from dataclasses import asdict
 import hashlib
 import json
 import math
@@ -15,6 +15,7 @@ from project2_ui.simulator.hazard_supervisor import HazardSupervisor
 from project2_ui.simulator.journey_control import Supervisor
 from project2_ui.simulator.m4_transport import Perception
 from project2_ui.simulator.m4_world import action_for
+from project2_ui.simulator.world_smoke import projected_box
 from tools.no_train_control_course import ControlCourse
 from tools.audit_j01_contact import TracedJourney
 
@@ -75,7 +76,8 @@ def one_run(spec, baseline, client, out, a_min, commit, freeze):
             else:
                 proposed, reason, measurements = policy.decide(calibration=None if fault else camera,
                     rows=raw_rows, speed=ego.speed, stamp=stamp, packet_hash=image_hash,
-                    response_hash=image_hash, episode=model["instance_id"] + episode, base_action=signal_action)
+                    response_hash=hashlib.sha256(jpeg).hexdigest(),
+                    episode=model["instance_id"] + episode, base_action=signal_action)
             # Arbitration also preserves the base STOP/light brake command.
             applied = min(signal_action, proposed)
             record = {"tick": tick, "sim_time_s": stamp, "image_sha256": image_hash, "detections": raw_rows,
@@ -112,9 +114,14 @@ def one_run(spec, baseline, client, out, a_min, commit, freeze):
 def calibration_cases(specs, client, target, commit, freeze):
     model = client.registry()
     rows = []
-    for spec in specs:
-        world = ControlCourse(spec)
-        try:
+    world = ControlCourse(specs[0])
+    try:
+        for index, spec in enumerate(specs):
+            if index:
+                world.env.engine.clear_objects([actor.name for actor in world.actors.values()], force_destroy=True)
+                world.actors.clear()
+                world.spec = spec
+                world._build_journey()
             jpeg, _ = world.jpeg()
             episode = uuid4().hex
             response = client.infer(jpeg, model, {"episode_id": episode, "frame_id": 0, "reset": True,
@@ -126,8 +133,6 @@ def calibration_cases(specs, client, target, commit, freeze):
             (target / filename).write_bytes(jpeg)
             actors = []
             for key, actor in world.actors.items():
-                from project2_ui.simulator.world_smoke import projected_box
-
                 actors.append({"id": key, "class": spec["actors"][0]["class"],
                                "truth_bbox": projected_box(actor.origin, world.camera, world.env.engine.render),
                                **evaluator(world)["actors"][0]})
@@ -135,8 +140,8 @@ def calibration_cases(specs, client, target, commit, freeze):
                          "calibration": asdict(calibration), "detections": response["detections"],
                          "ranges": [asdict(estimate(calibration, det)) if det["coarse_class"] in HAZARD_CLASSES
                                     else None for det in response["detections"]]})
-        finally:
-            world.close()
+    finally:
+        world.close()
     (target / "calibration.json").write_text(json.dumps({"source_commit": commit, "freeze_sha256": freeze,
                     "model": model, "rows": rows}, indent=2) + "\n", encoding="utf-8")
 

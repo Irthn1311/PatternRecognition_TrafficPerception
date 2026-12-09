@@ -2,8 +2,6 @@
 
 import math
 
-from PIL import Image
-
 from project2_ui.simulator.ground_range import panda_calibration
 from project2_ui.simulator.journey_world import JourneyWorld
 from project2_ui.simulator.m4_world import HEIGHT, WIDTH, action_for
