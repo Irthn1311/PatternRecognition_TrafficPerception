@@ -1,0 +1,167 @@
+{
+  "frame": {
+    "packet_id": "e6395fddeff9402fa6844f5be123b421-26",
+    "world_episode": "e6395fddeff9402fa6844f5be123b421",
+    "scene": "J01",
+    "capture_seq": 26,
+    "source_monotonic_s": 24683.093,
+    "sim_time_s": 7.8,
+    "sha256": "eecfbaeb346fbba67fec4553bd0afc82515b1f514fd3425b6457d27a03a30fd1",
+    "clock_domain": "media"
+  },
+  "request": {
+    "episode_id": "m4-79f63e76d03d48b193fef69754914e4e",
+    "frame_id": 26,
+    "reset": false,
+    "strict_session": true,
+    "source": "simulation",
+    "clock_domain": "media",
+    "source_timestamp_s": 7.8
+  },
+  "response": {
+    "frame": {
+      "episode_id": "m4-79f63e76d03d48b193fef69754914e4e",
+      "frame_id": 26,
+      "captured_monotonic_s": 24683.109,
+      "source": "simulation"
+    },
+    "width": 640,
+    "height": 360,
+    "model_versions": [
+      "tpnet-m-quality-general-m2f-v1",
+      "tpnet-sign-specialist-v1",
+      "tpnet-light-quality-m2f-v1",
+      "gtsrb-e3-rescnn-s44-v1",
+      "lightcnn-f3-detroi-v1"
+    ],
+    "latency_ms": 445.3804000004311,
+    "detections": [
+      {
+        "bbox_xyxy_px": [
+          411,
+          114,
+          450,
+          153
+        ],
+        "coarse_class": "traffic_sign",
+        "detector_score": 0.8841968178749084,
+        "classifier_status": "known",
+        "classifier_label": "Stop",
+        "classifier_score": 0.9923908114433289,
+        "model_id": "tpnet-m-t3-v1",
+        "track_id": "0",
+        "calibrated_range": null
+      },
+      {
+        "bbox_xyxy_px": [
+          330,
+          114,
+          336,
+          129
+        ],
+        "coarse_class": "traffic_light",
+        "detector_score": 0.5395694375038147,
+        "classifier_status": "known",
+        "classifier_label": "green",
+        "classifier_score": 0.93877112865448,
+        "model_id": "tpnet-m-quality-m2f-v1",
+        "track_id": "9",
+        "calibrated_range": null
+      },
+      {
+        "bbox_xyxy_px": [
+          258,
+          115,
+          276,
+          134
+        ],
+        "coarse_class": "truck",
+        "detector_score": 0.18053759634494781,
+        "classifier_status": "not_run",
+        "classifier_label": null,
+        "classifier_score": null,
+        "model_id": "tpnet-m-quality-m2f-v1",
+        "track_id": "10",
+        "calibrated_range": null
+      }
+    ],
+    "status": "ok",
+    "temporal": [
+      {
+        "track_id": "0",
+        "label": "Stop",
+        "observed": true,
+        "status": "known",
+        "accepted_observations": 27,
+        "clock_s": 7.8,
+        "evidence_span_s": 7.8
+      },
+      {
+        "track_id": "9",
+        "label": "green",
+        "observed": true,
+        "status": "known",
+        "accepted_observations": 5,
+        "clock_s": 7.8,
+        "evidence_span_s": 1.2000000000000002
+      }
+    ],
+    "timing": {
+      "clock_domain": "media",
+      "source_timestamp_s": 7.8,
+      "server_received_monotonic_s": 24683.109,
+      "server_processed_monotonic_s": 24683.562,
+      "capture_age_s": null,
+      "stale_for_fusion": false
+    },
+    "runtime": {
+      "roi": {
+        "traffic_sign": {
+          "roi_candidates": 1,
+          "classified": 1,
+          "roi_cap": 16,
+          "roi_cap_skipped": 0
+        },
+        "traffic_light": {
+          "roi_candidates": 1,
+          "classified": 1,
+          "roi_cap": 16,
+          "roi_cap_skipped": 0
+        }
+      },
+      "classification_skips": [],
+      "candidate_boxes": 3,
+      "box_cap_dropped": 0,
+      "component_latency_ms": {
+        "general": 135.002,
+        "sign_detector": 160.154,
+        "light_detector": 137.598,
+        "traffic_sign_classification": 7.346,
+        "traffic_light_classification": 4.862
+      }
+    }
+  },
+  "model": {
+    "instance_id": "57d03971bccb4c25b0a97caf16b37c25",
+    "profile": "m2f",
+    "device": "cuda",
+    "model_versions": [
+      "tpnet-m-quality-general-m2f-v1",
+      "tpnet-sign-specialist-v1",
+      "tpnet-light-quality-m2f-v1",
+      "gtsrb-e3-rescnn-s44-v1",
+      "lightcnn-f3-detroi-v1"
+    ],
+    "freeze_sha256": "e2f23331376efea7015654340fb6ea79345d0024b5ca59c9078f8a777d553781",
+    "hashes": {
+      "general": "2767231c0bdef6498574216ba16d956e5465f3062259eec02f2c7a6bdd13e1ca",
+      "sign_detector": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+      "light_detector": "ccbebc6e534c7392ebb3eb3968a2f7e3384c88a8a7fcf2c5a3dd86db89ddaf53",
+      "sign": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "light": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    }
+  },
+  "capture_dispatch_ms": 0.0,
+  "tcp_ms": 469.0000000009604,
+  "capture_response_ms": 469.0000000009604
+}

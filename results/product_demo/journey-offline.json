@@ -1,0 +1,17 @@
+{
+    "wait_seconds":  5,
+    "tick_before":  0,
+    "tick_after":  0,
+    "api_status":  "unavailable",
+    "status":  "PASS",
+    "transport":  "Actual localhost TCP unavailable",
+    "decision":  {
+                     "reason":  "api_wait",
+                     "applied":  false
+                 },
+    "counts":  {
+                   "command_depth_max":  1,
+                   "world_episodes":  1,
+                   "spectator_captures":  9
+               }
+}

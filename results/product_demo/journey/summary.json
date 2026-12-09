@@ -1,0 +1,235 @@
+{
+  "protocol_sha256": "989d3f694ca19c2bb48802602668e5ea2eac65f805c16936d53ec97579e76e5f",
+  "attempts": [
+    {
+      "name": "A0",
+      "mode": "observe",
+      "variant": 0,
+      "wall_s": 74.46799999999712,
+      "simulation_ended": true,
+      "final": {
+        "tick": 428,
+        "sim_time_s": 42.8,
+        "speed_mps": 1.8937042951760832,
+        "applied_action": [
+          2.7696875330107674e-06,
+          7.815360657161819e-06
+        ],
+        "controller": "Level A \u00b7 route geometry and ego state",
+        "ego_position": [
+          169.66456604003906,
+          3.5
+        ],
+        "progress": 0.9979670669093277,
+        "route_m": 165.0,
+        "travelled_m": 164.66456604003906,
+        "decision": null,
+        "outcome": "collision",
+        "stop_offset_m": -130.22206604003907,
+        "signal_offset_m": -64.72206604003905,
+        "graphics": {
+          "vendor": "NVIDIA Corporation",
+          "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+          "version": "4.6.0 NVIDIA 576.52",
+          "cameras": 6,
+          "windows": 7
+        }
+      },
+      "error": null,
+      "outcomes": [],
+      "requests": 107,
+      "actions": 0
+    },
+    {
+      "name": "B0",
+      "mode": "synchronous",
+      "variant": 0,
+      "wall_s": 132.23400000000038,
+      "simulation_ended": true,
+      "final": {
+        "tick": 501,
+        "sim_time_s": 50.1,
+        "speed_mps": 1.8065207009060409,
+        "applied_action": [
+          2.74107730351858e-06,
+          6.0319896846028345e-06
+        ],
+        "controller": "Level A \u00b7 route geometry and ego state",
+        "ego_position": [
+          169.64306640625,
+          3.499999761581421
+        ],
+        "progress": 0.9978367660984848,
+        "route_m": 165.0,
+        "travelled_m": 164.64306640625,
+        "decision": {
+          "packet_id": "4138366b195f4bcd99c69ed019c3a664-166",
+          "sha256": "0b0c23fa8cae50d27e2290f56160d62d79f0d54d6dd36b7e02ab1ebd67876ba9",
+          "sim_time_s": 49.8,
+          "reason": "route_following",
+          "stop_label": null,
+          "light_label": null,
+          "applied": true,
+          "instance_id": "57d03971bccb4c25b0a97caf16b37c25",
+          "capture_response_ms": 468.0000000007567,
+          "state_before": {
+            "stop_offset_m": -129.0005389404297,
+            "signal_offset_m": -63.50053894042968,
+            "stop_pixel": null,
+            "signal_pixel": null,
+            "speed_mps": 3.99997258186507
+          }
+        },
+        "outcome": "collision",
+        "stop_offset_m": -130.20056640625,
+        "signal_offset_m": -64.70056640624999,
+        "graphics": {
+          "vendor": "NVIDIA Corporation",
+          "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+          "version": "4.6.0 NVIDIA 576.52",
+          "cameras": 6,
+          "windows": 7
+        }
+      },
+      "error": null,
+      "outcomes": [
+        "route_following",
+        "signal_approach",
+        "signal_observed_green",
+        "stop_approach",
+        "stop_observed_brake",
+        "stop_observed_release"
+      ],
+      "requests": 167,
+      "actions": 167
+    },
+    {
+      "name": "B1",
+      "mode": "synchronous",
+      "variant": 1,
+      "wall_s": 127.6720000000023,
+      "simulation_ended": true,
+      "final": {
+        "tick": 501,
+        "sim_time_s": 50.1,
+        "speed_mps": 1.8065207009060409,
+        "applied_action": [
+          2.74107730351858e-06,
+          6.0319896846028345e-06
+        ],
+        "controller": "Level A \u00b7 route geometry and ego state",
+        "ego_position": [
+          169.64306640625,
+          3.499999761581421
+        ],
+        "progress": 0.9978367660984848,
+        "route_m": 165.0,
+        "travelled_m": 164.64306640625,
+        "decision": {
+          "packet_id": "e6395fddeff9402fa6844f5be123b421-166",
+          "sha256": "0b0c23fa8cae50d27e2290f56160d62d79f0d54d6dd36b7e02ab1ebd67876ba9",
+          "sim_time_s": 49.8,
+          "reason": "route_following",
+          "stop_label": null,
+          "light_label": null,
+          "applied": true,
+          "instance_id": "57d03971bccb4c25b0a97caf16b37c25",
+          "capture_response_ms": 452.9999999977008,
+          "state_before": {
+            "stop_offset_m": -129.0005389404297,
+            "signal_offset_m": -63.50053894042968,
+            "stop_pixel": null,
+            "signal_pixel": null,
+            "speed_mps": 3.99997258186507
+          }
+        },
+        "outcome": "collision",
+        "stop_offset_m": -130.20056640625,
+        "signal_offset_m": -64.70056640624999,
+        "graphics": {
+          "vendor": "NVIDIA Corporation",
+          "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+          "version": "4.6.0 NVIDIA 576.52",
+          "cameras": 6,
+          "windows": 7
+        }
+      },
+      "error": null,
+      "outcomes": [
+        "route_following",
+        "signal_approach",
+        "signal_observed_green",
+        "stop_approach",
+        "stop_observed_brake",
+        "stop_observed_release"
+      ],
+      "requests": 167,
+      "actions": 167
+    },
+    {
+      "name": "B2",
+      "mode": "synchronous",
+      "variant": 2,
+      "wall_s": 145.125,
+      "simulation_ended": false,
+      "final": {
+        "tick": 555,
+        "sim_time_s": 55.5,
+        "speed_mps": 3.9999752087463984,
+        "applied_action": [
+          -1.025111262675793e-05,
+          5.4542245272237725e-06
+        ],
+        "controller": "Level A \u00b7 route geometry and ego state",
+        "ego_position": [
+          159.4478302001953,
+          3.49944806098938
+        ],
+        "progress": 0.9360474557587595,
+        "route_m": 165.0,
+        "travelled_m": 154.4478302001953,
+        "decision": {
+          "packet_id": "ee77521e976e44e1a16ad28d5549d8bf-184",
+          "sha256": "0c61e02b1a6b4b1dc0e332c0050a3a0ec226eb54df58e1bcb888be5749e81b4b",
+          "sim_time_s": 55.2,
+          "reason": "route_following",
+          "stop_label": null,
+          "light_label": null,
+          "applied": true,
+          "instance_id": "57d03971bccb4c25b0a97caf16b37c25",
+          "capture_response_ms": 500.0,
+          "state_before": {
+            "stop_offset_m": -118.80530273437499,
+            "signal_offset_m": -53.30530273437499,
+            "stop_pixel": null,
+            "signal_pixel": null,
+            "speed_mps": 3.999975208070331
+          }
+        },
+        "outcome": null,
+        "stop_offset_m": -120.0053302001953,
+        "signal_offset_m": -54.50533020019531,
+        "graphics": {
+          "vendor": "NVIDIA Corporation",
+          "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+          "version": "4.6.0 NVIDIA 576.52",
+          "cameras": 6,
+          "windows": 7
+        }
+      },
+      "error": null,
+      "outcomes": [
+        "route_following",
+        "signal_approach",
+        "signal_observed_green",
+        "signal_observed_red",
+        "signal_observed_yellow",
+        "stop_approach",
+        "stop_observed_brake",
+        "stop_observed_release"
+      ],
+      "requests": 185,
+      "actions": 185
+    }
+  ]
+}

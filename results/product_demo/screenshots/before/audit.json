@@ -1,0 +1,146 @@
+[
+  {
+    "width": 1366,
+    "route": "overview",
+    "file": "1366-overview.png",
+    "bodyHeight": 768,
+    "title": "Recognition Studio",
+    "errors": []
+  },
+  {
+    "width": 1366,
+    "route": "classification",
+    "file": "1366-classification.png",
+    "bodyHeight": 768,
+    "title": "Classification Lab",
+    "errors": []
+  },
+  {
+    "width": 1366,
+    "route": "image",
+    "file": "1366-image.png",
+    "bodyHeight": 798,
+    "title": "Image Lab",
+    "errors": []
+  },
+  {
+    "width": 1366,
+    "route": "video",
+    "file": "1366-video.png",
+    "bodyHeight": 768,
+    "title": "Video Lab",
+    "errors": []
+  },
+  {
+    "width": 1366,
+    "route": "simulation",
+    "file": "1366-simulation.png",
+    "bodyHeight": 789,
+    "title": "Simulation Lab",
+    "errors": []
+  },
+  {
+    "width": 1366,
+    "route": "research",
+    "file": "1366-research.png",
+    "bodyHeight": 768,
+    "title": "Research & Models",
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "route": "overview",
+    "file": "1920-overview.png",
+    "bodyHeight": 1080,
+    "title": "Recognition Studio",
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "route": "classification",
+    "file": "1920-classification.png",
+    "bodyHeight": 1080,
+    "title": "Classification Lab",
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "route": "image",
+    "file": "1920-image.png",
+    "bodyHeight": 1080,
+    "title": "Image Lab",
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "route": "video",
+    "file": "1920-video.png",
+    "bodyHeight": 1080,
+    "title": "Video Lab",
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "route": "simulation",
+    "file": "1920-simulation.png",
+    "bodyHeight": 1080,
+    "title": "Simulation Lab",
+    "errors": []
+  },
+  {
+    "width": 1920,
+    "route": "research",
+    "file": "1920-research.png",
+    "bodyHeight": 1080,
+    "title": "Research & Models",
+    "errors": []
+  },
+  {
+    "width": 1024,
+    "route": "overview",
+    "file": "1024-overview.png",
+    "bodyHeight": 768,
+    "title": "Recognition Studio",
+    "errors": []
+  },
+  {
+    "width": 1024,
+    "route": "classification",
+    "file": "1024-classification.png",
+    "bodyHeight": 768,
+    "title": "Classification Lab",
+    "errors": []
+  },
+  {
+    "width": 1024,
+    "route": "image",
+    "file": "1024-image.png",
+    "bodyHeight": 787,
+    "title": "Image Lab",
+    "errors": []
+  },
+  {
+    "width": 1024,
+    "route": "video",
+    "file": "1024-video.png",
+    "bodyHeight": 768,
+    "title": "Video Lab",
+    "errors": []
+  },
+  {
+    "width": 1024,
+    "route": "simulation",
+    "file": "1024-simulation.png",
+    "bodyHeight": 778,
+    "title": "Simulation Lab",
+    "errors": []
+  },
+  {
+    "width": 1024,
+    "route": "research",
+    "file": "1024-research.png",
+    "bodyHeight": 768,
+    "title": "Research & Models",
+    "errors": []
+  }
+]

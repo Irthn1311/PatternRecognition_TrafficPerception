@@ -1,0 +1,55 @@
+{
+  "rows": [
+    {
+      "check": "classified sign through TCP",
+      "scores": [
+        {
+          "class_id": 14,
+          "label": "Stop",
+          "score": 0.9923722743988037
+        },
+        {
+          "class_id": 17,
+          "label": "No entry",
+          "score": 0.005167181137949228
+        },
+        {
+          "class_id": 12,
+          "label": "Priority road",
+          "score": 0.0007948238053359091
+        },
+        {
+          "class_id": 5,
+          "label": "Speed limit 80",
+          "score": 0.00048364655231125653
+        },
+        {
+          "class_id": 10,
+          "label": "No passing for heavy vehicles",
+          "score": 0.00038742439937777817
+        }
+      ]
+    },
+    {
+      "check": "classified light through TCP",
+      "prediction": {
+        "status": "rejected",
+        "label": null,
+        "raw_label": "green",
+        "score": 0.7391869425773621
+      }
+    },
+    {
+      "check": "image, ROI, keyboard score toggle and PNG",
+      "detections": 5
+    },
+    {
+      "check": "recorded RGB, replay without new request and JSONL",
+      "inference": 4
+    },
+    {
+      "check": "research receipts and curves"
+    }
+  ],
+  "errors": []
+}

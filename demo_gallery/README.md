@@ -10,4 +10,4 @@ Quyền phần cảnh và artwork của nhóm theo CC BY 4.0. MetaDrive code the
 
 Ảnh mô tô ban đêm của B.H. Dhiaeddine dùng CC BY-SA 4.0. Bản dùng trong demo đã giảm chiều dài cạnh và bỏ EXIF, giữ cùng giấy phép. [Nguồn ảnh mô tô](https://commons.wikimedia.org/wiki/File:Motorcycle_in_the_city.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-Thư viện phục vụ demo và minh họa lỗi, tách khỏi COCO, Bosch, GTSRB và GTSDB. Xe buýt và mô tô xuất hiện trong ảnh chụp. Video mẫu gồm bốn cảnh MetaDrive.
+Thư viện phục vụ demo và minh họa lỗi, tách khỏi COCO, Bosch, GTSRB và GTSDB. M2-F trả nhãn bus và motorcycle tương ứng trên CPU/CUDA, đồng thời trả thêm một detection traffic_sign ở ảnh mô tô. Video mẫu gồm bốn cảnh MetaDrive. [Response CPU](../results/product_demo/api-cpu.json) · [Response CUDA](../results/product_demo/api-cuda.json).

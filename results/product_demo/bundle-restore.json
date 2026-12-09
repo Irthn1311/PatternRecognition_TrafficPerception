@@ -1,0 +1,432 @@
+{
+  "status": "PASS",
+  "bundles": [
+    {
+      "archive": "TrafficPerception_M2F_Model_Bundle.zip",
+      "bytes": 63108342,
+      "sha256": "52b8a9de3a124d38210a956a23994e0eba8d195d3f9e2aaea4c95c760cdbb374",
+      "crc": "PASS",
+      "manifest_sha256": "1801c8562d896a7bff8c9f13cba217abfe205ffb7ec8cff821e11130175dd399",
+      "payloads": 16
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "bytes": 156344,
+      "sha256": "ee362ad5eaaa9943e17182ee695377e85c0d8ed243047fa84ef7427713cded38",
+      "crc": "PASS",
+      "manifest_sha256": "4d72d4c7fc95dcd08c66a1338bcfdb286896c67c25db09e87cb8ac9b1d21c0b7",
+      "payloads": 33
+    }
+  ],
+  "model_source": "f35db13758aa9f4d1b2f3e513110ee202437733a",
+  "freeze_commit": "3c3c8a819400a2b34b91437be7f6dc9c26ca5562",
+  "models": {
+    "checkpoints/m2f/tpnet_m_general_f2.pt": "2767231c0bdef6498574216ba16d956e5465f3062259eec02f2c7a6bdd13e1ca",
+    "checkpoints/m2h/h4/tpnet_sign_1280.pt": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+    "checkpoints/m2f/tpnet_light_f3.pt": "ccbebc6e534c7392ebb3eb3968a2f7e3384c88a8a7fcf2c5a3dd86db89ddaf53",
+    "checkpoints/m1/sign.pt": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+    "checkpoints/m2f/lightcnn_f3.pt": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+  },
+  "verified_frozen_sources": {
+    "perception_core/m2f_runtime.py": "356d7df6d037865d0a3c38dcd283224c3785bd4cfb83a59f374d2518ac2f9878",
+    "perception_core/tpnet_runtime.py": "7242ed5d09c7b1194f5933ec2df0c3424d170ff135377495df33689ea2e05760",
+    "project3_ml/m2f/model_f.py": "81f0bded4ccd4b9c5cfdd46ed3a4396ab6b581c4135b500da8276cf1699db4c1",
+    "project3_ml/m2f/f4_confirm.py": "2145fdb5e7b3279efa2caa82f9d10cfd9e18ba3a93c09020240d6eb43116e8f0",
+    "project3_ml/m2r/metrics.py": "86b4ed4a97109e8be15db878097bfe69ad86ab448c9d40adf39d1c6a0cad391a",
+    "results/m2f/freeze.json": "e2f23331376efea7015654340fb6ea79345d0024b5ca59c9078f8a777d553781"
+  },
+  "files": [
+    {
+      "archive": "TrafficPerception_M2F_Model_Bundle.zip",
+      "member": "checkpoints/m2f/tpnet_m_general_f2.pt",
+      "path": "checkpoints/m2f/tpnet_m_general_f2.pt",
+      "bytes": 19711252,
+      "sha256": "2767231c0bdef6498574216ba16d956e5465f3062259eec02f2c7a6bdd13e1ca",
+      "status": "restored"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Model_Bundle.zip",
+      "member": "checkpoints/m2h/h4/tpnet_sign_1280.pt",
+      "path": "checkpoints/m2h/h4/tpnet_sign_1280.pt",
+      "bytes": 19709509,
+      "sha256": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+      "status": "restored"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Model_Bundle.zip",
+      "member": "checkpoints/m2f/tpnet_light_f3.pt",
+      "path": "checkpoints/m2f/tpnet_light_f3.pt",
+      "bytes": 19710800,
+      "sha256": "ccbebc6e534c7392ebb3eb3968a2f7e3384c88a8a7fcf2c5a3dd86db89ddaf53",
+      "status": "restored"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Model_Bundle.zip",
+      "member": "checkpoints/m1/sign.pt",
+      "path": "checkpoints/m1/sign.pt",
+      "bytes": 1340737,
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "status": "restored"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Model_Bundle.zip",
+      "member": "checkpoints/m2f/lightcnn_f3.pt",
+      "path": "checkpoints/m2f/lightcnn_f3.pt",
+      "bytes": 108111,
+      "sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318",
+      "status": "restored"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Model_Bundle.zip",
+      "member": "results/m2f/freeze.json",
+      "path": "results/m2f/freeze.json",
+      "bytes": 3385,
+      "sha256": "e2f23331376efea7015654340fb6ea79345d0024b5ca59c9078f8a777d553781",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Model_Bundle.zip",
+      "member": "results/m2f/summary.json",
+      "path": "results/m2f/summary.json",
+      "bytes": 10470,
+      "sha256": "6c3e2897f66c638f5df7db23713fec18d4c72794eec2ef388b4cba57a9c7bb1e",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Model_Bundle.zip",
+      "member": "samples/m2f_api_smoke/coco_dev_0.jpg",
+      "path": "runs/m3i/samples/m2f_api_smoke/coco_dev_0.jpg",
+      "bytes": 212198,
+      "sha256": "477de839e7428e9589ebb75bed16d52277f36bdb347e71d5137eecddf2efb3c9",
+      "status": "restored"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Model_Bundle.zip",
+      "member": "samples/m2f_api_smoke/coco_dev_1.jpg",
+      "path": "runs/m3i/samples/m2f_api_smoke/coco_dev_1.jpg",
+      "bytes": 201620,
+      "sha256": "2cdadbb24004cb136f7d1ee7417ccf1605780f7bf2e22c2b047f6b7ecc0018b5",
+      "status": "restored"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Model_Bundle.zip",
+      "member": "samples/m2f_api_smoke/gtsdb_dev_0.png",
+      "path": "runs/m3i/samples/m2f_api_smoke/gtsdb_dev_0.png",
+      "bytes": 1923381,
+      "sha256": "7aa3e42f533f90d9cdbfb43ea225a524903d527a0a9a99f6d4309123c5172cac",
+      "status": "restored"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Model_Bundle.zip",
+      "member": "samples/m2f_api_smoke/gtsdb_dev_1.png",
+      "path": "runs/m3i/samples/m2f_api_smoke/gtsdb_dev_1.png",
+      "bytes": 2076559,
+      "sha256": "8fe827e20114dc96ee003d98aa3f1f5756be1e831c56026a52adff4b7b214281",
+      "status": "restored"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Model_Bundle.zip",
+      "member": "samples/m2f_api_smoke/bosch_dev_0.png",
+      "path": "runs/m3i/samples/m2f_api_smoke/bosch_dev_0.png",
+      "bytes": 1192564,
+      "sha256": "ed7687fa81a3c893878166df5289005d1cbdbda5fb5105ca610841157db208c5",
+      "status": "restored"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Model_Bundle.zip",
+      "member": "samples/m2f_api_smoke/bosch_dev_1.png",
+      "path": "runs/m3i/samples/m2f_api_smoke/bosch_dev_1.png",
+      "bytes": 1300774,
+      "sha256": "62f75b121e59999a06434e2c1d8b6c060a91053ed7569f4aee6796f5009df8c3",
+      "status": "restored"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Model_Bundle.zip",
+      "member": "requirements-windows-m2f-inference.txt",
+      "path": null,
+      "bytes": 371,
+      "sha256": "ed28b92d7fff739437647dd3468c5dab2ac1320b23d65d78c029a50fd9ca998e",
+      "status": "verified_in_zip"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Model_Bundle.zip",
+      "member": "WINDOWS_M2F_INFERENCE_GUIDE.md",
+      "path": null,
+      "bytes": 2167,
+      "sha256": "44304ba91888360dbb369bd81d347c8b78761329a6353d94116ed1b72f6532b0",
+      "status": "verified_in_zip"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Model_Bundle.zip",
+      "member": "restore_bundle.py",
+      "path": null,
+      "bytes": 2214,
+      "sha256": "f75f875c474316fc157f775d4c5fbed576f9dff6dced91068a7ef32e552d3fe7",
+      "status": "verified_in_zip"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "runs/m2f/f2_general/curves.csv",
+      "path": "runs/m2f/f2_general/curves.csv",
+      "bytes": 3027,
+      "sha256": "2c23db32baf8db153422d0e508d21937c76961e17abc99a6cd9bb2e94008a71f",
+      "status": "restored"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "runs/m2f/f2_general/receipt.json",
+      "path": "runs/m2f/f2_general/receipt.json",
+      "bytes": 12454,
+      "sha256": "4865087722c1785ae2fd00b663519d55c5a3024eda426398e9aaa251ecd75875",
+      "status": "restored"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "runs/m2f/f3_light/tpnet_light_f3/curves.csv",
+      "path": "runs/m2f/f3_light/tpnet_light_f3/curves.csv",
+      "bytes": 1547,
+      "sha256": "869294f234bedcf7ca0b99a13e1fd5460b33c21324515d8b1ab107f118e3268f",
+      "status": "restored"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "runs/m2f/f3_light/tpnet_light_f3/receipt.json",
+      "path": "runs/m2f/f3_light/tpnet_light_f3/receipt.json",
+      "bytes": 6969,
+      "sha256": "62497e6edfb0e96c05e92b699117e40eef3601af6c78cb84e86aa4cbcd41e3ae",
+      "status": "restored"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "runs/m2f/m2f_final_model.executed.ipynb",
+      "path": "runs/m2f/m2f_final_model.executed.ipynb",
+      "bytes": 137394,
+      "sha256": "bcaf639be369f0e3964b7498ae19645e30dd1198cffe55d9a0916c8ae548f25d",
+      "status": "restored"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "docs/handoffs/M2_F_HANDOFF.md",
+      "path": "docs/handoffs/M2_F_HANDOFF.md",
+      "bytes": 9229,
+      "sha256": "89e5b2e5a913f693ffde388e57fbee1cabaf2c3c8cd0a12818867102acad5e63",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2f/closure_audit.json",
+      "path": "results/m2f/closure_audit.json",
+      "bytes": 5617,
+      "sha256": "b2854083ff922356391ab413bf3c9542005d8b93720dc4962725c3f04b5a42eb",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2f/confirmation.json",
+      "path": "results/m2f/confirmation.json",
+      "bytes": 79578,
+      "sha256": "edbd26829f9929289df593f8c49ee562e2b2858765c1feee0863c630c393fad0",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2f/f0_hardware_profile.json",
+      "path": "results/m2f/f0_hardware_profile.json",
+      "bytes": 6482,
+      "sha256": "b06264b3ad8f23f811537670b448618d3902fe8c06729f7dffdc958a43568334",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2f/f0_integrity_audit.json",
+      "path": "results/m2f/f0_integrity_audit.json",
+      "bytes": 8133,
+      "sha256": "a294f0ed60a9129fe833a414b64c206610c3aa84686dacd790e1a588a7d1989e",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2f/f1_dataset_audit.json",
+      "path": "results/m2f/f1_dataset_audit.json",
+      "bytes": 2265,
+      "sha256": "af0726b008b5dd0a26f1d91390b6ea83147f25bc9983b48e1cd7b8e6ee61c1e6",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2f/f2_dev_error_analysis.json",
+      "path": "results/m2f/f2_dev_error_analysis.json",
+      "bytes": 4994,
+      "sha256": "f4b57fc3beade5bcd45c976a942decfe79bc4ff603eb7c21f0a699087ba94827",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2f/f2_general_curves.csv",
+      "path": "results/m2f/f2_general_curves.csv",
+      "bytes": 3027,
+      "sha256": "2c23db32baf8db153422d0e508d21937c76961e17abc99a6cd9bb2e94008a71f",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2f/f2_general_results.json",
+      "path": "results/m2f/f2_general_results.json",
+      "bytes": 2350,
+      "sha256": "0167ef25c9ac0d0ab1ea7ff3482318fccdabd2d79ab29795b18dc86538ee5067",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2f/f3_light_curves.csv",
+      "path": "results/m2f/f3_light_curves.csv",
+      "bytes": 1547,
+      "sha256": "869294f234bedcf7ca0b99a13e1fd5460b33c21324515d8b1ab107f118e3268f",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2f/f3_light_results.json",
+      "path": "results/m2f/f3_light_results.json",
+      "bytes": 2961,
+      "sha256": "315eae9f9e2f70e716410de386f01f2fd130dfde9ae1c02f10a5e16649043c84",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2f/freeze.json",
+      "path": "results/m2f/freeze.json",
+      "bytes": 3385,
+      "sha256": "e2f23331376efea7015654340fb6ea79345d0024b5ca59c9078f8a777d553781",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2f/notebook.json",
+      "path": "results/m2f/notebook.json",
+      "bytes": 391,
+      "sha256": "cbb75935c8dfdf3d0b7ae0ae995431d96dfebfb8b78200119dd386b8204f94e5",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2f/runtime.json",
+      "path": "results/m2f/runtime.json",
+      "bytes": 2129,
+      "sha256": "9d16992f09d410662f394182598b0ee5c0cd663ab0a2abb7c1aea0196539aaa5",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2f/summary.json",
+      "path": "results/m2f/summary.json",
+      "bytes": 10470,
+      "sha256": "6c3e2897f66c638f5df7db23713fec18d4c72794eec2ef388b4cba57a9c7bb1e",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2h/artifact_inventory.json",
+      "path": "results/m2h/artifact_inventory.json",
+      "bytes": 2965,
+      "sha256": "c6a0fe72e054a887be6d021a8eaeddc9cf906ffd192f3aa43aad8777dcde8562",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2h/confirmation.json",
+      "path": "results/m2h/confirmation.json",
+      "bytes": 94972,
+      "sha256": "90dfde32569d38344ce062a0eebcc257fcb4a9c1a1c8b68ee7a242cbc1f1d556",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2h/desktop_preflight.json",
+      "path": "results/m2h/desktop_preflight.json",
+      "bytes": 1950,
+      "sha256": "2905565c1ad9ac58fd9298b8764b48cb11b61c98313fad1058ebbae0fb65def3",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2h/freeze.json",
+      "path": "results/m2h/freeze.json",
+      "bytes": 2570,
+      "sha256": "b0b890f28fc20e33ab9a94231d4725fbac61f56c3cf2782ab76d42d176a897cb",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2h/h1_confirmation_preregistration.json",
+      "path": "results/m2h/h1_confirmation_preregistration.json",
+      "bytes": 2930,
+      "sha256": "eb430fad1e094b8a274b5301b62c22ce66cc3319d97cd22dc3e4830dca884c71",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2h/h1_dataset_audit.json",
+      "path": "results/m2h/h1_dataset_audit.json",
+      "bytes": 3269,
+      "sha256": "17af127199522680928efdf78d5937f2797a0362e21b157122c311b543e92463",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2h/h2_verification.json",
+      "path": "results/m2h/h2_verification.json",
+      "bytes": 1053,
+      "sha256": "7c7f8d61838f1f9acd7bb22b40c0396526e11367fa561f67981e01c86a349084",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2h/h3_ablation.json",
+      "path": "results/m2h/h3_ablation.json",
+      "bytes": 19328,
+      "sha256": "b769343d244596373ed12ee11ea86f11e8b7973f8615b73e341c967b9932ddb1",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2h/h4_results.json",
+      "path": "results/m2h/h4_results.json",
+      "bytes": 6114,
+      "sha256": "389e2ef1e7aaf103c0b1a1784b7e1926d9fffd4c3de69164989e0e7dcacd8ad0",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2h/migration_receipt.json",
+      "path": "results/m2h/migration_receipt.json",
+      "bytes": 647,
+      "sha256": "d2070ee079f62f452b7d894b451baa5bed5ed434951367e9ce226648e7dcc008",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2h/notebook.json",
+      "path": "results/m2h/notebook.json",
+      "bytes": 397,
+      "sha256": "c0a30afcfcc8f3c10998369e05443bac0b49d22b25e04698027b78a697923b37",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2h/runtime.json",
+      "path": "results/m2h/runtime.json",
+      "bytes": 2742,
+      "sha256": "a38f02c829992291ee695b5bb664574b3232a1a6626ac38447442337ab31e09c",
+      "status": "tracked_matches_git"
+    },
+    {
+      "archive": "TrafficPerception_M2F_Training_Receipts_Bundle.zip",
+      "member": "results/m2h/summary.json",
+      "path": "results/m2h/summary.json",
+      "bytes": 10230,
+      "sha256": "33fcfd058d734fbf933be96149bc0925e262d7ed8e6f44591ce283d624112cb4",
+      "status": "tracked_matches_git"
+    }
+  ]
+}

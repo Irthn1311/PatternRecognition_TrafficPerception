@@ -1,0 +1,102 @@
+{
+  "status": "PASS",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "gpu_total_mib": 4096,
+  "driver": "576.52",
+  "os": "Windows 11 x64",
+  "host_memory_kib": 16564728,
+  "gallery_counts": {
+    "image": 14,
+    "video": 4,
+    "sign": 19,
+    "light": 9
+  },
+  "media_bytes": 3114526,
+  "checksums": {
+    "scene-s01-000": "ae5fa8160d8d065dff0908c0bbb9c03485ff3ea3b3865fa1aebe1068729eedbe",
+    "scene-s01-021": "c4c96ae77e3644e1a66bb5ae757d6c8bcf7d765391320d3b6339ce430983be3f",
+    "scene-s01-042": "3e56533e1e94747a479cc702569229a2a2e79b134815109f8533d3684a844f94",
+    "video-s01": "dbee1bb701ca8886ac26720a420b733f19a8fae1d013918a4d2184e0fe5a949c",
+    "scene-s02-004": "c6841fcacf4df8887fdec251cfd22fce01c6537a90de0b0e1be8196bf0cae8c4",
+    "scene-s02-016": "4032481e9181bb5bb46bdfb3725244d84043c033071a67dce8519c0ad3dfdd9b",
+    "scene-s02-031": "06b48049fed00db1b831a9c03d86b54a41c651e60d84c938d559b00f6dcab887",
+    "video-s02": "9b9cb75700a687d49519543ec23ed968ece6414eb96e9c8b12f5a07fabc43a1b",
+    "scene-s03-000": "94e14a712862ab243df7a8d0523eadd8c966e9fd4459da3e282710860e28069a",
+    "scene-s03-026": "ac8094aa16c4d81b40907dfb094f1d4fbc5e2a582b109b279b2270092b31652b",
+    "scene-s03-049": "6031d5e93b82df37032c239c2c30536ae9705586858f7d2f6ac333cad8d6be2f",
+    "video-s03": "aa6dc53f90dc31298b37ecb513f72e735adb0d4c3377971ae539dbf7d45e7e82",
+    "scene-j01-017": "1992c6db37d78ca27315318f4dfd595190fe3c4cdd2e6c57d2f60032562d003b",
+    "scene-j01-052": "446554d3cbcaf4fa55b98fa14f8917c4bc77f29f8cfd2c00a12c5127062b9c9b",
+    "scene-j01-088": "ca4d71d6c525558a82077b9beeeb094ac40da0fc891a9618e09ecce2500b7f1e",
+    "video-j01": "47d5203f79350a1145d7b289c5aff4db2c401fdef7884e80e01cdee1d499881d",
+    "sign-00": "a99f7e73caf1d232a445ede1e6b4254e54b3891e442859ca490b07ee3e506df3",
+    "sign-01": "5bed7416604f92e1fe4cd6d7cf56645b85be70e81767111ea7bbf9b4b9f7a2c2",
+    "sign-02": "1f788e3b0c2cc4c8be39483d9b08552694f82a543480389e9ddb9102b212bf0d",
+    "sign-03": "5e825a2e9991f767b36b054e0f950526c06ac0215e03fbd2cbb9d809b636c6fc",
+    "sign-04": "0ded6105fd2be58bcec15cf3a8fc32c23f79effe9c70e2d2320b2f9ef4940c3b",
+    "sign-05": "b0cf10d96718649285afd4f6bd2a31fbf15a355601a21d92915e09ab5a242ffa",
+    "sign-07": "b5fa9500f1a1918e37d82af9a5e18ffcba8c48c29aeecab2ac50e2af167765aa",
+    "sign-08": "838627252ec2e5013243e68e92f10ab0c0962d18b3ab16a861a1acfc6833a634",
+    "sign-09": "405920bdf655125f407eeb1f8ccf1eddc14d7e152f13d5de9315f88f624af50d",
+    "sign-12": "09808afe8eb249a3cc594c21392e6b482c6279a744ce8a01bdef026f1516cc3e",
+    "sign-13": "03893af62df4db50fb26f752a2f6ca7b3ca112fde1dce28c117a2a4b920c8e52",
+    "sign-14": "07bd380086b1dcf2a0445e5ec48c293687f4ec0f490c46413c78b3e068a40f22",
+    "sign-15": "0afed5e70b25afa21339dc5d4893cfa6c866a0df7e120b9b60f99e7549e3f8a8",
+    "sign-17": "792f6304618a8f839a254425bee9b9a29b45234c8557b63195b090684fd4a4af",
+    "sign-18": "8292e59688d2c1e6e1f8ec7f14bd03cba935b314a6c01b8bdfa81db869f68f16",
+    "sign-33": "14f601530c40dc8d76f514f649797f62cf9314327d74efdaccfa71f8f3c72c64",
+    "sign-34": "0486b26bdf25c746cf47fb25338785374cd922af72f96a115833e58dff851f1f",
+    "sign-35": "bc19a00b9eb6441e0e344f7189dd3d6d082aaca11086e47b5c0f244d60a84733",
+    "sign-38": "d0dab7fbc108a034377f4646104fb5dd9043665780353b0bbd9aa0316cda605a",
+    "light-red-0": "815d2e40a60b100942623d15030550914457904eb5fe4a31796c40bec106a18f",
+    "light-red-1": "b37f0f117094f584a43b46da007088684f89f7be07da5f41cbdb77d77ffbd4c4",
+    "light-red-2": "8bb7625201fb5bb0a61b1a58ce4860237519f231fb03c017d38f08f4967ba283",
+    "light-yellow-0": "26e1b2bc2687c1eee0d8d93f973b7ef3f4c48433acf380d3989cdad69beba080",
+    "light-yellow-1": "2f7df7d796d2698556ed36d26095e18148539a5dca07ef908b2fb3374e302280",
+    "light-yellow-2": "7b16e378c7139f03c3b8ebd0732b89c7aacf0af885c12ec4ef7d8bc0d7a1a873",
+    "light-green-0": "f55e54cd934ab7f8251edca3341ea595f25e6ca49b2b6b8af85bb1fdac6b0ea0",
+    "light-green-1": "1d9fe4e8fe3dac2f577d6b9531dde54583e5a78175e172f9f7d2d171441d58b0",
+    "light-green-2": "034ab928d308e0c3d19a5d33f9c2433cf62c117b85b927a75879ab6e5b4ab80a",
+    "photo-saigon-bus": "dc975795797c84c2de23ba31516815cfd255231420b64cf0c6e84ce5eb1a5f92",
+    "photo-motorcycle-night": "e5d6c68844b65b46a570e3d21c14b9a7bd6aa7b5686a0ec28d86cbcf945b93ce"
+  },
+  "tcp_wall_ms": {
+    "cpu": {
+      "/predict/sign": 72.43,
+      "/predict/light": 16.456,
+      "/analyze/image": 5940.656,
+      "/analyze/frame": 6044.274
+    },
+    "cuda": {
+      "/predict/sign": 1223.527,
+      "/predict/light": 110.148,
+      "/analyze/image": 1658.495,
+      "/analyze/frame": 1480.666
+    }
+  },
+  "photo_classes": {
+    "cpu": {
+      "photo-saigon-bus": [
+        "bus",
+        "person"
+      ],
+      "photo-motorcycle-night": [
+        "traffic_sign",
+        "motorcycle"
+      ]
+    },
+    "cuda": {
+      "photo-saigon-bus": [
+        "bus",
+        "person"
+      ],
+      "photo-motorcycle-night": [
+        "traffic_sign",
+        "motorcycle"
+      ]
+    }
+  },
+  "method": "Endpoint-specific actual wall observations in API smoke. GPU peak is a sampled whole-device counter from the locked journey attempts. No new long benchmark.",
+  "journey_metrics": "results/product_demo/journey-metrics.json",
+  "historical_baseline_latency": "results/m4/live_transport.json"
+}

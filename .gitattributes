@@ -30,4 +30,5 @@ demo_gallery/manifest.json text eol=lf
 project3_ml/notebooks/final_product_recognition.ipynb text eol=lf
 results/product_demo/**/*.json text eol=lf
 results/product_demo/**/*.ipynb text eol=lf
+results/product_demo/**/*.md text eol=lf
 results/product_demo/SHA256SUMS.txt text eol=lf

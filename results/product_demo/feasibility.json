@@ -1,0 +1,1363 @@
+[
+  {
+    "scene": "S01",
+    "tick": 0,
+    "input_sha256": "23b7b08e4a578a9f7579d1ef422f70fb45b058cefdead244b7123563d3c4929d",
+    "raw": {
+      "frame": {
+        "episode_id": "one-shot-5e896274f51b4ebfacdc2e3796b54864",
+        "frame_id": 0,
+        "captured_monotonic_s": 23645.562,
+        "source": "image"
+      },
+      "width": 640,
+      "height": 360,
+      "model_versions": [
+        "tpnet-m-quality-general-m2f-v1",
+        "tpnet-sign-specialist-v1",
+        "tpnet-light-quality-m2f-v1",
+        "gtsrb-e3-rescnn-s44-v1",
+        "lightcnn-f3-detroi-v1"
+      ],
+      "latency_ms": 2605.424800000037,
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            380,
+            121,
+            410,
+            151
+          ],
+          "coarse_class": "traffic_sign",
+          "detector_score": 0.6201568245887756,
+          "classifier_status": "known",
+          "classifier_label": "Stop",
+          "classifier_score": 0.9965835213661194,
+          "model_id": "tpnet-m-t3-v1",
+          "track_id": null,
+          "calibrated_range": null
+        }
+      ],
+      "status": "ok",
+      "runtime": {
+        "roi": {
+          "traffic_sign": {
+            "roi_candidates": 1,
+            "classified": 1,
+            "roi_cap": 16,
+            "roi_cap_skipped": 0
+          },
+          "traffic_light": {
+            "roi_candidates": 0,
+            "classified": 0,
+            "roi_cap": 16,
+            "roi_cap_skipped": 0
+          }
+        },
+        "classification_skips": [],
+        "candidate_boxes": 1,
+        "box_cap_dropped": 0,
+        "component_latency_ms": {
+          "general": 1801.935,
+          "sign_detector": 314.83,
+          "light_detector": 323.707,
+          "traffic_sign_classification": 163.739
+        }
+      }
+    },
+    "roi_oracle": [
+      {
+        "truth": {
+          "coarse_class": "traffic_sign",
+          "instance": "stop",
+          "fine": 14,
+          "bbox_xyxy_px": [
+            380,
+            121,
+            409,
+            151
+          ],
+          "projection": {
+            "bbox_xyxy_px": [
+              377,
+              119,
+              412,
+              153
+            ],
+            "unclipped_xyxy_px": [
+              377,
+              119,
+              412,
+              153
+            ],
+            "clipped": false
+          },
+          "changed_pixels": 711,
+          "visibility": "visible"
+        },
+        "sha256": "3efb13730c286938c3e409222cf0e2d3b367a30bb0c50db70c84da328077e239",
+        "response": {
+          "model_id": "sign-recognition-gtsrb-m1-v1",
+          "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+          "predictions": [
+            {
+              "class_id": 14,
+              "label": "Stop",
+              "score": 0.9916531443595886
+            },
+            {
+              "class_id": 17,
+              "label": "No entry",
+              "score": 0.006629000883549452
+            },
+            {
+              "class_id": 0,
+              "label": "Speed limit 20",
+              "score": 0.00029560827533714473
+            }
+          ]
+        }
+      }
+    ],
+    "gt_for_audit": [
+      {
+        "coarse_class": "traffic_sign",
+        "instance": "stop",
+        "fine": 14,
+        "bbox_xyxy_px": [
+          380,
+          121,
+          409,
+          151
+        ],
+        "projection": {
+          "bbox_xyxy_px": [
+            377,
+            119,
+            412,
+            153
+          ],
+          "unclipped_xyxy_px": [
+            377,
+            119,
+            412,
+            153
+          ],
+          "clipped": false
+        },
+        "changed_pixels": 711,
+        "visibility": "visible"
+      }
+    ],
+    "vram_mib_sample": [
+      3012
+    ]
+  },
+  {
+    "scene": "S01",
+    "tick": 32,
+    "input_sha256": "1d49261d008c5abeda9d77cdaa55101393d7a5f7c26443b2d0613cb8fa7cfb0c",
+    "raw": {
+      "frame": {
+        "episode_id": "one-shot-06a3d13c3fa7488087d9cdb32dc7ff06",
+        "frame_id": 0,
+        "captured_monotonic_s": 23649.14,
+        "source": "image"
+      },
+      "width": 640,
+      "height": 360,
+      "model_versions": [
+        "tpnet-m-quality-general-m2f-v1",
+        "tpnet-sign-specialist-v1",
+        "tpnet-light-quality-m2f-v1",
+        "gtsrb-e3-rescnn-s44-v1",
+        "lightcnn-f3-detroi-v1"
+      ],
+      "latency_ms": 612.0917000007466,
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            422,
+            112,
+            474,
+            161
+          ],
+          "coarse_class": "traffic_sign",
+          "detector_score": 0.8137828707695007,
+          "classifier_status": "known",
+          "classifier_label": "Stop",
+          "classifier_score": 0.9826058149337769,
+          "model_id": "tpnet-m-t3-v1",
+          "track_id": null,
+          "calibrated_range": null
+        }
+      ],
+      "status": "ok",
+      "runtime": {
+        "roi": {
+          "traffic_sign": {
+            "roi_candidates": 1,
+            "classified": 1,
+            "roi_cap": 16,
+            "roi_cap_skipped": 0
+          },
+          "traffic_light": {
+            "roi_candidates": 0,
+            "classified": 0,
+            "roi_cap": 16,
+            "roi_cap_skipped": 0
+          }
+        },
+        "classification_skips": [],
+        "candidate_boxes": 1,
+        "box_cap_dropped": 0,
+        "component_latency_ms": {
+          "general": 132.833,
+          "sign_detector": 293.787,
+          "light_detector": 177.563,
+          "traffic_sign_classification": 7.541
+        }
+      }
+    },
+    "roi_oracle": [
+      {
+        "truth": {
+          "coarse_class": "traffic_sign",
+          "instance": "stop",
+          "fine": 14,
+          "bbox_xyxy_px": [
+            423,
+            111,
+            473,
+            161
+          ],
+          "projection": {
+            "bbox_xyxy_px": [
+              419,
+              107,
+              477,
+              165
+            ],
+            "unclipped_xyxy_px": [
+              419,
+              107,
+              477,
+              165
+            ],
+            "clipped": false
+          },
+          "changed_pixels": 2030,
+          "visibility": "visible"
+        },
+        "sha256": "9bd93723fe8d9f7bf8d697028e94ee9fd271cedbcf9c1de98d237032057c0fe9",
+        "response": {
+          "model_id": "sign-recognition-gtsrb-m1-v1",
+          "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+          "predictions": [
+            {
+              "class_id": 14,
+              "label": "Stop",
+              "score": 0.9790166020393372
+            },
+            {
+              "class_id": 17,
+              "label": "No entry",
+              "score": 0.017784547060728073
+            },
+            {
+              "class_id": 0,
+              "label": "Speed limit 20",
+              "score": 0.000555577571503818
+            }
+          ]
+        }
+      }
+    ],
+    "gt_for_audit": [
+      {
+        "coarse_class": "traffic_sign",
+        "instance": "stop",
+        "fine": 14,
+        "bbox_xyxy_px": [
+          423,
+          111,
+          473,
+          161
+        ],
+        "projection": {
+          "bbox_xyxy_px": [
+            419,
+            107,
+            477,
+            165
+          ],
+          "unclipped_xyxy_px": [
+            419,
+            107,
+            477,
+            165
+          ],
+          "clipped": false
+        },
+        "changed_pixels": 2030,
+        "visibility": "visible"
+      }
+    ],
+    "vram_mib_sample": [
+      3014
+    ]
+  },
+  {
+    "scene": "S02",
+    "tick": 0,
+    "input_sha256": "d235bba12786d51d9ec00182409581a2357fb6221f11539a5ed6263a1b95efd5",
+    "raw": {
+      "frame": {
+        "episode_id": "one-shot-748e7581154441f88865cd19d6c6d5d1",
+        "frame_id": 0,
+        "captured_monotonic_s": 23667.281,
+        "source": "image"
+      },
+      "width": 640,
+      "height": 360,
+      "model_versions": [
+        "tpnet-m-quality-general-m2f-v1",
+        "tpnet-sign-specialist-v1",
+        "tpnet-light-quality-m2f-v1",
+        "gtsrb-e3-rescnn-s44-v1",
+        "lightcnn-f3-detroi-v1"
+      ],
+      "latency_ms": 496.953099998791,
+      "detections": [],
+      "status": "ok",
+      "runtime": {
+        "roi": {
+          "traffic_sign": {
+            "roi_candidates": 0,
+            "classified": 0,
+            "roi_cap": 16,
+            "roi_cap_skipped": 0
+          },
+          "traffic_light": {
+            "roi_candidates": 0,
+            "classified": 0,
+            "roi_cap": 16,
+            "roi_cap_skipped": 0
+          }
+        },
+        "classification_skips": [],
+        "candidate_boxes": 0,
+        "box_cap_dropped": 0,
+        "component_latency_ms": {
+          "general": 151.575,
+          "sign_detector": 163.182,
+          "light_detector": 181.94
+        }
+      }
+    },
+    "roi_oracle": [
+      {
+        "truth": {
+          "coarse_class": "traffic_light",
+          "instance": "signal",
+          "fine": "red",
+          "bbox_xyxy_px": [
+            349,
+            89,
+            365,
+            132
+          ],
+          "projection": {
+            "bbox_xyxy_px": [
+              349,
+              89,
+              365,
+              132
+            ],
+            "unclipped_xyxy_px": [
+              349,
+              89,
+              365,
+              132
+            ],
+            "clipped": false
+          },
+          "changed_pixels": 669,
+          "visibility": "visible"
+        },
+        "sha256": "82449ce35722de0b6fbf9e4ffb2cb2d79932e0fc28d13c017c0e3f67ae7e0b56",
+        "response": {
+          "prediction": {
+            "status": "known",
+            "label": "red",
+            "raw_label": "red",
+            "score": 0.9997497200965881
+          },
+          "model": "lightcnn-f3-detroi-v1",
+          "sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+        }
+      }
+    ],
+    "gt_for_audit": [
+      {
+        "coarse_class": "traffic_light",
+        "instance": "signal",
+        "fine": "red",
+        "bbox_xyxy_px": [
+          349,
+          89,
+          365,
+          132
+        ],
+        "projection": {
+          "bbox_xyxy_px": [
+            349,
+            89,
+            365,
+            132
+          ],
+          "unclipped_xyxy_px": [
+            349,
+            89,
+            365,
+            132
+          ],
+          "clipped": false
+        },
+        "changed_pixels": 669,
+        "visibility": "visible"
+      }
+    ],
+    "vram_mib_sample": [
+      3058
+    ]
+  },
+  {
+    "scene": "S02",
+    "tick": 15,
+    "input_sha256": "d6a5f2fbe8429a57977a23774b5f18f7bb57214fb767e6f036f4c7508f2f907d",
+    "raw": {
+      "frame": {
+        "episode_id": "one-shot-7f5a05dcc4654929a31bf3f1ae6a543d",
+        "frame_id": 0,
+        "captured_monotonic_s": 23668.296,
+        "source": "image"
+      },
+      "width": 640,
+      "height": 360,
+      "model_versions": [
+        "tpnet-m-quality-general-m2f-v1",
+        "tpnet-sign-specialist-v1",
+        "tpnet-light-quality-m2f-v1",
+        "gtsrb-e3-rescnn-s44-v1",
+        "lightcnn-f3-detroi-v1"
+      ],
+      "latency_ms": 458.95000000018626,
+      "detections": [],
+      "status": "ok",
+      "runtime": {
+        "roi": {
+          "traffic_sign": {
+            "roi_candidates": 0,
+            "classified": 0,
+            "roi_cap": 16,
+            "roi_cap_skipped": 0
+          },
+          "traffic_light": {
+            "roi_candidates": 0,
+            "classified": 0,
+            "roi_cap": 16,
+            "roi_cap_skipped": 0
+          }
+        },
+        "classification_skips": [],
+        "candidate_boxes": 0,
+        "box_cap_dropped": 0,
+        "component_latency_ms": {
+          "general": 128.915,
+          "sign_detector": 156.989,
+          "light_detector": 172.787
+        }
+      }
+    },
+    "roi_oracle": [
+      {
+        "truth": {
+          "coarse_class": "traffic_light",
+          "instance": "signal",
+          "fine": "yellow",
+          "bbox_xyxy_px": [
+            352,
+            82,
+            369,
+            129
+          ],
+          "projection": {
+            "bbox_xyxy_px": [
+              352,
+              81,
+              369,
+              129
+            ],
+            "unclipped_xyxy_px": [
+              352,
+              81,
+              369,
+              129
+            ],
+            "clipped": false
+          },
+          "changed_pixels": 792,
+          "visibility": "visible"
+        },
+        "sha256": "ff3606b6a64da92a6c1ecc5c6d2e43e472c31dbbd17e4d139acdf104a0c0eda8",
+        "response": {
+          "prediction": {
+            "status": "unknown",
+            "label": null,
+            "raw_label": "unknown",
+            "score": 0.6046482920646667
+          },
+          "model": "lightcnn-f3-detroi-v1",
+          "sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+        }
+      }
+    ],
+    "gt_for_audit": [
+      {
+        "coarse_class": "traffic_light",
+        "instance": "signal",
+        "fine": "yellow",
+        "bbox_xyxy_px": [
+          352,
+          82,
+          369,
+          129
+        ],
+        "projection": {
+          "bbox_xyxy_px": [
+            352,
+            81,
+            369,
+            129
+          ],
+          "unclipped_xyxy_px": [
+            352,
+            81,
+            369,
+            129
+          ],
+          "clipped": false
+        },
+        "changed_pixels": 792,
+        "visibility": "visible"
+      }
+    ],
+    "vram_mib_sample": [
+      3058
+    ]
+  },
+  {
+    "scene": "S02",
+    "tick": 30,
+    "input_sha256": "d7d717bc182f074f77459ba9417483a096c350ecfc0d195347afe10fdacd4c37",
+    "raw": {
+      "frame": {
+        "episode_id": "one-shot-23d044e0ddc1482aa7f4a471f039c05e",
+        "frame_id": 0,
+        "captured_monotonic_s": 23669.265,
+        "source": "image"
+      },
+      "width": 640,
+      "height": 360,
+      "model_versions": [
+        "tpnet-m-quality-general-m2f-v1",
+        "tpnet-sign-specialist-v1",
+        "tpnet-light-quality-m2f-v1",
+        "gtsrb-e3-rescnn-s44-v1",
+        "lightcnn-f3-detroi-v1"
+      ],
+      "latency_ms": 481.0709000012139,
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            360,
+            67,
+            385,
+            130
+          ],
+          "coarse_class": "traffic_light",
+          "detector_score": 0.5387384295463562,
+          "classifier_status": "known",
+          "classifier_label": "green",
+          "classifier_score": 0.9938363432884216,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        }
+      ],
+      "status": "ok",
+      "runtime": {
+        "roi": {
+          "traffic_sign": {
+            "roi_candidates": 0,
+            "classified": 0,
+            "roi_cap": 16,
+            "roi_cap_skipped": 0
+          },
+          "traffic_light": {
+            "roi_candidates": 1,
+            "classified": 1,
+            "roi_cap": 16,
+            "roi_cap_skipped": 0
+          }
+        },
+        "classification_skips": [],
+        "candidate_boxes": 1,
+        "box_cap_dropped": 0,
+        "component_latency_ms": {
+          "general": 125.206,
+          "sign_detector": 179.578,
+          "light_detector": 170.948,
+          "traffic_light_classification": 4.965
+        }
+      }
+    },
+    "roi_oracle": [
+      {
+        "truth": {
+          "coarse_class": "traffic_light",
+          "instance": "signal",
+          "fine": "green",
+          "bbox_xyxy_px": [
+            361,
+            68,
+            383,
+            129
+          ],
+          "projection": {
+            "bbox_xyxy_px": [
+              361,
+              68,
+              384,
+              129
+            ],
+            "unclipped_xyxy_px": [
+              361,
+              68,
+              384,
+              129
+            ],
+            "clipped": false
+          },
+          "changed_pixels": 1286,
+          "visibility": "visible"
+        },
+        "sha256": "2cab8322dca1fdeaac2b1366713e8cce8a79f46c112bd230da3c4b0d3d371da0",
+        "response": {
+          "prediction": {
+            "status": "rejected",
+            "label": null,
+            "raw_label": "green",
+            "score": 0.6681904196739197
+          },
+          "model": "lightcnn-f3-detroi-v1",
+          "sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+        }
+      }
+    ],
+    "gt_for_audit": [
+      {
+        "coarse_class": "traffic_light",
+        "instance": "signal",
+        "fine": "green",
+        "bbox_xyxy_px": [
+          361,
+          68,
+          383,
+          129
+        ],
+        "projection": {
+          "bbox_xyxy_px": [
+            361,
+            68,
+            384,
+            129
+          ],
+          "unclipped_xyxy_px": [
+            361,
+            68,
+            384,
+            129
+          ],
+          "clipped": false
+        },
+        "changed_pixels": 1286,
+        "visibility": "visible"
+      }
+    ],
+    "vram_mib_sample": [
+      3058
+    ]
+  },
+  {
+    "scene": "S03",
+    "tick": 0,
+    "input_sha256": "1ffdf3649455eb6045c7efd0480288214a5037a0590b841b75e70ad5c5461e6b",
+    "raw": {
+      "frame": {
+        "episode_id": "one-shot-f31dfb6c5a944695ae07cbf7c9fa3ce7",
+        "frame_id": 0,
+        "captured_monotonic_s": 23688.234,
+        "source": "image"
+      },
+      "width": 640,
+      "height": 360,
+      "model_versions": [
+        "tpnet-m-quality-general-m2f-v1",
+        "tpnet-sign-specialist-v1",
+        "tpnet-light-quality-m2f-v1",
+        "gtsrb-e3-rescnn-s44-v1",
+        "lightcnn-f3-detroi-v1"
+      ],
+      "latency_ms": 435.13249999887194,
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            380,
+            121,
+            410,
+            151
+          ],
+          "coarse_class": "traffic_sign",
+          "detector_score": 0.6251767873764038,
+          "classifier_status": "known",
+          "classifier_label": "Stop",
+          "classifier_score": 0.9966239929199219,
+          "model_id": "tpnet-m-t3-v1",
+          "track_id": null,
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            413,
+            130,
+            435,
+            193
+          ],
+          "coarse_class": "person",
+          "detector_score": 0.479516863822937,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            279,
+            147,
+            348,
+            186
+          ],
+          "coarse_class": "car",
+          "detector_score": 0.34839928150177,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            226,
+            83,
+            291,
+            146
+          ],
+          "coarse_class": "truck",
+          "detector_score": 0.299268513917923,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            368,
+            142,
+            378,
+            172
+          ],
+          "coarse_class": "person",
+          "detector_score": 0.23185046017169952,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            278,
+            147,
+            348,
+            187
+          ],
+          "coarse_class": "truck",
+          "detector_score": 0.15085668861865997,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        }
+      ],
+      "status": "ok",
+      "runtime": {
+        "roi": {
+          "traffic_sign": {
+            "roi_candidates": 1,
+            "classified": 1,
+            "roi_cap": 16,
+            "roi_cap_skipped": 0
+          },
+          "traffic_light": {
+            "roi_candidates": 0,
+            "classified": 0,
+            "roi_cap": 16,
+            "roi_cap_skipped": 0
+          }
+        },
+        "classification_skips": [],
+        "candidate_boxes": 6,
+        "box_cap_dropped": 0,
+        "component_latency_ms": {
+          "general": 117.752,
+          "sign_detector": 150.076,
+          "light_detector": 158.739,
+          "traffic_sign_classification": 7.903
+        }
+      }
+    },
+    "roi_oracle": [
+      {
+        "truth": {
+          "coarse_class": "traffic_sign",
+          "instance": "stop",
+          "fine": 14,
+          "bbox_xyxy_px": [
+            380,
+            121,
+            409,
+            151
+          ],
+          "projection": {
+            "bbox_xyxy_px": [
+              377,
+              119,
+              412,
+              153
+            ],
+            "unclipped_xyxy_px": [
+              377,
+              119,
+              412,
+              153
+            ],
+            "clipped": false
+          },
+          "changed_pixels": 711,
+          "visibility": "visible"
+        },
+        "sha256": "3efb13730c286938c3e409222cf0e2d3b367a30bb0c50db70c84da328077e239",
+        "response": {
+          "model_id": "sign-recognition-gtsrb-m1-v1",
+          "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+          "predictions": [
+            {
+              "class_id": 14,
+              "label": "Stop",
+              "score": 0.9916531443595886
+            },
+            {
+              "class_id": 17,
+              "label": "No entry",
+              "score": 0.006629000883549452
+            },
+            {
+              "class_id": 0,
+              "label": "Speed limit 20",
+              "score": 0.00029560827533714473
+            }
+          ]
+        }
+      }
+    ],
+    "gt_for_audit": [
+      {
+        "coarse_class": "traffic_sign",
+        "instance": "stop",
+        "fine": 14,
+        "bbox_xyxy_px": [
+          380,
+          121,
+          409,
+          151
+        ],
+        "projection": {
+          "bbox_xyxy_px": [
+            377,
+            119,
+            412,
+            153
+          ],
+          "unclipped_xyxy_px": [
+            377,
+            119,
+            412,
+            153
+          ],
+          "clipped": false
+        },
+        "changed_pixels": 711,
+        "visibility": "visible"
+      },
+      {
+        "coarse_class": "car",
+        "instance": "car",
+        "fine": null,
+        "bbox_xyxy_px": [
+          281,
+          149,
+          347,
+          193
+        ],
+        "projection": {
+          "bbox_xyxy_px": [
+            278,
+            145,
+            347,
+            193
+          ],
+          "unclipped_xyxy_px": [
+            278,
+            145,
+            347,
+            193
+          ],
+          "clipped": false
+        },
+        "changed_pixels": 2380,
+        "visibility": "visible"
+      },
+      {
+        "coarse_class": "truck",
+        "instance": "truck",
+        "fine": null,
+        "bbox_xyxy_px": [
+          226,
+          89,
+          290,
+          147
+        ],
+        "projection": {
+          "bbox_xyxy_px": [
+            223,
+            88,
+            291,
+            149
+          ],
+          "unclipped_xyxy_px": [
+            223,
+            88,
+            291,
+            149
+          ],
+          "clipped": false
+        },
+        "changed_pixels": 3050,
+        "visibility": "visible"
+      },
+      {
+        "coarse_class": "person",
+        "instance": "pedestrian",
+        "fine": null,
+        "bbox_xyxy_px": [
+          415,
+          131,
+          437,
+          194
+        ],
+        "projection": {
+          "bbox_xyxy_px": [
+            413,
+            130,
+            437,
+            194
+          ],
+          "unclipped_xyxy_px": [
+            413,
+            130,
+            437,
+            194
+          ],
+          "clipped": false
+        },
+        "changed_pixels": 722,
+        "visibility": "visible"
+      },
+      {
+        "coarse_class": "bicycle",
+        "instance": "cyclist",
+        "fine": null,
+        "bbox_xyxy_px": [
+          366,
+          141,
+          379,
+          173
+        ],
+        "projection": {
+          "bbox_xyxy_px": [
+            363,
+            140,
+            383,
+            174
+          ],
+          "unclipped_xyxy_px": [
+            363,
+            140,
+            383,
+            174
+          ],
+          "clipped": false
+        },
+        "changed_pixels": 146,
+        "visibility": "visible"
+      }
+    ],
+    "vram_mib_sample": [
+      3078
+    ]
+  },
+  {
+    "scene": "S03",
+    "tick": 28,
+    "input_sha256": "2c99aa2106861064d98fec642a11ef95a7ea5a0e112257c9c56b54d47778ac13",
+    "raw": {
+      "frame": {
+        "episode_id": "one-shot-edc5e3e46c9445dea4464400e394a646",
+        "frame_id": 0,
+        "captured_monotonic_s": 23690.093,
+        "source": "image"
+      },
+      "width": 640,
+      "height": 360,
+      "model_versions": [
+        "tpnet-m-quality-general-m2f-v1",
+        "tpnet-sign-specialist-v1",
+        "tpnet-light-quality-m2f-v1",
+        "gtsrb-e3-rescnn-s44-v1",
+        "lightcnn-f3-detroi-v1"
+      ],
+      "latency_ms": 475.7208000009996,
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            410,
+            114,
+            455,
+            157
+          ],
+          "coarse_class": "traffic_sign",
+          "detector_score": 0.8489982485771179,
+          "classifier_status": "known",
+          "classifier_label": "Stop",
+          "classifier_score": 0.9919547438621521,
+          "model_id": "tpnet-m-t3-v1",
+          "track_id": null,
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            366,
+            136,
+            378,
+            167
+          ],
+          "coarse_class": "person",
+          "detector_score": 0.41175147891044617,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            288,
+            138,
+            343,
+            172
+          ],
+          "coarse_class": "car",
+          "detector_score": 0.25331518054008484,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            237,
+            107,
+            292,
+            161
+          ],
+          "coarse_class": "truck",
+          "detector_score": 0.23541061580181122,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        }
+      ],
+      "status": "ok",
+      "runtime": {
+        "roi": {
+          "traffic_sign": {
+            "roi_candidates": 1,
+            "classified": 1,
+            "roi_cap": 16,
+            "roi_cap_skipped": 0
+          },
+          "traffic_light": {
+            "roi_candidates": 0,
+            "classified": 0,
+            "roi_cap": 16,
+            "roi_cap_skipped": 0
+          }
+        },
+        "classification_skips": [],
+        "candidate_boxes": 4,
+        "box_cap_dropped": 0,
+        "component_latency_ms": {
+          "general": 136.105,
+          "sign_detector": 148.345,
+          "light_detector": 183.186,
+          "traffic_sign_classification": 7.684
+        }
+      }
+    },
+    "roi_oracle": [
+      {
+        "truth": {
+          "coarse_class": "traffic_sign",
+          "instance": "stop",
+          "fine": 14,
+          "bbox_xyxy_px": [
+            410,
+            113,
+            458,
+            160
+          ],
+          "projection": {
+            "bbox_xyxy_px": [
+              407,
+              109,
+              458,
+              160
+            ],
+            "unclipped_xyxy_px": [
+              407,
+              109,
+              458,
+              160
+            ],
+            "clipped": false
+          },
+          "changed_pixels": 1574,
+          "visibility": "visible"
+        },
+        "sha256": "ffba3bc2d509efdfd8479f7a8321a789f07ab162886670c62dfd66c6bb9754f1",
+        "response": {
+          "model_id": "sign-recognition-gtsrb-m1-v1",
+          "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+          "predictions": [
+            {
+              "class_id": 14,
+              "label": "Stop",
+              "score": 0.9869920015335083
+            },
+            {
+              "class_id": 17,
+              "label": "No entry",
+              "score": 0.010136489756405354
+            },
+            {
+              "class_id": 12,
+              "label": "Priority road",
+              "score": 0.0006455463590100408
+            }
+          ]
+        }
+      }
+    ],
+    "gt_for_audit": [
+      {
+        "coarse_class": "traffic_sign",
+        "instance": "stop",
+        "fine": 14,
+        "bbox_xyxy_px": [
+          410,
+          113,
+          458,
+          160
+        ],
+        "projection": {
+          "bbox_xyxy_px": [
+            407,
+            109,
+            458,
+            160
+          ],
+          "unclipped_xyxy_px": [
+            407,
+            109,
+            458,
+            160
+          ],
+          "clipped": false
+        },
+        "changed_pixels": 1574,
+        "visibility": "visible"
+      },
+      {
+        "coarse_class": "car",
+        "instance": "car",
+        "fine": null,
+        "bbox_xyxy_px": [
+          291,
+          140,
+          340,
+          173
+        ],
+        "projection": {
+          "bbox_xyxy_px": [
+            290,
+            138,
+            340,
+            174
+          ],
+          "unclipped_xyxy_px": [
+            290,
+            138,
+            340,
+            174
+          ],
+          "clipped": false
+        },
+        "changed_pixels": 1385,
+        "visibility": "visible"
+      },
+      {
+        "coarse_class": "truck",
+        "instance": "truck",
+        "fine": null,
+        "bbox_xyxy_px": [
+          236,
+          105,
+          292,
+          162
+        ],
+        "projection": {
+          "bbox_xyxy_px": [
+            230,
+            104,
+            292,
+            163
+          ],
+          "unclipped_xyxy_px": [
+            230,
+            104,
+            292,
+            163
+          ],
+          "clipped": false
+        },
+        "changed_pixels": 2384,
+        "visibility": "visible"
+      },
+      {
+        "coarse_class": "person",
+        "instance": "pedestrian",
+        "fine": null,
+        "bbox_xyxy_px": [
+          440,
+          127,
+          473,
+          206
+        ],
+        "projection": {
+          "bbox_xyxy_px": [
+            435,
+            126,
+            473,
+            209
+          ],
+          "unclipped_xyxy_px": [
+            435,
+            126,
+            473,
+            209
+          ],
+          "clipped": false
+        },
+        "changed_pixels": 926,
+        "visibility": "visible"
+      },
+      {
+        "coarse_class": "bicycle",
+        "instance": "cyclist",
+        "fine": null,
+        "bbox_xyxy_px": [
+          364,
+          137,
+          381,
+          168
+        ],
+        "projection": {
+          "bbox_xyxy_px": [
+            362,
+            136,
+            381,
+            169
+          ],
+          "unclipped_xyxy_px": [
+            362,
+            136,
+            381,
+            169
+          ],
+          "clipped": false
+        },
+        "changed_pixels": 154,
+        "visibility": "visible"
+      }
+    ],
+    "vram_mib_sample": [
+      3078
+    ]
+  }
+]
