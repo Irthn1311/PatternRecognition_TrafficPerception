@@ -2,8 +2,11 @@
 
 import torch
 
+from .fp32_preprocess import LookupPreprocess
+
 POLICIES = {
     "fp32": "FP32",
+    "fp32-lookup": "FP32",
     "fp32-channels-last": "FP32",
     "fp16-forward": "FP16 detector forward / FP32 decode, NMS and ROI",
 }
@@ -30,7 +33,12 @@ class DetectorForward(torch.nn.Module):
 def configure(engine, policy, *, detectors=DETECTORS):
     if policy not in POLICIES or (policy != "fp32" and engine.device != "cuda"):
         raise ValueError("M2-F execution policy is unavailable on the selected device")
-    if policy != "fp32":
+    if policy == "fp32-lookup":
+        for name in detectors:
+            adapter = getattr(engine, name)
+            prep_name = "_prep" if hasattr(adapter, "_prep") else "_prep_pil"
+            setattr(adapter, prep_name, LookupPreprocess(adapter.out_wh, adapter.mean, adapter.std))
+    elif policy != "fp32":
         for name in detectors:
             adapter = getattr(engine, name)
             adapter.model = DetectorForward(adapter.model, policy).eval()

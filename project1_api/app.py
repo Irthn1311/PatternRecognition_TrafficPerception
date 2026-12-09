@@ -32,10 +32,12 @@ def decode_image(data):
         raise HTTPException(422, "Image cannot be decoded") from exc
 
 
-def create_app(checkpoint: Path | None = None, *, allow_m0: bool = False) -> FastAPI:
+def create_app(checkpoint: Path | None = None, *, allow_m0: bool = False,
+               execution_policy: str = "fp32") -> FastAPI:
     @asynccontextmanager
     async def lifespan(app):
         app.state.instance_id = uuid4().hex
+        app.state.execution_policy = execution_policy
         artifact = checkpoint or Path(os.environ.get("TRAFFIC_SIGN_CHECKPOINT", "checkpoints/m1/sign.pt"))
         app.state.bundle = None
         app.state.model_status = {"model_id": MODEL_VERSION, "status": "missing", "sha256": None,

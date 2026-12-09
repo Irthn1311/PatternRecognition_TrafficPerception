@@ -308,7 +308,7 @@ def load_m2f(app, status):
         engine = build_m2f_engine(config, device, sign, stats)
         from perception_core.m2f_execution import configure
 
-        execution = configure(engine, os.environ.get("TRAFFIC_M2F_EXECUTION", "fp32"))
+        execution = configure(engine, app.state.execution_policy)
         publish_light(engine.light)
         app.state.full_frame = engine
         frame.update(

@@ -170,7 +170,7 @@ if __name__ == "__main__":
     cli.add_argument("manifest", type=Path)
     cli.add_argument("output", type=Path)
     cli.add_argument("--lock", action="store_true")
-    cli.add_argument("--policy", choices=("fp32-channels-last", "fp16-forward"), default="fp16-forward")
+    cli.add_argument("--policy", choices=("fp32-lookup", "fp32-channels-last", "fp16-forward"), default="fp16-forward")
     cli.add_argument("--port", type=int, default=8460)
     args = cli.parse_args()
     if args.lock:

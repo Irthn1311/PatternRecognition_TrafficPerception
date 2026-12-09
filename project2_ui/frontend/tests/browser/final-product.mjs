@@ -95,6 +95,8 @@ try {
     await open('overview')
     await page.getByRole('link', { name: 'Hành trình giao thông' }).click()
     const command = title => page.getByRole('button', { name: title, exact: true }).click()
+    const mode = process.env.PRODUCT_JOURNEY_MODE ?? 'observe'
+    await page.locator('.journey-mode select').selectOption(mode)
     await command('Bắt đầu')
     const camera = page.locator('.live-source img')
     await camera.waitFor({ timeout: 60000 })
@@ -103,6 +105,7 @@ try {
     await command('Tạm dừng')
     await wait('Đang tạm dừng')
     const snapshot = await status()
+    assert.equal(snapshot.drive_mode, mode)
     const shots = {}
     for (const [label, view] of [['Tài xế', 'driver'], ['Nắp ca-pô', 'hood'], ['Sơ đồ từ trên', 'overhead'], ['Sau xe', 'chase']]) {
       await command(label)
@@ -123,7 +126,7 @@ try {
     await camera.waitFor({ timeout: 60000 })
     await command('Dừng')
     await wait('Chưa chạy')
-    rows.push({ check: 'live controls, paused spectator isolates inference', shots, inferenceTick: after.telemetry.tick })
+    rows.push({ check: 'live controls, paused spectator isolates inference', mode, shots, inferenceTick: after.telemetry.tick })
   }
   assert.deepEqual(errors, [])
 } finally {
