@@ -29,7 +29,7 @@ Chỉ nghiên cứu trong mô phỏng; không phải hệ thống điều khiể
 6. [M0 — task bootstrap và kiểm chứng khả thi](docs/tasks/M0_BOOTSTRAP.md)
 7. [M1 — task nghiên cứu phân loại biển báo](docs/tasks/M1_SIGN_RECOGNITION.md)
 
-**Trạng thái nhánh: M2_H_RESEARCH_ACCEPTED_SCOPED — QUALITY_PARTIAL — M2_F_READY_TO_START.** [TASK-03F / Final Model Optimization](docs/tasks/M2_F_FINAL_MODEL.md) · [Kiểm định M2-H](docs/reviews/M2_H_INDEPENDENT_REVIEW.md) · [M2-H handoff](docs/handoffs/M2_H_HANDOFF.md) · [TASK-03H lịch sử](docs/tasks/M2_H_TPNET.md).
+**Trạng thái nhánh: M2_F_FINAL_MODEL_READY_FOR_REVIEW (profile `m2f` sẵn sàng cho M3).** [TASK-03F / Final Model Optimization](docs/tasks/M2_F_FINAL_MODEL.md) · [M2-F handoff](docs/handoffs/M2_F_HANDOFF.md) · [Kiểm định M2-H](docs/reviews/M2_H_INDEPENDENT_REVIEW.md) · [M2-H handoff](docs/handoffs/M2_H_HANDOFF.md).
 
 [Execution profile — Linux desktop RTX 5060 Ti 16 GB](docs/EXECUTION_PROFILE.md).
 
