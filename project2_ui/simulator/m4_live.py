@@ -145,7 +145,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send(422, {"detail": "Invalid command or scene"})
             return
         with exchange.condition:
-            can_view = action == "view" and exchange.scene == JOURNEY and exchange.state in {"running", "paused"}
+            can_view = action == "view" and exchange.scene == JOURNEY and exchange.state in {"running", "paused", "ended"}
             if (not can_view and action not in ACTIONS.get(exchange.state, set())) or exchange.commands or exchange.applying:
                 status, payload = 409, {"detail": "Command unavailable in current state"}
             else:

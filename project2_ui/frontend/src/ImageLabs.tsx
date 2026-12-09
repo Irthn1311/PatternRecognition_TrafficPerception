@@ -157,7 +157,8 @@ export function ClassificationLab({ registry, connection, samples }: Props) {
       <p className="provenance">{input ? [input.source, input.width + ' × ' + input.height + ' px'].filter(Boolean).join(' · ') :
         kind === 'sign' ? 'SignCNN · 43 lớp GTSRB' : 'LightCNN · đỏ, vàng, xanh và trạng thái từ chối'}</p>
       <section className="sample-section"><h2>Ảnh crop mẫu</h2>
-        <SampleGallery samples={samples.filter(item => item.kind === kind)} choose={source.choose} active={input?.sampleId}/></section>
+        <SampleGallery key={kind} samples={samples.filter(item => item.kind === kind)}
+          choose={source.choose} active={input?.sampleId}/></section>
     </div>
     <aside className="inspector classification-result" aria-label="Kết quả phân loại">
       <div className="inspector-title"><div><span className="overline">CLASSIFIER</span><h2>Kết quả phân loại</h2></div></div>
