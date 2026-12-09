@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "profile": "m2h",
+  "device": "cuda",
+  "precision": "FP32",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "total_bytes": 4294443008,
+    "capability": [
+      8,
+      6
+    ],
+    "torch": "2.9.1+cu128",
+    "torchvision": "0.24.1+cu128",
+    "cuda_runtime": "12.8",
+    "pillow": "12.2.0",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.10.21",
+    "cuda_nms": "PASS",
+    "ram_bytes": 16962281472,
+    "free_disk_bytes": 134078423040
+  },
+  "startup_to_models_ms": 13884.382299999743,
+  "cold_http_ms": 2781.6443000001527,
+  "warmup": 12,
+  "requests": 100,
+  "http_p50_ms": 1079.4121500002802,
+  "http_p95_ms": 1267.7349049992245,
+  "http_mean_ms": 943.9640459999556,
+  "throughput_per_s": 1.059362381689744,
+  "engine_p50_ms": 987.4140500000976,
+  "elapsed_s": 123.57965400000012,
+  "source_sizes_wh": {
+    "bosch_dev_0.png": [
+      1280,
+      720
+    ],
+    "bosch_dev_1.png": [
+      1280,
+      720
+    ],
+    "coco_dev_0.jpg": [
+      640,
+      480
+    ],
+    "coco_dev_1.jpg": [
+      640,
+      480
+    ],
+    "gtsdb_dev_0.png": [
+      1360,
+      800
+    ],
+    "gtsdb_dev_1.png": [
+      1360,
+      800
+    ]
+  },
+  "memory": {
+    "rss_bytes": 1554841600,
+    "peak_rss_bytes": 1606291456,
+    "peak_allocated_bytes": 541752832,
+    "peak_reserved_bytes": 895483904
+  },
+  "device_snapshot_mib": 2789,
+  "driver": "576.52",
+  "temperature_c": 58
+}

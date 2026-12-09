@@ -1,0 +1,117 @@
+{
+  "status": "PASS",
+  "archive": "TrafficPerception_M2H_Model_Bundle.zip",
+  "archive_sha256": "98295ce818795ef606e79fa37bc01c908afc62214867c84c4bcfd39212322935",
+  "archive_bytes": 63105496,
+  "crc": "PASS",
+  "parent": "fdd44559fad6aad14dafdb5ef43f11e1fecfedef",
+  "freeze_sha256": "b0b890f28fc20e33ab9a94231d4725fbac61f56c3cf2782ab76d42d176a897cb",
+  "models": 5,
+  "files": [
+    {
+      "member": "checkpoints/m2h/h4/tpnet_m_coco12k_960.pt",
+      "path": "checkpoints/m2h/h4/tpnet_m_coco12k_960.pt",
+      "bytes": 19709953,
+      "sha256": "1bc7173397900c6bc6bd7f15914afda4f5fa86411160ee6dd5cac7b9b528fbc0",
+      "status": "restored"
+    },
+    {
+      "member": "checkpoints/m2h/h4/tpnet_sign_1280.pt",
+      "path": "checkpoints/m2h/h4/tpnet_sign_1280.pt",
+      "bytes": 19709509,
+      "sha256": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+      "status": "restored"
+    },
+    {
+      "member": "checkpoints/m2h/h4/tpnet_light_tiled.pt",
+      "path": "checkpoints/m2h/h4/tpnet_light_tiled.pt",
+      "bytes": 19709763,
+      "sha256": "8d49405dcf1ba85a2e17c988d75049c498b58b353acbc30ec750b4f00e0b0b8c",
+      "status": "restored"
+    },
+    {
+      "member": "checkpoints/m1/sign.pt",
+      "path": "checkpoints/m1/sign.pt",
+      "bytes": 1340737,
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "status": "existing_identical"
+    },
+    {
+      "member": "checkpoints/m2h/h4/lightcnn_h4_s44.pt",
+      "path": "checkpoints/m2h/h4/lightcnn_h4_s44.pt",
+      "bytes": 107959,
+      "sha256": "cda0d60cd6cb549d39807d03b3c3c0ec9f18a703c7351f531450f3a1c52e38ad",
+      "status": "restored"
+    },
+    {
+      "member": "results/m2h/freeze.json",
+      "path": "results/m2h/freeze.json",
+      "bytes": 2570,
+      "sha256": "b0b890f28fc20e33ab9a94231d4725fbac61f56c3cf2782ab76d42d176a897cb",
+      "status": "tracked_matches_git_lf"
+    },
+    {
+      "member": "results/m2h/summary.json",
+      "path": "results/m2h/summary.json",
+      "bytes": 10230,
+      "sha256": "33fcfd058d734fbf933be96149bc0925e262d7ed8e6f44591ce283d624112cb4",
+      "status": "tracked_matches_git_lf"
+    },
+    {
+      "member": "samples/m2h_api_smoke/coco_dev_0.jpg",
+      "path": "runs/m3/samples/m2h_api_smoke/coco_dev_0.jpg",
+      "bytes": 212198,
+      "sha256": "477de839e7428e9589ebb75bed16d52277f36bdb347e71d5137eecddf2efb3c9",
+      "status": "restored"
+    },
+    {
+      "member": "samples/m2h_api_smoke/coco_dev_1.jpg",
+      "path": "runs/m3/samples/m2h_api_smoke/coco_dev_1.jpg",
+      "bytes": 201620,
+      "sha256": "2cdadbb24004cb136f7d1ee7417ccf1605780f7bf2e22c2b047f6b7ecc0018b5",
+      "status": "restored"
+    },
+    {
+      "member": "samples/m2h_api_smoke/gtsdb_dev_0.png",
+      "path": "runs/m3/samples/m2h_api_smoke/gtsdb_dev_0.png",
+      "bytes": 1923381,
+      "sha256": "7aa3e42f533f90d9cdbfb43ea225a524903d527a0a9a99f6d4309123c5172cac",
+      "status": "restored"
+    },
+    {
+      "member": "samples/m2h_api_smoke/gtsdb_dev_1.png",
+      "path": "runs/m3/samples/m2h_api_smoke/gtsdb_dev_1.png",
+      "bytes": 2076559,
+      "sha256": "8fe827e20114dc96ee003d98aa3f1f5756be1e831c56026a52adff4b7b214281",
+      "status": "restored"
+    },
+    {
+      "member": "samples/m2h_api_smoke/bosch_dev_0.png",
+      "path": "runs/m3/samples/m2h_api_smoke/bosch_dev_0.png",
+      "bytes": 1192564,
+      "sha256": "ed7687fa81a3c893878166df5289005d1cbdbda5fb5105ca610841157db208c5",
+      "status": "restored"
+    },
+    {
+      "member": "samples/m2h_api_smoke/bosch_dev_1.png",
+      "path": "runs/m3/samples/m2h_api_smoke/bosch_dev_1.png",
+      "bytes": 1300774,
+      "sha256": "62f75b121e59999a06434e2c1d8b6c060a91053ed7569f4aee6796f5009df8c3",
+      "status": "restored"
+    },
+    {
+      "member": "requirements-windows-m2h-inference.txt",
+      "path": null,
+      "bytes": 371,
+      "sha256": "d91c37af203fb2c349e1c88ab6086b721c1365574658b253c600fc9484fda373",
+      "status": "verified_in_zip"
+    },
+    {
+      "member": "WINDOWS_M2H_INFERENCE_GUIDE.md",
+      "path": null,
+      "bytes": 2123,
+      "sha256": "e27c1577469ae9f86742a4cc83fde092e887b76fcc5e105c1fbb74e6822e9a20",
+      "status": "verified_in_zip"
+    }
+  ]
+}

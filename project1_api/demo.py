@@ -1,0 +1,88 @@
+"""Read-only, fixed-path recognition application samples and research receipts."""
+import hashlib
+import json
+from pathlib import Path
+
+from fastapi import HTTPException
+from fastapi.responses import FileResponse
+
+ROOT = Path(__file__).resolve().parents[1]
+RUN = "runs/m3"
+LOCAL_BUNDLE = f"{RUN}/samples/m2h_api_smoke"
+SAMPLES = {
+    "street": (f"{LOCAL_BUNDLE}/coco_dev_0.jpg", "Cảnh đường phố", "image", "COCO development · bản mẫu local"),
+    "signs": (f"{LOCAL_BUNDLE}/gtsdb_dev_0.png", "Biển báo ven đường", "image", "GTSDB development · bản mẫu local"),
+    "signals": (f"{LOCAL_BUNDLE}/bosch_dev_0.png", "Giao lộ và đèn", "image", "Bosch development · nghiên cứu phi thương mại"),
+    "sign-crop": (f"{RUN}/demo/sign-crop.png", "Biển STOP", "sign", "GTSRB validation · crop 64×64"),
+    "light-crop": (f"{RUN}/demo/light-crop.png", "Đèn giao thông", "light", "Bosch development · crop ROI"),
+    "drawn-sign": ("project1_api/samples/stop.png", "Biển STOP minh họa", "sign", "Hình vẽ gốc của dự án"),
+    "simulation": (f"{RUN}/demo/simulator.mp4", "Một đoạn đường MetaDrive", "video", "RGB thu từ camera MetaDrive · phát lại"),
+}
+RECEIPTS = {
+    "m1": "results/m1/summary.json",
+    "h": "results/m2h/summary.json",
+    "ablation": "results/m2h/h3_ablation.json",
+    "scaling": "results/m2h/h4_results.json",
+    "data": "results/m2h/h1_dataset_audit.json",
+}
+H_COMMIT = "fdd44559fad6aad14dafdb5ef43f11e1fecfedef"
+
+
+def research():
+    records, provenance = {}, {}
+    for key, relative in RECEIPTS.items():
+        data = (ROOT / relative).read_bytes().replace(b"\r\n", b"\n")
+        records[key] = json.loads(data)
+        provenance[key] = {"path": relative, "sha256": hashlib.sha256(data).hexdigest()}
+    historical = records["h"]["published_receipts"]
+    for key in ("ablation", "scaling", "data"):
+        item = provenance[key]
+        if historical[Path(item["path"]).name]["sha256"] != item["sha256"]:
+            raise ValueError("Historical M2-H receipt digest differs")
+    m1, h, ablation, scaling, data = (records[key] for key in RECEIPTS)
+    return {
+        "source_commit": H_COMMIT, "provenance": provenance,
+        "classification": {
+            "e0": m1["supplemental_e0"],
+            "runs": {key: {"validation": row, "test": m1["official_test"][key]}
+                     for key, row in m1["validation"].items()},
+            "selected": m1["selection"]["run"],
+        },
+        "ablation": {
+            "dataset": {key: ablation["dataset"][key] for key in ("train_images", "val_images")},
+            "protocol": ablation["protocol"], "selected": ablation["selected_best_variant"],
+            "screening": {key: {name: row[name] for name in ("seed", "params", "metrics", "best_epoch")}
+                          for key, row in ablation["screening_seed42"].items()},
+            "multiseed": ablation["multiseed_summary"],
+        },
+        "scaling": {key: {name: row[name] for name in ("best_val_macro_ap50", "params", "peak_reserved_mib")}
+                    for key, row in scaling["general_scaling"].items()},
+        "confirmation": h["h5_summary_comparison"],
+        "cohorts": {source: {key: count for key, count in data[source].items()
+                             if isinstance(count, int) and not isinstance(count, bool) and
+                             key in {"train_images", "dev_images", "confirm_images", "train_frames", "dev_frames",
+                                     "train_supervised_frames", "confirm_untouched_frames", "confirm_frames"}}
+                    for source in ("coco", "gtsdb", "bosch")},
+        "desktop_runtime": h["h6_runtime_cuda"],
+    }
+
+
+def register_demo(app):
+    @app.get("/demo/samples", tags=["Application"])
+    def samples():
+        return [{"id": key, "name": title, "kind": kind, "source": source, "url": f"/demo/samples/{key}"}
+                for key, (relative, title, kind, source) in SAMPLES.items() if (ROOT / relative).is_file()]
+
+    @app.get("/demo/samples/{sample_id}", tags=["Application"])
+    def sample(sample_id: str):
+        item = SAMPLES.get(sample_id)
+        if item is None or not (path := ROOT / item[0]).is_file():
+            raise HTTPException(404, "Local sample unavailable")
+        return FileResponse(path)
+
+    @app.get("/demo/research", tags=["Application"])
+    def research_receipts():
+        try:
+            return research()
+        except (OSError, KeyError, ValueError) as exc:
+            raise HTTPException(503, "Research receipts unavailable or invalid") from exc

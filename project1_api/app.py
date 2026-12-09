@@ -4,13 +4,15 @@ import os
 import pickle
 from contextlib import asynccontextmanager
 from pathlib import Path
+from uuid import uuid4
 
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 from perception_core.sign import MODEL_ID, SIZE, load_sign, predict_sign
 from perception_core.sign_m1 import MODEL_VERSION, load_m1
 from project1_api.traffic import load_traffic, register_traffic
+from project1_api.demo import register_demo
 from project3_ml.gtsrb import LABELS, sha256
 
 MAX_BYTES = 5 * 1024 * 1024
@@ -25,7 +27,7 @@ def decode_image(data):
                 raise HTTPException(422, "Use JPEG, PNG or WebP up to 4 megapixels")
             if getattr(image, "is_animated", False):
                 raise HTTPException(422, "Upload one still image")
-            return image.convert("RGB")
+            return ImageOps.exif_transpose(image).convert("RGB")
     except (OSError, UnidentifiedImageError, Image.DecompressionBombError) as exc:
         raise HTTPException(422, "Image cannot be decoded") from exc
 
@@ -33,6 +35,7 @@ def decode_image(data):
 def create_app(checkpoint: Path | None = None, *, allow_m0: bool = False) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app):
+        app.state.instance_id = uuid4().hex
         artifact = checkpoint or Path(os.environ.get("TRAFFIC_SIGN_CHECKPOINT", "checkpoints/m1/sign.pt"))
         app.state.bundle = None
         app.state.model_status = {"model_id": MODEL_VERSION, "status": "missing", "sha256": None,
@@ -66,7 +69,7 @@ def create_app(checkpoint: Path | None = None, *, allow_m0: bool = False) -> Fas
 
     @app.get("/models")
     def models():
-        return {"sign": app.state.model_status, **app.state.traffic_status}
+        return {"instance_id": app.state.instance_id, "sign": app.state.model_status, **app.state.traffic_status}
 
     @app.post("/predict/sign")
     def predict(file: UploadFile = File(...), top_k: int = Query(5, ge=1, le=len(LABELS))):
@@ -81,6 +84,7 @@ def create_app(checkpoint: Path | None = None, *, allow_m0: bool = False) -> Fas
                 "predictions": predict_sign(*bundle, image, top_k)}
 
     register_traffic(app, decode_image, MAX_BYTES)
+    register_demo(app)
     return app
 
 

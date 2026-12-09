@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "transport": "Uvicorn 127.0.0.1 TCP",
+  "checks": {
+    "health_swagger_openapi": "PASS",
+    "roi_and_full_frame": "PASS",
+    "tracking_clock_and_reset": "PASS",
+    "bad_upload": 422,
+    "oversize": 413,
+    "unexpected_metadata": 422,
+    "duplicate_frame": 409,
+    "exif_rotated_wh": [
+      480,
+      640
+    ],
+    "queue_http_codes": [
+      200,
+      200,
+      200,
+      200,
+      503,
+      503,
+      503,
+      503
+    ],
+    "cpu_tcp_smoke": {
+      "http_ms": 5802.271700000347,
+      "detections": 3
+    },
+    "missing": 503,
+    "invalid_hash": 503
+  }
+}
