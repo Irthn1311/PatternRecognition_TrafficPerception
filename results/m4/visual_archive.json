@@ -1,0 +1,160 @@
+{
+  "status": "PASS",
+  "file": "D:\\SGU\\CNTT\\NhanDienMau\\CuoiKy\\TrafficPerception_M4_Visual_Review.zip",
+  "bytes": 11078700,
+  "sha256": "fd454baef2aa4b268586b657722ec9dfa24e62d947afd0fc9a80a0132ce179a9",
+  "crc": "PASS",
+  "archive_inventory": "PASS",
+  "payload_sha256": "PASS",
+  "payloads": 34,
+  "entries": 35,
+  "video_decoder_validation": "PASS",
+  "manifest": {
+    "tested_application_commit": "79dda08690711c7230527e9ebebc2d1ce77d1cf1",
+    "profile": "m2f",
+    "device": "cuda",
+    "video": {
+      "duration": "18.000000",
+      "size": "700206"
+    },
+    "file_count_excluding_manifest": 34,
+    "files": {
+      "docs/M4_EVALUATION_PROTOCOL.md": {
+        "bytes": 3816,
+        "sha256": "8d509014b31c6e6f30de97e74a51d5fc6f0954b614c2bc11b0b44f69e74923ff"
+      },
+      "results/m4/asset_catalog.json": {
+        "bytes": 958,
+        "sha256": "34b568826301b47fe827b358c53d2965b334f09f4d0ca16469846b94853a31b3"
+      },
+      "results/m4/evaluation.json": {
+        "bytes": 11994,
+        "sha256": "aaf7d3f2715c4e2c8a42dcf548bbcfb3bee2473d443d8d19335380fd68f3c778"
+      },
+      "results/m4/live_transport.json": {
+        "bytes": 20110,
+        "sha256": "51bd0f5f314d9bf450bf91e197e2248d779f7219503abfb3d414c8ff7169c7a8"
+      },
+      "results/m4/visual_audit.md": {
+        "bytes": 2231,
+        "sha256": "69845892b2efa8138a2ffb957e7b6684b5cbe247b665af0f93be45d10e5fb024"
+      },
+      "runs/m4/browser-verified/screenshots/M4-live-1024.png": {
+        "bytes": 214469,
+        "sha256": "cc39c826d786f7d697e500e2026845d29eb3911e61d20944223d58af133037b2"
+      },
+      "runs/m4/browser-verified/screenshots/M4-live-1366.png": {
+        "bytes": 306740,
+        "sha256": "dcc772d9f8b14991bd2881907a91cee69b5831b4771e7caf3054dd771636ef3c"
+      },
+      "runs/m4/browser-verified/screenshots/M4-live-1920-dpr2.png": {
+        "bytes": 1753523,
+        "sha256": "3a63d2c798ceed6b5b1d965206d73b9dec40896c316807ce961debb734ff89a3"
+      },
+      "runs/m4/browser-verified/screenshots/M4-mixed-inspector.png": {
+        "bytes": 343141,
+        "sha256": "1c26b8948c6a6e6bbe5515df51900ab8fef15eb736f28a133c04fe1660da326b"
+      },
+      "runs/m4/soak/S01-live-001.jpg": {
+        "bytes": 36638,
+        "sha256": "4bc9b7f1c9247ce095d898959b61b05f16c26cc5ba7ac79d7d81cf186075592f"
+      },
+      "runs/m4/soak/S01-live-001.json": {
+        "bytes": 3484,
+        "sha256": "33ddfd0b1bd78ff95eaafe1e96c35dff10bc1a9776ad4eb4f1077e04d3993f33"
+      },
+      "runs/m4/soak/S01-live-002.jpg": {
+        "bytes": 37072,
+        "sha256": "6132b6c84c1eb2ef20005cf6a1cbb4ee92c1b1a5d13b886b4e656f5b481a405b"
+      },
+      "runs/m4/soak/S01-live-002.json": {
+        "bytes": 3453,
+        "sha256": "8558adfd9ee87ea9a9f2926589b496f2c7091a9f45c4db77ab9ee682f9c503f4"
+      },
+      "runs/m4/soak/S02-live-098.jpg": {
+        "bytes": 36498,
+        "sha256": "333859456c1be413e4e73c8d2c6e310b16cd38a3824e0eb9cfa471612eecf02e"
+      },
+      "runs/m4/soak/S02-live-098.json": {
+        "bytes": 3009,
+        "sha256": "80c6e305c7f4b71c8f5287fadf11cb432b22410bdbcccc7015e7adff756c92fe"
+      },
+      "runs/m4/soak/S02-live-099.jpg": {
+        "bytes": 37017,
+        "sha256": "5bd0362b7e2d1e8219a546b7f23becbf0b04f65b5073d65b1c56c5f8f82361a9"
+      },
+      "runs/m4/soak/S02-live-099.json": {
+        "bytes": 3020,
+        "sha256": "fdee64b01ef7470916ad89a1d38b426e85037d5cfe12047c2875b122f68e6f01"
+      },
+      "runs/m4/soak/S03-live-200.jpg": {
+        "bytes": 38738,
+        "sha256": "705d097c8b13a3dd02dcc7edf9707f73b9024de2f3693c71a113855baedb06f5"
+      },
+      "runs/m4/soak/S03-live-200.json": {
+        "bytes": 5665,
+        "sha256": "426773bb0a4328d8560c3a9d6d86c8e45fcb177b374c68bdc8b22ee77ddc292b"
+      },
+      "runs/m4/soak/S03-live-201.jpg": {
+        "bytes": 39208,
+        "sha256": "3940c09e826d6dacd5fb80c984d3e611e324eb20059d41db2e4ea0ad03143ebe"
+      },
+      "runs/m4/soak/S03-live-201.json": {
+        "bytes": 5681,
+        "sha256": "468dd4b4032d5a7f9a043ea222427d8fac534afe922835981928c5ed3b2d3ca3"
+      },
+      "runs/m4/vision-paired-actor/paired-green.png": {
+        "bytes": 240691,
+        "sha256": "2c8c9c7784b76f63ba18c916eeb8863656fe12b9b4a0dddc70e2c1882b5d66f2"
+      },
+      "runs/m4/vision-paired-actor/paired-red.png": {
+        "bytes": 240752,
+        "sha256": "290b460d40613c3bfb0f157e30df7829e2644d999d9b548ab05515f1f1289600"
+      },
+      "runs/m4/vision-paired-actor/paired-yellow.png": {
+        "bytes": 240738,
+        "sha256": "a1b3f48185f5b1099dd67f62af035cb0c2ede267e5005696ec1e82c752698d41"
+      },
+      "runs/m4/visuals/audit-S01-1.png": {
+        "bytes": 720408,
+        "sha256": "4bbf7e45f214fb4c95c926c63e48503b6c9f8a174d9001894ddb9ebea728b498"
+      },
+      "runs/m4/visuals/audit-S01-2.png": {
+        "bytes": 754562,
+        "sha256": "cc053ae28178129ea5da1299ae40e1955d893e32e9202c2fc62216e79c2036f5"
+      },
+      "runs/m4/visuals/audit-S01-3.png": {
+        "bytes": 752450,
+        "sha256": "706f4c9507b4ea5370a39945fa781a073c10b8c54aef8e7476ff79fff35f5de2"
+      },
+      "runs/m4/visuals/audit-S02-1.png": {
+        "bytes": 716496,
+        "sha256": "d205af5594dcaa5bc6a56129dd2ee0788f24f7071f2eec84ab3b67eca2ffe61e"
+      },
+      "runs/m4/visuals/audit-S02-2.png": {
+        "bytes": 748592,
+        "sha256": "1c7355271db579eb8019c52b118dd50bfff5223ea82dad51f1041cf54a261a19"
+      },
+      "runs/m4/visuals/audit-S02-3.png": {
+        "bytes": 747753,
+        "sha256": "86c27367f1066bd33d70f9c4f0a95cb3ebcf321de6a6eaf729604b41fd08f6b5"
+      },
+      "runs/m4/visuals/audit-S03-1.png": {
+        "bytes": 799886,
+        "sha256": "0c8224d65fb272097978f1600dec63250030cbebabf485375d9a08257cb8aeb9"
+      },
+      "runs/m4/visuals/audit-S03-2.png": {
+        "bytes": 829134,
+        "sha256": "44837ab15ed9ec83f7e91ed3bfeb5a19cc0b78e554cce77e2513301e1e5905f1"
+      },
+      "runs/m4/visuals/audit-S03-3.png": {
+        "bytes": 829362,
+        "sha256": "323a8c662584a44c935bcf60f2ff76ea9b4bedae5c8108feff14cc06c7aa559f"
+      },
+      "runs/m4/visuals/m4-analyzed-replay.mp4": {
+        "bytes": 700206,
+        "sha256": "7ed91c0808e89007c5b593953817d910daa2f1869c3feccdbbcca86ccfad65af"
+      }
+    }
+  }
+}

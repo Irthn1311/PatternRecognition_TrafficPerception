@@ -1,0 +1,234 @@
+{
+  "status": "PASS",
+  "t0": {
+    "tick": 0,
+    "sim_time_s": 0.0,
+    "speed_mps": 0.0,
+    "applied_action": [
+      0.0,
+      0.0
+    ],
+    "controller": "Level A · route geometry and ego state",
+    "ego_position": [
+      5.0,
+      7.0
+    ]
+  },
+  "t1": {
+    "tick": 36,
+    "sim_time_s": 3.6,
+    "speed_mps": 3.6275451183319296,
+    "applied_action": [
+      0.0,
+      0.08781470775604043
+    ],
+    "controller": "Level A · route geometry and ego state",
+    "ego_position": [
+      13.45353889465332,
+      7.0
+    ]
+  },
+  "rgb_hashes": [
+    "9eb1fafb429ed80265f09171332324616d1e21da1172bc10ac884a41d078520c",
+    "aee0982d138158759aa82c000d2ade66ddea57cea04954fa9d16bb8d533568a8"
+  ],
+  "actors": {
+    "car": {
+      "from": [
+        21.0,
+        7.199999809265137
+      ],
+      "to": [
+        35.26814651489258,
+        7.199999809265137
+      ],
+      "displacement_m": 14.268146514892578
+    },
+    "truck": {
+      "from": [
+        30.0,
+        9.899999618530273
+      ],
+      "to": [
+        40.49971008300781,
+        10.024649620056152
+      ],
+      "displacement_m": 10.50044996417279
+    },
+    "pedestrian": {
+      "from": [
+        20.0,
+        3.9000000953674316
+      ],
+      "to": [
+        23.16790771484375,
+        3.9000000953674316
+      ],
+      "displacement_m": 3.16790771484375
+    },
+    "cyclist": {
+      "from": [
+        27.0,
+        4.699999809265137
+      ],
+      "to": [
+        35.06396484375,
+        4.699999809265137
+      ],
+      "displacement_m": 8.06396484375
+    }
+  },
+  "renderer_closed": true,
+  "development": [
+    {
+      "scene": "S01",
+      "seed": 31,
+      "split": "development",
+      "map": "S",
+      "tick_s": 0.1,
+      "camera": {
+        "width": 640,
+        "height": 360,
+        "offset": [
+          0,
+          0.1,
+          1.35
+        ],
+        "hpr": [
+          0,
+          -6,
+          0
+        ]
+      },
+      "spawn_policy": "MetaDrive default ego lane",
+      "horizon_steps": 1200,
+      "layout_offset_m": 0.0,
+      "controlled_target_mps": 4.0,
+      "signal_phases_tick": [
+        0,
+        12,
+        24,
+        40
+      ],
+      "stop": {
+        "offset_m": 17,
+        "lateral_m": 2.5,
+        "height_m": 1.65
+      },
+      "signal": {
+        "offset_m": 22,
+        "lateral_m": 1.6,
+        "height_m": 2.65
+      },
+      "stop_line_offset_m": 19,
+      "actors": {}
+    },
+    {
+      "scene": "S02",
+      "seed": 31,
+      "split": "development",
+      "map": "X",
+      "tick_s": 0.1,
+      "camera": {
+        "width": 640,
+        "height": 360,
+        "offset": [
+          0,
+          0.1,
+          1.35
+        ],
+        "hpr": [
+          0,
+          -6,
+          0
+        ]
+      },
+      "spawn_policy": "MetaDrive default ego lane",
+      "horizon_steps": 1200,
+      "layout_offset_m": 0.0,
+      "controlled_target_mps": 4.0,
+      "signal_phases_tick": [
+        0,
+        12,
+        24,
+        40
+      ],
+      "stop": {
+        "offset_m": 17,
+        "lateral_m": 2.5,
+        "height_m": 1.65
+      },
+      "signal": {
+        "offset_m": 22,
+        "lateral_m": 1.6,
+        "height_m": 2.65
+      },
+      "stop_line_offset_m": 19,
+      "actors": {}
+    },
+    {
+      "scene": "S03",
+      "seed": 31,
+      "split": "development",
+      "map": "S",
+      "tick_s": 0.1,
+      "camera": {
+        "width": 640,
+        "height": 360,
+        "offset": [
+          0,
+          0.1,
+          1.35
+        ],
+        "hpr": [
+          0,
+          -6,
+          0
+        ]
+      },
+      "spawn_policy": "MetaDrive default ego lane",
+      "horizon_steps": 1200,
+      "layout_offset_m": 0.0,
+      "controlled_target_mps": 4.0,
+      "signal_phases_tick": [
+        0,
+        12,
+        24,
+        40
+      ],
+      "stop": {
+        "offset_m": 17,
+        "lateral_m": 2.5,
+        "height_m": 1.65
+      },
+      "signal": {
+        "offset_m": 22,
+        "lateral_m": 1.6,
+        "height_m": 2.65
+      },
+      "stop_line_offset_m": 19,
+      "actors": {
+        "car": [
+          16,
+          -0.2,
+          4
+        ],
+        "truck": [
+          25,
+          -2.9,
+          3
+        ],
+        "pedestrian": [
+          15,
+          3.1,
+          1.1
+        ],
+        "cyclist": [
+          22,
+          2.3,
+          2.8
+        ]
+      }
+    }
+  ]
+}

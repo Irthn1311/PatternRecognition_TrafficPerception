@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "cwd": [
+    "repository root",
+    "parent of repository"
+  ],
+  "mode": "ReuseApi on port 8043 with distinct bridge 8096 and preview 4196",
+  "bridge_and_preview": "Both reachable, then verified closed after Ctrl+C",
+  "receipts": {
+    "runs/m4/launcher/c2056c6519754d519b5ab1714fb3b506/bridge_receipt.json": {
+      "bytes": 1300,
+      "sha256": "4ec25ff08611d7dc6384d386a3a932893067bd6d28fd35de2470ad9dccbb4a0f"
+    },
+    "runs/m4/launcher/edd1705b5a61462daf04ebfffd216454/bridge_receipt.json": {
+      "bytes": 1300,
+      "sha256": "4ec25ff08611d7dc6384d386a3a932893067bd6d28fd35de2470ad9dccbb4a0f"
+    }
+  },
+  "launcher_left_reused_api_running": true,
+  "closeout_listening_ports": [
+    4195,
+    8093
+  ],
+  "temporary_negative_bridge_closed": true
+}

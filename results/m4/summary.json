@@ -1,0 +1,405 @@
+{
+  "status": "PASS",
+  "state": "M4_LIVE_PERCEPTION_READY",
+  "stop": "STOP_FOR_M4_REVIEW",
+  "branch": "feat/m4-live-traffic-perception",
+  "task_commit": "5c7499f5b347bee05497b53929207f576be03b5b",
+  "base_m3i": "de999c010fedfb5cd253f0d94511708b8875ede5",
+  "tested_application_commit": "79dda08690711c7230527e9ebebc2d1ce77d1cf1",
+  "evaluation_protocol_lock": "894e7250b042b40667a8111a2024f30dc8365b21",
+  "device": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 576.52, 4096 MiB",
+  "profile": {
+    "instance_id": "3b8221e1fec44079b1d8d4a2ee22537e",
+    "profile": "m2f",
+    "device": "cuda",
+    "model_versions": [
+      "tpnet-m-quality-general-m2f-v1",
+      "tpnet-sign-specialist-v1",
+      "tpnet-light-quality-m2f-v1",
+      "gtsrb-e3-rescnn-s44-v1",
+      "lightcnn-f3-detroi-v1"
+    ],
+    "freeze_sha256": "e2f23331376efea7015654340fb6ea79345d0024b5ca59c9078f8a777d553781",
+    "hashes": {
+      "general": "2767231c0bdef6498574216ba16d956e5465f3062259eec02f2c7a6bdd13e1ca",
+      "sign_detector": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+      "light_detector": "ccbebc6e534c7392ebb3eb3968a2f7e3384c88a8a7fcf2c5a3dd86db89ddaf53",
+      "sign": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "light": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    }
+  },
+  "gates": {
+    "M4.0": {
+      "status": "PASS",
+      "evidence": [
+        "environment.json",
+        "integrity.json",
+        "concurrency.json"
+      ]
+    },
+    "M4.1": {
+      "status": "PASS",
+      "evidence": [
+        "world.json",
+        "asset_catalog.json",
+        "lifecycle.json",
+        "vision_only_paired_actor.json",
+        "moving_actors.json"
+      ]
+    },
+    "M4.2": {
+      "status": "PASS",
+      "evidence": [
+        "live_transport.json",
+        "live_timeline.json",
+        "api_samples.json",
+        "resilience.json"
+      ]
+    },
+    "M4.3": {
+      "status": "PASS",
+      "evidence": [
+        "browser_acceptance.json",
+        "visual_audit.md",
+        "launcher_acceptance.json"
+      ]
+    },
+    "M4.4": {
+      "status": "PASS",
+      "evidence": [
+        "evaluation_manifest.json",
+        "evaluation.json",
+        "local_artifacts.json"
+      ]
+    },
+    "M4.5": {
+      "status": "PASS",
+      "evidence": [
+        "test_results.json",
+        "historical_refs.json",
+        "visual_archive.json"
+      ]
+    }
+  },
+  "live": {
+    "active_s": 129.81300000000192,
+    "successes": 289,
+    "result_fps": 2.226279340281757,
+    "stale_in_timeline": 274,
+    "track_ids_in_timeline": 3,
+    "observed_vram_max_mib": 3751,
+    "latency_ms": {
+      "capture_dispatch_ms": {
+        "n": 289,
+        "mean": 105.52595155702836,
+        "p50": 109.00000000037835,
+        "p95": 203.00000000133878,
+        "max": 235.00000000058208
+      },
+      "tcp_ms": {
+        "n": 289,
+        "mean": 445.81314878891527,
+        "p50": 468.99999999732245,
+        "p95": 515.9999999996217,
+        "max": 563.0000000019209
+      },
+      "capture_response_ms": {
+        "n": 289,
+        "mean": 551.3391003459436,
+        "p50": 562.9999999982829,
+        "p95": 672.0000000022992,
+        "max": 750.0
+      }
+    },
+    "scenes": [
+      {
+        "scene": "S01",
+        "active_s": 43.26600000000326,
+        "counts": {
+          "command_depth_max": 0,
+          "world_episodes": 0,
+          "steps": 247,
+          "step_ms_total": 4939.0,
+          "render_readback_ms_total": 4258.0,
+          "encode_ms_total": 469.0,
+          "captured": 212,
+          "pending_depth_max": 0,
+          "tracking_episodes": 0,
+          "submitted": 98,
+          "inflight_max": 0,
+          "abandoned": 0,
+          "completed": 98,
+          "pending_overwritten": 114,
+          "accepted": 98,
+          "stale": 93,
+          "cache_evicted": 38
+        },
+        "episodes": 1,
+        "result_fps": 2.265058013220372,
+        "camera_fps": 4.899921416354275,
+        "step_fps": 5.708870706790122,
+        "approx_sim_time_over_wall_time": 0.5708870706790122
+      },
+      {
+        "scene": "S02",
+        "active_s": 43.28099999999904,
+        "counts": {
+          "command_depth_max": 0,
+          "world_episodes": 0,
+          "steps": 248,
+          "step_ms_total": 4850.0,
+          "render_readback_ms_total": 4112.0,
+          "encode_ms_total": 421.0,
+          "captured": 213,
+          "pending_depth_max": 0,
+          "tracking_episodes": 0,
+          "submitted": 104,
+          "inflight_max": 0,
+          "abandoned": 0,
+          "completed": 104,
+          "pending_overwritten": 108,
+          "accepted": 104,
+          "stale": 94,
+          "cache_evicted": 104,
+          "pending_discarded": 1
+        },
+        "episodes": 1,
+        "result_fps": 2.4029019662207967,
+        "camera_fps": 4.921328065432978,
+        "step_fps": 5.72999699637267,
+        "approx_sim_time_over_wall_time": 0.5729996996372669
+      },
+      {
+        "scene": "S03",
+        "active_s": 43.26599999999962,
+        "counts": {
+          "command_depth_max": 0,
+          "world_episodes": 0,
+          "steps": 214,
+          "step_ms_total": 8010.0,
+          "render_readback_ms_total": 9376.0,
+          "encode_ms_total": 721.0,
+          "captured": 213,
+          "pending_depth_max": 0,
+          "tracking_episodes": 1,
+          "submitted": 88,
+          "inflight_max": 0,
+          "abandoned": 0,
+          "completed": 87,
+          "pending_overwritten": 124,
+          "accepted": 87,
+          "stale": 87,
+          "cache_evicted": 87,
+          "pending_discarded": 1
+        },
+        "episodes": 1,
+        "result_fps": 2.0108168076549893,
+        "camera_fps": 4.923034253224284,
+        "step_fps": 4.9461470900938815,
+        "approx_sim_time_over_wall_time": 0.4946147090093882
+      }
+    ]
+  },
+  "evaluation": {
+    "valid": 90,
+    "planned": 90,
+    "episodes": 9,
+    "macro_f1": 0.5588268212573378,
+    "classes": {
+      "traffic_sign": {
+        "support": 60,
+        "ignored": 0,
+        "tp": 57,
+        "fine_accepted": 57,
+        "fine_correct": 57,
+        "fine_wrong": 0,
+        "fine_reject": 0,
+        "fn": 3,
+        "fp": 1,
+        "fine_fp_accepted": 0,
+        "precision": 0.9827586206896551,
+        "recall": 0.95,
+        "f1": 0.9661016949152542,
+        "fine_recall": 0.95,
+        "fine_precision": 1.0
+      },
+      "traffic_light": {
+        "support": 30,
+        "ignored": 0,
+        "fn": 18,
+        "tp": 12,
+        "fine_accepted": 12,
+        "fine_correct": 12,
+        "fine_wrong": 0,
+        "fine_reject": 0,
+        "fp": 36,
+        "fine_fp_accepted": 3,
+        "precision": 0.25,
+        "recall": 0.4,
+        "f1": 0.3076923076923077,
+        "fine_recall": 0.4,
+        "fine_precision": 0.8
+      },
+      "bicycle": {
+        "support": 30,
+        "ignored": 0,
+        "fn": 30,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "car": {
+        "support": 30,
+        "ignored": 0,
+        "tp": 21,
+        "fn": 9,
+        "precision": 1.0,
+        "recall": 0.7,
+        "f1": 0.8235294117647058
+      },
+      "person": {
+        "support": 30,
+        "ignored": 0,
+        "tp": 20,
+        "fp": 23,
+        "fine_fp_accepted": 0,
+        "fn": 10,
+        "precision": 0.46511627906976744,
+        "recall": 0.6666666666666666,
+        "f1": 0.547945205479452
+      },
+      "truck": {
+        "support": 30,
+        "ignored": 0,
+        "tp": 23,
+        "fn": 7,
+        "fp": 12,
+        "fine_fp_accepted": 0,
+        "precision": 0.6571428571428571,
+        "recall": 0.7666666666666667,
+        "f1": 0.7076923076923077
+      }
+    }
+  },
+  "tests": {
+    "pytest": 77,
+    "vitest": 18,
+    "edge": 18,
+    "lint": "PASS",
+    "typecheck": "PASS",
+    "build": "PASS"
+  },
+  "visual_archive": {
+    "file": "D:\\SGU\\CNTT\\NhanDienMau\\CuoiKy\\TrafficPerception_M4_Visual_Review.zip",
+    "bytes": 11078700,
+    "sha256": "fd454baef2aa4b268586b657722ec9dfa24e62d947afd0fc9a80a0132ce179a9",
+    "entries": 35,
+    "crc": "PASS"
+  },
+  "not_run": [
+    "new training",
+    "SAC or M5 control",
+    "new official or real-world confirmation",
+    "independent live M2-F CUDA process restart on the shared API port",
+    "M4-specific PyTorch allocator peak",
+    "capture-to-presentation calibrated wall age",
+    "motorcycle and bus",
+    "AP50 and occlusion-stratified robustness claims",
+    "standalone launcher with a second CUDA API"
+  ],
+  "quality_limits": [
+    "No red/yellow matched in the 90-slot cohort",
+    "No bicycle matched",
+    "274 of 289 active soak results exceeded the 350 ms fusion window"
+  ],
+  "sha256_index": {
+    "results/m4/api_samples.json": {
+      "bytes": 11316,
+      "sha256": "aecbed1316361b3bce95b8cc3ae767a44149ca841261ae2d81af3dd6f3e22c0a"
+    },
+    "results/m4/asset_catalog.json": {
+      "bytes": 958,
+      "sha256": "34b568826301b47fe827b358c53d2965b334f09f4d0ca16469846b94853a31b3"
+    },
+    "results/m4/browser_acceptance.json": {
+      "bytes": 8492,
+      "sha256": "69a89b7cefb0b442b3a4ad386b1e0108408e60705baef2c19c99551e555871c8"
+    },
+    "results/m4/concurrency.json": {
+      "bytes": 5196,
+      "sha256": "1e5f8441c8c6451ee4f3788969bce027c7c03467a29ff37abfe1cbdeb50dace1"
+    },
+    "results/m4/environment.json": {
+      "bytes": 2292,
+      "sha256": "14376a1edeb521ba2e9c779f8c5e6dbf8d43f264b9910db4d43ca34f4bccb3ed"
+    },
+    "results/m4/evaluation.json": {
+      "bytes": 11994,
+      "sha256": "aaf7d3f2715c4e2c8a42dcf548bbcfb3bee2473d443d8d19335380fd68f3c778"
+    },
+    "results/m4/evaluation_manifest.json": {
+      "bytes": 8920,
+      "sha256": "300887608173fe23cab411dbcaacb5c028523a19684311052fdd78e6467de65a"
+    },
+    "results/m4/historical_refs.json": {
+      "bytes": 958,
+      "sha256": "438be511d7e86988dcb31034fbbb7a38a245cd98a0a12478617a1032634182aa"
+    },
+    "results/m4/integrity.json": {
+      "bytes": 3015,
+      "sha256": "a81f202278406259feeea9a955eceeb27616819690ff3d52de901137310fe3c9"
+    },
+    "results/m4/launcher_acceptance.json": {
+      "bytes": 788,
+      "sha256": "f5787d482d8f71d25f118386e08e6807ebcac3c80b2028c6a84abcc212bb41cb"
+    },
+    "results/m4/lifecycle.json": {
+      "bytes": 11575,
+      "sha256": "7c3042e5b4629c69222177452c6688ce385c17d1f8c95d5a2e9798f5b21989fc"
+    },
+    "results/m4/live_timeline.json": {
+      "bytes": 245338,
+      "sha256": "8ec23033eddf036ada6b56cd3e2c59eb5234691fe8cad7718dd1254fa9b3dde3"
+    },
+    "results/m4/live_transport.json": {
+      "bytes": 20110,
+      "sha256": "51bd0f5f314d9bf450bf91e197e2248d779f7219503abfb3d414c8ff7169c7a8"
+    },
+    "results/m4/local_artifacts.json": {
+      "bytes": 106151,
+      "sha256": "b40270b01ec945aa5c8b0e8980fe20d52eefb73cce3d02041cc6daf369f9c8cd"
+    },
+    "results/m4/moving_actors.json": {
+      "bytes": 4590,
+      "sha256": "ccb1c2d42fde348c45fe0ac6526b1832dd74a0b9d9b54fa5b17fb2a245d14ca1"
+    },
+    "results/m4/resilience.json": {
+      "bytes": 1064,
+      "sha256": "02200fe0d633ddbe737e4113b66a7f2ad2dd0ba490e8e3e66eb1d7828ef86894"
+    },
+    "results/m4/test_results.json": {
+      "bytes": 995,
+      "sha256": "e6da5980f79a7897276e70d3ec7ea8cbdddd96bd7ef27d2bc6540578226a68ba"
+    },
+    "results/m4/vision_only.json": {
+      "bytes": 984,
+      "sha256": "a8fa8897eb4fbf1f24cfb8fe8f9e00627f96a595f5a44efe7c203fb7959e2720"
+    },
+    "results/m4/vision_only_paired_actor.json": {
+      "bytes": 984,
+      "sha256": "d8bcd2864c6038074268d29cfa6897d0ec12d0f65db4a0473180c1f106a4d6c6"
+    },
+    "results/m4/visual_archive.json": {
+      "bytes": 6234,
+      "sha256": "ab10483e699c0c26cd7e49bded88372aae5413a871bee3ca707ff1e5fa299bbc"
+    },
+    "results/m4/visual_audit.md": {
+      "bytes": 2231,
+      "sha256": "69845892b2efa8138a2ffb957e7b6684b5cbe247b665af0f93be45d10e5fb024"
+    },
+    "results/m4/world.json": {
+      "bytes": 462,
+      "sha256": "68e64319ed63b73c342e03e4f99281a6f9f758d546713dd469cd64abdfc3f059"
+    }
+  }
+}

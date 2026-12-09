@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "checks": {
+    "old_instance_header": {
+      "status": 409,
+      "test": "deliberately supplied stale header against real Uvicorn"
+    },
+    "future_capture_time": {
+      "status": 422
+    },
+    "disallowed_ground_truth_field": {
+      "status": 422
+    },
+    "bridge_request_validation": {
+      "invalid_scene": 422,
+      "resume_while_idle": 409,
+      "evicted_packet": 410
+    },
+    "unavailable_m2f_cuda": {
+      "camera_frames": 3,
+      "api": {
+        "status": "unavailable",
+        "detail": "'device'"
+      },
+      "variant": "real partial CPU API",
+      "submissions": 0
+    },
+    "renderer_failure": {
+      "injected": true,
+      "error_ack": true,
+      "returned_idle": true
+    }
+  },
+  "observed_process_memory": {
+    "8043": {
+      "pid": 4660,
+      "rss": 77352960,
+      "windows_process_lifetime_peak_wset": 1533747200
+    },
+    "8093": {
+      "pid": 22344,
+      "rss": 274325504,
+      "windows_process_lifetime_peak_wset": 5492645888
+    }
+  }
+}

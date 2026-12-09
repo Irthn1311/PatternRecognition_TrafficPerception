@@ -1,0 +1,726 @@
+{
+  "status": "PASS",
+  "scenes": [
+    {
+      "scene": "S01",
+      "active_s": 43.26600000000326,
+      "counts": {
+        "command_depth_max": 0,
+        "world_episodes": 0,
+        "steps": 247,
+        "step_ms_total": 4939.0,
+        "render_readback_ms_total": 4258.0,
+        "encode_ms_total": 469.0,
+        "captured": 212,
+        "pending_depth_max": 0,
+        "tracking_episodes": 0,
+        "submitted": 98,
+        "inflight_max": 0,
+        "abandoned": 0,
+        "completed": 98,
+        "pending_overwritten": 114,
+        "accepted": 98,
+        "stale": 93,
+        "cache_evicted": 38
+      },
+      "episodes": 1,
+      "result_fps": 2.265058013220372,
+      "camera_fps": 4.899921416354275,
+      "step_fps": 5.708870706790122,
+      "approx_sim_time_over_wall_time": 0.5708870706790122
+    },
+    {
+      "scene": "S02",
+      "active_s": 43.28099999999904,
+      "counts": {
+        "command_depth_max": 0,
+        "world_episodes": 0,
+        "steps": 248,
+        "step_ms_total": 4850.0,
+        "render_readback_ms_total": 4112.0,
+        "encode_ms_total": 421.0,
+        "captured": 213,
+        "pending_depth_max": 0,
+        "tracking_episodes": 0,
+        "submitted": 104,
+        "inflight_max": 0,
+        "abandoned": 0,
+        "completed": 104,
+        "pending_overwritten": 108,
+        "accepted": 104,
+        "stale": 94,
+        "cache_evicted": 104,
+        "pending_discarded": 1
+      },
+      "episodes": 1,
+      "result_fps": 2.4029019662207967,
+      "camera_fps": 4.921328065432978,
+      "step_fps": 5.72999699637267,
+      "approx_sim_time_over_wall_time": 0.5729996996372669
+    },
+    {
+      "scene": "S03",
+      "active_s": 43.26599999999962,
+      "counts": {
+        "command_depth_max": 0,
+        "world_episodes": 0,
+        "steps": 214,
+        "step_ms_total": 8010.0,
+        "render_readback_ms_total": 9376.0,
+        "encode_ms_total": 721.0,
+        "captured": 213,
+        "pending_depth_max": 0,
+        "tracking_episodes": 1,
+        "submitted": 88,
+        "inflight_max": 0,
+        "abandoned": 0,
+        "completed": 87,
+        "pending_overwritten": 124,
+        "accepted": 87,
+        "stale": 87,
+        "cache_evicted": 87,
+        "pending_discarded": 1
+      },
+      "episodes": 1,
+      "result_fps": 2.0108168076549893,
+      "camera_fps": 4.923034253224284,
+      "step_fps": 4.9461470900938815,
+      "approx_sim_time_over_wall_time": 0.4946147090093882
+    }
+  ],
+  "active_s": 129.81300000000192,
+  "successes": 289,
+  "result_fps": 2.226279340281757,
+  "matched_packets_saved": 285,
+  "torch_loaded_in_world": false,
+  "stale_in_timeline": 274,
+  "accepted_in_timeline": 289,
+  "track_ids_in_timeline": 3,
+  "latency_ms": {
+    "capture_dispatch_ms": {
+      "n": 289,
+      "mean": 105.52595155702836,
+      "p50": 109.00000000037835,
+      "p95": 203.00000000133878,
+      "max": 235.00000000058208
+    },
+    "tcp_ms": {
+      "n": 289,
+      "mean": 445.81314878891527,
+      "p50": 468.99999999732245,
+      "p95": 515.9999999996217,
+      "max": 563.0000000019209
+    },
+    "capture_response_ms": {
+      "n": 289,
+      "mean": 551.3391003459436,
+      "p50": 562.9999999982829,
+      "p95": 672.0000000022992,
+      "max": 750.0
+    }
+  },
+  "resources_sampled_after_2s_delay": [
+    {
+      "scene": "S01",
+      "host_time": 18392.812,
+      "system_ram_used_mib": 14457.5703125,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3494,
+      "total_mib": 4096,
+      "utilization_pct": 20
+    },
+    {
+      "scene": "S01",
+      "host_time": 18394.921,
+      "system_ram_used_mib": 14449.62109375,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3494,
+      "total_mib": 4096,
+      "utilization_pct": 47
+    },
+    {
+      "scene": "S01",
+      "host_time": 18397.109,
+      "system_ram_used_mib": 14450.2578125,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3494,
+      "total_mib": 4096,
+      "utilization_pct": 32
+    },
+    {
+      "scene": "S01",
+      "host_time": 18399.218,
+      "system_ram_used_mib": 14466.875,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3494,
+      "total_mib": 4096,
+      "utilization_pct": 45
+    },
+    {
+      "scene": "S01",
+      "host_time": 18401.375,
+      "system_ram_used_mib": 14477.0703125,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3494,
+      "total_mib": 4096,
+      "utilization_pct": 14
+    },
+    {
+      "scene": "S01",
+      "host_time": 18403.515,
+      "system_ram_used_mib": 14408.58203125,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3494,
+      "total_mib": 4096,
+      "utilization_pct": 43
+    },
+    {
+      "scene": "S01",
+      "host_time": 18405.656,
+      "system_ram_used_mib": 14390.32421875,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3494,
+      "total_mib": 4096,
+      "utilization_pct": 13
+    },
+    {
+      "scene": "S01",
+      "host_time": 18407.843,
+      "system_ram_used_mib": 14382.7421875,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3494,
+      "total_mib": 4096,
+      "utilization_pct": 22
+    },
+    {
+      "scene": "S01",
+      "host_time": 18409.953,
+      "system_ram_used_mib": 14375.7265625,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3494,
+      "total_mib": 4096,
+      "utilization_pct": 16
+    },
+    {
+      "scene": "S01",
+      "host_time": 18412.14,
+      "system_ram_used_mib": 14381.3515625,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3494,
+      "total_mib": 4096,
+      "utilization_pct": 11
+    },
+    {
+      "scene": "S01",
+      "host_time": 18414.281,
+      "system_ram_used_mib": 14471.29296875,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3499,
+      "total_mib": 4096,
+      "utilization_pct": 52
+    },
+    {
+      "scene": "S01",
+      "host_time": 18416.39,
+      "system_ram_used_mib": 14506.32421875,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3625,
+      "total_mib": 4096,
+      "utilization_pct": 26
+    },
+    {
+      "scene": "S01",
+      "host_time": 18418.562,
+      "system_ram_used_mib": 14506.1171875,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3626,
+      "total_mib": 4096,
+      "utilization_pct": 43
+    },
+    {
+      "scene": "S01",
+      "host_time": 18420.687,
+      "system_ram_used_mib": 14540.4609375,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3633,
+      "total_mib": 4096,
+      "utilization_pct": 12
+    },
+    {
+      "scene": "S01",
+      "host_time": 18423.031,
+      "system_ram_used_mib": 14518.64453125,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3490,
+      "total_mib": 4096,
+      "utilization_pct": 25
+    },
+    {
+      "scene": "S01",
+      "host_time": 18425.171,
+      "system_ram_used_mib": 14393.375,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3490,
+      "total_mib": 4096,
+      "utilization_pct": 34
+    },
+    {
+      "scene": "S01",
+      "host_time": 18427.531,
+      "system_ram_used_mib": 14195.6953125,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3490,
+      "total_mib": 4096,
+      "utilization_pct": 43
+    },
+    {
+      "scene": "S01",
+      "host_time": 18429.687,
+      "system_ram_used_mib": 14104.51171875,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3490,
+      "total_mib": 4096,
+      "utilization_pct": 27
+    },
+    {
+      "scene": "S01",
+      "host_time": 18431.812,
+      "system_ram_used_mib": 14072.265625,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3490,
+      "total_mib": 4096,
+      "utilization_pct": 41
+    },
+    {
+      "scene": "S01",
+      "host_time": 18433.984,
+      "system_ram_used_mib": 14072.125,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3490,
+      "total_mib": 4096,
+      "utilization_pct": 40
+    },
+    {
+      "scene": "S02",
+      "host_time": 18470.843,
+      "system_ram_used_mib": 13950.23828125,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3442,
+      "total_mib": 4096,
+      "utilization_pct": 15
+    },
+    {
+      "scene": "S02",
+      "host_time": 18472.984,
+      "system_ram_used_mib": 13950.94140625,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3442,
+      "total_mib": 4096,
+      "utilization_pct": 34
+    },
+    {
+      "scene": "S02",
+      "host_time": 18475.171,
+      "system_ram_used_mib": 13949.4296875,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3518,
+      "total_mib": 4096,
+      "utilization_pct": 44
+    },
+    {
+      "scene": "S02",
+      "host_time": 18477.265,
+      "system_ram_used_mib": 13988.4921875,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3529,
+      "total_mib": 4096,
+      "utilization_pct": 26
+    },
+    {
+      "scene": "S02",
+      "host_time": 18479.406,
+      "system_ram_used_mib": 13992.95703125,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3398,
+      "total_mib": 4096,
+      "utilization_pct": 21
+    },
+    {
+      "scene": "S02",
+      "host_time": 18481.625,
+      "system_ram_used_mib": 14045.484375,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3392,
+      "total_mib": 4096,
+      "utilization_pct": 22
+    },
+    {
+      "scene": "S02",
+      "host_time": 18483.703,
+      "system_ram_used_mib": 14044.62109375,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3406,
+      "total_mib": 4096,
+      "utilization_pct": 47
+    },
+    {
+      "scene": "S02",
+      "host_time": 18485.781,
+      "system_ram_used_mib": 14028.02734375,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3406,
+      "total_mib": 4096,
+      "utilization_pct": 15
+    },
+    {
+      "scene": "S02",
+      "host_time": 18488.062,
+      "system_ram_used_mib": 14029.16796875,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3406,
+      "total_mib": 4096,
+      "utilization_pct": 24
+    },
+    {
+      "scene": "S02",
+      "host_time": 18490.171,
+      "system_ram_used_mib": 13969.88671875,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3406,
+      "total_mib": 4096,
+      "utilization_pct": 33
+    },
+    {
+      "scene": "S02",
+      "host_time": 18492.515,
+      "system_ram_used_mib": 14023.48828125,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3446,
+      "total_mib": 4096,
+      "utilization_pct": 41
+    },
+    {
+      "scene": "S02",
+      "host_time": 18494.64,
+      "system_ram_used_mib": 14026.4296875,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3446,
+      "total_mib": 4096,
+      "utilization_pct": 29
+    },
+    {
+      "scene": "S02",
+      "host_time": 18496.984,
+      "system_ram_used_mib": 14032.80859375,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3446,
+      "total_mib": 4096,
+      "utilization_pct": 50
+    },
+    {
+      "scene": "S02",
+      "host_time": 18499.312,
+      "system_ram_used_mib": 14016.140625,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3446,
+      "total_mib": 4096,
+      "utilization_pct": 8
+    },
+    {
+      "scene": "S02",
+      "host_time": 18501.468,
+      "system_ram_used_mib": 14014.08984375,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3550,
+      "total_mib": 4096,
+      "utilization_pct": 20
+    },
+    {
+      "scene": "S02",
+      "host_time": 18503.781,
+      "system_ram_used_mib": 14226.93359375,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3751,
+      "total_mib": 4096,
+      "utilization_pct": 31
+    },
+    {
+      "scene": "S02",
+      "host_time": 18506.14,
+      "system_ram_used_mib": 14346.5546875,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3748,
+      "total_mib": 4096,
+      "utilization_pct": 39
+    },
+    {
+      "scene": "S02",
+      "host_time": 18508.531,
+      "system_ram_used_mib": 14360.46875,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3492,
+      "total_mib": 4096,
+      "utilization_pct": 44
+    },
+    {
+      "scene": "S02",
+      "host_time": 18510.656,
+      "system_ram_used_mib": 14368.6796875,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3492,
+      "total_mib": 4096,
+      "utilization_pct": 15
+    },
+    {
+      "scene": "S02",
+      "host_time": 18512.984,
+      "system_ram_used_mib": 14401.0546875,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3492,
+      "total_mib": 4096,
+      "utilization_pct": 37
+    },
+    {
+      "scene": "S03",
+      "host_time": 18549.828,
+      "system_ram_used_mib": 13639.03125,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3373,
+      "total_mib": 4096,
+      "utilization_pct": 1
+    },
+    {
+      "scene": "S03",
+      "host_time": 18551.984,
+      "system_ram_used_mib": 13668.49609375,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3373,
+      "total_mib": 4096,
+      "utilization_pct": 49
+    },
+    {
+      "scene": "S03",
+      "host_time": 18554.093,
+      "system_ram_used_mib": 13678.59375,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3373,
+      "total_mib": 4096,
+      "utilization_pct": 54
+    },
+    {
+      "scene": "S03",
+      "host_time": 18556.281,
+      "system_ram_used_mib": 13677.71875,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3373,
+      "total_mib": 4096,
+      "utilization_pct": 32
+    },
+    {
+      "scene": "S03",
+      "host_time": 18558.453,
+      "system_ram_used_mib": 13622.44140625,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3373,
+      "total_mib": 4096,
+      "utilization_pct": 22
+    },
+    {
+      "scene": "S03",
+      "host_time": 18560.781,
+      "system_ram_used_mib": 13679.765625,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3373,
+      "total_mib": 4096,
+      "utilization_pct": 32
+    },
+    {
+      "scene": "S03",
+      "host_time": 18563.015,
+      "system_ram_used_mib": 13568.078125,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3373,
+      "total_mib": 4096,
+      "utilization_pct": 35
+    },
+    {
+      "scene": "S03",
+      "host_time": 18565.156,
+      "system_ram_used_mib": 13642.67578125,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3357,
+      "total_mib": 4096,
+      "utilization_pct": 38
+    },
+    {
+      "scene": "S03",
+      "host_time": 18567.343,
+      "system_ram_used_mib": 13636.34765625,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3357,
+      "total_mib": 4096,
+      "utilization_pct": 44
+    },
+    {
+      "scene": "S03",
+      "host_time": 18569.484,
+      "system_ram_used_mib": 13805.27734375,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3357,
+      "total_mib": 4096,
+      "utilization_pct": 28
+    },
+    {
+      "scene": "S03",
+      "host_time": 18571.64,
+      "system_ram_used_mib": 13865.6328125,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3357,
+      "total_mib": 4096,
+      "utilization_pct": 36
+    },
+    {
+      "scene": "S03",
+      "host_time": 18573.75,
+      "system_ram_used_mib": 13919.71875,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3357,
+      "total_mib": 4096,
+      "utilization_pct": 9
+    },
+    {
+      "scene": "S03",
+      "host_time": 18575.953,
+      "system_ram_used_mib": 13933.51171875,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3357,
+      "total_mib": 4096,
+      "utilization_pct": 37
+    },
+    {
+      "scene": "S03",
+      "host_time": 18578.125,
+      "system_ram_used_mib": 13919.5390625,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3357,
+      "total_mib": 4096,
+      "utilization_pct": 25
+    },
+    {
+      "scene": "S03",
+      "host_time": 18580.265,
+      "system_ram_used_mib": 13974.16796875,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3357,
+      "total_mib": 4096,
+      "utilization_pct": 36
+    },
+    {
+      "scene": "S03",
+      "host_time": 18582.406,
+      "system_ram_used_mib": 13974.8828125,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3357,
+      "total_mib": 4096,
+      "utilization_pct": 28
+    },
+    {
+      "scene": "S03",
+      "host_time": 18584.609,
+      "system_ram_used_mib": 13924.234375,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3357,
+      "total_mib": 4096,
+      "utilization_pct": 10
+    },
+    {
+      "scene": "S03",
+      "host_time": 18586.781,
+      "system_ram_used_mib": 13515.765625,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3357,
+      "total_mib": 4096,
+      "utilization_pct": 31
+    },
+    {
+      "scene": "S03",
+      "host_time": 18588.968,
+      "system_ram_used_mib": 13475.796875,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3357,
+      "total_mib": 4096,
+      "utilization_pct": 56
+    },
+    {
+      "scene": "S03",
+      "host_time": 18591.296,
+      "system_ram_used_mib": 13494.83203125,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3360,
+      "total_mib": 4096,
+      "utilization_pct": 40
+    }
+  ],
+  "observed_vram_max_mib": 3751,
+  "browser_presentation_age": "NOT_RUN"
+}

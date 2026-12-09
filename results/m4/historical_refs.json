@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "reference": "observed in integrity.json",
+  "protected_remote_heads": {
+    "refs/heads/feat/m0-bootstrap": "4ab89b41a9dcd56a137a21da94429dbfb4c8bcda",
+    "refs/heads/feat/m1-sign-recognition": "44a825a28189a5791c012a54c6db0d506bf9d688",
+    "refs/heads/feat/m2-f-final-model": "f35db13758aa9f4d1b2f3e513110ee202437733a",
+    "refs/heads/feat/m2-h-tpnet": "fdd44559fad6aad14dafdb5ef43f11e1fecfedef",
+    "refs/heads/feat/m2-r-perception-refinement": "42df852572de1f52b1b37864001f5d1ad05d24d4",
+    "refs/heads/feat/m2-traffic-perception": "c3e88364c37cae7e1d355f44df2aeb7cf3773ef2",
+    "refs/heads/feat/m3-i-final-model-integration": "de999c010fedfb5cd253f0d94511708b8875ede5",
+    "refs/heads/feat/m3-r-product-polish": "77e1110a4c23141cde0e69512dd950b4d063f3cf",
+    "refs/heads/feat/m3-recognition-application": "f3b9e04d7efdc41c21b43f7e15de5e023d6d09e0",
+    "refs/heads/main": "4e1286030cabd57be61db4a60ddcf301945e9d88"
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "status": "PASS",
+  "model": {
+    "instance_id": "3b8221e1fec44079b1d8d4a2ee22537e",
+    "profile": "m2f",
+    "device": "cuda",
+    "model_versions": [
+      "tpnet-m-quality-general-m2f-v1",
+      "tpnet-sign-specialist-v1",
+      "tpnet-light-quality-m2f-v1",
+      "gtsrb-e3-rescnn-s44-v1",
+      "lightcnn-f3-detroi-v1"
+    ],
+    "freeze_sha256": "e2f23331376efea7015654340fb6ea79345d0024b5ca59c9078f8a777d553781",
+    "hashes": {
+      "general": "2767231c0bdef6498574216ba16d956e5465f3062259eec02f2c7a6bdd13e1ca",
+      "sign_detector": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+      "light_detector": "ccbebc6e534c7392ebb3eb3968a2f7e3384c88a8a7fcf2c5a3dd86db89ddaf53",
+      "sign": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "light": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    }
+  },
+  "graphics": {
+    "vendor": "NVIDIA Corporation",
+    "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+    "version": "4.6.0 NVIDIA 576.52",
+    "cameras": 5,
+    "windows": 5
+  },
+  "clock": {
+    "request_started": 18309.484,
+    "response_delivered": 18309.968,
+    "timing": {
+      "clock_domain": "host_monotonic",
+      "source_timestamp_s": 18309.484,
+      "server_received_monotonic_s": 18309.515,
+      "server_processed_monotonic_s": 18309.968,
+      "capture_age_s": 0.48400000000037835,
+      "stale_for_fusion": true
+    },
+    "same_clock_bracket": true
+  },
+  "health": {
+    "status": "ok"
+  },
+  "profile": {
+    "profile": "m2f",
+    "commit": "f35db13758aa9f4d1b2f3e513110ee202437733a",
+    "freeze": {
+      "path": "results/m2f/freeze.json",
+      "sha256": "e2f23331376efea7015654340fb6ea79345d0024b5ca59c9078f8a777d553781",
+      "commit": "3c3c8a819400a2b34b91437be7f6dc9c26ca5562"
+    },
+    "models": {
+      "general": "2767231c0bdef6498574216ba16d956e5465f3062259eec02f2c7a6bdd13e1ca",
+      "sign_detector": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+      "light_detector": "ccbebc6e534c7392ebb3eb3968a2f7e3384c88a8a7fcf2c5a3dd86db89ddaf53",
+      "sign": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "light": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    },
+    "model_versions": [
+      "tpnet-m-quality-general-m2f-v1",
+      "tpnet-sign-specialist-v1",
+      "tpnet-light-quality-m2f-v1",
+      "gtsrb-e3-rescnn-s44-v1",
+      "lightcnn-f3-detroi-v1"
+    ],
+    "device": "cuda",
+    "research": {
+      "scope": "approved_final",
+      "summary_path": "results/m2f/summary.json",
+      "sha256": "6c3e2897f66c638f5df7db23713fec18d4c72794eec2ef388b4cba57a9c7bb1e"
+    }
+  },
+  "input_sha256": [
+    "7a1cb8fb4b7ff5d54887eaace8192362dca780eb0935715bbb4f7e39ac7d25e5",
+    "c1a5e7368b426ac515398cb88bbc8b1573440b99f68ee6a881b2a6b847399309",
+    "5581ae2e4937431f948c00f4c89d50f616dd85abb2c34676b692bc040b62f08c",
+    "aa6a640b94a4a4ea9fef771401bfdf8854e40c2712c4032d2526333f2010ffb8",
+    "b3fe6f34d891b7516a49ce6e9ba3f163067f5997ae01b248db7df651cc7eca96"
+  ],
+  "warmups_per_condition": 5,
+  "serial_latency_ms": {
+    "n": 10,
+    "mean": 498.5000000000582,
+    "p50": 500.0,
+    "p95": 515.9999999996217,
+    "max": 515.9999999996217
+  },
+  "concurrent_latency_ms": {
+    "n": 10,
+    "mean": 500.0,
+    "p50": 500.0,
+    "p95": 531.9999999992433,
+    "max": 531.9999999992433
+  },
+  "render_and_jpeg_ms": {
+    "n": 43,
+    "mean": 49.09302325591683,
+    "p50": 46.999999998661224,
+    "p95": 63.000000001557055,
+    "max": 63.00000000192085
+  },
+  "step_ms": {
+    "n": 43,
+    "mean": 39.534883720693344,
+    "p50": 31.9999999992433,
+    "p95": 47.0000000022992,
+    "max": 94.00000000096043
+  },
+  "gpu_alone_snapshots": [
+    {
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 2186,
+      "total_mib": 4096,
+      "utilization_pct": 14
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 2186,
+      "total_mib": 4096,
+      "utilization_pct": 12
+    }
+  ],
+  "gpu_concurrent_observed": [
+    {
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3647,
+      "total_mib": 4096,
+      "utilization_pct": 29
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3648,
+      "total_mib": 4096,
+      "utilization_pct": 51
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3459,
+      "total_mib": 4096,
+      "utilization_pct": 49
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3459,
+      "total_mib": 4096,
+      "utilization_pct": 54
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "driver": "576.52",
+      "used_mib": 3649,
+      "total_mib": 4096,
+      "utilization_pct": 53
+    }
+  ],
+  "torch_loaded_in_world": false,
+  "pid": 4612
+}

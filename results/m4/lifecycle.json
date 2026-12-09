@@ -1,0 +1,428 @@
+{
+  "status": "PASS",
+  "events": [
+    {
+      "start": {
+        "state": "running",
+        "scene": "S01",
+        "episode": "108532532b864279877cc430d7a1589a",
+        "telemetry": {
+          "tick": 1,
+          "sim_time_s": 0.1,
+          "speed_mps": 0.17638118565082583,
+          "applied_action": [
+            0.0,
+            0.58
+          ],
+          "controller": "Level A · route geometry and ego state",
+          "ego_position": [
+            5.004233360290527,
+            7.0
+          ],
+          "graphics": {
+            "vendor": "NVIDIA Corporation",
+            "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+            "version": "4.6.0 NVIDIA 576.52",
+            "cameras": 5,
+            "windows": 5
+          }
+        },
+        "last_command": {
+          "id": 1,
+          "action": "start",
+          "status": "applied"
+        }
+      }
+    },
+    {
+      "pause": {
+        "state": "paused",
+        "scene": "S01",
+        "episode": "108532532b864279877cc430d7a1589a",
+        "telemetry": {
+          "tick": 1,
+          "sim_time_s": 0.1,
+          "speed_mps": 0.17638118565082583,
+          "applied_action": [
+            0.0,
+            0.58
+          ],
+          "controller": "Level A · route geometry and ego state",
+          "ego_position": [
+            5.004233360290527,
+            7.0
+          ],
+          "graphics": {
+            "vendor": "NVIDIA Corporation",
+            "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+            "version": "4.6.0 NVIDIA 576.52",
+            "cameras": 5,
+            "windows": 5
+          }
+        },
+        "last_command": {
+          "id": 2,
+          "action": "pause",
+          "status": "applied"
+        }
+      },
+      "resume": {
+        "state": "running",
+        "scene": "S01",
+        "episode": "108532532b864279877cc430d7a1589a",
+        "telemetry": {
+          "tick": 2,
+          "sim_time_s": 0.2,
+          "speed_mps": 0.352762520313263,
+          "applied_action": [
+            0.0,
+            0.58
+          ],
+          "controller": "Level A · route geometry and ego state",
+          "ego_position": [
+            5.025399208068848,
+            7.0
+          ],
+          "graphics": {
+            "vendor": "NVIDIA Corporation",
+            "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+            "version": "4.6.0 NVIDIA 576.52",
+            "cameras": 5,
+            "windows": 5
+          }
+        },
+        "last_command": {
+          "id": 3,
+          "action": "resume",
+          "status": "applied"
+        }
+      },
+      "reset": {
+        "state": "running",
+        "scene": "S01",
+        "episode": "333eae7208ff495abb8d11c7c02a07e4",
+        "telemetry": {
+          "tick": 1,
+          "sim_time_s": 0.1,
+          "speed_mps": 0.17638118565082583,
+          "applied_action": [
+            0.0,
+            0.58
+          ],
+          "controller": "Level A · route geometry and ego state",
+          "ego_position": [
+            5.004233360290527,
+            7.0
+          ],
+          "graphics": {
+            "vendor": "NVIDIA Corporation",
+            "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+            "version": "4.6.0 NVIDIA 576.52",
+            "cameras": 5,
+            "windows": 5
+          }
+        },
+        "last_command": {
+          "id": 4,
+          "action": "reset",
+          "status": "applied"
+        }
+      }
+    },
+    {
+      "stop": {
+        "state": "idle",
+        "scene": "S01",
+        "episode": null,
+        "telemetry": null,
+        "last_command": {
+          "id": 6,
+          "action": "stop",
+          "status": "applied"
+        }
+      }
+    },
+    {
+      "start": {
+        "state": "running",
+        "scene": "S02",
+        "episode": "191aef51c5354edc82a79b0b9ce25e4c",
+        "telemetry": {
+          "tick": 1,
+          "sim_time_s": 0.1,
+          "speed_mps": 0.17638118565082583,
+          "applied_action": [
+            0.0,
+            0.58
+          ],
+          "controller": "Level A · route geometry and ego state",
+          "ego_position": [
+            5.004233360290527,
+            7.0
+          ],
+          "graphics": {
+            "vendor": "NVIDIA Corporation",
+            "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+            "version": "4.6.0 NVIDIA 576.52",
+            "cameras": 5,
+            "windows": 5
+          }
+        },
+        "last_command": {
+          "id": 7,
+          "action": "start",
+          "status": "applied"
+        }
+      }
+    },
+    {
+      "pause": {
+        "state": "paused",
+        "scene": "S02",
+        "episode": "191aef51c5354edc82a79b0b9ce25e4c",
+        "telemetry": {
+          "tick": 1,
+          "sim_time_s": 0.1,
+          "speed_mps": 0.17638118565082583,
+          "applied_action": [
+            0.0,
+            0.58
+          ],
+          "controller": "Level A · route geometry and ego state",
+          "ego_position": [
+            5.004233360290527,
+            7.0
+          ],
+          "graphics": {
+            "vendor": "NVIDIA Corporation",
+            "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+            "version": "4.6.0 NVIDIA 576.52",
+            "cameras": 5,
+            "windows": 5
+          }
+        },
+        "last_command": {
+          "id": 8,
+          "action": "pause",
+          "status": "applied"
+        }
+      },
+      "resume": {
+        "state": "running",
+        "scene": "S02",
+        "episode": "191aef51c5354edc82a79b0b9ce25e4c",
+        "telemetry": {
+          "tick": 1,
+          "sim_time_s": 0.1,
+          "speed_mps": 0.17638118565082583,
+          "applied_action": [
+            0.0,
+            0.58
+          ],
+          "controller": "Level A · route geometry and ego state",
+          "ego_position": [
+            5.004233360290527,
+            7.0
+          ],
+          "graphics": {
+            "vendor": "NVIDIA Corporation",
+            "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+            "version": "4.6.0 NVIDIA 576.52",
+            "cameras": 5,
+            "windows": 5
+          }
+        },
+        "last_command": {
+          "id": 9,
+          "action": "resume",
+          "status": "applied"
+        }
+      },
+      "reset": {
+        "state": "running",
+        "scene": "S02",
+        "episode": "aa9590594c0646d9a71c1e668222e136",
+        "telemetry": {
+          "tick": 1,
+          "sim_time_s": 0.1,
+          "speed_mps": 0.17638118565082583,
+          "applied_action": [
+            0.0,
+            0.58
+          ],
+          "controller": "Level A · route geometry and ego state",
+          "ego_position": [
+            5.004233360290527,
+            7.0
+          ],
+          "graphics": {
+            "vendor": "NVIDIA Corporation",
+            "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+            "version": "4.6.0 NVIDIA 576.52",
+            "cameras": 5,
+            "windows": 5
+          }
+        },
+        "last_command": {
+          "id": 10,
+          "action": "reset",
+          "status": "applied"
+        }
+      }
+    },
+    {
+      "stop": {
+        "state": "idle",
+        "scene": "S02",
+        "episode": null,
+        "telemetry": null,
+        "last_command": {
+          "id": 12,
+          "action": "stop",
+          "status": "applied"
+        }
+      }
+    },
+    {
+      "start": {
+        "state": "running",
+        "scene": "S03",
+        "episode": "f5476bf0986f4c098f30c4d53dca2ecb",
+        "telemetry": {
+          "tick": 1,
+          "sim_time_s": 0.1,
+          "speed_mps": 0.17638118565082583,
+          "applied_action": [
+            0.0,
+            0.58
+          ],
+          "controller": "Level A · route geometry and ego state",
+          "ego_position": [
+            5.004233360290527,
+            7.0
+          ],
+          "graphics": {
+            "vendor": "NVIDIA Corporation",
+            "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+            "version": "4.6.0 NVIDIA 576.52",
+            "cameras": 5,
+            "windows": 5
+          }
+        },
+        "last_command": {
+          "id": 13,
+          "action": "start",
+          "status": "applied"
+        }
+      }
+    },
+    {
+      "pause": {
+        "state": "paused",
+        "scene": "S03",
+        "episode": "f5476bf0986f4c098f30c4d53dca2ecb",
+        "telemetry": {
+          "tick": 2,
+          "sim_time_s": 0.2,
+          "speed_mps": 0.352762520313263,
+          "applied_action": [
+            0.0,
+            0.58
+          ],
+          "controller": "Level A · route geometry and ego state",
+          "ego_position": [
+            5.025399208068848,
+            7.0
+          ],
+          "graphics": {
+            "vendor": "NVIDIA Corporation",
+            "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+            "version": "4.6.0 NVIDIA 576.52",
+            "cameras": 5,
+            "windows": 5
+          }
+        },
+        "last_command": {
+          "id": 14,
+          "action": "pause",
+          "status": "applied"
+        }
+      },
+      "resume": {
+        "state": "running",
+        "scene": "S03",
+        "episode": "f5476bf0986f4c098f30c4d53dca2ecb",
+        "telemetry": {
+          "tick": 2,
+          "sim_time_s": 0.2,
+          "speed_mps": 0.352762520313263,
+          "applied_action": [
+            0.0,
+            0.58
+          ],
+          "controller": "Level A · route geometry and ego state",
+          "ego_position": [
+            5.025399208068848,
+            7.0
+          ],
+          "graphics": {
+            "vendor": "NVIDIA Corporation",
+            "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+            "version": "4.6.0 NVIDIA 576.52",
+            "cameras": 5,
+            "windows": 5
+          }
+        },
+        "last_command": {
+          "id": 15,
+          "action": "resume",
+          "status": "applied"
+        }
+      },
+      "reset": {
+        "state": "running",
+        "scene": "S03",
+        "episode": "2bcd90e8c7044da4b6182a8be7d73293",
+        "telemetry": {
+          "tick": 0,
+          "sim_time_s": 0.0,
+          "speed_mps": 0.0,
+          "applied_action": [
+            0.0,
+            0.0
+          ],
+          "controller": "Level A · route geometry and ego state",
+          "ego_position": [
+            5.0,
+            7.0
+          ],
+          "graphics": {
+            "vendor": "NVIDIA Corporation",
+            "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+            "version": "4.6.0 NVIDIA 576.52",
+            "cameras": 5,
+            "windows": 5
+          }
+        },
+        "last_command": {
+          "id": 16,
+          "action": "reset",
+          "status": "applied"
+        }
+      }
+    },
+    {
+      "stop": {
+        "state": "idle",
+        "scene": "S03",
+        "episode": null,
+        "telemetry": null,
+        "last_command": {
+          "id": 18,
+          "action": "stop",
+          "status": "applied"
+        }
+      }
+    }
+  ]
+}

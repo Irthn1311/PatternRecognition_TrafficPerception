@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "tested_application_commit": "79dda08690711c7230527e9ebebc2d1ce77d1cf1",
+  "pytest": {
+    "passed": 77,
+    "historical": 66,
+    "m4_added": 11,
+    "duration_s": 37.003,
+    "command": "ML interpreter with the existing world site-packages appended for requests; pytest -q -p no:cacheprovider"
+  },
+  "vitest": {
+    "passed": 18
+  },
+  "eslint": "PASS",
+  "typescript": "PASS",
+  "vite_production": "PASS",
+  "edge": {
+    "passed": 18,
+    "historical": 17,
+    "live": 1
+  },
+  "raw_receipt_index": {
+    "runs/m4/browser-verified/browser_raw.json": {
+      "bytes": 22416,
+      "sha256": "667f6a703b4350889085f54707524f27388080b806a087d5290362edfc0b052d"
+    },
+    "runs/m4/frontend-ui-closure.log": {
+      "bytes": 1684,
+      "sha256": "f6cf940c690c73374286d912bbf31bfa9c17a2d63e0204fdadfedd7ea5313156"
+    },
+    "runs/m4/pytest-final.xml": {
+      "bytes": 8393,
+      "sha256": "db0777470b95ffde49e3ecfc1a69b128357b762a383c65cc00cc0499d5128117"
+    }
+  }
+}

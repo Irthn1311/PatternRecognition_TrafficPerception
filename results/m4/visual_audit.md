@@ -1,0 +1,11 @@
+# Visual audit · M4
+
+Edge ran Recognition Studio on Windows against Uvicorn and the MetaDrive bridge. The suite exercised 1024×768, 1366×768 and 1920×1080 at DPR 2. It checked the actual JPEG SHA-256 for a reviewed frame, the associated response and source timestamp, the paused capture and submission counts, JSONL download, keyboard reset, reconnect after navigating away, scene change and stop. The mixed scene additionally exercised the object inspector and ROI.
+
+The camera empty-state layer initially covered the controls. The camera tile now contains that layer. An intermediate screenshot exposed low-contrast titles and selects and a vertically stacked comparison at 1024 px. The final layout uses readable light-mode controls and puts both RGB images and the inspector in reach at that width. At 1024 px the current and replayed signal frames can show different phases. The replayed red frame has zero detections in the real API response. The two source labels, counter values and timing remain visible.
+
+The last pass synchronized the scene selector with the server when a second Edge tab joins an active world. The mixed-scene overlay uses compact names, with placement that avoids intersecting other labels. Full detector/classifier scores remain in the inspector and the accessible box names; the PNG exporter uses the same visible tags as the live stage.
+
+The simulator cases used real camera motion. Evaluator sheets place clipped, RGB-visibility GT on the left in cyan and M2-F responses on the right in amber. The STOP miss in S01-83 at tick 12, red/yellow misses in S02-72 and the partial pedestrian occlusion behind STOP near the end of S03-72 are visible examples. The bicycle is visible but often drawn as a thin, oblique native asset. Some predictions label the red car or a small roadside region as a traffic light, which contributes to the false-positive count. There is no independent occlusion-stratified audit.
+
+The 18-second review video uses the first 18 retained analyzed JPEGs from S02 and from S03, with the corresponding annotations from each actual API response and the simulation and age stamps. Playback uses 2 FPS for review. Camera and inference rates are documented in the soak receipt.

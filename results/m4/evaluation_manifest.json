@@ -1,0 +1,467 @@
+{
+  "lock_commit": "894e7250b042b40667a8111a2024f30dc8365b21",
+  "slots": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    36
+  ],
+  "scenarios": [
+    {
+      "scene": "S01",
+      "seed": 72,
+      "split": "evaluation",
+      "map": "S",
+      "tick_s": 0.1,
+      "camera": {
+        "width": 640,
+        "height": 360,
+        "offset": [
+          0,
+          0.1,
+          1.35
+        ],
+        "hpr": [
+          0,
+          -6,
+          0
+        ]
+      },
+      "spawn_policy": "MetaDrive default ego lane",
+      "horizon_steps": 1200,
+      "layout_offset_m": -0.35,
+      "controlled_target_mps": 4.0,
+      "signal_phases_tick": [
+        0,
+        12,
+        24,
+        40
+      ],
+      "stop": {
+        "offset_m": 17,
+        "lateral_m": 2.5,
+        "height_m": 1.65
+      },
+      "signal": {
+        "offset_m": 22,
+        "lateral_m": 1.6,
+        "height_m": 2.65
+      },
+      "stop_line_offset_m": 19,
+      "actors": {}
+    },
+    {
+      "scene": "S01",
+      "seed": 83,
+      "split": "evaluation",
+      "map": "S",
+      "tick_s": 0.1,
+      "camera": {
+        "width": 640,
+        "height": 360,
+        "offset": [
+          0,
+          0.1,
+          1.35
+        ],
+        "hpr": [
+          0,
+          -6,
+          0
+        ]
+      },
+      "spawn_policy": "MetaDrive default ego lane",
+      "horizon_steps": 1200,
+      "layout_offset_m": 0.6,
+      "controlled_target_mps": 4.0,
+      "signal_phases_tick": [
+        0,
+        12,
+        24,
+        40
+      ],
+      "stop": {
+        "offset_m": 17,
+        "lateral_m": 2.5,
+        "height_m": 1.65
+      },
+      "signal": {
+        "offset_m": 22,
+        "lateral_m": 1.6,
+        "height_m": 2.65
+      },
+      "stop_line_offset_m": 19,
+      "actors": {}
+    },
+    {
+      "scene": "S01",
+      "seed": 94,
+      "split": "evaluation",
+      "map": "S",
+      "tick_s": 0.1,
+      "camera": {
+        "width": 640,
+        "height": 360,
+        "offset": [
+          0,
+          0.1,
+          1.35
+        ],
+        "hpr": [
+          0,
+          -6,
+          0
+        ]
+      },
+      "spawn_policy": "MetaDrive default ego lane",
+      "horizon_steps": 1200,
+      "layout_offset_m": -0.7,
+      "controlled_target_mps": 4.0,
+      "signal_phases_tick": [
+        0,
+        12,
+        24,
+        40
+      ],
+      "stop": {
+        "offset_m": 17,
+        "lateral_m": 2.5,
+        "height_m": 1.65
+      },
+      "signal": {
+        "offset_m": 22,
+        "lateral_m": 1.6,
+        "height_m": 2.65
+      },
+      "stop_line_offset_m": 19,
+      "actors": {}
+    },
+    {
+      "scene": "S02",
+      "seed": 72,
+      "split": "evaluation",
+      "map": "X",
+      "tick_s": 0.1,
+      "camera": {
+        "width": 640,
+        "height": 360,
+        "offset": [
+          0,
+          0.1,
+          1.35
+        ],
+        "hpr": [
+          0,
+          -6,
+          0
+        ]
+      },
+      "spawn_policy": "MetaDrive default ego lane",
+      "horizon_steps": 1200,
+      "layout_offset_m": -0.35,
+      "controlled_target_mps": 4.0,
+      "signal_phases_tick": [
+        0,
+        12,
+        24,
+        40
+      ],
+      "stop": {
+        "offset_m": 17,
+        "lateral_m": 2.5,
+        "height_m": 1.65
+      },
+      "signal": {
+        "offset_m": 22,
+        "lateral_m": 1.6,
+        "height_m": 2.65
+      },
+      "stop_line_offset_m": 19,
+      "actors": {}
+    },
+    {
+      "scene": "S02",
+      "seed": 83,
+      "split": "evaluation",
+      "map": "X",
+      "tick_s": 0.1,
+      "camera": {
+        "width": 640,
+        "height": 360,
+        "offset": [
+          0,
+          0.1,
+          1.35
+        ],
+        "hpr": [
+          0,
+          -6,
+          0
+        ]
+      },
+      "spawn_policy": "MetaDrive default ego lane",
+      "horizon_steps": 1200,
+      "layout_offset_m": 0.6,
+      "controlled_target_mps": 4.0,
+      "signal_phases_tick": [
+        0,
+        12,
+        24,
+        40
+      ],
+      "stop": {
+        "offset_m": 17,
+        "lateral_m": 2.5,
+        "height_m": 1.65
+      },
+      "signal": {
+        "offset_m": 22,
+        "lateral_m": 1.6,
+        "height_m": 2.65
+      },
+      "stop_line_offset_m": 19,
+      "actors": {}
+    },
+    {
+      "scene": "S02",
+      "seed": 94,
+      "split": "evaluation",
+      "map": "X",
+      "tick_s": 0.1,
+      "camera": {
+        "width": 640,
+        "height": 360,
+        "offset": [
+          0,
+          0.1,
+          1.35
+        ],
+        "hpr": [
+          0,
+          -6,
+          0
+        ]
+      },
+      "spawn_policy": "MetaDrive default ego lane",
+      "horizon_steps": 1200,
+      "layout_offset_m": -0.7,
+      "controlled_target_mps": 4.0,
+      "signal_phases_tick": [
+        0,
+        12,
+        24,
+        40
+      ],
+      "stop": {
+        "offset_m": 17,
+        "lateral_m": 2.5,
+        "height_m": 1.65
+      },
+      "signal": {
+        "offset_m": 22,
+        "lateral_m": 1.6,
+        "height_m": 2.65
+      },
+      "stop_line_offset_m": 19,
+      "actors": {}
+    },
+    {
+      "scene": "S03",
+      "seed": 72,
+      "split": "evaluation",
+      "map": "S",
+      "tick_s": 0.1,
+      "camera": {
+        "width": 640,
+        "height": 360,
+        "offset": [
+          0,
+          0.1,
+          1.35
+        ],
+        "hpr": [
+          0,
+          -6,
+          0
+        ]
+      },
+      "spawn_policy": "MetaDrive default ego lane",
+      "horizon_steps": 1200,
+      "layout_offset_m": -0.35,
+      "controlled_target_mps": 4.0,
+      "signal_phases_tick": [
+        0,
+        12,
+        24,
+        40
+      ],
+      "stop": {
+        "offset_m": 17,
+        "lateral_m": 2.5,
+        "height_m": 1.65
+      },
+      "signal": {
+        "offset_m": 22,
+        "lateral_m": 1.6,
+        "height_m": 2.65
+      },
+      "stop_line_offset_m": 19,
+      "actors": {
+        "car": [
+          16,
+          -0.2,
+          4
+        ],
+        "truck": [
+          25,
+          -2.9,
+          3
+        ],
+        "pedestrian": [
+          15,
+          3.1,
+          1.1
+        ],
+        "cyclist": [
+          22,
+          2.3,
+          2.8
+        ]
+      }
+    },
+    {
+      "scene": "S03",
+      "seed": 83,
+      "split": "evaluation",
+      "map": "S",
+      "tick_s": 0.1,
+      "camera": {
+        "width": 640,
+        "height": 360,
+        "offset": [
+          0,
+          0.1,
+          1.35
+        ],
+        "hpr": [
+          0,
+          -6,
+          0
+        ]
+      },
+      "spawn_policy": "MetaDrive default ego lane",
+      "horizon_steps": 1200,
+      "layout_offset_m": 0.6,
+      "controlled_target_mps": 4.0,
+      "signal_phases_tick": [
+        0,
+        12,
+        24,
+        40
+      ],
+      "stop": {
+        "offset_m": 17,
+        "lateral_m": 2.5,
+        "height_m": 1.65
+      },
+      "signal": {
+        "offset_m": 22,
+        "lateral_m": 1.6,
+        "height_m": 2.65
+      },
+      "stop_line_offset_m": 19,
+      "actors": {
+        "car": [
+          16,
+          -0.2,
+          4
+        ],
+        "truck": [
+          25,
+          -2.9,
+          3
+        ],
+        "pedestrian": [
+          15,
+          3.1,
+          1.1
+        ],
+        "cyclist": [
+          22,
+          2.3,
+          2.8
+        ]
+      }
+    },
+    {
+      "scene": "S03",
+      "seed": 94,
+      "split": "evaluation",
+      "map": "S",
+      "tick_s": 0.1,
+      "camera": {
+        "width": 640,
+        "height": 360,
+        "offset": [
+          0,
+          0.1,
+          1.35
+        ],
+        "hpr": [
+          0,
+          -6,
+          0
+        ]
+      },
+      "spawn_policy": "MetaDrive default ego lane",
+      "horizon_steps": 1200,
+      "layout_offset_m": -0.7,
+      "controlled_target_mps": 4.0,
+      "signal_phases_tick": [
+        0,
+        12,
+        24,
+        40
+      ],
+      "stop": {
+        "offset_m": 17,
+        "lateral_m": 2.5,
+        "height_m": 1.65
+      },
+      "signal": {
+        "offset_m": 22,
+        "lateral_m": 1.6,
+        "height_m": 2.65
+      },
+      "stop_line_offset_m": 19,
+      "actors": {
+        "car": [
+          16,
+          -0.2,
+          4
+        ],
+        "truck": [
+          25,
+          -2.9,
+          3
+        ],
+        "pedestrian": [
+          15,
+          3.1,
+          1.1
+        ],
+        "cyclist": [
+          22,
+          2.3,
+          2.8
+        ]
+      }
+    }
+  ]
+}

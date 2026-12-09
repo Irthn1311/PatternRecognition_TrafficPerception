@@ -1,0 +1,477 @@
+{
+  "status": "PASS",
+  "planned": 90,
+  "valid": 90,
+  "missing": [],
+  "model": {
+    "instance_id": "3b8221e1fec44079b1d8d4a2ee22537e",
+    "profile": "m2f",
+    "device": "cuda",
+    "model_versions": [
+      "tpnet-m-quality-general-m2f-v1",
+      "tpnet-sign-specialist-v1",
+      "tpnet-light-quality-m2f-v1",
+      "gtsrb-e3-rescnn-s44-v1",
+      "lightcnn-f3-detroi-v1"
+    ],
+    "freeze_sha256": "e2f23331376efea7015654340fb6ea79345d0024b5ca59c9078f8a777d553781",
+    "hashes": {
+      "general": "2767231c0bdef6498574216ba16d956e5465f3062259eec02f2c7a6bdd13e1ca",
+      "sign_detector": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+      "light_detector": "ccbebc6e534c7392ebb3eb3968a2f7e3384c88a8a7fcf2c5a3dd86db89ddaf53",
+      "sign": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "light": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    }
+  },
+  "manifest_sha256": "300887608173fe23cab411dbcaacb5c028523a19684311052fdd78e6467de65a",
+  "protocol_lock": "894e7250b042b40667a8111a2024f30dc8365b21",
+  "ground_truth_sha256": "9c616653fb04fed00f36a9195fb0da907db97e2b9ab1f5c112f00c6373a572af",
+  "predictions_sha256": "184f9c621645200714df1c024dbbcc677dc01fcf3eb848881c33b3f48bf27cd7",
+  "fine_acceptance": "API classifier_status=known plus non-null classifier_label",
+  "classes": {
+    "traffic_sign": {
+      "support": 60,
+      "ignored": 0,
+      "tp": 57,
+      "fine_accepted": 57,
+      "fine_correct": 57,
+      "fine_wrong": 0,
+      "fine_reject": 0,
+      "fn": 3,
+      "fp": 1,
+      "fine_fp_accepted": 0,
+      "precision": 0.9827586206896551,
+      "recall": 0.95,
+      "f1": 0.9661016949152542,
+      "fine_recall": 0.95,
+      "fine_precision": 1.0
+    },
+    "traffic_light": {
+      "support": 30,
+      "ignored": 0,
+      "fn": 18,
+      "tp": 12,
+      "fine_accepted": 12,
+      "fine_correct": 12,
+      "fine_wrong": 0,
+      "fine_reject": 0,
+      "fp": 36,
+      "fine_fp_accepted": 3,
+      "precision": 0.25,
+      "recall": 0.4,
+      "f1": 0.3076923076923077,
+      "fine_recall": 0.4,
+      "fine_precision": 0.8
+    },
+    "bicycle": {
+      "support": 30,
+      "ignored": 0,
+      "fn": 30,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "car": {
+      "support": 30,
+      "ignored": 0,
+      "tp": 21,
+      "fn": 9,
+      "precision": 1.0,
+      "recall": 0.7,
+      "f1": 0.8235294117647058
+    },
+    "person": {
+      "support": 30,
+      "ignored": 0,
+      "tp": 20,
+      "fp": 23,
+      "fine_fp_accepted": 0,
+      "fn": 10,
+      "precision": 0.46511627906976744,
+      "recall": 0.6666666666666666,
+      "f1": 0.547945205479452
+    },
+    "truck": {
+      "support": 30,
+      "ignored": 0,
+      "tp": 23,
+      "fn": 7,
+      "fp": 12,
+      "fine_fp_accepted": 0,
+      "precision": 0.6571428571428571,
+      "recall": 0.7666666666666667,
+      "f1": 0.7076923076923077
+    }
+  },
+  "macro_f1": 0.5588268212573378,
+  "fine_confusion": {
+    "traffic_sign:14->14": 57,
+    "traffic_sign:14->miss": 3,
+    "traffic_light:red->miss": 9,
+    "traffic_light:yellow->miss": 9,
+    "traffic_light:green->green": 12
+  },
+  "size_support": {
+    "traffic_sign:16-31": 23,
+    "traffic_sign:>=32": 37,
+    "traffic_light:16-31": 28,
+    "traffic_light:<16": 2,
+    "bicycle:<16": 19,
+    "car:>=32": 30,
+    "person:16-31": 26,
+    "truck:>=32": 30,
+    "bicycle:16-31": 9,
+    "person:>=32": 4,
+    "bicycle:>=32": 2
+  },
+  "visibility": {
+    "traffic_sign:14:visible": 60,
+    "traffic_light:red:visible": 9,
+    "traffic_light:yellow:visible": 9,
+    "traffic_light:green:visible": 12,
+    "car:None:visible": 30,
+    "truck:None:visible": 30,
+    "person:None:visible": 30,
+    "bicycle:None:visible": 30
+  },
+  "negative_frame_fp_by_class": {
+    "traffic_light": 36
+  },
+  "episodes": {
+    "S01-72": {
+      "valid": 10,
+      "classes": {
+        "traffic_sign": {
+          "support": 10,
+          "ignored": 0,
+          "tp": 10,
+          "fine_accepted": 10,
+          "fine_correct": 10,
+          "fine_wrong": 0,
+          "fine_reject": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fine_recall": 1.0,
+          "fine_precision": 1.0
+        }
+      }
+    },
+    "S01-83": {
+      "valid": 10,
+      "classes": {
+        "traffic_sign": {
+          "support": 10,
+          "ignored": 0,
+          "tp": 9,
+          "fine_accepted": 9,
+          "fine_correct": 9,
+          "fine_wrong": 0,
+          "fine_reject": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315,
+          "fine_recall": 0.9,
+          "fine_precision": 1.0
+        }
+      }
+    },
+    "S01-94": {
+      "valid": 10,
+      "classes": {
+        "traffic_sign": {
+          "support": 10,
+          "ignored": 0,
+          "tp": 9,
+          "fine_accepted": 9,
+          "fine_correct": 9,
+          "fine_wrong": 0,
+          "fine_reject": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315,
+          "fine_recall": 0.9,
+          "fine_precision": 1.0
+        }
+      }
+    },
+    "S02-72": {
+      "valid": 10,
+      "classes": {
+        "traffic_light": {
+          "support": 10,
+          "ignored": 0,
+          "fn": 6,
+          "tp": 4,
+          "fine_accepted": 4,
+          "fine_correct": 4,
+          "fine_wrong": 0,
+          "fine_reject": 0,
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285714,
+          "fine_recall": 0.4,
+          "fine_precision": 1.0
+        }
+      }
+    },
+    "S02-83": {
+      "valid": 10,
+      "classes": {
+        "traffic_light": {
+          "support": 10,
+          "ignored": 0,
+          "fn": 6,
+          "tp": 4,
+          "fine_accepted": 4,
+          "fine_correct": 4,
+          "fine_wrong": 0,
+          "fine_reject": 0,
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285714,
+          "fine_recall": 0.4,
+          "fine_precision": 1.0
+        }
+      }
+    },
+    "S02-94": {
+      "valid": 10,
+      "classes": {
+        "traffic_light": {
+          "support": 10,
+          "ignored": 0,
+          "fn": 6,
+          "tp": 4,
+          "fine_accepted": 4,
+          "fine_correct": 4,
+          "fine_wrong": 0,
+          "fine_reject": 0,
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285714,
+          "fine_recall": 0.4,
+          "fine_precision": 1.0
+        }
+      }
+    },
+    "S03-72": {
+      "valid": 10,
+      "classes": {
+        "bicycle": {
+          "support": 10,
+          "ignored": 0,
+          "fn": 10,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "car": {
+          "support": 10,
+          "ignored": 0,
+          "tp": 7,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1": 0.8235294117647058
+        },
+        "person": {
+          "support": 10,
+          "ignored": 0,
+          "tp": 7,
+          "fp": 10,
+          "fine_fp_accepted": 0,
+          "fn": 3,
+          "precision": 0.4117647058823529,
+          "recall": 0.7,
+          "f1": 0.5185185185185185
+        },
+        "traffic_sign": {
+          "support": 10,
+          "ignored": 0,
+          "tp": 10,
+          "fine_accepted": 10,
+          "fine_correct": 10,
+          "fine_wrong": 0,
+          "fine_reject": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fine_recall": 1.0,
+          "fine_precision": 1.0
+        },
+        "truck": {
+          "support": 10,
+          "ignored": 0,
+          "tp": 10,
+          "fn": 0,
+          "fp": 5,
+          "fine_fp_accepted": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "traffic_light": {
+          "support": 0,
+          "ignored": 0,
+          "fp": 11,
+          "fine_fp_accepted": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fine_recall": null,
+          "fine_precision": 0.0
+        }
+      }
+    },
+    "S03-83": {
+      "valid": 10,
+      "classes": {
+        "bicycle": {
+          "support": 10,
+          "ignored": 0,
+          "fn": 10,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "car": {
+          "support": 10,
+          "ignored": 0,
+          "tp": 7,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1": 0.8235294117647058
+        },
+        "person": {
+          "support": 10,
+          "ignored": 0,
+          "tp": 6,
+          "fp": 10,
+          "fine_fp_accepted": 0,
+          "fn": 4,
+          "precision": 0.375,
+          "recall": 0.6,
+          "f1": 0.46153846153846156
+        },
+        "traffic_sign": {
+          "support": 10,
+          "ignored": 0,
+          "tp": 10,
+          "fine_accepted": 10,
+          "fine_correct": 10,
+          "fine_wrong": 0,
+          "fine_reject": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fine_recall": 1.0,
+          "fine_precision": 1.0
+        },
+        "truck": {
+          "support": 10,
+          "ignored": 0,
+          "tp": 6,
+          "fn": 4,
+          "fp": 4,
+          "fine_fp_accepted": 0,
+          "precision": 0.6,
+          "recall": 0.6,
+          "f1": 0.6
+        },
+        "traffic_light": {
+          "support": 0,
+          "ignored": 0,
+          "fp": 18,
+          "fine_fp_accepted": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fine_recall": null,
+          "fine_precision": null
+        }
+      }
+    },
+    "S03-94": {
+      "valid": 10,
+      "classes": {
+        "bicycle": {
+          "support": 10,
+          "ignored": 0,
+          "fn": 10,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "car": {
+          "support": 10,
+          "ignored": 0,
+          "tp": 7,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1": 0.8235294117647058
+        },
+        "person": {
+          "support": 10,
+          "ignored": 0,
+          "tp": 7,
+          "fn": 3,
+          "fp": 3,
+          "fine_fp_accepted": 0,
+          "precision": 0.7,
+          "recall": 0.7,
+          "f1": 0.7
+        },
+        "traffic_sign": {
+          "support": 10,
+          "ignored": 0,
+          "tp": 9,
+          "fine_accepted": 9,
+          "fine_correct": 9,
+          "fine_wrong": 0,
+          "fine_reject": 0,
+          "fn": 1,
+          "fp": 1,
+          "fine_fp_accepted": 0,
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9,
+          "fine_recall": 0.9,
+          "fine_precision": 1.0
+        },
+        "truck": {
+          "support": 10,
+          "ignored": 0,
+          "tp": 7,
+          "fn": 3,
+          "fp": 3,
+          "fine_fp_accepted": 0,
+          "precision": 0.7,
+          "recall": 0.7,
+          "f1": 0.7
+        },
+        "traffic_light": {
+          "support": 0,
+          "ignored": 0,
+          "fp": 7,
+          "fine_fp_accepted": 2,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "fine_recall": null,
+          "fine_precision": 0.0
+        }
+      }
+    }
+  }
+}

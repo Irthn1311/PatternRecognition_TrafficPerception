@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+  "logical_cpu": 20,
+  "physical_cpu": 14,
+  "ram_bytes": 16962281472,
+  "free_disk_bytes": 129011101696,
+  "node": "v22.20.0",
+  "envs": {
+    "world": {
+      "interpreter": ".venv-world/Scripts/python.exe",
+      "python": "Python 3.10.21",
+      "pip_check": "Using Python 3.10.21 environment at: .venv-world\nChecked 60 packages in 19ms\nAll installed packages are compatible",
+      "metadrive": {
+        "version": "0.4.3",
+        "url": "https://github.com/metadriverse/metadrive.git",
+        "vcs_info": {
+          "vcs": "git",
+          "commit_id": "85e5dadc6c7436d324348f6e3d8f8e680c06b4db",
+          "requested_revision": "85e5dadc6c7436d324348f6e3d8f8e680c06b4db"
+        }
+      },
+      "panda3d": "1.10.16",
+      "asset_version": "0.4.3"
+    },
+    "ml": {
+      "interpreter": ".venv-ml/Scripts/python.exe",
+      "python": "Python 3.10.21",
+      "pip_check": "Using Python 3.10.21 environment at: .venv-ml\nChecked 83 packages in 43ms\nAll installed packages are compatible",
+      "runtime": {
+        "torch": "2.9.1+cu128",
+        "torchvision": "0.24.1+cu128",
+        "cuda": "12.8",
+        "available": true
+      }
+    }
+  },
+  "registry": {
+    "instance_id": "3b8221e1fec44079b1d8d4a2ee22537e",
+    "profile": "m2f",
+    "device": "cuda",
+    "model_versions": [
+      "tpnet-m-quality-general-m2f-v1",
+      "tpnet-sign-specialist-v1",
+      "tpnet-light-quality-m2f-v1",
+      "gtsrb-e3-rescnn-s44-v1",
+      "lightcnn-f3-detroi-v1"
+    ],
+    "freeze_sha256": "e2f23331376efea7015654340fb6ea79345d0024b5ca59c9078f8a777d553781",
+    "hashes": {
+      "general": "2767231c0bdef6498574216ba16d956e5465f3062259eec02f2c7a6bdd13e1ca",
+      "sign_detector": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+      "light_detector": "ccbebc6e534c7392ebb3eb3968a2f7e3384c88a8a7fcf2c5a3dd86db89ddaf53",
+      "sign": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "light": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    }
+  },
+  "api_port": 8043,
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 576.52, 4096 MiB"
+}

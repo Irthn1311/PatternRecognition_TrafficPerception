@@ -1,0 +1,235 @@
+{
+  "status": "PASS",
+  "tested_application_commit": "79dda08690711c7230527e9ebebc2d1ce77d1cf1",
+  "origins": {
+    "studio": 4195,
+    "bridge": 8093,
+    "cuda_api": 8043
+  },
+  "channel": "Microsoft Edge",
+  "viewports": [
+    {
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "device_pixel_ratio": 2
+    }
+  ],
+  "counts": {
+    "historical_passed": 17,
+    "live_passed": 1,
+    "total_passed": 18
+  },
+  "journeys": [
+    {
+      "title": "J1 real sign and traffic light ROI",
+      "source": "recognition.spec.ts",
+      "status": "expected",
+      "duration_ms": 1340
+    },
+    {
+      "title": "J2 actual upload, exact geometric box and linked inspector, JSON and PNG downloads",
+      "source": "recognition.spec.ts",
+      "status": "expected",
+      "duration_ms": 5915
+    },
+    {
+      "title": "J3 malformed file, model unavailable through TCP",
+      "source": "recognition.spec.ts",
+      "status": "expected",
+      "duration_ms": 1123
+    },
+    {
+      "title": "J4 video from local file, exact frame identity, pause/resume/seek and export",
+      "source": "recognition.spec.ts",
+      "status": "expected",
+      "duration_ms": 6560
+    },
+    {
+      "title": "J5 actual research provenance and live registry at high DPI",
+      "source": "recognition.spec.ts",
+      "status": "expected",
+      "duration_ms": 4382
+    },
+    {
+      "title": "J6 recorded MetaDrive RGB uses frame API and responsive inspector",
+      "source": "recognition.spec.ts",
+      "status": "expected",
+      "duration_ms": 2655
+    },
+    {
+      "title": "J7 EXIF-oriented upload and pixel mapping at DPR 2",
+      "source": "recognition.spec.ts",
+      "status": "expected",
+      "duration_ms": 3057
+    },
+    {
+      "title": "J8 cancelling a pending real frame cannot replace current results",
+      "source": "recognition.spec.ts",
+      "status": "expected",
+      "duration_ms": 2921
+    },
+    {
+      "title": "R1 lost connection and malformed registry preserve the image, selection and filters",
+      "source": "recognition.spec.ts",
+      "status": "expected",
+      "duration_ms": 4652
+    },
+    {
+      "title": "R1 partial runtime keeps the verified LightCNN ROI usable",
+      "source": "recognition.spec.ts",
+      "status": "expected",
+      "duration_ms": 1089
+    },
+    {
+      "title": "R2 replay shows the exact uploaded snapshots without sending inference",
+      "source": "recognition.spec.ts",
+      "status": "expected",
+      "duration_ms": 4980
+    },
+    {
+      "title": "R2 queue saturation fault keeps accepted frames and resumes in a distinct episode",
+      "source": "recognition.spec.ts",
+      "status": "expected",
+      "duration_ms": 3448
+    },
+    {
+      "title": "R2 real short-TTL Uvicorn preserves pre-expiry frames and requires a new episode",
+      "source": "recognition.spec.ts",
+      "status": "expected",
+      "duration_ms": 24257
+    },
+    {
+      "title": "R1 backend-instance change ends old video continuity without renaming old results",
+      "source": "recognition.spec.ts",
+      "status": "expected",
+      "duration_ms": 3938
+    },
+    {
+      "title": "R2 transient outage while paused keeps video and its accepted episode",
+      "source": "recognition.spec.ts",
+      "status": "expected",
+      "duration_ms": 4686
+    },
+    {
+      "title": "I3 verified final research and active F registry appear in the real application",
+      "source": "recognition.spec.ts",
+      "status": "expected",
+      "duration_ms": 1264
+    },
+    {
+      "title": "I5 actual H rollback keeps the prior F image result until explicit re-analysis",
+      "source": "recognition.spec.ts",
+      "status": "expected",
+      "duration_ms": 9899
+    },
+    {
+      "title": "M4 real CUDA, exact RGB replay, scene lifecycle and responsive screenshots",
+      "source": "live.spec.ts",
+      "status": "expected",
+      "duration_ms": 66428
+    }
+  ],
+  "screenshots": {
+    "runs/m4/browser-verified/screenshots/classification-1366.png": {
+      "bytes": 153197,
+      "sha256": "f7e25e8fb4f56a7d190fe052cf5aa59f7c3d17b40d5c2837c4e56eaf4d0bd360"
+    },
+    "runs/m4/browser-verified/screenshots/contract-1024.png": {
+      "bytes": 431399,
+      "sha256": "f0b41dd1daa65b50d8170ec5b598b9919bb47307884cad68a4069a55f4bd33f2"
+    },
+    "runs/m4/browser-verified/screenshots/empty-1024.png": {
+      "bytes": 53203,
+      "sha256": "0e6caf96598f4eec5ccd57b96c1c908f1a56cfbeefeec2c3b9edf0b02eec768d"
+    },
+    "runs/m4/browser-verified/screenshots/final-research-1366.png": {
+      "bytes": 255899,
+      "sha256": "4afa81814b95a79f03b7e53977128c082c29d8d81b12551f4e6b76cbe5ad21c4"
+    },
+    "runs/m4/browser-verified/screenshots/image-1024.png": {
+      "bytes": 425945,
+      "sha256": "1f0d0bac6a2b63a28d4f3aa4396c4746dadc2fcdbfb6e6801fa87fee5dbd23fb"
+    },
+    "runs/m4/browser-verified/screenshots/image-1366.png": {
+      "bytes": 442189,
+      "sha256": "b76f90f6c26747429a2c1f30d521f1282967d791051c22f18e5ecb3174a025c7"
+    },
+    "runs/m4/browser-verified/screenshots/image-1920-dpr2.png": {
+      "bytes": 1890800,
+      "sha256": "71028569bf5cb66020d6c4abf31905f2bdc8cccafea0cdda57be4dc0ee33612f"
+    },
+    "runs/m4/browser-verified/screenshots/image-inspector-1366.png": {
+      "bytes": 439257,
+      "sha256": "5338c29cd5cc10754a69eb2fd422d83586ce59377d989c9b094bfb9de885015a"
+    },
+    "runs/m4/browser-verified/screenshots/image-json-1366.png": {
+      "bytes": 455206,
+      "sha256": "aa2617cb33ef3d871ddb061f637ebc2eb3be65a33096e72cc34a32de4a94f20c"
+    },
+    "runs/m4/browser-verified/screenshots/light-1366.png": {
+      "bytes": 85138,
+      "sha256": "10819068a7faf933fef4e01817b7bec9e4c9e0fd08af0857b044e8569cddafc0"
+    },
+    "runs/m4/browser-verified/screenshots/M4-live-1024.png": {
+      "bytes": 214469,
+      "sha256": "cc39c826d786f7d697e500e2026845d29eb3911e61d20944223d58af133037b2"
+    },
+    "runs/m4/browser-verified/screenshots/M4-live-1366.png": {
+      "bytes": 306740,
+      "sha256": "dcc772d9f8b14991bd2881907a91cee69b5831b4771e7caf3054dd771636ef3c"
+    },
+    "runs/m4/browser-verified/screenshots/M4-live-1920-dpr2.png": {
+      "bytes": 1753523,
+      "sha256": "3a63d2c798ceed6b5b1d965206d73b9dec40896c316807ce961debb734ff89a3"
+    },
+    "runs/m4/browser-verified/screenshots/M4-mixed-inspector.png": {
+      "bytes": 343141,
+      "sha256": "1c26b8948c6a6e6bbe5515df51900ab8fef15eb736f28a133c04fe1660da326b"
+    },
+    "runs/m4/browser-verified/screenshots/offline-1024.png": {
+      "bytes": 433132,
+      "sha256": "1975cf1a7f3b7f82435e6642de3a34e0f300ea77bbe97d60177f5bdb56f1c940"
+    },
+    "runs/m4/browser-verified/screenshots/overview-1920-dpr2.png": {
+      "bytes": 2012355,
+      "sha256": "d4ed3ed31aea747bbf1443d13278036a6702b0d6f4326be477f235707fae34df"
+    },
+    "runs/m4/browser-verified/screenshots/partial-light-1366.png": {
+      "bytes": 85234,
+      "sha256": "3627e707bf7e6eb8ed12dd98eeb20e12b96206a27c6518382be15247cb27a6e8"
+    },
+    "runs/m4/browser-verified/screenshots/registry-1920-dpr2.png": {
+      "bytes": 254241,
+      "sha256": "3c3bdf5fc5bd71024ab3a8a86f4951c6b26efe6ab84a63283be45eb7e942581e"
+    },
+    "runs/m4/browser-verified/screenshots/replay-1366.png": {
+      "bytes": 275754,
+      "sha256": "321b49acc223d5946690dc2b2887dfe69ee71a3bcaf8c4f12fd7d7e9ff38b62f"
+    },
+    "runs/m4/browser-verified/screenshots/research-1920-dpr2.png": {
+      "bytes": 926456,
+      "sha256": "cc082d0659f8aee7fcd84982dbfd05c448490bc8b68cfdae2be1a206cfb04d32"
+    },
+    "runs/m4/browser-verified/screenshots/rollback-h-1366.png": {
+      "bytes": 443177,
+      "sha256": "cbfecd6cee492e93272944d4128c23f8078bf9e3e68b3d4ff7a46c0b65b34e08"
+    },
+    "runs/m4/browser-verified/screenshots/simulation-1366.png": {
+      "bytes": 272870,
+      "sha256": "b8eb73a7f3d558f5b2bf2a6c3766626cde83f983c4088c8f37a7ff1fa3368677"
+    },
+    "runs/m4/browser-verified/screenshots/video-1366.png": {
+      "bytes": 275961,
+      "sha256": "550b80d0ef82bb12f4da88d881a30b7cc220fe0a52de58ff8a77dfece5a414d8"
+    }
+  },
+  "correction_retesting": "Confined the camera empty layer, improved contrast and the 1024px layout, and corrected the new test to count only frames from the active episode. The final visual pass synchronized the active scene across browser tabs and placed compact labels without overlaps. Reran all 18 journeys on the tested application commit."
+}

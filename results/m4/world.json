@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "url": "https://github.com/metadriverse/metadrive.git",
+    "vcs_info": {
+      "vcs": "git",
+      "commit_id": "85e5dadc6c7436d324348f6e3d8f8e680c06b4db",
+      "requested_revision": "85e5dadc6c7436d324348f6e3d8f8e680c06b4db"
+    }
+  },
+  "panda3d": "1.10.16",
+  "scenes": {
+    "S01": "Straight approach · STOP",
+    "S02": "Intersection · traffic signal",
+    "S03": "Mixed traffic"
+  },
+  "asset_version": "0.4.3"
+}

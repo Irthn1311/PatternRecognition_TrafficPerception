@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "world_generator_revision": "894e7250b042b40667a8111a2024f30dc8365b21",
+  "native_assets": {
+    "pin": "85e5dadc6c7436d324348f6e3d8f8e680c06b4db",
+    "version": "0.4.3",
+    "license_url": "https://github.com/metadriverse/metadrive/blob/85e5dadc6c7436d324348f6e3d8f8e680c06b4db/LICENSE.txt",
+    "taxonomy": {
+      "TrafficDefaultVehicle": "car",
+      "XLVehicle": "truck",
+      "Pedestrian": "person",
+      "Cyclist": "bicycle"
+    }
+  },
+  "procedural_assets": {
+    "STOP": {
+      "taxonomy": "traffic_sign",
+      "gtsrb": 14,
+      "size_m": [
+        1.1,
+        1.1
+      ]
+    },
+    "signal": {
+      "taxonomy": "traffic_light",
+      "states": [
+        "red",
+        "yellow",
+        "green"
+      ],
+      "size_m": [
+        0.64,
+        1.82
+      ]
+    },
+    "stop_line": {
+      "size_m": [
+        3,
+        0.35
+      ],
+      "taxonomy": null
+    }
+  },
+  "source_details": "docs/M4_LIVE_STUDIO.md"
+}

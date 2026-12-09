@@ -12,6 +12,10 @@ results/m2f/*.json text eol=lf
 results/m2f/*.csv -text whitespace=cr-at-eol
 results/m3i/*.json text eol=lf
 results/m3i/*.md text eol=lf
+# Preserve the exact mixed LF and CRLF bytes of the measured M4 receipts.
+results/m4/*.json -text whitespace=cr-at-eol
+results/m4/*.md -text whitespace=cr-at-eol
+results/m4/SHA256SUMS.txt -text whitespace=cr-at-eol
 project3_ml/notebooks/m2f_final_model.ipynb text eol=lf
 project3_ml/notebooks/final_course_recognition.ipynb text eol=lf
 perception_core/m2f_runtime.py text eol=lf
