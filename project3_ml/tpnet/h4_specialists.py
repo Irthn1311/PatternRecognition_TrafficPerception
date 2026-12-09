@@ -369,9 +369,10 @@ def run_lightcnn_h4() -> dict:
     bosch_dev = json.loads((PROCESSED / "bosch_dev.json").read_text(encoding="utf-8"))
 
     # Load existing CARLA train & val arrays + stats from M2
-    carla_cache = np.load("datasets/processed/m2/carla_lights.npz")
-    carla_tr_x, carla_tr_y = carla_cache["train_x"], carla_cache["train_y"]
-    carla_va_x, carla_va_y = carla_cache["val_x"], carla_cache["val_y"]
+    carla_tr = np.load("datasets/processed/m2/carla_train.npz")
+    carla_va = np.load("datasets/processed/m2/carla_val.npz")
+    carla_tr_x, carla_tr_y = carla_tr["images"], carla_tr["labels"]
+    carla_va_x, carla_va_y = carla_va["images"], carla_va["labels"]
     base_ckpt = torch.load("checkpoints/m2/light.pt", map_location="cpu", weights_only=True)
     stats = base_ckpt["normalization"]
     mean = np.asarray(stats["mean"], dtype=np.float32)

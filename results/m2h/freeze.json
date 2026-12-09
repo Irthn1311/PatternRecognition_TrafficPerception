@@ -1,0 +1,93 @@
+{
+  "timestamp_utc": "2026-12-09T03:34:54.575974+00:00",
+  "profile": "m2h",
+  "precision": "FP32",
+  "roi_caps": {
+    "traffic_sign": 16,
+    "traffic_light": 16
+  },
+  "full_frame_categories": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "bus",
+    "truck",
+    "traffic_sign",
+    "traffic_light"
+  ],
+  "general_classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "bus",
+    "truck"
+  ],
+  "models": {
+    "general": {
+      "path": "checkpoints/m2h/h4/tpnet_m_coco12k_960.pt",
+      "sha256": "1bc7173397900c6bc6bd7f15914afda4f5fa86411160ee6dd5cac7b9b528fbc0",
+      "external_pretrained": false
+    },
+    "sign_detector": {
+      "path": "checkpoints/m2h/h4/tpnet_sign_1280.pt",
+      "sha256": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+      "external_pretrained": false
+    },
+    "light_detector": {
+      "path": "checkpoints/m2h/h4/tpnet_light_tiled.pt",
+      "sha256": "8d49405dcf1ba85a2e17c988d75049c498b58b353acbc30ec750b4f00e0b0b8c",
+      "external_pretrained": false
+    },
+    "sign": {
+      "path": "checkpoints/m1/sign.pt",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "external_pretrained": false
+    },
+    "light": {
+      "path": "checkpoints/m2h/h4/lightcnn_h4_s44.pt",
+      "sha256": "cda0d60cd6cb549d39807d03b3c3c0ec9f18a703c7351f531450f3a1c52e38ad",
+      "external_pretrained": false
+    }
+  },
+  "model_versions": [
+    "tpnet-tpnet-m-general-v1",
+    "tpnet-sign-specialist-v1",
+    "tpnet-light-specialist-v1",
+    "gtsrb-e3-rescnn-s44-v1",
+    "lightcnn-h4-bosch-carla-v1"
+  ],
+  "thresholds": {
+    "person": 0.2,
+    "bicycle": 0.2,
+    "car": 0.2,
+    "motorcycle": 0.2,
+    "bus": 0.2,
+    "truck": 0.2,
+    "traffic_sign": 0.2,
+    "traffic_light": 0.4
+  },
+  "score_floors": {
+    "general": 0.01,
+    "traffic_sign": 0.01,
+    "traffic_light": 0.01
+  },
+  "sign_runtime": {
+    "tiled": false,
+    "tile_size": 704,
+    "tile_overlap": 0.2
+  },
+  "light_runtime": {
+    "tiled": true,
+    "tile_size": 640,
+    "tile_overlap": 0.2
+  },
+  "confirmation_plan_hashes": {
+    "gtsdb_confirm_plan": "2884de113e5b8ef4bf20b3e45529f6d121833eab663d38307590a6b9204dfbec",
+    "bosch_confirm_plan": "cbc0f4cdceba73a55b2edf1a197643267147e5e75da4a3128e1b5ccea7996cc9",
+    "coco_confirm_plan": "01f00700b3813ec2676a1d830e3332fb73fe8e1e4b11ac5595543d55b452864d",
+    "preregistration": "eb430fad1e094b8a274b5301b62c22ce66cc3319d97cd22dc3e4830dca884c71"
+  },
+  "pre_freeze_git_head": "8d86c855c459a8ec056d8e3db15cea4c48fa8f49"
+}

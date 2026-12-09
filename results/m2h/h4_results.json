@@ -1,0 +1,209 @@
+{
+  "timestamp_utc": "2026-12-09T03:33:05.122393+00:00",
+  "general_scaling": {
+    "t5_s_12k_640": {
+      "params": 2113668,
+      "macs": 2810757120,
+      "elapsed_sec": 8016.22,
+      "peak_reserved_mib": 6546.0,
+      "best_epoch": 29,
+      "best_val_macro_ap50": 0.4244,
+      "best_checkpoint": "checkpoints/m2h/h4/tpnet_s_coco12k_640.pt",
+      "best_checkpoint_sha256": "931ff8a986af5ddbd04aa7e5d2f1a9d3d02889c149bfa801c39c0736c61db20f"
+    },
+    "t4_s_12k_960": {
+      "params": 2113668,
+      "macs": 6324203520,
+      "elapsed_sec": 13550.17,
+      "peak_reserved_mib": 10660.0,
+      "best_epoch": 29,
+      "best_val_macro_ap50": 0.47703,
+      "best_checkpoint": "checkpoints/m2h/h4/tpnet_s_coco12k_960.pt",
+      "best_checkpoint_sha256": "26cd7cd659c14a811b976c9cfc61c82b448c3bc9baf6725a5785ce89efdda857"
+    },
+    "t6_m_12k_960": {
+      "params": 4917452,
+      "macs": 16553134080,
+      "elapsed_sec": 19526.08,
+      "peak_reserved_mib": 15208.0,
+      "best_epoch": 29,
+      "best_val_macro_ap50": 0.51755,
+      "best_checkpoint": "checkpoints/m2h/h4/tpnet_m_coco12k_960.pt",
+      "best_checkpoint_sha256": "1bc7173397900c6bc6bd7f15914afda4f5fa86411160ee6dd5cac7b9b528fbc0"
+    }
+  },
+  "selected_general": {
+    "arch": "tpnet-m",
+    "checkpoint": "checkpoints/m2h/h4/tpnet_m_coco12k_960.pt"
+  },
+  "sign_specialist": {
+    "parent_checkpoint": "checkpoints/m2h/h4/tpnet_m_coco12k_960.pt",
+    "checkpoint": "checkpoints/m2h/h4/tpnet_sign_1280.pt",
+    "checkpoint_sha256": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+    "elapsed_sec": 1688.31,
+    "best_epoch": 49,
+    "full_frame_1280_dev": {
+      "ap50": 0.96619,
+      "ap50_95": 0.83108,
+      "threshold": 0.2,
+      "recall": 0.93103,
+      "precision": 0.93642,
+      "tp": 162,
+      "fp": 11,
+      "gt": 174
+    },
+    "tiled_plus_full_dev": {
+      "ap50": 0.94436,
+      "ap50_95": 0.78809,
+      "tuned_threshold": 0.4,
+      "dev_f1": 0.91018,
+      "tp": 152,
+      "fp": 8,
+      "gt": 174,
+      "recall": 0.87356,
+      "precision": 0.95
+    }
+  },
+  "light_specialist": {
+    "parent_checkpoint": "checkpoints/m2h/h4/tpnet_m_coco12k_960.pt",
+    "checkpoint": "checkpoints/m2h/h4/tpnet_light_tiled.pt",
+    "checkpoint_sha256": "8d49405dcf1ba85a2e17c988d75049c498b58b353acbc30ec750b4f00e0b0b8c",
+    "train_frames": 2070,
+    "train_tiles": 11251,
+    "dev_frames": 732,
+    "elapsed_sec": 9598.35,
+    "best_epoch": 4,
+    "bosch_dev_tiled": {
+      "ap50": 0.84948,
+      "ap50_95": 0.42663,
+      "tuned_threshold": 0.4,
+      "dev_f1": 0.82482,
+      "tp": 1203,
+      "fp": 177,
+      "gt": 1537,
+      "recall": 0.78269,
+      "precision": 0.87174
+    }
+  },
+  "lightcnn_h4": {
+    "train_bosch_crops": 11763,
+    "train_carla_crops": 4845,
+    "dev_bosch_crops": 1537,
+    "seeds": [
+      {
+        "seed": 42,
+        "bosch_dev_ryg_macro_f1": 0.85081,
+        "carla_val_macro_f1": 0.90679,
+        "threshold": 0.85,
+        "bosch_dev_accepted_per_state": {
+          "red": {
+            "correct": 218,
+            "gt": 453,
+            "recall": 0.48124
+          },
+          "yellow": {
+            "correct": 31,
+            "gt": 75,
+            "recall": 0.41333
+          },
+          "green": {
+            "correct": 616,
+            "gt": 709,
+            "recall": 0.86883
+          }
+        },
+        "bosch_dev_red_as_green": 1,
+        "bosch_dev_off_false_accept": 29,
+        "bosch_dev_off_total": 300,
+        "checkpoint": "checkpoints/m2h/h4/lightcnn_h4_s42.pt",
+        "checkpoint_sha256": "c48ea319018b0aacd8e56c23fd08efbf188275096b44503fe764704d6562dc5e"
+      },
+      {
+        "seed": 43,
+        "bosch_dev_ryg_macro_f1": 0.84669,
+        "carla_val_macro_f1": 0.92385,
+        "threshold": 0.85,
+        "bosch_dev_accepted_per_state": {
+          "red": {
+            "correct": 260,
+            "gt": 453,
+            "recall": 0.57395
+          },
+          "yellow": {
+            "correct": 33,
+            "gt": 75,
+            "recall": 0.44
+          },
+          "green": {
+            "correct": 641,
+            "gt": 709,
+            "recall": 0.90409
+          }
+        },
+        "bosch_dev_red_as_green": 1,
+        "bosch_dev_off_false_accept": 38,
+        "bosch_dev_off_total": 300,
+        "checkpoint": "checkpoints/m2h/h4/lightcnn_h4_s43.pt",
+        "checkpoint_sha256": "60c37ce12af3e9d9d24ab61f8e1229d9fe0873e1839d50f212f214f152e9d675"
+      },
+      {
+        "seed": 44,
+        "bosch_dev_ryg_macro_f1": 0.85554,
+        "carla_val_macro_f1": 0.91755,
+        "threshold": 0.85,
+        "bosch_dev_accepted_per_state": {
+          "red": {
+            "correct": 255,
+            "gt": 453,
+            "recall": 0.56291
+          },
+          "yellow": {
+            "correct": 26,
+            "gt": 75,
+            "recall": 0.34667
+          },
+          "green": {
+            "correct": 655,
+            "gt": 709,
+            "recall": 0.92384
+          }
+        },
+        "bosch_dev_red_as_green": 1,
+        "bosch_dev_off_false_accept": 42,
+        "bosch_dev_off_total": 300,
+        "checkpoint": "checkpoints/m2h/h4/lightcnn_h4_s44.pt",
+        "checkpoint_sha256": "cda0d60cd6cb549d39807d03b3c3c0ec9f18a703c7351f531450f3a1c52e38ad"
+      }
+    ],
+    "bosch_dev_ryg_f1_mean": 0.85101,
+    "bosch_dev_ryg_f1_sd": 0.00443,
+    "selected": {
+      "seed": 44,
+      "bosch_dev_ryg_macro_f1": 0.85554,
+      "carla_val_macro_f1": 0.91755,
+      "threshold": 0.85,
+      "bosch_dev_accepted_per_state": {
+        "red": {
+          "correct": 255,
+          "gt": 453,
+          "recall": 0.56291
+        },
+        "yellow": {
+          "correct": 26,
+          "gt": 75,
+          "recall": 0.34667
+        },
+        "green": {
+          "correct": 655,
+          "gt": 709,
+          "recall": 0.92384
+        }
+      },
+      "bosch_dev_red_as_green": 1,
+      "bosch_dev_off_false_accept": 42,
+      "bosch_dev_off_total": 300,
+      "checkpoint": "checkpoints/m2h/h4/lightcnn_h4_s44.pt",
+      "checkpoint_sha256": "cda0d60cd6cb549d39807d03b3c3c0ec9f18a703c7351f531450f3a1c52e38ad"
+    }
+  }
+}
