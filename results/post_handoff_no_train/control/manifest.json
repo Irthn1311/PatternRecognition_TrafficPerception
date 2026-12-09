@@ -1,0 +1,706 @@
+{
+  "frozen_before_inference": true,
+  "split_scope": "New fixed placements; development is static, confirmation has independent motion, pose and seed.",
+  "calibration": [
+    {
+      "id": "D-car-03-lane",
+      "seed": 51,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "car",
+          "forward": 7.515,
+          "side": 0.0,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "car"
+        }
+      ]
+    },
+    {
+      "id": "D-car-03-adj",
+      "seed": 51,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "car",
+          "forward": 7.515,
+          "side": -3.5,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "car"
+        }
+      ]
+    },
+    {
+      "id": "D-car-05-lane",
+      "seed": 51,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "car",
+          "forward": 9.515,
+          "side": 0.0,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "car"
+        }
+      ]
+    },
+    {
+      "id": "D-car-05-adj",
+      "seed": 51,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "car",
+          "forward": 9.515,
+          "side": -3.5,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "car"
+        }
+      ]
+    },
+    {
+      "id": "D-car-10-lane",
+      "seed": 51,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "car",
+          "forward": 14.515,
+          "side": 0.0,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "car"
+        }
+      ]
+    },
+    {
+      "id": "D-car-10-adj",
+      "seed": 51,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "car",
+          "forward": 14.515,
+          "side": -3.5,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "car"
+        }
+      ]
+    },
+    {
+      "id": "D-car-15-lane",
+      "seed": 51,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "car",
+          "forward": 19.515,
+          "side": 0.0,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "car"
+        }
+      ]
+    },
+    {
+      "id": "D-car-15-adj",
+      "seed": 51,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "car",
+          "forward": 19.515,
+          "side": -3.5,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "car"
+        }
+      ]
+    },
+    {
+      "id": "D-car-20-lane",
+      "seed": 51,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "car",
+          "forward": 24.515,
+          "side": 0.0,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "car"
+        }
+      ]
+    },
+    {
+      "id": "D-car-20-adj",
+      "seed": 51,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "car",
+          "forward": 24.515,
+          "side": -3.5,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "car"
+        }
+      ]
+    },
+    {
+      "id": "D-pedestrian-03-lane",
+      "seed": 51,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "pedestrian",
+          "forward": 5.4325,
+          "side": 0.0,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "pedestrian"
+        }
+      ]
+    },
+    {
+      "id": "D-pedestrian-03-adj",
+      "seed": 51,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "pedestrian",
+          "forward": 5.4325,
+          "side": -3.5,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "pedestrian"
+        }
+      ]
+    },
+    {
+      "id": "D-pedestrian-05-lane",
+      "seed": 51,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "pedestrian",
+          "forward": 7.4325,
+          "side": 0.0,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "pedestrian"
+        }
+      ]
+    },
+    {
+      "id": "D-pedestrian-05-adj",
+      "seed": 51,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "pedestrian",
+          "forward": 7.4325,
+          "side": -3.5,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "pedestrian"
+        }
+      ]
+    },
+    {
+      "id": "D-pedestrian-10-lane",
+      "seed": 51,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "pedestrian",
+          "forward": 12.432500000000001,
+          "side": 0.0,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "pedestrian"
+        }
+      ]
+    },
+    {
+      "id": "D-pedestrian-10-adj",
+      "seed": 51,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "pedestrian",
+          "forward": 12.432500000000001,
+          "side": -3.5,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "pedestrian"
+        }
+      ]
+    },
+    {
+      "id": "D-pedestrian-15-lane",
+      "seed": 51,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "pedestrian",
+          "forward": 17.4325,
+          "side": 0.0,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "pedestrian"
+        }
+      ]
+    },
+    {
+      "id": "D-pedestrian-15-adj",
+      "seed": 51,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "pedestrian",
+          "forward": 17.4325,
+          "side": -3.5,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "pedestrian"
+        }
+      ]
+    },
+    {
+      "id": "D-pedestrian-20-lane",
+      "seed": 51,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "pedestrian",
+          "forward": 22.4325,
+          "side": 0.0,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "pedestrian"
+        }
+      ]
+    },
+    {
+      "id": "D-pedestrian-20-adj",
+      "seed": 51,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "pedestrian",
+          "forward": 22.4325,
+          "side": -3.5,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "pedestrian"
+        }
+      ]
+    }
+  ],
+  "confirmation": [
+    {
+      "id": "C-lead-stop",
+      "seed": 71,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": true,
+      "actors": [
+        {
+          "id": "car",
+          "forward": 15.0,
+          "side": 0.0,
+          "speed": [
+            [
+              0,
+              0.0
+            ],
+            [
+              100,
+              3.5
+            ]
+          ],
+          "heading": 0.0,
+          "class": "car"
+        }
+      ]
+    },
+    {
+      "id": "C-lead-stop-new",
+      "seed": 79,
+      "end_m": 28,
+      "budget_ticks": 164,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "car",
+          "forward": 17.0,
+          "side": 0.0,
+          "speed": [
+            [
+              0,
+              0.0
+            ],
+            [
+              113,
+              4.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "car"
+        }
+      ]
+    },
+    {
+      "id": "C-lead-slow",
+      "seed": 71,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "car",
+          "forward": 10.0,
+          "side": 0.0,
+          "speed": [
+            [
+              0,
+              2.7
+            ],
+            [
+              28,
+              0.35
+            ],
+            [
+              110,
+              3.8
+            ]
+          ],
+          "heading": 0.0,
+          "class": "car"
+        }
+      ]
+    },
+    {
+      "id": "C-adjacent",
+      "seed": 71,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "car",
+          "forward": 14.0,
+          "side": -3.5,
+          "speed": [
+            [
+              0,
+              0.25
+            ]
+          ],
+          "heading": 0.0,
+          "class": "car"
+        }
+      ]
+    },
+    {
+      "id": "C-oncoming",
+      "seed": 79,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "truck",
+          "forward": 22.0,
+          "side": -10.5,
+          "speed": [
+            [
+              0,
+              2.0
+            ]
+          ],
+          "heading": 3.141592653589793,
+          "class": "truck"
+        }
+      ]
+    },
+    {
+      "id": "C-person-cross",
+      "seed": 71,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": true,
+      "actors": [
+        {
+          "id": "pedestrian",
+          "forward": 16.0,
+          "side": -2.4,
+          "speed": [
+            [
+              0,
+              0.0
+            ],
+            [
+              30,
+              1.2
+            ],
+            [
+              100,
+              0.0
+            ]
+          ],
+          "heading": 1.5707963267948966,
+          "class": "pedestrian"
+        }
+      ]
+    },
+    {
+      "id": "C-person-cross-new",
+      "seed": 79,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "pedestrian",
+          "forward": 18.0,
+          "side": -2.7,
+          "speed": [
+            [
+              0,
+              0.0
+            ],
+            [
+              37,
+              1.35
+            ],
+            [
+              107,
+              0.0
+            ]
+          ],
+          "heading": 1.5707963267948966,
+          "class": "pedestrian"
+        }
+      ]
+    },
+    {
+      "id": "C-person-outside",
+      "seed": 71,
+      "end_m": 28,
+      "budget_ticks": 148,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "pedestrian",
+          "forward": 15.0,
+          "side": 2.4,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 1.5707963267948966,
+          "class": "pedestrian"
+        }
+      ]
+    },
+    {
+      "id": "C-missing-calibration",
+      "seed": 71,
+      "end_m": 28,
+      "budget_ticks": 100,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "car",
+          "forward": 15.0,
+          "side": 0.0,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "car"
+        }
+      ],
+      "missing_calibration_ticks": [
+        45,
+        48,
+        51
+      ]
+    },
+    {
+      "id": "C-green-plus-lead",
+      "seed": 71,
+      "end_m": 28,
+      "budget_ticks": 110,
+      "baseline": false,
+      "actors": [
+        {
+          "id": "car",
+          "forward": 18.0,
+          "side": 0.0,
+          "speed": [
+            [
+              0,
+              0.0
+            ]
+          ],
+          "heading": 0.0,
+          "class": "car"
+        }
+      ],
+      "signal": 12.0
+    }
+  ]
+}
