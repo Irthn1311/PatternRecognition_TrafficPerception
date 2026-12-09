@@ -50,7 +50,7 @@ Terminal 2 tại project:
     $env:TRAFFIC_API_ORIGIN = 'http://127.0.0.1:8043'
     npm --prefix project2_ui/frontend run preview -- --port 4195
 
-Mở Studio 4195, chọn **Mô phỏng → Bản ghi RGB → Camera MetaDrive**. Classification Lab có hai ROI mô phỏng, Image Lab có ảnh RGB. Swagger ở http://127.0.0.1:8043/docs. CPU dùng cho ảnh/video, bản ghi và notebook. Live cần M2-F CUDA FP32. Sau khi cài môi trường và tài sản, inference dùng loopback. FFmpeg chỉ cần để tạo lại hoặc kiểm media.
+Mở Studio 4195, chọn **Mô phỏng → Bản ghi RGB → Mẫu MetaDrive**. Classification Lab có hai ROI mô phỏng, Image Lab có ảnh RGB. Swagger ở http://127.0.0.1:8043/docs. CPU dùng cho ảnh/video, bản ghi và notebook. Live cần M2-F CUDA FP32. Sau khi cài môi trường và tài sản, inference dùng loopback. FFmpeg chỉ cần để tạo lại hoặc kiểm media.
 
 ## 3. Notebook
 
