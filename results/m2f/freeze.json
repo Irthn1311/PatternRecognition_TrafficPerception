@@ -1,0 +1,120 @@
+{
+  "timestamp_utc": "2026-12-09T07:57:23.495342+00:00",
+  "profile": "m2f",
+  "precision": "FP32",
+  "roi_caps": {
+    "traffic_sign": 16,
+    "traffic_light": 16
+  },
+  "full_frame_categories": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "bus",
+    "truck",
+    "traffic_sign",
+    "traffic_light"
+  ],
+  "general_classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "bus",
+    "truck"
+  ],
+  "models": {
+    "general": {
+      "path": "checkpoints/m2f/tpnet_m_general_f2.pt",
+      "sha256": "2767231c0bdef6498574216ba16d956e5465f3062259eec02f2c7a6bdd13e1ca",
+      "external_pretrained": false
+    },
+    "sign_detector": {
+      "path": "checkpoints/m2h/h4/tpnet_sign_1280.pt",
+      "sha256": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+      "external_pretrained": false
+    },
+    "light_detector": {
+      "path": "checkpoints/m2f/tpnet_light_f3.pt",
+      "sha256": "ccbebc6e534c7392ebb3eb3968a2f7e3384c88a8a7fcf2c5a3dd86db89ddaf53",
+      "external_pretrained": false
+    },
+    "sign": {
+      "path": "checkpoints/m1/sign.pt",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "external_pretrained": false
+    },
+    "light": {
+      "path": "checkpoints/m2f/lightcnn_f3.pt",
+      "sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318",
+      "external_pretrained": false
+    }
+  },
+  "model_versions": [
+    "tpnet-m-quality-general-m2f-v1",
+    "tpnet-sign-specialist-v1",
+    "tpnet-light-quality-m2f-v1",
+    "gtsrb-e3-rescnn-s44-v1",
+    "lightcnn-f3-detroi-v1"
+  ],
+  "thresholds": {
+    "person": 0.2,
+    "bicycle": 0.15,
+    "car": 0.2,
+    "motorcycle": 0.2,
+    "bus": 0.2,
+    "truck": 0.15,
+    "traffic_sign": 0.2,
+    "traffic_light": 0.25,
+    "fine_sign": 0.9
+  },
+  "score_floors": {
+    "general": 0.01,
+    "traffic_sign": 0.01,
+    "traffic_light": 0.01
+  },
+  "general_runtime": {
+    "qual_beta": 1.0,
+    "nms_thresh": 0.5,
+    "max_det": 100
+  },
+  "sign_runtime": {
+    "tiled": false,
+    "tile_size": 704,
+    "tile_overlap": 0.2
+  },
+  "light_runtime": {
+    "qual_beta": 1.0,
+    "tiled": true,
+    "tile_size": 640,
+    "tile_overlap": 0.25,
+    "nms_thresh": 0.45,
+    "max_det": 100
+  },
+  "selection_decisions": {
+    "general_selected": "m2f",
+    "general_dev_ap50_h_vs_f": [
+      0.51714,
+      0.53161
+    ],
+    "light_selected": "m2f",
+    "light_dev_e2e_rec_h_vs_f": [
+      0.60307,
+      0.6750202101859337
+    ],
+    "sign_unchanged_from_m2h": true
+  },
+  "confirmation_plan_hashes": {
+    "coco_confirm_f_plan": "987ae6a4ae0869fc7674af3efc03acedb2a103e378c6796418da74e1f8f656b6",
+    "f1_dataset_audit": "af0726b008b5dd0a26f1d91390b6ea83147f25bc9983b48e1cd7b8e6ee61c1e6"
+  },
+  "frozen_code_sha256": {
+    "perception_core/m2f_runtime.py": "356d7df6d037865d0a3c38dcd283224c3785bd4cfb83a59f374d2518ac2f9878",
+    "perception_core/tpnet_runtime.py": "7242ed5d09c7b1194f5933ec2df0c3424d170ff135377495df33689ea2e05760",
+    "project3_ml/m2f/model_f.py": "81f0bded4ccd4b9c5cfdd46ed3a4396ab6b581c4135b500da8276cf1699db4c1",
+    "project3_ml/m2f/f4_confirm.py": "2145fdb5e7b3279efa2caa82f9d10cfd9e18ba3a93c09020240d6eb43116e8f0",
+    "project3_ml/m2r/metrics.py": "86b4ed4a97109e8be15db878097bfe69ad86ab448c9d40adf39d1c6a0cad391a"
+  },
+  "pre_freeze_git_head": "c571dd0278246c2faba16bf343ec4bf457c18522"
+}

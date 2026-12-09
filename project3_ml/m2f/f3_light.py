@@ -270,7 +270,7 @@ def main() -> None:
             if pred["score"] < 0.20:
                 continue
             overlaps = [(iou(pred["xyxy"], g["xyxy"]), g) for g in gts]
-            best_i, best_g = max(overlaps, default=(0.0, None))
+            best_i, best_g = max(overlaps, key=lambda item: item[0], default=(0.0, None))
             crop = _crop_with_pad(img, pred["xyxy"], pad_ratio=0.08)
             if crop is None:
                 continue

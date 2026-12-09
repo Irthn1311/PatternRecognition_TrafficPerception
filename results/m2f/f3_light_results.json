@@ -1,0 +1,127 @@
+{
+  "timestamp_utc": "2026-12-09T06:20:29.049411+00:00",
+  "detector": {
+    "checkpoint": "checkpoints/m2f/tpnet_light_f3.pt",
+    "checkpoint_sha256": "ccbebc6e534c7392ebb3eb3968a2f7e3384c88a8a7fcf2c5a3dd86db89ddaf53",
+    "train_tiles": 19087,
+    "elapsed_sec": 0.0,
+    "best_epoch": 2,
+    "beta_sweep": {
+      "0.0": {
+        "ap50": 0.8588,
+        "ap50_95": 0.44
+      },
+      "0.5": {
+        "ap50": 0.86348,
+        "ap50_95": 0.44838
+      },
+      "1.0": {
+        "ap50": 0.86633,
+        "ap50_95": 0.45276
+      }
+    },
+    "selected_qual_beta": 1.0,
+    "selected_det_threshold": 0.25,
+    "det_threshold_sweep": {
+      "0.15": {
+        "recall": 0.8972,
+        "precision": 0.60061,
+        "f2": 0.81656,
+        "tp": 1379,
+        "fp": 917
+      },
+      "0.2": {
+        "recall": 0.87899,
+        "precision": 0.71255,
+        "f2": 0.83976,
+        "tp": 1351,
+        "fp": 545
+      },
+      "0.25": {
+        "recall": 0.85296,
+        "precision": 0.79358,
+        "f2": 0.84038,
+        "tp": 1311,
+        "fp": 341
+      },
+      "0.3": {
+        "recall": 0.81913,
+        "precision": 0.85472,
+        "f2": 0.82601,
+        "tp": 1259,
+        "fp": 214
+      },
+      "0.35": {
+        "recall": 0.77033,
+        "precision": 0.8997,
+        "f2": 0.79314,
+        "tp": 1184,
+        "fp": 132
+      },
+      "0.4": {
+        "recall": 0.71178,
+        "precision": 0.93424,
+        "f2": 0.74737,
+        "tp": 1094,
+        "fp": 77
+      }
+    }
+  },
+  "lightcnn_f3": {
+    "checkpoint": "checkpoints/m2f/lightcnn_f3.pt",
+    "checkpoint_sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318",
+    "detector_matched_train_rois": {
+      "3": 1292,
+      "0": 1920,
+      "2": 3377,
+      "1": 281
+    },
+    "detector_hard_negatives": 714,
+    "total_train_crops": 23019,
+    "bosch_dev_oracle_ryg_f1": 0.84961,
+    "carla_val_macro_f1": 0.93287,
+    "selected_per_state_thresholds": {
+      "red": 0.8,
+      "yellow": 0.65,
+      "green": 0.85
+    }
+  },
+  "bosch_dev_e2e_f3": {
+    "localization_recall": 0.8682295877122069,
+    "end_to_end_recall": 0.6750202101859337,
+    "end_to_end_precision": 0.5901060070671378,
+    "accepted_precision_all": 0.8202357563850687,
+    "red_as_green": 0,
+    "per_label": {
+      "yellow": {
+        "gt": 75,
+        "localized": 60,
+        "fine_correct": 24
+      },
+      "red": {
+        "gt": 453,
+        "localized": 380,
+        "fine_correct": 227
+      },
+      "green": {
+        "gt": 709,
+        "localized": 634,
+        "fine_correct": 584
+      }
+    },
+    "matched_confusion": {
+      "yellow->unknown": 24,
+      "red->red": 227,
+      "green->green": 584,
+      "green->unknown": 50,
+      "non_actionable->green": 9,
+      "non_actionable->unknown": 200,
+      "red->unknown": 151,
+      "non_actionable->red": 28,
+      "yellow->yellow": 24,
+      "yellow->red": 11,
+      "yellow->green": 1,
+      "red->yellow": 2
+    }
+  }
+}
