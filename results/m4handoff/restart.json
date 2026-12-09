@@ -1,0 +1,246 @@
+{
+  "status": "PASS",
+  "device": "cuda",
+  "old_instance": "3e37da30127c45f39b4e7ca4e2e0a19e",
+  "new_instance": "fd4080fbc51d44b2b317f698df896dd3",
+  "old_owned_launcher_pid": 20960,
+  "new_owned_launcher_pid": 5664,
+  "world_episode": "cf478e2a5aa14d3d8702153ef0812f61",
+  "old_tracking_episode": "m4-b4f2e8a050ad4d348458a320eec0c4ac",
+  "fresh_tracking_frame0": {
+    "frame": {
+      "packet_id": "cf478e2a5aa14d3d8702153ef0812f61-83",
+      "world_episode": "cf478e2a5aa14d3d8702153ef0812f61",
+      "scene": "S03",
+      "capture_seq": 83,
+      "source_monotonic_s": 21732.453,
+      "sim_time_s": 8.6,
+      "sha256": "a45acc4c401f4c9ceb00bd6d4e89da647e5e3785cc2c97cc5d9fda8791d7b96b"
+    },
+    "metadata": {
+      "episode_id": "m4-0d58e66499134cfb9e780b2b29acf652",
+      "frame_id": 0,
+      "reset": true,
+      "strict_session": true,
+      "source": "simulation",
+      "clock_domain": "host_monotonic",
+      "source_timestamp_s": 21732.453
+    },
+    "outcome": "accepted",
+    "capture_dispatch_ms": 109.00000000037835,
+    "tcp_ms": 2062.999999998283,
+    "capture_response_ms": 2171.999999998661,
+    "stale": true,
+    "track_count": 0
+  },
+  "first_new_result": {
+    "frame": {
+      "packet_id": "cf478e2a5aa14d3d8702153ef0812f61-83",
+      "world_episode": "cf478e2a5aa14d3d8702153ef0812f61",
+      "scene": "S03",
+      "capture_seq": 83,
+      "source_monotonic_s": 21732.453,
+      "sim_time_s": 8.6,
+      "sha256": "a45acc4c401f4c9ceb00bd6d4e89da647e5e3785cc2c97cc5d9fda8791d7b96b"
+    },
+    "request": {
+      "episode_id": "m4-0d58e66499134cfb9e780b2b29acf652",
+      "frame_id": 0,
+      "reset": true,
+      "strict_session": true,
+      "source": "simulation",
+      "clock_domain": "host_monotonic",
+      "source_timestamp_s": 21732.453
+    },
+    "response": {
+      "frame": {
+        "episode_id": "m4-0d58e66499134cfb9e780b2b29acf652",
+        "frame_id": 0,
+        "captured_monotonic_s": 21732.453,
+        "source": "simulation"
+      },
+      "width": 640,
+      "height": 360,
+      "model_versions": [
+        "tpnet-m-quality-general-m2f-v1",
+        "tpnet-sign-specialist-v1",
+        "tpnet-light-quality-m2f-v1",
+        "gtsrb-e3-rescnn-s44-v1",
+        "lightcnn-f3-detroi-v1"
+      ],
+      "latency_ms": 2014.5394000028318,
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            329,
+            150,
+            339,
+            171
+          ],
+          "coarse_class": "traffic_light",
+          "detector_score": 0.37027451395988464,
+          "classifier_status": "rejected",
+          "classifier_label": null,
+          "classifier_score": 0.5476272106170654,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            206,
+            97,
+            274,
+            170
+          ],
+          "coarse_class": "truck",
+          "detector_score": 0.26221469044685364,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            399,
+            147,
+            417,
+            198
+          ],
+          "coarse_class": "person",
+          "detector_score": 0.21907003223896027,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            290,
+            137,
+            342,
+            169
+          ],
+          "coarse_class": "car",
+          "detector_score": 0.20881275832653046,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            290,
+            137,
+            342,
+            169
+          ],
+          "coarse_class": "truck",
+          "detector_score": 0.15462444722652435,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        }
+      ],
+      "status": "ok",
+      "temporal": [],
+      "timing": {
+        "clock_domain": "host_monotonic",
+        "source_timestamp_s": 21732.453,
+        "server_received_monotonic_s": 21732.562,
+        "server_processed_monotonic_s": 21734.625,
+        "capture_age_s": 2.1719999999986612,
+        "stale_for_fusion": true
+      },
+      "runtime": {
+        "roi": {
+          "traffic_sign": {
+            "roi_candidates": 0,
+            "classified": 0,
+            "roi_cap": 16,
+            "roi_cap_skipped": 0
+          },
+          "traffic_light": {
+            "roi_candidates": 1,
+            "classified": 1,
+            "roi_cap": 16,
+            "roi_cap_skipped": 0
+          }
+        },
+        "classification_skips": [],
+        "candidate_boxes": 5,
+        "box_cap_dropped": 0,
+        "component_latency_ms": {
+          "general": 1266.523,
+          "sign_detector": 368.85,
+          "light_detector": 293.975,
+          "traffic_light_classification": 84.683
+        }
+      }
+    },
+    "model": {
+      "instance_id": "fd4080fbc51d44b2b317f698df896dd3",
+      "profile": "m2f",
+      "device": "cuda",
+      "model_versions": [
+        "tpnet-m-quality-general-m2f-v1",
+        "tpnet-sign-specialist-v1",
+        "tpnet-light-quality-m2f-v1",
+        "gtsrb-e3-rescnn-s44-v1",
+        "lightcnn-f3-detroi-v1"
+      ],
+      "freeze_sha256": "e2f23331376efea7015654340fb6ea79345d0024b5ca59c9078f8a777d553781",
+      "hashes": {
+        "general": "2767231c0bdef6498574216ba16d956e5465f3062259eec02f2c7a6bdd13e1ca",
+        "sign_detector": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+        "light_detector": "ccbebc6e534c7392ebb3eb3968a2f7e3384c88a8a7fcf2c5a3dd86db89ddaf53",
+        "sign": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+        "light": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+      }
+    },
+    "capture_dispatch_ms": 109.00000000037835,
+    "tcp_ms": 2062.999999998283,
+    "capture_response_ms": 2171.999999998661
+  },
+  "old_packet": "cf478e2a5aa14d3d8702153ef0812f61-0",
+  "old_jpeg_sha256": "ed39b4bb53ff257ae61bd5ea552e7bd213169e19875bd2257cf4e56c5d504c62",
+  "old_response_sha256": "34f5f7910f6f597c26383d64c31b46d6ea13a47e2b941c4489b242b69cd587ba",
+  "cached_bytes_equal": true,
+  "failed": [
+    {
+      "frame": {
+        "packet_id": "cf478e2a5aa14d3d8702153ef0812f61-11",
+        "world_episode": "cf478e2a5aa14d3d8702153ef0812f61",
+        "scene": "S03",
+        "capture_seq": 11,
+        "source_monotonic_s": 21717.781,
+        "sim_time_s": 1.2,
+        "sha256": "fd4d2202ebbe4a1e0227ddcf5439d12d09909535be69e26bb3fcec475306061b"
+      },
+      "metadata": {
+        "episode_id": "m4-b4f2e8a050ad4d348458a320eec0c4ac",
+        "frame_id": 1,
+        "reset": false,
+        "strict_session": true,
+        "source": "simulation",
+        "clock_domain": "host_monotonic",
+        "source_timestamp_s": 21717.781
+      },
+      "outcome": "failed",
+      "capture_dispatch_ms": 172.0000000022992,
+      "tcp_ms": 436.99999999807915,
+      "capture_response_ms": 609.0000000003783,
+      "detail": "('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))"
+    }
+  ],
+  "no_duplicate_submissions": true
+}

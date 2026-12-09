@@ -64,6 +64,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         exchange = self.server.exchange
+        if self.path == "/sim-live/clock":
+            self.send(200, {"host_monotonic_s": time.monotonic()})
+            return
         if self.path == "/sim-live/camera":
             with exchange.condition:
                 frame = exchange.camera

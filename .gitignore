@@ -25,6 +25,7 @@ checkpoints/**/*.zip
 *.safetensors
 *.ckpt
 assets/local/
+team_samples/
 node_modules/
 dist/
 build/

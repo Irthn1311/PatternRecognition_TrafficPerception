@@ -1,0 +1,147 @@
+{
+  "status": "PASS",
+  "state": "TEAM_HANDOFF_READY",
+  "stop": "STOP_FOR_FINAL_HANDOFF",
+  "branch": "feat/m4-final-handoff",
+  "base": "95e018ff0347d2bc920fc964f4c3ac637829eb31",
+  "task_commit": "0adff76b5afd500be3638421fa059307601b1060",
+  "tested_application_commit": "31c3e356a52eb7e0ca09d07967d4fef3d1808b7b",
+  "archive_payload": {
+    "status": "PASS",
+    "bytes": 75994775,
+    "sha256": "fe1eccd47e62597fd63b955ff58ac1b0707bb217f6dd8dc837bcb1f0e922ab7b",
+    "payload_files": 508,
+    "payload_bytes": 84217327,
+    "tested_commit": "31c3e356a52eb7e0ca09d07967d4fef3d1808b7b",
+    "crc": "PASS",
+    "extracted_verified": true,
+    "filename": "TrafficPerception_FINAL_TEAM_HANDOFF.zip",
+    "documentation_commit": "dda19efc1d6953a2ac7189087785c81185f30878",
+    "scope": "Verified exact final ZIP after extraction; runtime tested on the identical source revision and payloads in the clean candidate"
+  },
+  "gates": {
+    "H0": {
+      "status": "PASS",
+      "evidence": [
+        "launcher.json",
+        "launcher_errors.json",
+        "restart.json",
+        "timing.json",
+        "tests.json",
+        "historical_scope.json"
+      ]
+    },
+    "H1": {
+      "status": "PASS",
+      "evidence": [
+        "integrity.json",
+        "fresh_install.json",
+        "notebook.json",
+        "api-cuda.json",
+        "api-cpu.json"
+      ]
+    },
+    "H2": {
+      "status": "PASS",
+      "evidence": [
+        "release_archive.json",
+        "historical_scope.json"
+      ]
+    },
+    "H3": {
+      "status": "PASS",
+      "evidence": [
+        "fresh_install.json",
+        "fresh_browser.json",
+        "api-cuda.json",
+        "api-cpu.json",
+        "notebook.json"
+      ]
+    }
+  },
+  "tests": {
+    "pytest": 77,
+    "vitest": 18,
+    "legacy_edge": 18,
+    "fresh_edge": 2,
+    "portable_notebook_code_cells": 6
+  },
+  "requires_upstream": [
+    "Dependency installers/wheels",
+    "Official MetaDrive 0.4.3 assets for live",
+    "GTSDB TRAIN 00000 for notebook target/loss; HTTP range fetch independently verified"
+  ],
+  "not_run": [
+    "physical teammate computer",
+    "physical screen latency",
+    "M5",
+    "new training",
+    "formal report and slides"
+  ],
+  "sha256_index": {
+    "results/m4handoff/api-cpu.json": {
+      "bytes": 11169,
+      "sha256": "116b0a4eaae0791a1c94677bed237ef3ba67c2be595832cf82742f01f0bcdfd6"
+    },
+    "results/m4handoff/api-cuda.json": {
+      "bytes": 11165,
+      "sha256": "fce13eb7668b77e19f8c8324683666a5102f945200944312e9ec3e6e26f3e79f"
+    },
+    "results/m4handoff/fresh_browser.json": {
+      "bytes": 147,
+      "sha256": "dc4ea2d237ed865d45d8b8f55f64b49a5d63171b207d08353f85b6affa3ee06c"
+    },
+    "results/m4handoff/fresh_install.json": {
+      "bytes": 1530,
+      "sha256": "9e5924d3b5f7e42628133efaf43cb5674b40f528dbe36bb891d39bbf3b3135e8"
+    },
+    "results/m4handoff/historical_scope.json": {
+      "bytes": 1662,
+      "sha256": "3075a829e5b39c44435f6bb4354cf3911f4c4ef18e4383f3812aa4bab4542dbc"
+    },
+    "results/m4handoff/integrity.json": {
+      "bytes": 2744,
+      "sha256": "5369bd9007aacd96058c13a89382be18b4716002ce51132b8bc01a1b45f5da82"
+    },
+    "results/m4handoff/launcher.json": {
+      "bytes": 4006,
+      "sha256": "d5cf8f971f767d807403d4193f99f40b6d4ba25f9731abec90e58a5afe42f2f3"
+    },
+    "results/m4handoff/launcher_errors.json": {
+      "bytes": 377,
+      "sha256": "f55ba3eca0d404177a26e72a1ef80e6e0f88af8faf4594156cf5bf9aaa098bb5"
+    },
+    "results/m4handoff/ml_cpu.json": {
+      "bytes": 226,
+      "sha256": "7901a57d05c3b7e2bbf1b45c1fc158eabedc3ec4d1ad76ff2fcc6540303bd4f1"
+    },
+    "results/m4handoff/ml_cuda.json": {
+      "bytes": 229,
+      "sha256": "680f15e4bb30567620ea7a39933f3d346f2ad25fcad746163e3664abee3bc182"
+    },
+    "results/m4handoff/notebook.json": {
+      "bytes": 4452,
+      "sha256": "62d2eb2ebddac47688353e9524fbf85bea677072e2c098926d51a13cb564bf1a"
+    },
+    "results/m4handoff/release_archive.json": {
+      "bytes": 556,
+      "sha256": "0760741ed6c2d4b78cc548d8876770aca0bf1ec53935ef9b84e6281bfc7755f5"
+    },
+    "results/m4handoff/restart.json": {
+      "bytes": 7852,
+      "sha256": "1e260aa77115b2c83e883dbf2f9c7afc2ec0b8e7c557fede03acd3d39aefc9ac"
+    },
+    "results/m4handoff/tests.json": {
+      "bytes": 868,
+      "sha256": "ea83475403df186938a67bf4e404c04133fa1a3cb3350bd9e9d9e696e5414cf6"
+    },
+    "results/m4handoff/timing.json": {
+      "bytes": 1503,
+      "sha256": "0a78a1e8603993a4e412decd23f7426b0414ece42ca4970c92301eff0bc018a8"
+    },
+    "results/m4handoff/world.json": {
+      "bytes": 154,
+      "sha256": "037258ecf446f34947285a72d950d77a27cbbe9f16be4fca01625831fd049461"
+    }
+  }
+}

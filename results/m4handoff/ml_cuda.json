@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "python": "Python 3.10.21",
+  "pip_check": [
+    "Checked 86 packages in 39ms",
+    "All installed packages are compatible"
+  ],
+  "torch": "2.9.1+cu128",
+  "torchvision": "0.24.1+cu128",
+  "cuda": true
+}
