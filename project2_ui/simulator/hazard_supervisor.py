@@ -47,7 +47,9 @@ class HazardSupervisor:
                     if .05 < stamp - old_time <= .6:
                         lateral_forecast = (lateral - old_lateral) / (stamp - old_time) * .8
                         if abs(lateral_forecast) <= 2.4:
-                            overlap |= min(lo, lo + lateral_forecast) <= self.corridor <= max(hi, hi + lateral_forecast) +                                or min(lo, lo + lateral_forecast) <= -self.corridor <= max(hi, hi + lateral_forecast)
+                            low = min(lo, lo + lateral_forecast)
+                            high = max(hi, hi + lateral_forecast)
+                            overlap |= low <= self.corridor and high >= -self.corridor
                 if not overlap or gap > buffer + 1.25:
                     confirmed_clear.add(track)
             if overlap:
