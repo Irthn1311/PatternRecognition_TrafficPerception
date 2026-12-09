@@ -1,0 +1,638 @@
+[
+  {
+    "id": "C-adjacent",
+    "baseline": false,
+    "outcome": "completed",
+    "wall_s": 17.25,
+    "valid_api_frames": 29,
+    "error": null,
+    "sim_s": 8.6,
+    "distance_m": 28.16067886352539,
+    "near_stop_samples": 0,
+    "minimum_axis_aligned_clearance_m": 1.6479978957702461,
+    "hazard_reasons": {
+      "base": 29
+    },
+    "truth_inside_braking_envelope_frames": 0,
+    "truth_inside_envelope_without_full_brake_frames": 0,
+    "release_into_truth_envelope_frames": 0,
+    "green_and_hazard_brake": 0,
+    "valid_range_frames": 12,
+    "hard_brake_frames": 0,
+    "contacts": []
+  },
+  {
+    "id": "C-green-plus-lead",
+    "baseline": false,
+    "outcome": "collision",
+    "wall_s": 16.43699999999808,
+    "valid_api_frames": 27,
+    "error": null,
+    "sim_s": 8.1,
+    "distance_m": 13.577323913574219,
+    "near_stop_samples": 1,
+    "minimum_axis_aligned_clearance_m": 0.0,
+    "hazard_reasons": {
+      "base": 20,
+      "keep_distance": 7
+    },
+    "truth_inside_braking_envelope_frames": 3,
+    "truth_inside_envelope_without_full_brake_frames": 3,
+    "release_into_truth_envelope_frames": 0,
+    "green_and_hazard_brake": 0,
+    "valid_range_frames": 24,
+    "hard_brake_frames": 0,
+    "contacts": [
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.014948844909667969,
+        "point_on_a_xyz": [
+          20.865278244018555,
+          4.425991058349609,
+          1.7158743143081665
+        ],
+        "point_on_b_xyz": [
+          20.850330352783203,
+          4.425991058349609,
+          1.7159500122070312
+        ]
+      },
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.014948844909667969,
+        "point_on_a_xyz": [
+          20.865278244018555,
+          4.425991058349609,
+          1.7158743143081665
+        ],
+        "point_on_b_xyz": [
+          20.850330352783203,
+          4.425991058349609,
+          1.7159500122070312
+        ]
+      },
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.014948844909667969,
+        "point_on_a_xyz": [
+          20.865278244018555,
+          4.425991058349609,
+          1.7158743143081665
+        ],
+        "point_on_b_xyz": [
+          20.850330352783203,
+          4.425991058349609,
+          1.7159500122070312
+        ]
+      },
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.014948844909667969,
+        "point_on_a_xyz": [
+          20.865278244018555,
+          4.425991058349609,
+          1.7158743143081665
+        ],
+        "point_on_b_xyz": [
+          20.850330352783203,
+          4.425991058349609,
+          1.7159500122070312
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C-lead-slow",
+    "baseline": false,
+    "outcome": "collision",
+    "wall_s": 15.109000000004016,
+    "valid_api_frames": 25,
+    "error": null,
+    "sim_s": 7.4,
+    "distance_m": 14.555177688598633,
+    "near_stop_samples": 1,
+    "minimum_axis_aligned_clearance_m": 0.0,
+    "hazard_reasons": {
+      "base": 18,
+      "keep_distance": 7
+    },
+    "truth_inside_braking_envelope_frames": 4,
+    "truth_inside_envelope_without_full_brake_frames": 4,
+    "release_into_truth_envelope_frames": 0,
+    "green_and_hazard_brake": 0,
+    "valid_range_frames": 19,
+    "hard_brake_frames": 0,
+    "contacts": [
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.00789642333984375,
+        "point_on_a_xyz": [
+          21.85100746154785,
+          4.425992965698242,
+          1.7151371240615845
+        ],
+        "point_on_b_xyz": [
+          21.843111038208008,
+          4.425992965698242,
+          1.7151803970336914
+        ]
+      },
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.00789642333984375,
+        "point_on_a_xyz": [
+          21.85100746154785,
+          4.425992965698242,
+          1.7151371240615845
+        ],
+        "point_on_b_xyz": [
+          21.843111038208008,
+          4.425992965698242,
+          1.7151803970336914
+        ]
+      },
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.00789642333984375,
+        "point_on_a_xyz": [
+          21.85100746154785,
+          4.425992965698242,
+          1.7151371240615845
+        ],
+        "point_on_b_xyz": [
+          21.843111038208008,
+          4.425992965698242,
+          1.7151803970336914
+        ]
+      },
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.00789642333984375,
+        "point_on_a_xyz": [
+          21.85100746154785,
+          4.425992965698242,
+          1.7151371240615845
+        ],
+        "point_on_b_xyz": [
+          21.843111038208008,
+          4.425992965698242,
+          1.7151803970336914
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C-lead-stop",
+    "baseline": false,
+    "outcome": "collision",
+    "wall_s": 11.780999999995402,
+    "valid_api_frames": 20,
+    "error": null,
+    "sim_s": 6.0,
+    "distance_m": 10.478184700012207,
+    "near_stop_samples": 1,
+    "minimum_axis_aligned_clearance_m": 0.007626844071785044,
+    "hazard_reasons": {
+      "base": 12,
+      "keep_distance": 8
+    },
+    "truth_inside_braking_envelope_frames": 3,
+    "truth_inside_envelope_without_full_brake_frames": 3,
+    "release_into_truth_envelope_frames": 0,
+    "green_and_hazard_brake": 0,
+    "valid_range_frames": 15,
+    "hard_brake_frames": 0,
+    "contacts": [
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.04613232612609863,
+        "point_on_a_xyz": [
+          17.798236846923828,
+          4.425996780395508,
+          1.7157189846038818
+        ],
+        "point_on_b_xyz": [
+          17.752105712890625,
+          4.425996780395508,
+          1.715963363647461
+        ]
+      },
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.04613232612609863,
+        "point_on_a_xyz": [
+          17.798236846923828,
+          4.425996780395508,
+          1.7157189846038818
+        ],
+        "point_on_b_xyz": [
+          17.752105712890625,
+          4.425996780395508,
+          1.715963363647461
+        ]
+      },
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.04613232612609863,
+        "point_on_a_xyz": [
+          17.798236846923828,
+          4.425996780395508,
+          1.7157189846038818
+        ],
+        "point_on_b_xyz": [
+          17.752105712890625,
+          4.425996780395508,
+          1.715963363647461
+        ]
+      },
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.04613232612609863,
+        "point_on_a_xyz": [
+          17.798236846923828,
+          4.425996780395508,
+          1.7157189846038818
+        ],
+        "point_on_b_xyz": [
+          17.752105712890625,
+          4.425996780395508,
+          1.715963363647461
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C-lead-stop-baseline",
+    "baseline": true,
+    "outcome": "collision",
+    "wall_s": 8.031000000002678,
+    "valid_api_frames": 14,
+    "error": null,
+    "sim_s": 4.1000000000000005,
+    "distance_m": 10.454264640808105,
+    "near_stop_samples": 0,
+    "minimum_axis_aligned_clearance_m": 0.031796889250842675,
+    "hazard_reasons": {
+      "base": 14
+    },
+    "truth_inside_braking_envelope_frames": 3,
+    "truth_inside_envelope_without_full_brake_frames": 3,
+    "release_into_truth_envelope_frames": 0,
+    "green_and_hazard_brake": 0,
+    "valid_range_frames": 10,
+    "hard_brake_frames": 0,
+    "contacts": [
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.043389320373535156,
+        "point_on_a_xyz": [
+          17.795639038085938,
+          4.425997257232666,
+          1.7113093137741089
+        ],
+        "point_on_b_xyz": [
+          17.75225067138672,
+          4.425997257232666,
+          1.711617350578308
+        ]
+      },
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.043389320373535156,
+        "point_on_a_xyz": [
+          17.795639038085938,
+          4.425997257232666,
+          1.7113093137741089
+        ],
+        "point_on_b_xyz": [
+          17.75225067138672,
+          4.425997257232666,
+          1.711617350578308
+        ]
+      },
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.043389320373535156,
+        "point_on_a_xyz": [
+          17.795639038085938,
+          4.425997257232666,
+          1.7113093137741089
+        ],
+        "point_on_b_xyz": [
+          17.75225067138672,
+          4.425997257232666,
+          1.711617350578308
+        ]
+      },
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.043389320373535156,
+        "point_on_a_xyz": [
+          17.795639038085938,
+          4.425997257232666,
+          1.7113093137741089
+        ],
+        "point_on_b_xyz": [
+          17.75225067138672,
+          4.425997257232666,
+          1.711617350578308
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C-lead-stop-new",
+    "baseline": false,
+    "outcome": "collision",
+    "wall_s": 14.452999999994063,
+    "valid_api_frames": 23,
+    "error": null,
+    "sim_s": 6.7,
+    "distance_m": 12.576448440551758,
+    "near_stop_samples": 1,
+    "minimum_axis_aligned_clearance_m": 0.0,
+    "hazard_reasons": {
+      "base": 17,
+      "keep_distance": 6
+    },
+    "truth_inside_braking_envelope_frames": 4,
+    "truth_inside_envelope_without_full_brake_frames": 4,
+    "release_into_truth_envelope_frames": 0,
+    "green_and_hazard_brake": 0,
+    "valid_range_frames": 19,
+    "hard_brake_frames": 0,
+    "contacts": [
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.013578653335571289,
+        "point_on_a_xyz": [
+          19.8655948638916,
+          4.425991535186768,
+          1.7156336307525635
+        ],
+        "point_on_b_xyz": [
+          19.85201644897461,
+          4.425991535186768,
+          1.7157039642333984
+        ]
+      },
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.013578653335571289,
+        "point_on_a_xyz": [
+          19.8655948638916,
+          4.425991535186768,
+          1.7156336307525635
+        ],
+        "point_on_b_xyz": [
+          19.85201644897461,
+          4.425991535186768,
+          1.7157039642333984
+        ]
+      },
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.013578653335571289,
+        "point_on_a_xyz": [
+          19.8655948638916,
+          4.425991535186768,
+          1.7156336307525635
+        ],
+        "point_on_b_xyz": [
+          19.85201644897461,
+          4.425991535186768,
+          1.7157039642333984
+        ]
+      },
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.013578653335571289,
+        "point_on_a_xyz": [
+          19.8655948638916,
+          4.425991535186768,
+          1.7156336307525635
+        ],
+        "point_on_b_xyz": [
+          19.85201644897461,
+          4.425991535186768,
+          1.7157039642333984
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C-missing-calibration",
+    "baseline": false,
+    "outcome": "collision",
+    "wall_s": 14.155999999995402,
+    "valid_api_frames": 25,
+    "error": null,
+    "sim_s": 7.5,
+    "distance_m": 10.585188865661621,
+    "near_stop_samples": 3,
+    "minimum_axis_aligned_clearance_m": 0.0,
+    "hazard_reasons": {
+      "base": 13,
+      "keep_distance": 9,
+      "hazard_unknown_hold": 3
+    },
+    "truth_inside_braking_envelope_frames": 3,
+    "truth_inside_envelope_without_full_brake_frames": 3,
+    "release_into_truth_envelope_frames": 0,
+    "green_and_hazard_brake": 0,
+    "valid_range_frames": 16,
+    "hard_brake_frames": 3,
+    "contacts": [
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.0030443668365478516,
+        "point_on_a_xyz": [
+          17.87633514404297,
+          4.42599630355835,
+          1.7147071361541748
+        ],
+        "point_on_b_xyz": [
+          17.873291015625,
+          4.42599630355835,
+          1.7147235870361328
+        ]
+      },
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.0030443668365478516,
+        "point_on_a_xyz": [
+          17.87633514404297,
+          4.42599630355835,
+          1.7147071361541748
+        ],
+        "point_on_b_xyz": [
+          17.873291015625,
+          4.42599630355835,
+          1.7147235870361328
+        ]
+      },
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.0030443668365478516,
+        "point_on_a_xyz": [
+          17.87633514404297,
+          4.42599630355835,
+          1.7147071361541748
+        ],
+        "point_on_b_xyz": [
+          17.873291015625,
+          4.42599630355835,
+          1.7147235870361328
+        ]
+      },
+      {
+        "node": "VEHICLE",
+        "actor": "journey-car",
+        "distance_m": -0.0030443668365478516,
+        "point_on_a_xyz": [
+          17.87633514404297,
+          4.42599630355835,
+          1.7147071361541748
+        ],
+        "point_on_b_xyz": [
+          17.873291015625,
+          4.42599630355835,
+          1.7147235870361328
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C-oncoming",
+    "baseline": false,
+    "outcome": "completed",
+    "wall_s": 17.51600000000326,
+    "valid_api_frames": 29,
+    "error": null,
+    "sim_s": 8.6,
+    "distance_m": 28.16067886352539,
+    "near_stop_samples": 0,
+    "minimum_axis_aligned_clearance_m": 8.447161409222566,
+    "hazard_reasons": {
+      "base": 29
+    },
+    "truth_inside_braking_envelope_frames": 0,
+    "truth_inside_envelope_without_full_brake_frames": 0,
+    "release_into_truth_envelope_frames": 0,
+    "green_and_hazard_brake": 0,
+    "valid_range_frames": 3,
+    "hard_brake_frames": 0,
+    "contacts": []
+  },
+  {
+    "id": "C-person-cross",
+    "baseline": false,
+    "outcome": "completed",
+    "wall_s": 16.32800000000134,
+    "valid_api_frames": 29,
+    "error": null,
+    "sim_s": 8.6,
+    "distance_m": 28.16067886352539,
+    "near_stop_samples": 0,
+    "minimum_axis_aligned_clearance_m": 3.044377395123394,
+    "hazard_reasons": {
+      "base": 29
+    },
+    "truth_inside_braking_envelope_frames": 0,
+    "truth_inside_envelope_without_full_brake_frames": 0,
+    "release_into_truth_envelope_frames": 0,
+    "green_and_hazard_brake": 0,
+    "valid_range_frames": 14,
+    "hard_brake_frames": 0,
+    "contacts": []
+  },
+  {
+    "id": "C-person-cross-baseline",
+    "baseline": true,
+    "outcome": "completed",
+    "wall_s": 17.093999999997322,
+    "valid_api_frames": 29,
+    "error": null,
+    "sim_s": 8.6,
+    "distance_m": 28.16067886352539,
+    "near_stop_samples": 0,
+    "minimum_axis_aligned_clearance_m": 3.044377395123394,
+    "hazard_reasons": {
+      "base": 29
+    },
+    "truth_inside_braking_envelope_frames": 0,
+    "truth_inside_envelope_without_full_brake_frames": 0,
+    "release_into_truth_envelope_frames": 0,
+    "green_and_hazard_brake": 0,
+    "valid_range_frames": 14,
+    "hard_brake_frames": 0,
+    "contacts": []
+  },
+  {
+    "id": "C-person-cross-new",
+    "baseline": false,
+    "outcome": "completed",
+    "wall_s": 17.264999999999418,
+    "valid_api_frames": 29,
+    "error": null,
+    "sim_s": 8.6,
+    "distance_m": 28.16067886352539,
+    "near_stop_samples": 0,
+    "minimum_axis_aligned_clearance_m": 3.3380597366145435,
+    "hazard_reasons": {
+      "base": 29
+    },
+    "truth_inside_braking_envelope_frames": 0,
+    "truth_inside_envelope_without_full_brake_frames": 0,
+    "release_into_truth_envelope_frames": 0,
+    "green_and_hazard_brake": 0,
+    "valid_range_frames": 15,
+    "hard_brake_frames": 0,
+    "contacts": []
+  },
+  {
+    "id": "C-person-outside",
+    "baseline": false,
+    "outcome": "completed",
+    "wall_s": 16.14100000000326,
+    "valid_api_frames": 29,
+    "error": null,
+    "sim_s": 8.6,
+    "distance_m": 28.16067886352539,
+    "near_stop_samples": 0,
+    "minimum_axis_aligned_clearance_m": 1.298999976158142,
+    "hazard_reasons": {
+      "base": 29
+    },
+    "truth_inside_braking_envelope_frames": 0,
+    "truth_inside_envelope_without_full_brake_frames": 0,
+    "release_into_truth_envelope_frames": 0,
+    "green_and_hazard_brake": 0,
+    "valid_range_frames": 15,
+    "hard_brake_frames": 0,
+    "contacts": []
+  }
+]

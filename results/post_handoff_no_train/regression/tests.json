@@ -1,10 +1,10 @@
 {
-  "source_commit": "5eeec6a8110e5ca333cdfaa6993ed2cfc0917774",
+  "source_commit": "3c6d7d7",
   "pytest": {
     "status": "PASS",
-    "passed": 88,
+    "passed": 89,
     "warnings": 1,
-    "elapsed_s": 29.64,
+    "elapsed_s": 27.51,
     "command": "python -m pytest -q"
   },
   "vitest": {
