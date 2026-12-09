@@ -108,6 +108,30 @@ def test_live_pins_runtime_policy_even_when_model_weights_match(monkeypatch):
         assert client.registry()["execution_policy"] == "fp32"
         with pytest.raises(ApiFailure, match="pinned"):
             candidate.registry()
+        thresholds = registry["full_frame"]["thresholds"]
+        registry["full_frame"]["thresholds"] = {**thresholds, "general": -1}
+        with pytest.raises(ApiFailure, match="pinned"):
+            client.registry()
     finally:
         client.http.close()
         candidate.http.close()
+
+
+@pytest.mark.parametrize(
+    ("profile", "device", "policy", "error"),
+    [
+        ("m2f", "cuda", "fp16-forward", "Use fp32 or fp32-lookup"),
+        ("m2f", "cpu", "fp32-lookup", "requires the M2-F CUDA profile"),
+        ("m2h", "cuda", "fp32-lookup", "requires the M2-F CUDA profile"),
+    ],
+)
+def test_production_startup_rejects_unapproved_model_execution(monkeypatch, profile, device, policy, error):
+    from fastapi.testclient import TestClient
+
+    from project1_api.app import create_app
+
+    monkeypatch.setenv("TRAFFIC_PERCEPTION_PROFILE", profile)
+    monkeypatch.setenv("TRAFFIC_M2_DEVICE", device)
+    monkeypatch.setenv("TRAFFIC_M2F_EXECUTION", policy)
+    with pytest.raises(ValueError, match=error), TestClient(create_app()):
+        pytest.fail("Unsupported execution configuration started")

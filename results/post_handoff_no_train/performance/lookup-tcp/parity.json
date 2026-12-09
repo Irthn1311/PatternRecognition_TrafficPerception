@@ -1,0 +1,1164 @@
+{
+  "comparisons": [
+    {
+      "id": "scene-s02-004",
+      "exact": true,
+      "baseline_count": 0,
+      "candidate_count": 0,
+      "matched": 0,
+      "fine_mismatch": 0,
+      "min_iou": null,
+      "score_delta": 0.0,
+      "red_to_green": 0
+    },
+    {
+      "id": "scene-s02-016",
+      "exact": true,
+      "baseline_count": 0,
+      "candidate_count": 0,
+      "matched": 0,
+      "fine_mismatch": 0,
+      "min_iou": null,
+      "score_delta": 0.0,
+      "red_to_green": 0
+    },
+    {
+      "id": "scene-s02-031",
+      "exact": true,
+      "baseline_count": 1,
+      "candidate_count": 1,
+      "matched": 1,
+      "fine_mismatch": 0,
+      "min_iou": 1.0,
+      "score_delta": 0.0,
+      "red_to_green": 0
+    },
+    {
+      "id": "video-s02",
+      "exact": true,
+      "baseline_count": 0,
+      "candidate_count": 0,
+      "matched": 0,
+      "fine_mismatch": 0,
+      "min_iou": null,
+      "score_delta": 0.0,
+      "red_to_green": 0
+    },
+    {
+      "id": "sign-00",
+      "exact": true,
+      "label_equal": true,
+      "score_delta": 0.0
+    },
+    {
+      "id": "sign-02",
+      "exact": true,
+      "label_equal": true,
+      "score_delta": 0.0
+    },
+    {
+      "id": "sign-04",
+      "exact": true,
+      "label_equal": true,
+      "score_delta": 0.0
+    },
+    {
+      "id": "sign-08",
+      "exact": true,
+      "label_equal": true,
+      "score_delta": 0.0
+    },
+    {
+      "id": "sign-12",
+      "exact": true,
+      "label_equal": true,
+      "score_delta": 0.0
+    },
+    {
+      "id": "sign-14",
+      "exact": true,
+      "label_equal": true,
+      "score_delta": 0.0
+    },
+    {
+      "id": "sign-18",
+      "exact": true,
+      "label_equal": true,
+      "score_delta": 0.0
+    },
+    {
+      "id": "sign-34",
+      "exact": true,
+      "label_equal": true,
+      "score_delta": 0.0
+    },
+    {
+      "id": "sign-38",
+      "exact": true,
+      "label_equal": true,
+      "score_delta": 0.0
+    },
+    {
+      "id": "light-red-0",
+      "exact": true,
+      "label_equal": true,
+      "score_delta": 0.0
+    },
+    {
+      "id": "light-red-2",
+      "exact": true,
+      "label_equal": true,
+      "score_delta": 0.0
+    },
+    {
+      "id": "light-yellow-0",
+      "exact": true,
+      "label_equal": true,
+      "score_delta": 0.0
+    },
+    {
+      "id": "light-yellow-2",
+      "exact": true,
+      "label_equal": true,
+      "score_delta": 0.0
+    },
+    {
+      "id": "light-green-0",
+      "exact": true,
+      "label_equal": true,
+      "score_delta": 0.0
+    },
+    {
+      "id": "light-green-2",
+      "exact": true,
+      "label_equal": true,
+      "score_delta": 0.0
+    },
+    {
+      "id": "photo-saigon-bus",
+      "exact": true,
+      "baseline_count": 2,
+      "candidate_count": 2,
+      "matched": 2,
+      "fine_mismatch": 0,
+      "min_iou": 1.0,
+      "score_delta": 0.0,
+      "red_to_green": 0
+    },
+    {
+      "id": "photo-motorcycle-night",
+      "exact": true,
+      "baseline_count": 2,
+      "candidate_count": 2,
+      "matched": 2,
+      "fine_mismatch": 0,
+      "min_iou": 1.0,
+      "score_delta": 0.0,
+      "red_to_green": 0
+    }
+  ],
+  "baseline": {
+    "scene-s02-004": {
+      "width": 640,
+      "height": 360,
+      "model_versions": [
+        "tpnet-m-quality-general-m2f-v1",
+        "tpnet-sign-specialist-v1",
+        "tpnet-light-quality-m2f-v1",
+        "gtsrb-e3-rescnn-s44-v1",
+        "lightcnn-f3-detroi-v1"
+      ],
+      "detections": [],
+      "status": "ok"
+    },
+    "scene-s02-016": {
+      "width": 640,
+      "height": 360,
+      "model_versions": [
+        "tpnet-m-quality-general-m2f-v1",
+        "tpnet-sign-specialist-v1",
+        "tpnet-light-quality-m2f-v1",
+        "gtsrb-e3-rescnn-s44-v1",
+        "lightcnn-f3-detroi-v1"
+      ],
+      "detections": [],
+      "status": "ok"
+    },
+    "scene-s02-031": {
+      "width": 640,
+      "height": 360,
+      "model_versions": [
+        "tpnet-m-quality-general-m2f-v1",
+        "tpnet-sign-specialist-v1",
+        "tpnet-light-quality-m2f-v1",
+        "gtsrb-e3-rescnn-s44-v1",
+        "lightcnn-f3-detroi-v1"
+      ],
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            367,
+            67,
+            392,
+            130
+          ],
+          "coarse_class": "traffic_light",
+          "detector_score": 0.5557302832603455,
+          "classifier_status": "known",
+          "classifier_label": "green",
+          "classifier_score": 0.9859240055084229,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        }
+      ],
+      "status": "ok"
+    },
+    "video-s02": {
+      "width": 640,
+      "height": 360,
+      "model_versions": [
+        "tpnet-m-quality-general-m2f-v1",
+        "tpnet-sign-specialist-v1",
+        "tpnet-light-quality-m2f-v1",
+        "gtsrb-e3-rescnn-s44-v1",
+        "lightcnn-f3-detroi-v1"
+      ],
+      "detections": [],
+      "status": "ok"
+    },
+    "sign-00": {
+      "model_id": "sign-recognition-gtsrb-m1-v1",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "predictions": [
+        {
+          "class_id": 16,
+          "label": "Heavy vehicles prohibited",
+          "score": 0.5401541590690613
+        },
+        {
+          "class_id": 1,
+          "label": "Speed limit 30",
+          "score": 0.38240861892700195
+        },
+        {
+          "class_id": 15,
+          "label": "No vehicles",
+          "score": 0.02428085170686245
+        },
+        {
+          "class_id": 0,
+          "label": "Speed limit 20",
+          "score": 0.022739402949810028
+        },
+        {
+          "class_id": 2,
+          "label": "Speed limit 50",
+          "score": 0.009188427589833736
+        }
+      ]
+    },
+    "sign-02": {
+      "model_id": "sign-recognition-gtsrb-m1-v1",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "predictions": [
+        {
+          "class_id": 16,
+          "label": "Heavy vehicles prohibited",
+          "score": 0.6047115921974182
+        },
+        {
+          "class_id": 2,
+          "label": "Speed limit 50",
+          "score": 0.15098686516284943
+        },
+        {
+          "class_id": 1,
+          "label": "Speed limit 30",
+          "score": 0.061690203845500946
+        },
+        {
+          "class_id": 15,
+          "label": "No vehicles",
+          "score": 0.05091380700469017
+        },
+        {
+          "class_id": 5,
+          "label": "Speed limit 80",
+          "score": 0.04376025125384331
+        }
+      ]
+    },
+    "sign-04": {
+      "model_id": "sign-recognition-gtsrb-m1-v1",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "predictions": [
+        {
+          "class_id": 1,
+          "label": "Speed limit 30",
+          "score": 0.5221773386001587
+        },
+        {
+          "class_id": 4,
+          "label": "Speed limit 70",
+          "score": 0.16548383235931396
+        },
+        {
+          "class_id": 0,
+          "label": "Speed limit 20",
+          "score": 0.11710666120052338
+        },
+        {
+          "class_id": 16,
+          "label": "Heavy vehicles prohibited",
+          "score": 0.09749779105186462
+        },
+        {
+          "class_id": 15,
+          "label": "No vehicles",
+          "score": 0.0693468302488327
+        }
+      ]
+    },
+    "sign-08": {
+      "model_id": "sign-recognition-gtsrb-m1-v1",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "predictions": [
+        {
+          "class_id": 16,
+          "label": "Heavy vehicles prohibited",
+          "score": 0.9028667211532593
+        },
+        {
+          "class_id": 1,
+          "label": "Speed limit 30",
+          "score": 0.03343920409679413
+        },
+        {
+          "class_id": 7,
+          "label": "Speed limit 100",
+          "score": 0.01868274062871933
+        },
+        {
+          "class_id": 2,
+          "label": "Speed limit 50",
+          "score": 0.013950279913842678
+        },
+        {
+          "class_id": 9,
+          "label": "No passing",
+          "score": 0.013797606341540813
+        }
+      ]
+    },
+    "sign-12": {
+      "model_id": "sign-recognition-gtsrb-m1-v1",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "predictions": [
+        {
+          "class_id": 12,
+          "label": "Priority road",
+          "score": 0.9998997449874878
+        },
+        {
+          "class_id": 26,
+          "label": "Traffic signals",
+          "score": 3.133501377305947e-05
+        },
+        {
+          "class_id": 32,
+          "label": "End speed and passing restrictions",
+          "score": 1.7479193047620356e-05
+        },
+        {
+          "class_id": 5,
+          "label": "Speed limit 80",
+          "score": 1.1050904504372738e-05
+        },
+        {
+          "class_id": 14,
+          "label": "Stop",
+          "score": 1.0658415703801438e-05
+        }
+      ]
+    },
+    "sign-14": {
+      "model_id": "sign-recognition-gtsrb-m1-v1",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "predictions": [
+        {
+          "class_id": 14,
+          "label": "Stop",
+          "score": 0.9923790693283081
+        },
+        {
+          "class_id": 17,
+          "label": "No entry",
+          "score": 0.005162421613931656
+        },
+        {
+          "class_id": 12,
+          "label": "Priority road",
+          "score": 0.0007942094816826284
+        },
+        {
+          "class_id": 5,
+          "label": "Speed limit 80",
+          "score": 0.00048326628166250885
+        },
+        {
+          "class_id": 10,
+          "label": "No passing for heavy vehicles",
+          "score": 0.0003869387146551162
+        }
+      ]
+    },
+    "sign-18": {
+      "model_id": "sign-recognition-gtsrb-m1-v1",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "predictions": [
+        {
+          "class_id": 18,
+          "label": "General caution",
+          "score": 0.49555540084838867
+        },
+        {
+          "class_id": 25,
+          "label": "Road work",
+          "score": 0.22396546602249146
+        },
+        {
+          "class_id": 24,
+          "label": "Road narrows on right",
+          "score": 0.07681497186422348
+        },
+        {
+          "class_id": 20,
+          "label": "Curve right",
+          "score": 0.04874798655509949
+        },
+        {
+          "class_id": 26,
+          "label": "Traffic signals",
+          "score": 0.04202369600534439
+        }
+      ]
+    },
+    "sign-34": {
+      "model_id": "sign-recognition-gtsrb-m1-v1",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "predictions": [
+        {
+          "class_id": 38,
+          "label": "Keep right",
+          "score": 0.4432082176208496
+        },
+        {
+          "class_id": 34,
+          "label": "Turn left ahead",
+          "score": 0.2877214848995209
+        },
+        {
+          "class_id": 39,
+          "label": "Keep left",
+          "score": 0.19183507561683655
+        },
+        {
+          "class_id": 37,
+          "label": "Ahead or left",
+          "score": 0.030022360384464264
+        },
+        {
+          "class_id": 40,
+          "label": "Roundabout mandatory",
+          "score": 0.01613205298781395
+        }
+      ]
+    },
+    "sign-38": {
+      "model_id": "sign-recognition-gtsrb-m1-v1",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "predictions": [
+        {
+          "class_id": 38,
+          "label": "Keep right",
+          "score": 0.9827456474304199
+        },
+        {
+          "class_id": 34,
+          "label": "Turn left ahead",
+          "score": 0.016900980845093727
+        },
+        {
+          "class_id": 40,
+          "label": "Roundabout mandatory",
+          "score": 7.135628402465954e-05
+        },
+        {
+          "class_id": 12,
+          "label": "Priority road",
+          "score": 7.02169127180241e-05
+        },
+        {
+          "class_id": 39,
+          "label": "Keep left",
+          "score": 5.1404775149421766e-05
+        }
+      ]
+    },
+    "light-red-0": {
+      "prediction": {
+        "status": "rejected",
+        "label": null,
+        "raw_label": "red",
+        "score": 0.6007812023162842
+      },
+      "model": "lightcnn-f3-detroi-v1",
+      "sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    },
+    "light-red-2": {
+      "prediction": {
+        "status": "rejected",
+        "label": null,
+        "raw_label": "red",
+        "score": 0.7808862328529358
+      },
+      "model": "lightcnn-f3-detroi-v1",
+      "sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    },
+    "light-yellow-0": {
+      "prediction": {
+        "status": "rejected",
+        "label": null,
+        "raw_label": "not_traffic_light",
+        "score": 0.6282458901405334
+      },
+      "model": "lightcnn-f3-detroi-v1",
+      "sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    },
+    "light-yellow-2": {
+      "prediction": {
+        "status": "rejected",
+        "label": null,
+        "raw_label": "not_traffic_light",
+        "score": 0.6195456385612488
+      },
+      "model": "lightcnn-f3-detroi-v1",
+      "sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    },
+    "light-green-0": {
+      "prediction": {
+        "status": "rejected",
+        "label": null,
+        "raw_label": "green",
+        "score": 0.7390685081481934
+      },
+      "model": "lightcnn-f3-detroi-v1",
+      "sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    },
+    "light-green-2": {
+      "prediction": {
+        "status": "known",
+        "label": "green",
+        "raw_label": "green",
+        "score": 0.943451464176178
+      },
+      "model": "lightcnn-f3-detroi-v1",
+      "sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    },
+    "photo-saigon-bus": {
+      "width": 648,
+      "height": 486,
+      "model_versions": [
+        "tpnet-m-quality-general-m2f-v1",
+        "tpnet-sign-specialist-v1",
+        "tpnet-light-quality-m2f-v1",
+        "gtsrb-e3-rescnn-s44-v1",
+        "lightcnn-f3-detroi-v1"
+      ],
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            0,
+            26,
+            542,
+            486
+          ],
+          "coarse_class": "bus",
+          "detector_score": 0.34506478905677795,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            274,
+            176,
+            317,
+            298
+          ],
+          "coarse_class": "person",
+          "detector_score": 0.22284279763698578,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        }
+      ],
+      "status": "ok"
+    },
+    "photo-motorcycle-night": {
+      "width": 1024,
+      "height": 512,
+      "model_versions": [
+        "tpnet-m-quality-general-m2f-v1",
+        "tpnet-sign-specialist-v1",
+        "tpnet-light-quality-m2f-v1",
+        "gtsrb-e3-rescnn-s44-v1",
+        "lightcnn-f3-detroi-v1"
+      ],
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            787,
+            177,
+            807,
+            196
+          ],
+          "coarse_class": "traffic_sign",
+          "detector_score": 0.3847406804561615,
+          "classifier_status": "known",
+          "classifier_label": "Priority road",
+          "classifier_score": 0.9927230477333069,
+          "model_id": "tpnet-m-t3-v1",
+          "track_id": null,
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            318,
+            34,
+            1024,
+            394
+          ],
+          "coarse_class": "motorcycle",
+          "detector_score": 0.20307238399982452,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        }
+      ],
+      "status": "ok"
+    }
+  },
+  "candidate": {
+    "scene-s02-004": {
+      "width": 640,
+      "height": 360,
+      "model_versions": [
+        "tpnet-m-quality-general-m2f-v1",
+        "tpnet-sign-specialist-v1",
+        "tpnet-light-quality-m2f-v1",
+        "gtsrb-e3-rescnn-s44-v1",
+        "lightcnn-f3-detroi-v1"
+      ],
+      "detections": [],
+      "status": "ok"
+    },
+    "scene-s02-016": {
+      "width": 640,
+      "height": 360,
+      "model_versions": [
+        "tpnet-m-quality-general-m2f-v1",
+        "tpnet-sign-specialist-v1",
+        "tpnet-light-quality-m2f-v1",
+        "gtsrb-e3-rescnn-s44-v1",
+        "lightcnn-f3-detroi-v1"
+      ],
+      "detections": [],
+      "status": "ok"
+    },
+    "scene-s02-031": {
+      "width": 640,
+      "height": 360,
+      "model_versions": [
+        "tpnet-m-quality-general-m2f-v1",
+        "tpnet-sign-specialist-v1",
+        "tpnet-light-quality-m2f-v1",
+        "gtsrb-e3-rescnn-s44-v1",
+        "lightcnn-f3-detroi-v1"
+      ],
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            367,
+            67,
+            392,
+            130
+          ],
+          "coarse_class": "traffic_light",
+          "detector_score": 0.5557302832603455,
+          "classifier_status": "known",
+          "classifier_label": "green",
+          "classifier_score": 0.9859240055084229,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        }
+      ],
+      "status": "ok"
+    },
+    "video-s02": {
+      "width": 640,
+      "height": 360,
+      "model_versions": [
+        "tpnet-m-quality-general-m2f-v1",
+        "tpnet-sign-specialist-v1",
+        "tpnet-light-quality-m2f-v1",
+        "gtsrb-e3-rescnn-s44-v1",
+        "lightcnn-f3-detroi-v1"
+      ],
+      "detections": [],
+      "status": "ok"
+    },
+    "sign-00": {
+      "model_id": "sign-recognition-gtsrb-m1-v1",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "predictions": [
+        {
+          "class_id": 16,
+          "label": "Heavy vehicles prohibited",
+          "score": 0.5401541590690613
+        },
+        {
+          "class_id": 1,
+          "label": "Speed limit 30",
+          "score": 0.38240861892700195
+        },
+        {
+          "class_id": 15,
+          "label": "No vehicles",
+          "score": 0.02428085170686245
+        },
+        {
+          "class_id": 0,
+          "label": "Speed limit 20",
+          "score": 0.022739402949810028
+        },
+        {
+          "class_id": 2,
+          "label": "Speed limit 50",
+          "score": 0.009188427589833736
+        }
+      ]
+    },
+    "sign-02": {
+      "model_id": "sign-recognition-gtsrb-m1-v1",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "predictions": [
+        {
+          "class_id": 16,
+          "label": "Heavy vehicles prohibited",
+          "score": 0.6047115921974182
+        },
+        {
+          "class_id": 2,
+          "label": "Speed limit 50",
+          "score": 0.15098686516284943
+        },
+        {
+          "class_id": 1,
+          "label": "Speed limit 30",
+          "score": 0.061690203845500946
+        },
+        {
+          "class_id": 15,
+          "label": "No vehicles",
+          "score": 0.05091380700469017
+        },
+        {
+          "class_id": 5,
+          "label": "Speed limit 80",
+          "score": 0.04376025125384331
+        }
+      ]
+    },
+    "sign-04": {
+      "model_id": "sign-recognition-gtsrb-m1-v1",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "predictions": [
+        {
+          "class_id": 1,
+          "label": "Speed limit 30",
+          "score": 0.5221773386001587
+        },
+        {
+          "class_id": 4,
+          "label": "Speed limit 70",
+          "score": 0.16548383235931396
+        },
+        {
+          "class_id": 0,
+          "label": "Speed limit 20",
+          "score": 0.11710666120052338
+        },
+        {
+          "class_id": 16,
+          "label": "Heavy vehicles prohibited",
+          "score": 0.09749779105186462
+        },
+        {
+          "class_id": 15,
+          "label": "No vehicles",
+          "score": 0.0693468302488327
+        }
+      ]
+    },
+    "sign-08": {
+      "model_id": "sign-recognition-gtsrb-m1-v1",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "predictions": [
+        {
+          "class_id": 16,
+          "label": "Heavy vehicles prohibited",
+          "score": 0.9028667211532593
+        },
+        {
+          "class_id": 1,
+          "label": "Speed limit 30",
+          "score": 0.03343920409679413
+        },
+        {
+          "class_id": 7,
+          "label": "Speed limit 100",
+          "score": 0.01868274062871933
+        },
+        {
+          "class_id": 2,
+          "label": "Speed limit 50",
+          "score": 0.013950279913842678
+        },
+        {
+          "class_id": 9,
+          "label": "No passing",
+          "score": 0.013797606341540813
+        }
+      ]
+    },
+    "sign-12": {
+      "model_id": "sign-recognition-gtsrb-m1-v1",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "predictions": [
+        {
+          "class_id": 12,
+          "label": "Priority road",
+          "score": 0.9998997449874878
+        },
+        {
+          "class_id": 26,
+          "label": "Traffic signals",
+          "score": 3.133501377305947e-05
+        },
+        {
+          "class_id": 32,
+          "label": "End speed and passing restrictions",
+          "score": 1.7479193047620356e-05
+        },
+        {
+          "class_id": 5,
+          "label": "Speed limit 80",
+          "score": 1.1050904504372738e-05
+        },
+        {
+          "class_id": 14,
+          "label": "Stop",
+          "score": 1.0658415703801438e-05
+        }
+      ]
+    },
+    "sign-14": {
+      "model_id": "sign-recognition-gtsrb-m1-v1",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "predictions": [
+        {
+          "class_id": 14,
+          "label": "Stop",
+          "score": 0.9923790693283081
+        },
+        {
+          "class_id": 17,
+          "label": "No entry",
+          "score": 0.005162421613931656
+        },
+        {
+          "class_id": 12,
+          "label": "Priority road",
+          "score": 0.0007942094816826284
+        },
+        {
+          "class_id": 5,
+          "label": "Speed limit 80",
+          "score": 0.00048326628166250885
+        },
+        {
+          "class_id": 10,
+          "label": "No passing for heavy vehicles",
+          "score": 0.0003869387146551162
+        }
+      ]
+    },
+    "sign-18": {
+      "model_id": "sign-recognition-gtsrb-m1-v1",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "predictions": [
+        {
+          "class_id": 18,
+          "label": "General caution",
+          "score": 0.49555540084838867
+        },
+        {
+          "class_id": 25,
+          "label": "Road work",
+          "score": 0.22396546602249146
+        },
+        {
+          "class_id": 24,
+          "label": "Road narrows on right",
+          "score": 0.07681497186422348
+        },
+        {
+          "class_id": 20,
+          "label": "Curve right",
+          "score": 0.04874798655509949
+        },
+        {
+          "class_id": 26,
+          "label": "Traffic signals",
+          "score": 0.04202369600534439
+        }
+      ]
+    },
+    "sign-34": {
+      "model_id": "sign-recognition-gtsrb-m1-v1",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "predictions": [
+        {
+          "class_id": 38,
+          "label": "Keep right",
+          "score": 0.4432082176208496
+        },
+        {
+          "class_id": 34,
+          "label": "Turn left ahead",
+          "score": 0.2877214848995209
+        },
+        {
+          "class_id": 39,
+          "label": "Keep left",
+          "score": 0.19183507561683655
+        },
+        {
+          "class_id": 37,
+          "label": "Ahead or left",
+          "score": 0.030022360384464264
+        },
+        {
+          "class_id": 40,
+          "label": "Roundabout mandatory",
+          "score": 0.01613205298781395
+        }
+      ]
+    },
+    "sign-38": {
+      "model_id": "sign-recognition-gtsrb-m1-v1",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "predictions": [
+        {
+          "class_id": 38,
+          "label": "Keep right",
+          "score": 0.9827456474304199
+        },
+        {
+          "class_id": 34,
+          "label": "Turn left ahead",
+          "score": 0.016900980845093727
+        },
+        {
+          "class_id": 40,
+          "label": "Roundabout mandatory",
+          "score": 7.135628402465954e-05
+        },
+        {
+          "class_id": 12,
+          "label": "Priority road",
+          "score": 7.02169127180241e-05
+        },
+        {
+          "class_id": 39,
+          "label": "Keep left",
+          "score": 5.1404775149421766e-05
+        }
+      ]
+    },
+    "light-red-0": {
+      "prediction": {
+        "status": "rejected",
+        "label": null,
+        "raw_label": "red",
+        "score": 0.6007812023162842
+      },
+      "model": "lightcnn-f3-detroi-v1",
+      "sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    },
+    "light-red-2": {
+      "prediction": {
+        "status": "rejected",
+        "label": null,
+        "raw_label": "red",
+        "score": 0.7808862328529358
+      },
+      "model": "lightcnn-f3-detroi-v1",
+      "sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    },
+    "light-yellow-0": {
+      "prediction": {
+        "status": "rejected",
+        "label": null,
+        "raw_label": "not_traffic_light",
+        "score": 0.6282458901405334
+      },
+      "model": "lightcnn-f3-detroi-v1",
+      "sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    },
+    "light-yellow-2": {
+      "prediction": {
+        "status": "rejected",
+        "label": null,
+        "raw_label": "not_traffic_light",
+        "score": 0.6195456385612488
+      },
+      "model": "lightcnn-f3-detroi-v1",
+      "sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    },
+    "light-green-0": {
+      "prediction": {
+        "status": "rejected",
+        "label": null,
+        "raw_label": "green",
+        "score": 0.7390685081481934
+      },
+      "model": "lightcnn-f3-detroi-v1",
+      "sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    },
+    "light-green-2": {
+      "prediction": {
+        "status": "known",
+        "label": "green",
+        "raw_label": "green",
+        "score": 0.943451464176178
+      },
+      "model": "lightcnn-f3-detroi-v1",
+      "sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    },
+    "photo-saigon-bus": {
+      "width": 648,
+      "height": 486,
+      "model_versions": [
+        "tpnet-m-quality-general-m2f-v1",
+        "tpnet-sign-specialist-v1",
+        "tpnet-light-quality-m2f-v1",
+        "gtsrb-e3-rescnn-s44-v1",
+        "lightcnn-f3-detroi-v1"
+      ],
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            0,
+            26,
+            542,
+            486
+          ],
+          "coarse_class": "bus",
+          "detector_score": 0.34506478905677795,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            274,
+            176,
+            317,
+            298
+          ],
+          "coarse_class": "person",
+          "detector_score": 0.22284279763698578,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        }
+      ],
+      "status": "ok"
+    },
+    "photo-motorcycle-night": {
+      "width": 1024,
+      "height": 512,
+      "model_versions": [
+        "tpnet-m-quality-general-m2f-v1",
+        "tpnet-sign-specialist-v1",
+        "tpnet-light-quality-m2f-v1",
+        "gtsrb-e3-rescnn-s44-v1",
+        "lightcnn-f3-detroi-v1"
+      ],
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            787,
+            177,
+            807,
+            196
+          ],
+          "coarse_class": "traffic_sign",
+          "detector_score": 0.3847406804561615,
+          "classifier_status": "known",
+          "classifier_label": "Priority road",
+          "classifier_score": 0.9927230477333069,
+          "model_id": "tpnet-m-t3-v1",
+          "track_id": null,
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            318,
+            34,
+            1024,
+            394
+          ],
+          "coarse_class": "motorcycle",
+          "detector_score": 0.20307238399982452,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": null,
+          "calibrated_range": null
+        }
+      ],
+      "status": "ok"
+    }
+  }
+}

@@ -1,0 +1,465 @@
+{
+  "samples": [
+    {
+      "id": "scene-s01-000",
+      "wall_ms": 377.49389999953564,
+      "client_json_ms": 0.03719999949680641,
+      "engine_ms": 367.72779999591876,
+      "stages": {
+        "general": 113.515,
+        "sign_detector": 133.57,
+        "light_detector": 113.884,
+        "traffic_sign_classification": 6.372
+      }
+    },
+    {
+      "id": "scene-s01-021",
+      "wall_ms": 377.60400000115624,
+      "client_json_ms": 0.04719999560620636,
+      "engine_ms": 367.2151999999187,
+      "stages": {
+        "general": 107.784,
+        "sign_detector": 138.673,
+        "light_detector": 114.2,
+        "traffic_sign_classification": 6.282
+      }
+    },
+    {
+      "id": "scene-s01-042",
+      "wall_ms": 407.65790000295965,
+      "client_json_ms": 0.04669999907491729,
+      "engine_ms": 399.148199998308,
+      "stages": {
+        "general": 105.564,
+        "sign_detector": 146.156,
+        "light_detector": 138.345,
+        "traffic_sign_classification": 8.728
+      }
+    },
+    {
+      "id": "video-s01",
+      "wall_ms": 403.5407000046689,
+      "client_json_ms": 0.04690000059781596,
+      "engine_ms": 395.2467999988585,
+      "stages": {
+        "general": 101.653,
+        "sign_detector": 145.083,
+        "light_detector": 141.51,
+        "traffic_sign_classification": 6.685
+      }
+    },
+    {
+      "id": "scene-s03-000",
+      "wall_ms": 425.5787000001874,
+      "client_json_ms": 0.05029999738326296,
+      "engine_ms": 417.359300001408,
+      "stages": {
+        "general": 106.69,
+        "sign_detector": 145.839,
+        "light_detector": 156.544,
+        "traffic_sign_classification": 7.772
+      }
+    },
+    {
+      "id": "scene-s03-026",
+      "wall_ms": 400.9659000003012,
+      "client_json_ms": 0.048000001697801054,
+      "engine_ms": 389.776999996684,
+      "stages": {
+        "general": 107.126,
+        "sign_detector": 137.784,
+        "light_detector": 137.656,
+        "traffic_sign_classification": 6.771
+      }
+    },
+    {
+      "id": "scene-s03-049",
+      "wall_ms": 436.8160999947577,
+      "client_json_ms": 0.10610000026645139,
+      "engine_ms": 426.6136000005645,
+      "stages": {
+        "general": 103.432,
+        "sign_detector": 154.769,
+        "light_detector": 155.141,
+        "traffic_sign_classification": 8.14,
+        "traffic_light_classification": 4.524
+      }
+    },
+    {
+      "id": "video-s03",
+      "wall_ms": 433.8997000013478,
+      "client_json_ms": 0.1505999971413985,
+      "engine_ms": 422.5864999971236,
+      "stages": {
+        "general": 111.534,
+        "sign_detector": 159.35,
+        "light_detector": 137.649,
+        "traffic_sign_classification": 8.807,
+        "traffic_light_classification": 4.657
+      }
+    },
+    {
+      "id": "scene-j01-017",
+      "wall_ms": 452.17979999870295,
+      "client_json_ms": 0.06759999814676121,
+      "engine_ms": 439.3519000004744,
+      "stages": {
+        "general": 132.551,
+        "sign_detector": 157.252,
+        "light_detector": 141.048,
+        "traffic_sign_classification": 8.052
+      }
+    },
+    {
+      "id": "scene-j01-052",
+      "wall_ms": 417.69639999984065,
+      "client_json_ms": 0.08560000424040481,
+      "engine_ms": 409.3068000001949,
+      "stages": {
+        "general": 123.649,
+        "sign_detector": 144.425,
+        "light_detector": 130.119,
+        "traffic_sign_classification": 6.565,
+        "traffic_light_classification": 3.977
+      }
+    },
+    {
+      "id": "scene-j01-088",
+      "wall_ms": 424.9779999954626,
+      "client_json_ms": 0.10349999502068385,
+      "engine_ms": 410.02149999985704,
+      "stages": {
+        "general": 121.219,
+        "sign_detector": 143.982,
+        "light_detector": 129.592,
+        "traffic_sign_classification": 8.882,
+        "traffic_light_classification": 5.852
+      }
+    },
+    {
+      "id": "video-j01",
+      "wall_ms": 427.7702999970643,
+      "client_json_ms": 0.053999996453057975,
+      "engine_ms": 416.3287000046694,
+      "stages": {
+        "general": 124.565,
+        "sign_detector": 144.371,
+        "light_detector": 138.265,
+        "traffic_sign_classification": 8.668
+      }
+    },
+    {
+      "id": "scene-s01-000",
+      "wall_ms": 382.2818999979063,
+      "client_json_ms": 0.05469999450724572,
+      "engine_ms": 371.0510000018985,
+      "stages": {
+        "general": 105.006,
+        "sign_detector": 134.359,
+        "light_detector": 124.563,
+        "traffic_sign_classification": 6.757
+      }
+    },
+    {
+      "id": "scene-s01-021",
+      "wall_ms": 383.2840000031865,
+      "client_json_ms": 0.04130000161239877,
+      "engine_ms": 375.0265999988187,
+      "stages": {
+        "general": 112.05,
+        "sign_detector": 122.867,
+        "light_detector": 130.402,
+        "traffic_sign_classification": 9.363
+      }
+    },
+    {
+      "id": "scene-s01-042",
+      "wall_ms": 378.82299999910174,
+      "client_json_ms": 0.03949999518226832,
+      "engine_ms": 369.95569999999134,
+      "stages": {
+        "general": 109.511,
+        "sign_detector": 127.619,
+        "light_detector": 127.181,
+        "traffic_sign_classification": 5.333
+      }
+    },
+    {
+      "id": "video-s01",
+      "wall_ms": 386.7736000029254,
+      "client_json_ms": 0.04930000432068482,
+      "engine_ms": 379.4580000030692,
+      "stages": {
+        "general": 116.65,
+        "sign_detector": 131.317,
+        "light_detector": 124.738,
+        "traffic_sign_classification": 6.414
+      }
+    },
+    {
+      "id": "scene-s03-000",
+      "wall_ms": 414.31569999986095,
+      "client_json_ms": 0.05560000136028975,
+      "engine_ms": 405.18950000114273,
+      "stages": {
+        "general": 97.337,
+        "sign_detector": 152.068,
+        "light_detector": 147.425,
+        "traffic_sign_classification": 7.822
+      }
+    },
+    {
+      "id": "scene-s03-026",
+      "wall_ms": 351.09209999791346,
+      "client_json_ms": 0.05609999789157882,
+      "engine_ms": 343.04010000050766,
+      "stages": {
+        "general": 93.809,
+        "sign_detector": 124.02,
+        "light_detector": 119.697,
+        "traffic_sign_classification": 5.134
+      }
+    },
+    {
+      "id": "scene-s03-049",
+      "wall_ms": 440.26380000286736,
+      "client_json_ms": 0.07660000119358301,
+      "engine_ms": 431.0269999987213,
+      "stages": {
+        "general": 111.562,
+        "sign_detector": 146.163,
+        "light_detector": 160.532,
+        "traffic_sign_classification": 6.656,
+        "traffic_light_classification": 5.538
+      }
+    },
+    {
+      "id": "video-s03",
+      "wall_ms": 454.87750000029337,
+      "client_json_ms": 0.17130000196630135,
+      "engine_ms": 441.7780999938259,
+      "stages": {
+        "general": 132.742,
+        "sign_detector": 151.645,
+        "light_detector": 141.977,
+        "traffic_sign_classification": 9.563,
+        "traffic_light_classification": 5.193
+      }
+    },
+    {
+      "id": "scene-j01-017",
+      "wall_ms": 448.2179999977234,
+      "client_json_ms": 0.08540000271750614,
+      "engine_ms": 434.32259999826783,
+      "stages": {
+        "general": 120.703,
+        "sign_detector": 151.438,
+        "light_detector": 154.052,
+        "traffic_sign_classification": 7.708
+      }
+    },
+    {
+      "id": "scene-j01-052",
+      "wall_ms": 465.4355000020587,
+      "client_json_ms": 0.062000006437301636,
+      "engine_ms": 452.11140000174055,
+      "stages": {
+        "general": 134.025,
+        "sign_detector": 142.942,
+        "light_detector": 159.819,
+        "traffic_sign_classification": 9.318,
+        "traffic_light_classification": 5.449
+      }
+    },
+    {
+      "id": "scene-j01-088",
+      "wall_ms": 426.1107999991509,
+      "client_json_ms": 0.06319999374682084,
+      "engine_ms": 414.0096000046469,
+      "stages": {
+        "general": 123.315,
+        "sign_detector": 142.137,
+        "light_detector": 134.935,
+        "traffic_sign_classification": 8.044,
+        "traffic_light_classification": 5.085
+      }
+    },
+    {
+      "id": "video-j01",
+      "wall_ms": 459.9495000002207,
+      "client_json_ms": 0.0853000019560568,
+      "engine_ms": 447.9750000027707,
+      "stages": {
+        "general": 134.693,
+        "sign_detector": 145.484,
+        "light_detector": 159.309,
+        "traffic_sign_classification": 8.07
+      }
+    },
+    {
+      "id": "scene-s01-000",
+      "wall_ms": 409.0261000019382,
+      "client_json_ms": 0.06990000110818073,
+      "engine_ms": 397.67980000033276,
+      "stages": {
+        "general": 121.239,
+        "sign_detector": 137.217,
+        "light_detector": 131.729,
+        "traffic_sign_classification": 7.143
+      }
+    },
+    {
+      "id": "scene-s01-021",
+      "wall_ms": 418.00160000275355,
+      "client_json_ms": 0.076299998909235,
+      "engine_ms": 406.53369999927236,
+      "stages": {
+        "general": 126.417,
+        "sign_detector": 141.115,
+        "light_detector": 131.387,
+        "traffic_sign_classification": 7.253
+      }
+    },
+    {
+      "id": "scene-s01-042",
+      "wall_ms": 423.0015000066487,
+      "client_json_ms": 0.09010000212583691,
+      "engine_ms": 411.55490000528516,
+      "stages": {
+        "general": 119.007,
+        "sign_detector": 142.213,
+        "light_detector": 141.506,
+        "traffic_sign_classification": 8.41
+      }
+    },
+    {
+      "id": "video-s01",
+      "wall_ms": 430.00580000079935,
+      "client_json_ms": 0.04610000178217888,
+      "engine_ms": 418.3296999981394,
+      "stages": {
+        "general": 122.336,
+        "sign_detector": 143.195,
+        "light_detector": 145.637,
+        "traffic_sign_classification": 6.765
+      }
+    },
+    {
+      "id": "scene-s03-000",
+      "wall_ms": 434.8950999992667,
+      "client_json_ms": 0.05119999696034938,
+      "engine_ms": 424.8911999966367,
+      "stages": {
+        "general": 107.115,
+        "sign_detector": 147.904,
+        "light_detector": 162.678,
+        "traffic_sign_classification": 6.696
+      }
+    },
+    {
+      "id": "scene-s03-026",
+      "wall_ms": 384.62100000469945,
+      "client_json_ms": 0.09370000043418258,
+      "engine_ms": 372.9726999954437,
+      "stages": {
+        "general": 119.901,
+        "sign_detector": 124.163,
+        "light_detector": 122.062,
+        "traffic_sign_classification": 6.393
+      }
+    }
+  ],
+  "policy": "fp32-lookup",
+  "registry": {
+    "status": "ready",
+    "profile": "m2f",
+    "available_categories": [
+      "person",
+      "bicycle",
+      "car",
+      "motorcycle",
+      "bus",
+      "truck",
+      "traffic_sign",
+      "traffic_light"
+    ],
+    "freeze_sha256": "e2f23331376efea7015654340fb6ea79345d0024b5ca59c9078f8a777d553781",
+    "device": "cuda",
+    "precision": "FP32",
+    "execution": {
+      "backend": "pytorch",
+      "policy": "fp32-lookup",
+      "version": "2.9.1+cu128",
+      "precision": "FP32"
+    },
+    "models": {
+      "general": {
+        "path": "checkpoints/m2f/tpnet_m_general_f2.pt",
+        "sha256": "2767231c0bdef6498574216ba16d956e5465f3062259eec02f2c7a6bdd13e1ca",
+        "external_pretrained": false
+      },
+      "sign_detector": {
+        "path": "checkpoints/m2h/h4/tpnet_sign_1280.pt",
+        "sha256": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+        "external_pretrained": false
+      },
+      "light_detector": {
+        "path": "checkpoints/m2f/tpnet_light_f3.pt",
+        "sha256": "ccbebc6e534c7392ebb3eb3968a2f7e3384c88a8a7fcf2c5a3dd86db89ddaf53",
+        "external_pretrained": false
+      },
+      "sign": {
+        "path": "checkpoints/m1/sign.pt",
+        "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+        "external_pretrained": false
+      },
+      "light": {
+        "path": "checkpoints/m2f/lightcnn_f3.pt",
+        "sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318",
+        "external_pretrained": false
+      }
+    },
+    "model_versions": [
+      "tpnet-m-quality-general-m2f-v1",
+      "tpnet-sign-specialist-v1",
+      "tpnet-light-quality-m2f-v1",
+      "gtsrb-e3-rescnn-s44-v1",
+      "lightcnn-f3-detroi-v1"
+    ],
+    "thresholds": {
+      "person": 0.2,
+      "bicycle": 0.15,
+      "car": 0.2,
+      "motorcycle": 0.2,
+      "bus": 0.2,
+      "truck": 0.15,
+      "traffic_sign": 0.2,
+      "traffic_light": 0.25,
+      "fine_sign": 0.9
+    },
+    "roi_caps": {
+      "traffic_sign": 16,
+      "traffic_light": 16
+    },
+    "scratch_primary": true
+  },
+  "peaks": {
+    "rss_bytes": 1489182720,
+    "peak_rss_bytes": 1511800832,
+    "torch_threads": 2,
+    "allocated_bytes": 232655360,
+    "reserved_bytes": 343932928
+  },
+  "gpu_sampled_mib": [
+    2254,
+    2254,
+    2446,
+    2271
+  ],
+  "cold_request_ms": 1921.9471000033082,
+  "startup_ms": 14227.757799999381,
+  "warm_up": 12,
+  "p50_ms": 420.50155000470113,
+  "p95_ms": 459.9495000002207,
+  "throughput": 2.4043937121259975
+}
