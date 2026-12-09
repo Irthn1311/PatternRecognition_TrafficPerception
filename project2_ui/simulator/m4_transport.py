@@ -26,7 +26,10 @@ class ApiFailure(RuntimeError):
 
 
 class Perception:
-    def __init__(self, port):
+    def __init__(self, port, *, execution_policy="fp32"):
+        if execution_policy not in {"fp32", "fp32-lookup"}:
+            raise ValueError("Unsupported live M2-F execution policy")
+        self.execution_policy = execution_policy
         self.origin = f"http://127.0.0.1:{port}"
         self.http = requests.Session()
         self.http.trust_env = False
@@ -60,13 +63,14 @@ class Perception:
         if (not instance or instance != registry["instance_id"] or
                 (profile["profile"], profile["status"], profile["device"], profile["precision"]) !=
                 ("m2f", "ready", "cuda", "FP32") or
-                not isinstance(execution, dict) or execution.get("policy") != "fp32" or
+                not isinstance(execution, dict) or execution.get("policy") != self.execution_policy or
                 profile["freeze_sha256"] != FREEZE_SHA or
                 profile["model_versions"] != wanted["model_versions"] or profile["models"] != wanted["models"] or
                 any(registry[key]["status"] != "ready" or registry[key]["device"] != "cuda" or
                     registry[key]["sha256"] != wanted["models"][key]["sha256"] for key in ("light", "sign"))):
-            raise ApiFailure("Live requires the approved M2-F FP32 CUDA registry")
+            raise ApiFailure(f"Live requires the pinned M2-F CUDA policy {self.execution_policy}")
         return {"instance_id": instance, "profile": "m2f", "device": "cuda",
+                "execution_policy": self.execution_policy,
                 "model_versions": wanted["model_versions"], "freeze_sha256": FREEZE_SHA,
                 "hashes": {name: row["sha256"] for name, row in wanted["models"].items()}}
 
