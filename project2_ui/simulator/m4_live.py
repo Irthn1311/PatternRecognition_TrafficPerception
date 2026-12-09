@@ -12,6 +12,7 @@ from pathlib import Path
 from socketserver import ThreadingMixIn
 from uuid import uuid4
 
+from .journey_control import JOURNEY, VIEWS, Supervisor
 from .m4_transport import Exchange, Frame, Perception, dispatch_loop, sha
 from .m4_world import DEV_SEED, SCENES, TrafficWorld
 
@@ -67,6 +68,15 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/sim-live/clock":
             self.send(200, {"host_monotonic_s": time.monotonic()})
             return
+        if self.path == "/sim-live/spectator":
+            with exchange.condition:
+                item = exchange.spectator
+            if item is None:
+                self.send(404, {"detail": "No spectator image"})
+            else:
+                key, jpeg, digest, _ = item
+                self.send(200, jpeg, "image/jpeg", digest, key)
+            return
         if self.path == "/sim-live/camera":
             with exchange.condition:
                 frame = exchange.camera
@@ -85,7 +95,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         if self.path == "/sim-live/diagnostics":
             with exchange.condition:
-                payload = {"timeline": list(exchange.timeline), "torch_loaded": "torch" in sys.modules}
+                payload = {"timeline": list(exchange.timeline), "actions": list(exchange.actions),
+                           "torch_loaded": "torch" in sys.modules}
             self.send(200, payload)
             return
         match = PACKET.fullmatch(self.path)
@@ -120,20 +131,27 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError
             body = json.loads(self.rfile.read(length))
             action = body["action"]
-            scene = body.get("scene")
-            if (set(body) - {"action", "scene"} or not isinstance(action, str) or
-                    (scene is not None and (not isinstance(scene, str) or scene not in SCENES)) or
-                    (action != "start" and scene is not None)):
+            scene, mode, view = body.get("scene"), body.get("mode", "observe"), body.get("view")
+            variant = body.get("variant", 0)
+            if (set(body) - {"action", "scene", "mode", "view", "variant"} or not isinstance(action, str)
+                    or (scene is not None and (not isinstance(scene, str) or scene not in (*SCENES, JOURNEY)))
+                    or mode not in ("observe", "synchronous") or (mode == "synchronous" and scene != JOURNEY)
+                    or type(variant) is not int or variant not in (0, 1, 2)
+                    or ("variant" in body and (action != "start" or scene != JOURNEY))
+                    or (action != "start" and ("mode" in body or scene is not None))
+                    or (action == "view" and view not in VIEWS) or (action != "view" and "view" in body)):
                 raise ValueError
         except (ValueError, TypeError, KeyError, AttributeError, TimeoutError):
             self.send(422, {"detail": "Invalid command or scene"})
             return
         with exchange.condition:
-            if action not in ACTIONS.get(exchange.state, set()) or exchange.commands or exchange.applying:
+            can_view = action == "view" and exchange.scene == JOURNEY and exchange.state in {"running", "paused"}
+            if (not can_view and action not in ACTIONS.get(exchange.state, set())) or exchange.commands or exchange.applying:
                 status, payload = 409, {"detail": "Command unavailable in current state"}
             else:
                 exchange.command_id += 1
-                exchange.commands.append((exchange.command_id, action, scene))
+                settings = view if action == "view" else (scene, mode, variant) if scene == JOURNEY else scene
+                exchange.commands.append((exchange.command_id, action, settings))
                 payload = {"queued": True, "command_id": exchange.command_id}
                 status = 202
                 exchange.metrics["command_depth_max"] = 1
@@ -150,6 +168,10 @@ class Owner:
         self.sequence = 0
         self.enabled = enabled
         self.graphics = None
+        self.waiting = None
+        self.supervisor = Supervisor()
+        self.next_view = 0.
+        self.variant = 0
 
     def close_world(self):
         if self.world:
@@ -158,20 +180,39 @@ class Owner:
 
     def transition(self, action, scene=None):
         exchange = self.exchange
+        if action == "view":
+            self.world.set_view(scene)
+            with exchange.condition:
+                exchange.view, exchange.spectator = scene, None
+            self.next_view = 0.
+            return
         with exchange.condition:
             exchange.invalidate(clear_camera=action in {"start", "reset", "stop"})
             exchange.state = {"start": "starting", "reset": "starting", "stop": "stopping",
                               "pause": "paused", "resume": "running"}[action]
             exchange.error = None
+        self.waiting = None
         if action in {"start", "reset", "stop"}:
             self.close_world()
         if action in {"start", "reset"}:
-            self.world = TrafficWorld(scene or exchange.scene or "S01", DEV_SEED)
+            mode = exchange.drive_mode if action == "reset" else "observe"
+            if isinstance(scene, tuple):
+                scene, mode, self.variant = scene
+            scene = scene or exchange.scene or "S01"
+            self.supervisor = Supervisor()
+            if scene == JOURNEY:
+                from .journey_world import JourneyWorld
+
+                self.world = JourneyWorld(DEV_SEED, timing=(0, 27, 59)[self.variant])
+            else:
+                self.world = TrafficWorld(scene, DEV_SEED)
             self.graphics = self.world.graphics()
             self.sequence = 0
+            self.next_view = 0.
             with exchange.condition:
                 exchange.state = "running"
                 exchange.scene, exchange.episode = self.world.setup["scene"], uuid4().hex
+                exchange.drive_mode, exchange.view = mode, "chase"
                 exchange.metrics["world_episodes"] += 1
                 exchange.telemetry = self.world.telemetry() | {"graphics": self.graphics}
         elif action == "stop":
@@ -189,6 +230,80 @@ class Owner:
                 self.exchange.error = f"{type(exc).__name__}: {exc}"
                 self.exchange.metrics["world_errors"] += 1
 
+    def take_frame(self, now, domain="host_monotonic"):
+        exchange = self.exchange
+        image, at = self.world.jpeg()
+        finished = time.monotonic()
+        frame = Frame(f"{exchange.episode}-{self.sequence}", exchange.episode, exchange.scene,
+                      self.sequence, at, self.world.telemetry()["sim_time_s"], image, sha(image), domain)
+        self.sequence += 1
+        with exchange.condition:
+            exchange.metrics["render_readback_ms_total"] += round((at - now) * 1000, 3)
+            exchange.metrics["encode_ms_total"] += round((finished - at) * 1000, 3)
+        exchange.offer(frame, self.enabled)
+        return frame
+
+    def view_sample(self, now):
+        exchange = self.exchange
+        if exchange.scene == JOURNEY and now >= self.next_view and self.world is not None:
+            jpeg = self.world.spectator_jpeg()
+            if len(jpeg) > 256 * 1024:
+                raise RuntimeError("Spectator image exceeds limit")
+            key = f"{exchange.episode}-{self.world.tick}-{int(now * 1000)}"
+            with exchange.condition:
+                exchange.spectator = (key, jpeg, sha(jpeg), exchange.view)
+                exchange.metrics["spectator_captures"] += 1
+            self.next_view = now + (.6 if exchange.drive_mode == "synchronous" else .32)
+
+    def synchronize(self, now):
+        exchange, world = self.exchange, self.world
+        with exchange.condition:
+            active = exchange.api
+            item = exchange.cache.get(self.waiting.packet) if self.waiting else None
+            busy = exchange.pending is not None or exchange.inflight is not None
+        if not self.enabled or active["status"] != "ready":
+            if not busy:
+                self.waiting = None
+            world.decision = {"reason": "api_wait", "applied": False}
+        elif item:
+            frame, record, _ = item
+            pose = world.control_pose()
+            if (frame.episode != exchange.episode or frame.sim_time != world.telemetry()["sim_time_s"]
+                    or frame.digest != record["frame"]["sha256"]
+                    or record["model"]["instance_id"] != active["instance_id"]):
+                self.waiting = None
+                world.decision = {"reason": "api_wait", "applied": False}
+                return
+            from .m4_world import action_for
+
+            ego = world.env.agent
+            _, pace = action_for(ego.lane, ego.position, ego.heading_theta, ego.speed)
+            action, reason, stop, light = self.supervisor.decide(pose, record["response"]["detections"], pace)
+            world.decision = {"packet_id": frame.packet, "sha256": frame.digest, "sim_time_s": frame.sim_time,
+                              "reason": reason, "stop_label": stop, "light_label": light, "applied": True,
+                              "instance_id": active["instance_id"], "capture_response_ms": record["capture_response_ms"],
+                              "state_before": pose}
+            self.waiting = None
+            alive = True
+            steps = 0
+            for _ in range(3):
+                alive = world.step(action)
+                steps += 1
+                if not alive:
+                    break
+            with exchange.condition:
+                exchange.metrics["steps"] += steps
+                event = world.decision | {"actual_action": world.action, "steps": steps,
+                                          "state_after": world.control_pose(), "outcome": world.outcome}
+                exchange.actions.append(event)
+                if not alive:
+                    exchange.invalidate()
+                    exchange.state = "ended"
+        elif not busy:
+            self.waiting = self.take_frame(now, "media")
+        with exchange.condition:
+            exchange.telemetry = world.telemetry() | {"graphics": self.graphics}
+
     def iterate(self):
         exchange = self.exchange
         with exchange.condition:
@@ -205,11 +320,21 @@ class Owner:
                                          "status": "failed" if exchange.state == "error" else "applied"}
                 exchange.applying = False
         if exchange.state != "running":
+            if exchange.state == "paused":
+                try:
+                    self.view_sample(time.monotonic())
+                except Exception as exc:
+                    self.fail(exc)
             with exchange.condition:
                 exchange.condition.wait_for(lambda: exchange.closed or exchange.commands, timeout=.025)
             return
         now = time.monotonic()
         try:
+            self.view_sample(now)
+            if exchange.drive_mode == "synchronous":
+                self.synchronize(now)
+                time.sleep(.015)
+                return
             if now >= self.next_step:
                 self.next_step = now + self.step_period
                 alive = self.world.step()
@@ -225,16 +350,7 @@ class Owner:
                     return
             if now >= self.next_capture:
                 self.next_capture = now + self.capture_period
-                started = time.monotonic()
-                image, at = self.world.jpeg()
-                finished = time.monotonic()
-                frame = Frame(f"{exchange.episode}-{self.sequence}", exchange.episode, exchange.scene,
-                              self.sequence, at, exchange.telemetry["sim_time_s"], image, sha(image))
-                self.sequence += 1
-                with exchange.condition:
-                    exchange.metrics["render_readback_ms_total"] += round((at - started) * 1000, 3)
-                    exchange.metrics["encode_ms_total"] += round((finished - at) * 1000, 3)
-                exchange.offer(frame, self.enabled)
+                self.take_frame(time.monotonic())
         except Exception as exc:
             self.fail(exc)
         time.sleep(.002)

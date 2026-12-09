@@ -15,6 +15,7 @@ WIDTH, HEIGHT = 640, 360
 TICK = .1
 SCENES = {"S01": "Straight approach · STOP", "S02": "Intersection · traffic signal", "S03": "Mixed traffic"}
 DEV_SEED = 31
+GALLERY_SEED = 53
 EVAL_SEEDS = (72, 83, 94)
 EVAL_TICKS = (0, 4, 8, 12, 16, 20, 24, 28, 32, 36)
 ACTOR_PLACEMENT = {"car": (16, -0.2, 4), "truck": (25, -2.9, 3),
@@ -22,14 +23,15 @@ ACTOR_PLACEMENT = {"car": (16, -0.2, 4), "truck": (25, -2.9, 3),
 
 
 def scenario(scene, seed):
-    if scene not in SCENES or seed not in (DEV_SEED, *EVAL_SEEDS):
+    if scene not in SCENES or seed not in (DEV_SEED, GALLERY_SEED, *EVAL_SEEDS):
         raise ValueError("Unknown scenario or seed")
     return {
-        "scene": scene, "seed": seed, "split": "development" if seed == DEV_SEED else "evaluation",
+        "scene": scene, "seed": seed,
+        "split": ("development" if seed == DEV_SEED else "gallery_development" if seed == GALLERY_SEED else "evaluation"),
         "map": "X" if scene == "S02" else "S", "tick_s": TICK,
         "camera": {"width": WIDTH, "height": HEIGHT, "offset": OFFSET, "hpr": HPR},
         "spawn_policy": "MetaDrive default ego lane", "horizon_steps": 1200,
-        "layout_offset_m": {DEV_SEED: 0., 72: -.35, 83: .6, 94: -.7}[seed],
+        "layout_offset_m": {DEV_SEED: 0., GALLERY_SEED: .18, 72: -.35, 83: .6, 94: -.7}[seed],
         "controlled_target_mps": 4., "signal_phases_tick": [0, 12, 24, 40],
         "stop": {"offset_m": 17, "lateral_m": 2.5, "height_m": 1.65},
         "signal": {"offset_m": 22, "lateral_m": 1.6, "height_m": 2.65},

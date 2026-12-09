@@ -103,11 +103,12 @@ class Frame:
     sim_time: float
     jpeg: bytes
     digest: str
+    domain: str = "host_monotonic"
 
     def metadata(self):
         return {"packet_id": self.packet, "world_episode": self.episode, "scene": self.scene,
                 "capture_seq": self.sequence, "source_monotonic_s": self.at,
-                "sim_time_s": self.sim_time, "sha256": self.digest}
+                "sim_time_s": self.sim_time, "sha256": self.digest, "clock_domain": self.domain}
 
 
 class Exchange:
@@ -117,6 +118,10 @@ class Exchange:
         self.timeline = deque(maxlen=2400)
         self.metrics = Counter()
         self.camera = self.pending = self.inflight = None
+        self.spectator = None
+        self.view = "chase"
+        self.drive_mode = "observe"
+        self.actions = deque(maxlen=1600)
         self.epoch = 0
         self.closed = False
         self.cache = OrderedDict()
@@ -136,6 +141,7 @@ class Exchange:
         self.pending = None
         if clear_camera:
             self.camera = None
+            self.spectator = None
 
     def offer(self, frame, dispatch):
         assert len(frame.jpeg) <= MAX_JPEG
@@ -167,7 +173,9 @@ class Exchange:
                 "camera": camera, "latest": review[-1] if review else None, "review": review,
                 "counts": dict(self.metrics), "pending": int(self.pending is not None),
                 "inflight": int(self.inflight is not None), "cache_payload_bytes": self.cache_size,
-                "last_command": self.last_command}
+                "last_command": self.last_command, "view": self.view, "drive_mode": self.drive_mode,
+                "spectator": ({"packet_id": self.spectator[0], "view": self.spectator[3]}
+                              if self.spectator else None)}
 
 
 def dispatch_loop(exchange, client):
@@ -208,8 +216,8 @@ def dispatch_loop(exchange, client):
                 episode, frame_id = "m4-" + uuid4().hex, 0
                 exchange.metrics["tracking_episodes"] += 1
             metadata = {"episode_id": episode, "frame_id": frame_id, "reset": frame_id == 0,
-                        "strict_session": True, "source": "simulation", "clock_domain": "host_monotonic",
-                        "source_timestamp_s": frame.at}
+                        "strict_session": True, "source": "simulation", "clock_domain": frame.domain,
+                        "source_timestamp_s": frame.sim_time if frame.domain == "media" else frame.at}
             frame_id += 1
             exchange.metrics["submitted"] += 1
             exchange.metrics["inflight_max"] = 1
