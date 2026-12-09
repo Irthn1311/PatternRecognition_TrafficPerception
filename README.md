@@ -1,6 +1,6 @@
 # TrafficPerception
 
-**Bản bàn giao sản phẩm** nằm trên nhánh `feat/product-demo-final`. Từ bản clone mới, khôi phục hai bundle M2-F đã phát hành, rồi chạy API, Recognition Studio hoặc notebook. [Bắt đầu](docs/TEAM_START_HERE.md) · [Handoff](docs/handoffs/FINAL_PRODUCT_HANDOFF.md) · [Nguồn báo cáo](docs/TEAM_REPORT_SOURCE.md) · [Giới hạn và việc tiếp nối](docs/OPEN_ISSUES_AND_NEXT_STEPS.md).
+**Bản bàn giao sản phẩm** nằm trên nhánh `main` (bản đã nghiệm thu tại `3e6dae89e9458c5d94a781ea53df5862db592ddc`, giữ nguyên nhánh lịch sử `feat/product-demo-final`). Từ bản clone mới, khôi phục hai bundle M2-F đã phát hành, rồi chạy API, Recognition Studio hoặc notebook. [Bắt đầu](docs/TEAM_START_HERE.md) · [Handoff](docs/handoffs/FINAL_PRODUCT_HANDOFF.md) · [Nguồn báo cáo](docs/TEAM_REPORT_SOURCE.md) · [Giới hạn và việc tiếp nối](docs/OPEN_ISSUES_AND_NEXT_STEPS.md).
 
 **Simulation Lab** giữ các cảnh Level A và thêm hành trình J01 hai giao lộ với bốn góc quan sát. Chế độ đồng bộ chờ nhận dạng M2-F CUDA tại tick hiện tại rồi mới tiến vật lý, với phạm vi điều khiển giới hạn. CPU chạy phân loại, ảnh, bản ghi và notebook. [Giao thức J01](docs/PRODUCT_JOURNEY_PROTOCOL.md) · [Thư viện mẫu](demo_gallery/README.md).
 

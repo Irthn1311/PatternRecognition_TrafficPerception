@@ -5,7 +5,7 @@
 Trên Windows, cài Git, Python 3.10 x64, uv và Node 22. Dùng PowerShell. Lần cài đầu cần Internet. Chọn một thư mục mới.
 
 ```powershell
-git clone --branch feat/product-demo-final https://github.com/Irthn1311/PatternRecognition_TrafficPerception.git
+git clone --branch main https://github.com/Irthn1311/PatternRecognition_TrafficPerception.git
 cd PatternRecognition_TrafficPerception
 uv venv --python 3.10 .venv-ml
 $ml = '.\.venv-ml\Scripts\python.exe'
