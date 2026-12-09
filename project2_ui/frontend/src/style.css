@@ -186,7 +186,8 @@ input[type=range] { accent-color: #14685b; width: 100%; margin: 0; }
 .crop-stage { position: relative; height: clamp(255px, 39vh, 430px); border-radius: 13px; display: grid; place-items: center; background: #152b33; overflow: hidden; }
 .crop-stage > img { width: min(46%,270px); height: 82%; object-fit: contain; }
 .score-row { padding: 9px 1px 3px; }
-.score-row > div:first-child { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+.score-row > div:first-of-type { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+.score-row > small:first-child { display: block; margin-bottom: 2px; }
 .score-row small { font-size: 11px; color: #5d7077; }
 .bar-track { display: block; height: 7px; border-radius: 9px; background: #e4edef; overflow: hidden; min-width: 20px; }
 .bar-track > div { height: 100%; background: #548d83; border-radius: inherit; }
