@@ -62,3 +62,22 @@ def test_pedestrian_in_corridor_overrides_base_throttle_and_truth_fields_are_irr
     b = decide(policy, 0, [noisy], episode="other")
     assert a == b
     assert a[:2] == (-1., "yield_to_person")
+
+
+def test_lookup_preprocessing_matches_frozen_float32_normalization_bitwise():
+    import numpy as np
+    from PIL import Image
+    from perception_core.fp32_preprocess import LookupPreprocess
+    from project3_ml.tpnet.geometry import letterbox_image
+
+    mean = np.array([.485, .446, .406], dtype=np.float32).reshape(3, 1, 1)
+    std = np.array([.225, .224, .221], dtype=np.float32).reshape(3, 1, 1)
+    rgb = np.arange(19 * 31 * 3, dtype=np.uint16).astype(np.uint8).reshape(19, 31, 3)
+    image = Image.fromarray(rgb)
+    for shape in ((32, 32), (64, 96), (192, 64)):
+        canvas, info = letterbox_image(image, shape)
+        expected = (np.asarray(canvas, dtype=np.float32).transpose(2, 0, 1) / 255.0 - mean) / std
+        tensor, actual = LookupPreprocess(shape, mean, std)(image)
+        assert actual == info
+        assert tensor.numpy().strides == expected.strides
+        assert np.array_equal(tensor.numpy(), expected)
