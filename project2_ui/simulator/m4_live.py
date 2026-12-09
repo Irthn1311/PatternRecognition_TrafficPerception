@@ -320,7 +320,7 @@ class Owner:
                                          "status": "failed" if exchange.state == "error" else "applied"}
                 exchange.applying = False
         if exchange.state != "running":
-            if exchange.state == "paused":
+            if exchange.state == "paused" or (exchange.state == "ended" and command and command[1] == "view"):
                 try:
                     self.view_sample(time.monotonic())
                 except Exception as exc:
