@@ -4,7 +4,7 @@ Python REST API xử lý RGB với TPNet-M Quality sáu lớp người/phương 
 
 | Nội dung | Nguồn chuẩn và cách đọc |
 |---|---|
-| Project 1 | project/project1_api/README.md, Swagger /docs, project/results/m3i/api_samples.json và evidence/recipient/api.json. Phân biệt detector score với classifier score. |
+| Project 1 | project/project1_api/README.md, Swagger /docs, project/results/m3i/api_samples.json và evidence/recipient/api-cuda.json, api-cpu.json. Phân biệt detector score với classifier score. |
 | Project 2 | project/docs/M4_LIVE_STUDIO.md, evidence/m4_visual. Hình mixed inspector cho thấy camera hiện tại, ảnh đã phân tích và ROI. Video xem lại dùng 2 FPS playback. |
 | Project 3 | project/project3_ml/notebooks/team_handoff_recognition.ipynb và evidence/recipient/notebook. Learning curves lấy từ receipt. GTSDB TRAIN 0 dùng minh họa target/loss; inference MetaDrive development chạy CPU. |
 | GTSRB | project/results/m1/summary.json và handoff M1. E1/E2/E3 trên validation; official test trình bày riêng. Chọn E3 seed 44. Phân loại ROI 43 lớp. |

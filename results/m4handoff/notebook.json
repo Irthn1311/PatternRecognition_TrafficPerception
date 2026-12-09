@@ -1,0 +1,149 @@
+{
+  "status": "PASS",
+  "device": "cpu",
+  "training": "NOT_RUN",
+  "code_cells": 6,
+  "elapsed_s": 73.12056610000218,
+  "python": "3.10.21",
+  "verification": {
+    "verified_weights": 5,
+    "verified_frozen_sources": 5,
+    "verified_samples": 4,
+    "training_receipts": 2,
+    "gtsdb_acquired": true
+  },
+  "source": "project3_ml/notebooks/team_handoff_recognition.ipynb",
+  "source_sha256": "dd47a616134fda87f9be931eedf8f974020713aac887785dc45120a4c93c5dcd",
+  "executed": "runs/m4handoff/notebook/team_handoff_recognition.executed.ipynb",
+  "executed_sha256": "64e188e5aa43a3f1d059e910cea8ba9b65e3ca6be573627a99062ea323c3ed77",
+  "inputs": {
+    "team_samples/gtsdb-train-00000.ppm": "df36f79d891f76f6c80d356de555f7f9bc8adfdf66d12fe032be1f6000cf1771",
+    "team_samples/light-roi.png": "a82da7c749c3690086a9ea402f467a4d100b77639a3dc076313689313290f678",
+    "team_samples/mixed.jpg": "705d097c8b13a3dd02dcc7edf9707f73b9024de2f3693c71a113855baedb06f5",
+    "runs/m2f/f2_general/receipt.json": "4865087722c1785ae2fd00b663519d55c5a3024eda426398e9aaa251ecd75875",
+    "runs/m2f/f3_light/tpnet_light_f3/receipt.json": "62497e6edfb0e96c05e92b699117e40eef3601af6c78cb84e86aa4cbcd41e3ae"
+  },
+  "train_id": 0,
+  "inference": {
+    "profile": "m2f",
+    "device": "cpu",
+    "input": "team_samples\\mixed.jpg",
+    "input_sha256": "705d097c8b13a3dd02dcc7edf9707f73b9024de2f3693c71a113855baedb06f5",
+    "model_versions": [
+      "tpnet-m-quality-general-m2f-v1",
+      "tpnet-sign-specialist-v1",
+      "tpnet-light-quality-m2f-v1",
+      "gtsrb-e3-rescnn-s44-v1",
+      "lightcnn-f3-detroi-v1"
+    ],
+    "detections": [
+      {
+        "bbox_xyxy_px": [
+          380,
+          120,
+          410,
+          150
+        ],
+        "coarse_class": "traffic_sign",
+        "detector_score": 0.5325648784637451,
+        "classifier_status": "known",
+        "classifier_label": "Stop",
+        "classifier_score": 0.9956321120262146,
+        "model_id": "tpnet-m-t3-v1",
+        "track_id": null,
+        "calibrated_range": null
+      },
+      {
+        "bbox_xyxy_px": [
+          413,
+          130,
+          434,
+          191
+        ],
+        "coarse_class": "person",
+        "detector_score": 0.4434008300304413,
+        "classifier_status": "not_run",
+        "classifier_label": null,
+        "classifier_score": null,
+        "model_id": "tpnet-m-quality-m2f-v1",
+        "track_id": null,
+        "calibrated_range": null
+      },
+      {
+        "bbox_xyxy_px": [
+          278,
+          148,
+          354,
+          192
+        ],
+        "coarse_class": "car",
+        "detector_score": 0.41480061411857605,
+        "classifier_status": "not_run",
+        "classifier_label": null,
+        "classifier_score": null,
+        "model_id": "tpnet-m-quality-m2f-v1",
+        "track_id": null,
+        "calibrated_range": null
+      },
+      {
+        "bbox_xyxy_px": [
+          420,
+          129,
+          427,
+          140
+        ],
+        "coarse_class": "traffic_light",
+        "detector_score": 0.3936874270439148,
+        "classifier_status": "rejected",
+        "classifier_label": null,
+        "classifier_score": 0.6365412473678589,
+        "model_id": "tpnet-m-quality-m2f-v1",
+        "track_id": null,
+        "calibrated_range": null
+      },
+      {
+        "bbox_xyxy_px": [
+          368,
+          141,
+          377,
+          170
+        ],
+        "coarse_class": "person",
+        "detector_score": 0.3664020299911499,
+        "classifier_status": "not_run",
+        "classifier_label": null,
+        "classifier_score": null,
+        "model_id": "tpnet-m-quality-m2f-v1",
+        "track_id": null,
+        "calibrated_range": null
+      },
+      {
+        "bbox_xyxy_px": [
+          228,
+          85,
+          288,
+          156
+        ],
+        "coarse_class": "truck",
+        "detector_score": 0.2580486238002777,
+        "classifier_status": "not_run",
+        "classifier_label": null,
+        "classifier_score": null,
+        "model_id": "tpnet-m-quality-m2f-v1",
+        "track_id": null,
+        "calibrated_range": null
+      }
+    ],
+    "latency_ms": 6077.857500000391
+  },
+  "figures": [
+    {
+      "path": "runs/m4handoff/notebook/figure-1.png",
+      "sha256": "ad283750ac950dc62adfb50f1c3c9a3cbf597ef13cec04b8e1f4d16327619a49"
+    },
+    {
+      "path": "runs/m4handoff/notebook/figure-2.png",
+      "sha256": "ba5b68a0365abc13a9f2c612d72335bf417715744257bb6bdb2fa0b162246375"
+    }
+  ]
+}

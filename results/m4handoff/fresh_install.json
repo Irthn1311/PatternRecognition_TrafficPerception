@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "scope": "Windows same laptop, separate verified ZIP extraction, path with spaces, distinct fresh venvs",
+  "candidate": {
+    "status": "PASS",
+    "bytes": 75401717,
+    "sha256": "d2ef025fbbbbbac3daf368f569855f7336a4a5fda255fd68a3d4435b1d173ad9",
+    "payload_files": 479,
+    "payload_bytes": 83422075,
+    "tested_commit": "31c3e356a52eb7e0ca09d07967d4fef3d1808b7b",
+    "crc": "PASS",
+    "extracted_verified": false
+  },
+  "offline_after_setup_except_explicit_gtsdb_fetch": true,
+  "asset_archive": {
+    "source": "Official MetaDrive 0.4.3, SHA-verified predownloaded archive supplied to installer",
+    "sha256": "4f0da9f5143a1258131c5b55f77bdf170c0f9bce8a9f18dd41b3678df779eac9"
+  },
+  "envs": {
+    "world": "Fresh uv venv, dependency cache; pip check PASS",
+    "cuda": "Fresh uv venv, PyTorch CUDA wheel downloaded; pip check PASS",
+    "cpu": "Fresh uv venv, PyTorch CPU wheel; pip check PASS"
+  },
+  "npm": "npm ci in extracted tree; typecheck, lint, Vitest and production build PASS",
+  "git_directory_present": false,
+  "original_ignored_paths_used_by_recipient_runtime": false,
+  "absolute_env_locations": "Outside both source trees, explicitly selected fresh Python environments",
+  "training_example": "GTSDB TRAIN 00000 retrieved using official ERDA HTTP ranges within the extracted tree",
+  "verified_from_manifests": {
+    "models": 5,
+    "frozen_source_files": 5,
+    "portable_demo_payloads": 4,
+    "notebook_training_receipts": 2
+  },
+  "physical_teammate_machine": "NOT_RUN"
+}

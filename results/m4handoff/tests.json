@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "tested_commit": "31c3e356a52eb7e0ca09d07967d4fef3d1808b7b",
+  "pytest": {
+    "passed": 77,
+    "sha256": "b5f3aef76cd32170a91dbc5ae25a5e160e24b309d8979a69f63c0ebfd5a4ae07",
+    "bytes": 8394
+  },
+  "vitest": {
+    "passed": 18
+  },
+  "typecheck": "PASS",
+  "lint": "PASS",
+  "vite_production_build": "PASS",
+  "legacy_edge": {
+    "startTime": "2026-12-09T10:49:31.068Z",
+    "duration": 158950.647,
+    "expected": 18,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "recipient_edge_cpu": {
+    "startTime": "2026-12-09T10:45:06.265Z",
+    "duration": 18139.848,
+    "expected": 1,
+    "skipped": 1,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "recipient_edge_cuda": {
+    "startTime": "2026-12-09T10:46:12.663Z",
+    "duration": 22224.217999999997,
+    "expected": 1,
+    "skipped": 1,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

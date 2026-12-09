@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "historical_receipt_unmodified": {
+    "sha256": "51bd0f5f314d9bf450bf91e197e2248d779f7219503abfb3d414c8ff7169c7a8",
+    "bytes": 20110
+  },
+  "clarification": "Historical per-scene cumulative maxima were subtracted in an interval, so 0 is no growth in the maximum, not zero occupancy.",
+  "derived_per_scene_max": {
+    "S01": {
+      "pending": 1,
+      "inflight": 1,
+      "evidence": "positive pending overwrite and accepted requests within active scene, bounded at one by Exchange"
+    },
+    "S02": {
+      "pending": 1,
+      "inflight": 1,
+      "evidence": "positive pending overwrite and accepted requests within active scene, bounded at one by Exchange"
+    },
+    "S03": {
+      "pending": 1,
+      "inflight": 1,
+      "evidence": "positive pending overwrite and accepted requests within active scene, bounded at one by Exchange"
+    }
+  },
+  "historical": {
+    "accepted": 289,
+    "active_s": 129.81300000000192,
+    "stale": 274,
+    "capture_response_ms": {
+      "n": 289,
+      "mean": 551.3391003459436,
+      "p50": 562.9999999982829,
+      "p95": 672.0000000022992,
+      "max": 750.0
+    },
+    "evaluated": 90,
+    "macro_f1": 0.5588268212573378
+  },
+  "m4_visual_original": {
+    "sha256": "fd454baef2aa4b268586b657722ec9dfa24e62d947afd0fc9a80a0132ce179a9",
+    "crc_payloads": "PASS",
+    "video_decode": "PASS",
+    "clip_duration_s": 18
+  },
+  "excluded": [
+    "Benchmark raw archives and images",
+    "Original M3-I visual ZIP and executed notebook with embedded dataset imagery",
+    "Native asset bundle (official acquisition supported)",
+    "External research checkpoints beyond the frozen five"
+  ]
+}

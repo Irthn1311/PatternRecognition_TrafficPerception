@@ -1,0 +1,13 @@
+{
+    "checks":  [
+                   {
+                       "message":  "Choose three distinct ports.",
+                       "test":  1
+                   },
+                   {
+                       "message":  "ReuseApi needs an existing API on port 8302.",
+                       "test":  2
+                   }
+               ],
+    "status":  "PASS"
+}

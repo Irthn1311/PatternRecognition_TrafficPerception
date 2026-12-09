@@ -1,0 +1,142 @@
+{
+  "status": "PASS",
+  "repository_root": {
+    "status": "PASS",
+    "device": "cuda",
+    "instance": "87cd90a577224d6384c9e70dfe6035e2",
+    "listeners": {
+      "4240": {
+        "address": "127.0.0.1",
+        "pid": 28116
+      },
+      "8240": {
+        "address": "127.0.0.1",
+        "pid": 30920
+      },
+      "8241": {
+        "address": "127.0.0.1",
+        "pid": 20136
+      }
+    },
+    "scenes": [
+      {
+        "packet_id": "f6ae30b745ad47ccb81b7964e623c59a-0",
+        "world_episode": "f6ae30b745ad47ccb81b7964e623c59a",
+        "scene": "S01",
+        "capture_seq": 0,
+        "source_monotonic_s": 21386.703,
+        "sim_time_s": 0.1,
+        "sha256": "4bc9b7f1c9247ce095d898959b61b05f16c26cc5ba7ac79d7d81cf186075592f",
+        "profile": "m2f",
+        "instance_id": "87cd90a577224d6384c9e70dfe6035e2",
+        "stale": true
+      },
+      {
+        "packet_id": "eaf5df6bccbe4fc19fd467f201fa33dd-0",
+        "world_episode": "eaf5df6bccbe4fc19fd467f201fa33dd",
+        "scene": "S02",
+        "capture_seq": 0,
+        "source_monotonic_s": 21408.296,
+        "sim_time_s": 0.1,
+        "sha256": "333859456c1be413e4e73c8d2c6e310b16cd38a3824e0eb9cfa471612eecf02e",
+        "profile": "m2f",
+        "instance_id": "87cd90a577224d6384c9e70dfe6035e2",
+        "stale": true
+      },
+      {
+        "packet_id": "41aa5651607b4b78a197c0da272d8d3b-0",
+        "world_episode": "41aa5651607b4b78a197c0da272d8d3b",
+        "scene": "S03",
+        "capture_seq": 0,
+        "source_monotonic_s": 21425.796,
+        "sim_time_s": 0.1,
+        "sha256": "987b95baa9f6a073984cc41314a2db05f706c219d36b782b09a043b5af9ea2b5",
+        "profile": "m2f",
+        "instance_id": "87cd90a577224d6384c9e70dfe6035e2",
+        "stale": true
+      }
+    ],
+    "stopped_last_scene": true
+  },
+  "extracted_other_working_directory": {
+    "status": "PASS",
+    "device": "cuda",
+    "instance": "b07944a954db4b54bcb90baf4ae588b5",
+    "listeners": {
+      "8243": {
+        "address": "127.0.0.1",
+        "pid": 21708
+      },
+      "8293": {
+        "address": "127.0.0.1",
+        "pid": 31288
+      },
+      "4243": {
+        "address": "127.0.0.1",
+        "pid": 27368
+      }
+    },
+    "scenes": [
+      {
+        "packet_id": "a427c4bd531b496c962813b6fbfa6757-0",
+        "world_episode": "a427c4bd531b496c962813b6fbfa6757",
+        "scene": "S01",
+        "capture_seq": 0,
+        "source_monotonic_s": 21576.656,
+        "sim_time_s": 0.1,
+        "sha256": "4bc9b7f1c9247ce095d898959b61b05f16c26cc5ba7ac79d7d81cf186075592f",
+        "profile": "m2f",
+        "instance_id": "b07944a954db4b54bcb90baf4ae588b5",
+        "stale": true
+      },
+      {
+        "packet_id": "9984850ccdb7477282e66720ea3d708f-0",
+        "world_episode": "9984850ccdb7477282e66720ea3d708f",
+        "scene": "S02",
+        "capture_seq": 0,
+        "source_monotonic_s": 21598.359,
+        "sim_time_s": 0.1,
+        "sha256": "333859456c1be413e4e73c8d2c6e310b16cd38a3824e0eb9cfa471612eecf02e",
+        "profile": "m2f",
+        "instance_id": "b07944a954db4b54bcb90baf4ae588b5",
+        "stale": true
+      },
+      {
+        "packet_id": "d4e3e26efde947f4923b9b9e67ca3623-0",
+        "world_episode": "d4e3e26efde947f4923b9b9e67ca3623",
+        "scene": "S03",
+        "capture_seq": 0,
+        "source_monotonic_s": 21618.328,
+        "sim_time_s": 0.1,
+        "sha256": "5a7e70d54d21739313cd4891fac4417f2e54fc919f963f9f5528f58ac3d96a37",
+        "profile": "m2f",
+        "instance_id": "b07944a954db4b54bcb90baf4ae588b5",
+        "stale": true
+      }
+    ],
+    "stopped_last_scene": true
+  },
+  "ctrl_c_cleanup": {
+    "released_ports": [
+      8240,
+      8241,
+      4240,
+      8243,
+      8293,
+      4243,
+      8297,
+      4247
+    ],
+    "status": "PASS"
+  },
+  "reuse_api_cleanup": {
+    "instance_preserved": "b07944a954db4b54bcb90baf4ae588b5",
+    "status": "PASS",
+    "released_ports": [
+      8297,
+      4247
+    ],
+    "api_port_left_running": 8243
+  },
+  "unexpected_listeners": 0
+}

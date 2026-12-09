@@ -143,7 +143,9 @@ def stage(output, revision, acceptance=None, docs_revision=None):
     if acceptance:
         for relative in ("notebook/team_handoff_recognition.executed.ipynb", "notebook/receipt.json",
                          "notebook/figure-1.png", "notebook/figure-2.png",
-                         "api.json", "restart.json", "timing.json", "fresh_browser.json"):
+                         "api-cuda.json", "api-cpu.json", "restart/restart.json", "timing.json", "fresh_browser.json",
+                         "legacy-pytest.xml", "legacy-edge/browser_raw.json", "cpu-browser/browser_raw.json",
+                         "live-browser/browser_raw.json"):
             path = acceptance / relative
             if path.is_file():
                 copy(path, "evidence/recipient/" + relative)

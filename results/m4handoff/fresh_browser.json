@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "device": "cpu",
+  "posted": [
+    "/predict/sign",
+    "/predict/light",
+    "/analyze/image",
+    "/analyze/frame"
+  ]
+}
