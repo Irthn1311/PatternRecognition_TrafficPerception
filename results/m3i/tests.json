@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "python": {
+    "passed": 66,
+    "historical": 60,
+    "added": 6
+  },
+  "vitest": {
+    "passed": 18
+  },
+  "edge": {
+    "passed": 17,
+    "historical": 15,
+    "added": 2
+  },
+  "typecheck": "PASS",
+  "eslint": "PASS",
+  "vite_build": "PASS",
+  "windows_tcp_benchmark": "PASS",
+  "api_acceptance": "PASS",
+  "final_notebook": "PASS",
+  "default_launch_from_parent_directory": {
+    "profile": "m2f",
+    "device": "cuda",
+    "status": "PASS"
+  },
+  "uv_pip_check": "PASS"
+}

@@ -1,5 +1,9 @@
 # Execution profile — LAPTOP_WINDOWS_APP / DESKTOP_5060TI_LINUX (separate roles)
 
+## Số đo M3-I trên Windows
+
+Windows i7-12700H, RTX 3050 Ti Laptop 4 GB, Torch 2.9.1+cu128. Hai profile được đo qua TCP tuần tự, mỗi profile 12 warm-up và 100 request trên sáu input development chung. Ảnh 3,84 MP được thử sau phần đo. Reserved/allocated của PyTorch và snapshot VRAM toàn thiết bị trình bày riêng. [Receipt Windows](../results/m3i/runtime.json) · [Receipt desktop M2-F](../results/m2f/runtime.json).
+
 ## M3-I final integration — 2026-12-09
 
 Desktop M2-F complete, Windows laptop Codex integrates final own model bundle and compact training receipts. Use validated Windows env and actual RTX3050Ti4GB, verify external ZIP SHA and freeze/code/weights, one model server at a time, paired H/F real TCP timing, preserve FP32 scoring and all frozen settings. No desktop training, no global environment changes. See TASK-04I. Historical profiles below retained.

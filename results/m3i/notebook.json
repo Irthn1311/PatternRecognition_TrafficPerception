@@ -75,5 +75,25 @@
       }
     ],
     "latency_ms": 5931.036499998299
-  }
+  },
+  "figures": [
+    {
+      "path": "runs/m3i/notebook_figures/training-curves.png",
+      "sha256": "ad283750ac950dc62adfb50f1c3c9a3cbf597ef13cec04b8e1f4d16327619a49",
+      "bytes": 45129,
+      "size_wh": [
+        1189,
+        350
+      ]
+    },
+    {
+      "path": "runs/m3i/notebook_figures/final-inference.png",
+      "sha256": "bccb343b94341e574d97c016676dd1b53ad773e6f6628fa3021d837fd0a372cf",
+      "bytes": 371685,
+      "size_wh": [
+        533,
+        427
+      ]
+    }
+  ]
 }

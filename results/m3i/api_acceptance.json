@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "profile": "m2f",
+  "device": "cuda",
+  "f": {
+    "passed": 8,
+    "cuda_capability": [
+      8,
+      6
+    ],
+    "cuda_nms": "PASS",
+    "float_tolerance": {
+      "relative": 1e-05,
+      "absolute": 1e-06
+    }
+  },
+  "h_golden": [
+    "sign",
+    "light",
+    "bosch_dev_0",
+    "bosch_dev_1",
+    "coco_dev_0",
+    "coco_dev_1",
+    "gtsdb_dev_0",
+    "gtsdb_dev_1"
+  ],
+  "model_source": "f35db13758aa9f4d1b2f3e513110ee202437733a",
+  "freeze_commit": "3c3c8a819400a2b34b91437be7f6dc9c26ca5562",
+  "data_scope": "development only",
+  "routes": {
+    "routes": "PASS",
+    "strict_session": "PASS",
+    "legacy_frame": "PASS",
+    "exif": "PASS",
+    "input_limit": "PASS",
+    "instance_guard": "PASS"
+  },
+  "failure_modes": {
+    "missing_freeze": {
+      "registry": "missing",
+      "roi_and_frame": 503
+    },
+    "invalid_freeze": {
+      "registry": "unavailable",
+      "roi_and_frame": 503
+    },
+    "missing_checkpoint": {
+      "full_frame": 503,
+      "sign": 503,
+      "light": 200,
+      "roi_sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    },
+    "invalid_checkpoint": {
+      "full_frame": 503,
+      "sign": 503,
+      "light": 200,
+      "roi_sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    },
+    "partial_roi_devices": {
+      "sign": "cpu",
+      "light": "cpu",
+      "runtime": "unavailable"
+    },
+    "explicit_cpu": {
+      "status": "PASS",
+      "detections": 0
+    }
+  },
+  "m2f_published_receipts": 13
+}

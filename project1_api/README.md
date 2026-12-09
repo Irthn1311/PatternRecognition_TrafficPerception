@@ -1,18 +1,18 @@
 # Project 1 · Python REST API
 
-Profile M2-H gồm TPNet tổng quát, TPNet Sign, TPNet Light, SignCNN E3 seed 44 và LightCNN H4. Registry kiểm tra checkpoint và báo trạng thái của từng thành phần. Dùng `/health` để kiểm tra tiến trình và `/models` để xác nhận model sẵn sàng.
+Profile mặc định của launcher là M2-F. Bộ model gồm TPNet-M Quality, TPNet Sign, TPNet-Light Quality, SignCNN E3 seed 44 và LightCNN F3 có ngưỡng theo màu. Dùng `/health` kiểm tra tiến trình và `/models` kiểm tra profile, thiết bị, hash và readiness từng thành phần.
 
 ## Chạy trên Windows
 
-Từ gốc checkout, dùng Python của môi trường dự án. M3 đã chạy với Python 3.10.21, Torch 2.9.1+cu128 và Torchvision 0.24.1+cu128.
+Từ gốc checkout, dùng Python của môi trường dự án. M3-I đã chạy với Python 3.10.21, Torch 2.9.1+cu128 và Torchvision 0.24.1+cu128. Đặt hai ZIP M2-F trong cùng thư mục và truyền đường dẫn thư mục cho helper.
 
 ```powershell
-& .\.venv-ml\Scripts\python.exe -m project1_api.restore_m2h 'D:\path\TrafficPerception_M2H_Model_Bundle.zip'
+& .\.venv-ml\Scripts\python.exe -m project1_api.restore_m2f 'D:\path\to\bundles'
 & .\.venv-ml\Scripts\python.exe -m project1_api.m3_samples
-& .\project1_api\start_m3.ps1 -Profile m2h -Device cuda
+& .\project1_api\start_m3.ps1 -Profile m2f -Device cuda
 ```
 
-Dùng `-Device cpu` để chạy trên CPU, `-Port` để chọn cổng loopback và `-Python` với đường dẫn tuyệt đối nếu dùng môi trường khác. Launcher giải quyết gốc repository từ chính vị trí script. Profile được hỗ trợ hiện tại là `m2`, `m2r`, `m2h`; mỗi profile cần cấu hình và checkpoint của nó. Helper kiểm nội dung bundle trước khi khôi phục. Trình demo đọc mẫu local, ROI từ cache nếu có và hình STOP do dự án vẽ sẵn.
+Dùng `-Profile m2h` để quay về bộ M2-H đã khôi phục. `-Device cpu` chọn CPU một cách tường minh, `-Port` chọn cổng loopback và `-Python` chọn môi trường theo đường dẫn tuyệt đối. Launcher giải quyết gốc repository từ vị trí script. M2 và M2-R vẫn có đường khởi chạy khi đủ checkpoint tương ứng. F kiểm SHA-256 của freeze trước khi đọc trọng số và báo unavailable nếu cấu hình sai hoặc thiết bị yêu cầu không khả dụng.
 
 ### Môi trường mới
 
@@ -24,8 +24,8 @@ $pythonExe = Resolve-Path .venv-app-win\Scripts\python.exe
 & $pythonExe -m pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cu128
 & $pythonExe -m pip install -r project1_api/requirements-m3r-win.txt
 & $pythonExe -m pip check
-& $pythonExe -m project1_api.restore_m2h 'D:\path\TrafficPerception_M2H_Model_Bundle.zip'
-& .\project1_api\start_m3.ps1 -Profile m2h -Port 8000 -Python $pythonExe
+& $pythonExe -m project1_api.restore_m2f 'D:\path\to\bundles'
+& .\project1_api\start_m3.ps1 -Profile m2f -Port 8000 -Python $pythonExe
 ```
 
 Nếu cần chạy notebook hoặc test Python, cài thêm pin trong `project3_ml/requirements-m2.txt` vào môi trường riêng sau khi có Torch/Torchvision. Các wheel CUDA ghim theo danh mục chính thức. [Phiên bản PyTorch](https://pytorch.org/get-started/previous-versions/) · [Notebook](../project3_ml/notebooks/README.md).
@@ -48,14 +48,16 @@ $url = 'http://127.0.0.1:8000'
 curl.exe -fsS "$url/models"
 curl.exe -fsS -X POST "$url/predict/sign?top_k=5" -F "file=@project1_api/samples/stop.png"
 curl.exe -fsS -X POST "$url/predict/light" -F "file=@runs/m3/demo/light-crop.png"
-curl.exe -fsS -X POST "$url/analyze/image" -F "file=@runs/m3/samples/m2h_api_smoke/coco_dev_0.jpg"
-$metadataPath = Join-Path (Get-Location) 'runs/m3/frame_metadata.json'
-'{"episode_id":"readme-example","source":"readme","frame_id":0,"source_timestamp_s":0.0,"clock_domain":"media","reset":true}' |
+curl.exe -fsS -X POST "$url/analyze/image" -F "file=@runs/m3i/samples/m2f_api_smoke/coco_dev_0.jpg"
+$metadataPath = Join-Path (Get-Location) 'runs/m3i/frame_metadata.json'
+$episode = [guid]::NewGuid().ToString('N')
+@{episode_id=$episode; source='readme'; frame_id=0; source_timestamp_s=0.0; clock_domain='media'; reset=$true; strict_session=$true} |
+    ConvertTo-Json -Compress |
     Set-Content -LiteralPath $metadataPath -Encoding ascii
-curl.exe -fsS -X POST "$url/analyze/frame" -F "file=@runs/m3/samples/m2h_api_smoke/coco_dev_0.jpg" -F "metadata=<$metadataPath"
+curl.exe -fsS -X POST "$url/analyze/frame" -F "file=@runs/m3i/samples/m2f_api_smoke/coco_dev_0.jpg" -F "metadata=<$metadataPath"
 ```
 
-Ảnh STOP do nhóm vẽ có sẵn trong Git. Lệnh đầu tiên chạy được khi đã khôi phục model, không cần dataset huấn luyện. Lệnh đèn cần crop local từ `python -m project1_api.m3_samples` và cache Bosch đã có quyền sử dụng. Các lệnh ảnh/frame có thể dùng JPEG của người dùng hoặc mẫu development đã khôi phục từ bundle. Swagger hiển thị tại `http://127.0.0.1:8000/docs`. [Mẫu/response CUDA M3-R](../results/m3r/api_sample.json) · [API samples lịch sử](../results/m3/api_samples.json).
+Ảnh STOP do nhóm vẽ có sẵn trong Git. Lệnh đèn dùng crop local tạo từ cache Bosch đã có quyền sử dụng bằng `python -m project1_api.m3_samples`. Các lệnh ảnh/frame dùng JPEG development đã khôi phục từ bundle. Swagger ở `http://127.0.0.1:8000/docs`. [Bốn response CUDA của M2-F](../results/m3i/api_samples.json) · [Kiểm tra lỗi và parity](../results/m3i/api_acceptance.json).
 
 Upload hỗ trợ JPEG, PNG, WebP tối đa 5 MiB và 4 megapixel. Bounding box dùng pixel ảnh đã chuẩn hóa hướng EXIF, dạng nửa mở `[x1,y1,x2,y2)`. Score detector và score classifier là hai trường riêng. Range có giá trị `null` khi thiếu hiệu chuẩn. Client gửi frame tuần tự theo episode. Khi tua, thay nguồn hoặc gặp 409, khởi tạo episode mới với `frame_id=0` và `reset=true`. 413 biểu thị giới hạn upload, 422 biểu thị input/metadata không hợp lệ, 503 biểu thị model chưa sẵn sàng hoặc hàng đợi đã đầy.
 

@@ -7,7 +7,7 @@ React, TypeScript và Vite. Recognition Studio gọi API qua proxy cùng origin 
 Trong terminal thứ nhất, từ gốc repository, khởi chạy API. [Project 1](../../project1_api/README.md)
 
 ```powershell
-& .\project1_api\start_m3.ps1 -Device cuda
+& .\project1_api\start_m3.ps1 -Profile m2f -Device cuda
 ```
 
 Trong terminal thứ hai, từ gốc repository, cài theo lockfile. M3 đã kiểm tra Node.js 22.20.0 và npm 11.16.0.
@@ -30,4 +30,4 @@ Mở `http://127.0.0.1:4173`. Khi phát triển, bỏ `-Preview` để dùng Vit
 - **Mô phỏng** nhận bản ghi RGB và dùng cùng luồng phân tích video. Tạo mẫu từ gốc repository bằng `python -m project2_ui.simulator.m3_recording` trong môi trường mô phỏng có FFmpeg và asset local. Bản ghi sử dụng camera RGB và TPNet tạo toàn bộ prediction.
 - **Nghiên cứu & Model** mở bảng so sánh, nguồn receipt và registry. Kết quả đo laptop được trình bày theo Uvicorn TCP, còn H6 desktop theo ASGI TestClient.
 
-Tệp trong `runs/m3/` và `runs/m3r/` là local. Khi API mất kết nối, Studio giữ media, kết quả, bộ lọc và lựa chọn. Khi tiến trình hoặc profile đổi, lượt video cũ kết thúc và giữ provenance riêng. Sau khi có runtime, checkpoint và receipt M2-F đã được phê duyệt, khởi động lại backend bằng profile mới và kiểm lại trên model thật. [Tích hợp M3-R](../../docs/handoffs/M3_R_HANDOFF.md)
+Tệp trong `runs/m3/`, `runs/m3r/` và `runs/m3i/` là local. Khi API mất kết nối, Studio giữ media, kết quả, bộ lọc và lựa chọn. Khi tiến trình hoặc profile đổi, lượt video cũ kết thúc và giữ provenance riêng. Research hiển thị learning curves, paired H/F trên cohort chung, Bosch development và benchmark laptop/desktop tách riêng. [Handoff M3-I](../../docs/handoffs/M3_I_HANDOFF.md).

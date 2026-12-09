@@ -1,0 +1,194 @@
+{
+  "supported_profiles": [
+    "m2",
+    "m2r",
+    "m2h",
+    "m2f"
+  ],
+  "sign": {
+    "model_id": "sign-recognition-gtsrb-m1-v1",
+    "status": "ready",
+    "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+    "labels": [
+      "Speed limit 20",
+      "Speed limit 30",
+      "Speed limit 50",
+      "Speed limit 60",
+      "Speed limit 70",
+      "Speed limit 80",
+      "End speed limit 80",
+      "Speed limit 100",
+      "Speed limit 120",
+      "No passing",
+      "No passing for heavy vehicles",
+      "Right-of-way at next intersection",
+      "Priority road",
+      "Yield",
+      "Stop",
+      "No vehicles",
+      "Heavy vehicles prohibited",
+      "No entry",
+      "General caution",
+      "Curve left",
+      "Curve right",
+      "Double curve",
+      "Bumpy road",
+      "Slippery road",
+      "Road narrows on right",
+      "Road work",
+      "Traffic signals",
+      "Pedestrians",
+      "Children crossing",
+      "Bicycles crossing",
+      "Beware of ice or snow",
+      "Wild animals crossing",
+      "End speed and passing restrictions",
+      "Turn right ahead",
+      "Turn left ahead",
+      "Ahead only",
+      "Ahead or right",
+      "Ahead or left",
+      "Keep right",
+      "Keep left",
+      "Roundabout mandatory",
+      "End no passing",
+      "End no passing for heavy vehicles"
+    ],
+    "preprocess": {
+      "color": "RGB",
+      "size": [
+        64,
+        64
+      ],
+      "resize": "bilinear",
+      "roi": "provided",
+      "normalization": {
+        "mean": [
+          0.35608083257482875,
+          0.3154333606324796,
+          0.33185733449647237
+        ],
+        "std": [
+          0.27337356310973693,
+          0.2563165451051321,
+          0.26504354975194955
+        ]
+      }
+    },
+    "architecture_id": "residual-signcnn-v2",
+    "experiment": "E3",
+    "seed": 44,
+    "device": "cuda"
+  },
+  "light": {
+    "status": "ready",
+    "model_id": "lightcnn-f3-detroi-v1",
+    "sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318",
+    "device": "cuda",
+    "labels": [
+      "red",
+      "yellow",
+      "green",
+      "unknown",
+      "not_traffic_light"
+    ],
+    "preprocess": {
+      "size_hw": [
+        64,
+        32
+      ],
+      "resize": "PIL bilinear",
+      "normalization": {
+        "mean": [
+          0.4589635314350791,
+          0.3619643945126199,
+          0.1774913562254442
+        ],
+        "std": [
+          0.27054718372520914,
+          0.24345183421365185,
+          0.18478649141042633
+        ]
+      },
+      "pad_ratio": 0.08
+    },
+    "threshold": 0.85,
+    "per_state_thresholds": {
+      "0": 0.8,
+      "1": 0.65,
+      "2": 0.85
+    },
+    "per_state_thresholds_by_label": {
+      "red": 0.8,
+      "yellow": 0.65,
+      "green": 0.85
+    }
+  },
+  "full_frame": {
+    "status": "ready",
+    "profile": "m2f",
+    "available_categories": [
+      "person",
+      "bicycle",
+      "car",
+      "motorcycle",
+      "bus",
+      "truck",
+      "traffic_sign",
+      "traffic_light"
+    ],
+    "freeze_sha256": "e2f23331376efea7015654340fb6ea79345d0024b5ca59c9078f8a777d553781",
+    "device": "cuda",
+    "precision": "FP32",
+    "models": {
+      "general": {
+        "path": "checkpoints/m2f/tpnet_m_general_f2.pt",
+        "sha256": "2767231c0bdef6498574216ba16d956e5465f3062259eec02f2c7a6bdd13e1ca",
+        "external_pretrained": false
+      },
+      "sign_detector": {
+        "path": "checkpoints/m2h/h4/tpnet_sign_1280.pt",
+        "sha256": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+        "external_pretrained": false
+      },
+      "light_detector": {
+        "path": "checkpoints/m2f/tpnet_light_f3.pt",
+        "sha256": "ccbebc6e534c7392ebb3eb3968a2f7e3384c88a8a7fcf2c5a3dd86db89ddaf53",
+        "external_pretrained": false
+      },
+      "sign": {
+        "path": "checkpoints/m1/sign.pt",
+        "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+        "external_pretrained": false
+      },
+      "light": {
+        "path": "checkpoints/m2f/lightcnn_f3.pt",
+        "sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318",
+        "external_pretrained": false
+      }
+    },
+    "model_versions": [
+      "tpnet-m-quality-general-m2f-v1",
+      "tpnet-sign-specialist-v1",
+      "tpnet-light-quality-m2f-v1",
+      "gtsrb-e3-rescnn-s44-v1",
+      "lightcnn-f3-detroi-v1"
+    ],
+    "thresholds": {
+      "person": 0.2,
+      "bicycle": 0.15,
+      "car": 0.2,
+      "motorcycle": 0.2,
+      "bus": 0.2,
+      "truck": 0.15,
+      "traffic_sign": 0.2,
+      "traffic_light": 0.25,
+      "fine_sign": 0.9
+    },
+    "roi_caps": {
+      "traffic_sign": 16,
+      "traffic_light": 16
+    },
+    "scratch_primary": true
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "status": "PASS",
+  "runs": {
+    "m2h": {
+      "profile": "m2h",
+      "status": "PASS",
+      "device": "cuda",
+      "precision": "FP32",
+      "readiness_ms": 12774.04369999931,
+      "cold_http_ms": 2386.09120000001,
+      "warmup": 12,
+      "attempted": 100,
+      "http_codes": {
+        "200": 100
+      },
+      "failures": [],
+      "http_p50_ms": 956.8781499992838,
+      "http_p95_ms": 1117.0964099995217,
+      "http_mean_ms": 843.4419820000221,
+      "throughput_per_s": 1.1854440243413693,
+      "component_median_ms": {
+        "general": 134.748,
+        "sign_detector": 163.0925,
+        "light_detector": 604.968,
+        "traffic_light_classification": 5.372,
+        "traffic_sign_classification": 7.345000000000001
+      },
+      "loaded_process": {
+        "torch": "2.9.1+cu128",
+        "torchvision": "0.24.1+cu128",
+        "cuda": "12.8",
+        "rss_bytes": 722825216,
+        "peak_rss_bytes": 724774912,
+        "allocator_peak_allocated_bytes": 60709376,
+        "allocator_peak_reserved_bytes": 77594624
+      },
+      "after_timed_requests": {
+        "torch": "2.9.1+cu128",
+        "torchvision": "0.24.1+cu128",
+        "cuda": "12.8",
+        "rss_bytes": 1545416704,
+        "peak_rss_bytes": 1605251072,
+        "allocator_peak_allocated_bytes": 551491072,
+        "allocator_peak_reserved_bytes": 895483904
+      },
+      "gpu_snapshots": {
+        "before_start": {
+          "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+          "driver": "576.52",
+          "total_mib": 4096,
+          "used_mib": 2107,
+          "temp_c": 55
+        },
+        "after_timed_requests": {
+          "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+          "driver": "576.52",
+          "total_mib": 4096,
+          "used_mib": 2661,
+          "temp_c": 61
+        },
+        "after_large_request": {
+          "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+          "driver": "576.52",
+          "total_mib": 4096,
+          "used_mib": 3450,
+          "temp_c": 59
+        }
+      },
+      "large_image": {
+        "status": 200,
+        "test": "PASS",
+        "width": 2400,
+        "height": 1600,
+        "input_bytes": 811295,
+        "sha256": "571c8876fe64ff0ee11410ae07de4f5f6b54f03adeb190b4ca04842c9efcd38e",
+        "http_ms": 2055.0545000005513,
+        "detail": null,
+        "after_request": {
+          "torch": "2.9.1+cu128",
+          "torchvision": "0.24.1+cu128",
+          "cuda": "12.8",
+          "rss_bytes": 1606778880,
+          "peak_rss_bytes": 1733668864,
+          "allocator_peak_allocated_bytes": 1154354688,
+          "allocator_peak_reserved_bytes": 1866465280
+        }
+      }
+    },
+    "m2f": {
+      "profile": "m2f",
+      "status": "PASS",
+      "device": "cuda",
+      "precision": "FP32",
+      "readiness_ms": 13608.772999999928,
+      "cold_http_ms": 2290.370200000325,
+      "warmup": 12,
+      "attempted": 100,
+      "http_codes": {
+        "200": 100
+      },
+      "failures": [],
+      "http_p50_ms": 890.7441499995912,
+      "http_p95_ms": 1065.6917000004796,
+      "http_mean_ms": 805.6233230000544,
+      "throughput_per_s": 1.2410631230667326,
+      "component_median_ms": {
+        "general": 138.1225,
+        "sign_detector": 161.196,
+        "light_detector": 525.683,
+        "traffic_light_classification": 4.720000000000001,
+        "traffic_sign_classification": 7.935499999999999
+      },
+      "loaded_process": {
+        "torch": "2.9.1+cu128",
+        "torchvision": "0.24.1+cu128",
+        "cuda": "12.8",
+        "rss_bytes": 724234240,
+        "peak_rss_bytes": 725106688,
+        "allocator_peak_allocated_bytes": 60711424,
+        "allocator_peak_reserved_bytes": 77594624
+      },
+      "after_timed_requests": {
+        "torch": "2.9.1+cu128",
+        "torchvision": "0.24.1+cu128",
+        "cuda": "12.8",
+        "rss_bytes": 1552650240,
+        "peak_rss_bytes": 1613021184,
+        "allocator_peak_allocated_bytes": 615153152,
+        "allocator_peak_reserved_bytes": 981467136
+      },
+      "gpu_snapshots": {
+        "before_start": {
+          "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+          "driver": "576.52",
+          "total_mib": 4096,
+          "used_mib": 1558,
+          "temp_c": 59
+        },
+        "after_timed_requests": {
+          "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+          "driver": "576.52",
+          "total_mib": 4096,
+          "used_mib": 2634,
+          "temp_c": 58
+        },
+        "after_large_request": {
+          "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+          "driver": "576.52",
+          "total_mib": 4096,
+          "used_mib": 2979,
+          "temp_c": 57
+        }
+      },
+      "large_image": {
+        "status": 200,
+        "test": "PASS",
+        "width": 2400,
+        "height": 1600,
+        "input_bytes": 811295,
+        "sha256": "571c8876fe64ff0ee11410ae07de4f5f6b54f03adeb190b4ca04842c9efcd38e",
+        "http_ms": 2011.5918000010424,
+        "detail": null,
+        "after_request": {
+          "torch": "2.9.1+cu128",
+          "torchvision": "0.24.1+cu128",
+          "cuda": "12.8",
+          "rss_bytes": 1552687104,
+          "peak_rss_bytes": 1630973952,
+          "allocator_peak_allocated_bytes": 707265536,
+          "allocator_peak_reserved_bytes": 1350565888
+        }
+      }
+    }
+  },
+  "transport": "Uvicorn HTTP TCP loopback; one worker and one model process at a time",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.10.21",
+  "logical_cpus": 20,
+  "ram_bytes": 16962281472,
+  "inputs": [
+    {
+      "file": "bosch_dev_0.png",
+      "bytes": 1192564,
+      "sha256": "ed7687fa81a3c893878166df5289005d1cbdbda5fb5105ca610841157db208c5"
+    },
+    {
+      "file": "bosch_dev_1.png",
+      "bytes": 1300774,
+      "sha256": "62f75b121e59999a06434e2c1d8b6c060a91053ed7569f4aee6796f5009df8c3"
+    },
+    {
+      "file": "coco_dev_0.jpg",
+      "bytes": 212198,
+      "sha256": "477de839e7428e9589ebb75bed16d52277f36bdb347e71d5137eecddf2efb3c9"
+    },
+    {
+      "file": "coco_dev_1.jpg",
+      "bytes": 201620,
+      "sha256": "2cdadbb24004cb136f7d1ee7417ccf1605780f7bf2e22c2b047f6b7ecc0018b5"
+    },
+    {
+      "file": "gtsdb_dev_0.png",
+      "bytes": 1923381,
+      "sha256": "7aa3e42f533f90d9cdbfb43ea225a524903d527a0a9a99f6d4309123c5172cac"
+    },
+    {
+      "file": "gtsdb_dev_1.png",
+      "bytes": 2076559,
+      "sha256": "8fe827e20114dc96ee003d98aa3f1f5756be1e831c56026a52adff4b7b214281"
+    }
+  ],
+  "order": "sorted paths cycled in both profiles; 4MP test after timed requests",
+  "notes": "Device-wide memory collected as snapshots; allocator peaks and process RSS reported independently.",
+  "tested_application_commit": "2860c6bdd8ad178f75d8d8f3244b9b2de6603d74",
+  "recorded_utc": "2026-12-09T09:11:37.061762+00:00"
+}

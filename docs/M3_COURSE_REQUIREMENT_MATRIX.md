@@ -1,5 +1,38 @@
 # M3 · Ma trận yêu cầu môn học
 
+## Bàn giao M3-I · Model cuối
+
+| Thành phần | Bằng chứng |
+|---|---|
+| Project 1 · API thực | [Swagger, lệnh curl](../project1_api/README.md) · [4 response M2-F từ Uvicorn TCP](../results/m3i/api_samples.json) · [Đối chiếu trực tiếp engine và API](../results/m3i/api_acceptance.json) |
+| Project 2 · Sản phẩm nhận dạng | [Recognition Studio và quy trình replay](../project2_ui/frontend/README.md) · [Edge acceptance và chỉ mục ảnh](../results/m3i/browser_acceptance.json) |
+| Project 3 · Notebook xây dựng, huấn luyện và chọn model | [Notebook cuối kỳ](../project3_ml/notebooks/final_course_recognition.ipynb) · [Receipt Windows](../results/m3i/notebook.json) · [Cấu hình, cohort và nguồn metrics F](handoffs/M2_F_HANDOFF.md) |
+| Ít nhất ba thực nghiệm có so sánh | GTSRB E1–E3, TPNet T0–T3 và đánh giá ghép cặp M2-H/M2-F. [GTSRB](../results/m1/summary.json) · [TPNet H3](../results/m2h/h3_ablation.json) · [Kết quả F](../results/m2f/confirmation.json) |
+| Model được chọn đưa vào sản phẩm | [Freeze F](../results/m2f/freeze.json) · [5 checkpoint và SHA-256](../results/m3i/registry_m2f.json) |
+
+Sơ đồ triển khai dùng cho báo cáo.
+
+```mermaid
+flowchart LR
+    A["Project 3 · TPNet Quality, SignCNN và LightCNN"] --> B["Freeze M2-F · 5 checkpoint tự huấn luyện"]
+    B --> C["Project 1 · FastAPI và DetectionResult"]
+    C <-->|"RGB hoặc ROI, JSON và registry"| D["Project 2 · Recognition Studio"]
+```
+
+**So sánh ghép cặp.** 600 ảnh COCO confirmation từ train2017 được khóa riêng với 29.400 ảnh train và 1.000 ảnh dev. Train M2-H 12k là tập con của train M2-F. Bosch dùng 732 ảnh development chạy chẩn đoán; test độc lập bị chặn HTTP 403. [Cohort](../results/m2f/f1_dataset_audit.json) · [Confirmation](../results/m2f/confirmation.json).
+
+| Chỉ số | M2-H | M2-F |
+|---|---:|---:|
+| Macro AP50 COCO | 51,42% | 53,76% |
+| Macro AP50:95 COCO | 29,14% | 31,61% |
+| Macro precision COCO | 49,17% | 64,83% |
+| Macro recall COCO | 55,38% | 50,01% |
+| Macro F1 COCO, trung bình F1 từng lớp | 51,57% | 55,72% |
+| Bosch development · recall đầu-cuối | 60,31% | 64,51% |
+| Bosch development · precision đầu-cuối | 62,58% | 56,04% |
+
+M2-F tăng AP và precision COCO khi đánh đổi recall. Learning curves được vẽ từ CSV gốc, với checkpoint general ở epoch 15, đèn ở epoch 3. Hai checkpoint biển báo giữ nguyên. Mốc M6 sẽ dùng ảnh giao diện thật từ local và báo cáo thời gian theo từng thiết bị. [General curves](../results/m2f/f2_general_curves.csv) · [Light curves](../results/m2f/f3_light_curves.csv) · [Benchmark laptop](../results/m3i/runtime.json) · [Benchmark desktop](../results/m2f/runtime.json).
+
 ## Bổ sung M3-R
 
 | Thành phần | Bằng chứng bổ sung |

@@ -11,6 +11,7 @@ results/m2f/*.json text eol=lf
 # The published M2-F curve CSV blobs use CRLF and their hashes are immutable.
 results/m2f/*.csv -text whitespace=cr-at-eol
 results/m3i/*.json text eol=lf
+results/m3i/*.md text eol=lf
 project3_ml/notebooks/m2f_final_model.ipynb text eol=lf
 project3_ml/notebooks/final_course_recognition.ipynb text eol=lf
 perception_core/m2f_runtime.py text eol=lf

@@ -1,0 +1,455 @@
+{
+  "status": "PASS",
+  "application_commit": "2860c6bdd8ad178f75d8d8f3244b9b2de6603d74",
+  "browser": "Microsoft Edge",
+  "edge_version": "158.0.4370.61",
+  "platform": "Windows",
+  "production_vite_preview": "PASS",
+  "profile": "m2f",
+  "device": "cuda",
+  "started_utc": "2026-12-09T09:09:37.927Z",
+  "elapsed_ms": 92011.86499999999,
+  "historical_journeys": 15,
+  "new_journeys": 2,
+  "passed": 17,
+  "failed": 0,
+  "cases": [
+    {
+      "name": "J1 real sign and traffic light ROI",
+      "status": "PASS",
+      "elapsed_ms": 2211
+    },
+    {
+      "name": "J2 actual upload, exact geometric box and linked inspector, JSON and PNG downloads",
+      "status": "PASS",
+      "elapsed_ms": 5876
+    },
+    {
+      "name": "J3 malformed file, model unavailable through TCP",
+      "status": "PASS",
+      "elapsed_ms": 1022
+    },
+    {
+      "name": "J4 video from local file, exact frame identity, pause/resume/seek and export",
+      "status": "PASS",
+      "elapsed_ms": 6637
+    },
+    {
+      "name": "J5 actual research provenance and live registry at high DPI",
+      "status": "PASS",
+      "elapsed_ms": 4389
+    },
+    {
+      "name": "J6 recorded MetaDrive RGB uses frame API and responsive inspector",
+      "status": "PASS",
+      "elapsed_ms": 2591
+    },
+    {
+      "name": "J7 EXIF-oriented upload and pixel mapping at DPR 2",
+      "status": "PASS",
+      "elapsed_ms": 3436
+    },
+    {
+      "name": "J8 cancelling a pending real frame cannot replace current results",
+      "status": "PASS",
+      "elapsed_ms": 2853
+    },
+    {
+      "name": "R1 lost connection and malformed registry preserve the image, selection and filters",
+      "status": "PASS",
+      "elapsed_ms": 4540
+    },
+    {
+      "name": "R1 partial runtime keeps the verified LightCNN ROI usable",
+      "status": "PASS",
+      "elapsed_ms": 1164
+    },
+    {
+      "name": "R2 replay shows the exact uploaded snapshots without sending inference",
+      "status": "PASS",
+      "elapsed_ms": 5259
+    },
+    {
+      "name": "R2 queue saturation fault keeps accepted frames and resumes in a distinct episode",
+      "status": "PASS",
+      "elapsed_ms": 3551
+    },
+    {
+      "name": "R2 real short-TTL Uvicorn preserves pre-expiry frames and requires a new episode",
+      "status": "PASS",
+      "elapsed_ms": 24971
+    },
+    {
+      "name": "R1 backend-instance change ends old video continuity without renaming old results",
+      "status": "PASS",
+      "elapsed_ms": 3837
+    },
+    {
+      "name": "R2 transient outage while paused keeps video and its accepted episode",
+      "status": "PASS",
+      "elapsed_ms": 4801
+    },
+    {
+      "name": "I3 verified final research and active F registry appear in the real application",
+      "status": "PASS",
+      "elapsed_ms": 1137
+    },
+    {
+      "name": "I5 actual H rollback keeps the prior F image result until explicit re-analysis",
+      "status": "PASS",
+      "elapsed_ms": 9818
+    }
+  ],
+  "video": {
+    "interval_s": 0.25,
+    "accepted_frames": 6,
+    "source_size_wh": [
+      640,
+      360
+    ],
+    "actual_media_timestamps_s": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.25
+    ],
+    "max_in_flight": 1,
+    "measured_frames_per_second": 1.8207750432429954,
+    "exported_bytes": 12949,
+    "sha256": "07f20c19f2bb08af7f3f4ce66b288f77a850d5ff6c8c7089e9ded79d20bb81c1",
+    "seek_new_episode": true,
+    "browser_page_v8_heap_bytes": {
+      "before": 4789308,
+      "after": 8862540
+    },
+    "snapshot_bytes": 246494,
+    "replay_requests": 0,
+    "playback_scope": "browser seek position, not native codec PTS"
+  },
+  "screenshots": [
+    {
+      "file": "runs/m3i/screenshots/classification-1366.png",
+      "sha256": "453ccfeee45229eacd65f789a73d2aa14ddab1d437f7a1ba7f67d451c31e61e7",
+      "bytes": 153185,
+      "profile": "m2f",
+      "device": "cuda",
+      "png_wh": [
+        1366,
+        768
+      ],
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "file": "runs/m3i/screenshots/contract-1024.png",
+      "sha256": "e29103061e94a2c619a373487acb2d723f75e32358c1cafe5cfe83e1543ba5b5",
+      "bytes": 431508,
+      "profile": "m2f",
+      "device": "cuda",
+      "png_wh": [
+        1024,
+        874
+      ],
+      "viewport_wh": [
+        1024,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "file": "runs/m3i/screenshots/empty-1024.png",
+      "sha256": "1ae8193f13d1053adcf98f1008b0be314b86d488088fd23614e15b08cbf4afdc",
+      "bytes": 49744,
+      "profile": "m2f",
+      "device": "cuda",
+      "png_wh": [
+        1024,
+        768
+      ],
+      "viewport_wh": [
+        1024,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "file": "runs/m3i/screenshots/final-research-1366.png",
+      "sha256": "cef219c202c96c096bfbc5d69b7038e9c10bb45350523b82544a6d74100fc011",
+      "bytes": 255872,
+      "profile": "m2f",
+      "device": "cuda",
+      "png_wh": [
+        1366,
+        3328
+      ],
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "file": "runs/m3i/screenshots/image-1024.png",
+      "sha256": "888828b1f45a91a19f4063d73c03013bf790e8d6468907f8a8aad556a2639515",
+      "bytes": 426019,
+      "profile": "m2f",
+      "device": "cuda",
+      "png_wh": [
+        1024,
+        768
+      ],
+      "viewport_wh": [
+        1024,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "file": "runs/m3i/screenshots/image-1366.png",
+      "sha256": "7fea448d3cb33cfc3ea181b979aa2b69d44f02a7369affd769d59959a9c0ab6b",
+      "bytes": 442132,
+      "profile": "m2f",
+      "device": "cuda",
+      "png_wh": [
+        1366,
+        768
+      ],
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "file": "runs/m3i/screenshots/image-1920-dpr2.png",
+      "sha256": "560387e533b6a54e22a6aae0be0c3410cc583faa97db893b737e34d35eca10d3",
+      "bytes": 1890715,
+      "profile": "m2f",
+      "device": "cuda",
+      "png_wh": [
+        3840,
+        2160
+      ],
+      "viewport_wh": [
+        1920,
+        1080
+      ],
+      "dpr": 2
+    },
+    {
+      "file": "runs/m3i/screenshots/image-inspector-1366.png",
+      "sha256": "764af9d161bb877ea985e517ed957a363589cf70312130d5bfa9c63869f89959",
+      "bytes": 439207,
+      "profile": "m2f",
+      "device": "cuda",
+      "png_wh": [
+        1366,
+        830
+      ],
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "file": "runs/m3i/screenshots/image-json-1366.png",
+      "sha256": "e9bbe5c0e3dfbfd4e9a1861958425672bdf1de95bf92c83112ef16c5c86cb4a5",
+      "bytes": 455234,
+      "profile": "m2f",
+      "device": "cuda",
+      "png_wh": [
+        1366,
+        768
+      ],
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "file": "runs/m3i/screenshots/light-1366.png",
+      "sha256": "a519e618b5031dc092dd52bb26b7e3fdd63a03d390c7619b2880202a0c8d0aea",
+      "bytes": 85136,
+      "profile": "m2f",
+      "device": "cuda",
+      "png_wh": [
+        1366,
+        768
+      ],
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "file": "runs/m3i/screenshots/offline-1024.png",
+      "sha256": "ce49b06f0eb120d5852c7fec9569be8479b3a0a684313c584aeaccaafd78d9cf",
+      "bytes": 433215,
+      "profile": "m2f",
+      "device": "cuda",
+      "png_wh": [
+        1024,
+        874
+      ],
+      "viewport_wh": [
+        1024,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "file": "runs/m3i/screenshots/overview-1920-dpr2.png",
+      "sha256": "d4ed3ed31aea747bbf1443d13278036a6702b0d6f4326be477f235707fae34df",
+      "bytes": 2012355,
+      "profile": "m2f",
+      "device": "cuda",
+      "png_wh": [
+        3840,
+        2160
+      ],
+      "viewport_wh": [
+        1920,
+        1080
+      ],
+      "dpr": 2
+    },
+    {
+      "file": "runs/m3i/screenshots/partial-light-1366.png",
+      "sha256": "cb938e538ee92b1e9dd18d3d2b4d6b9dff5517cd5ca0650c69440c16ab91f257",
+      "bytes": 85232,
+      "profile": "m2f",
+      "device": "cpu",
+      "png_wh": [
+        1366,
+        768
+      ],
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "file": "runs/m3i/screenshots/registry-1920-dpr2.png",
+      "sha256": "3c3bdf5fc5bd71024ab3a8a86f4951c6b26efe6ab84a63283be45eb7e942581e",
+      "bytes": 254241,
+      "profile": "m2f",
+      "device": "cuda",
+      "png_wh": [
+        3840,
+        2160
+      ],
+      "viewport_wh": [
+        1920,
+        1080
+      ],
+      "dpr": 2
+    },
+    {
+      "file": "runs/m3i/screenshots/replay-1366.png",
+      "sha256": "2ad437799c98f45354156c1a8348085041f872c6732ea1962691849d1b4e49ba",
+      "bytes": 275742,
+      "profile": "m2f",
+      "device": "cuda",
+      "png_wh": [
+        1366,
+        830
+      ],
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "file": "runs/m3i/screenshots/research-1920-dpr2.png",
+      "sha256": "cc082d0659f8aee7fcd84982dbfd05c448490bc8b68cfdae2be1a206cfb04d32",
+      "bytes": 926456,
+      "profile": "m2f",
+      "device": "cuda",
+      "png_wh": [
+        3840,
+        6944
+      ],
+      "viewport_wh": [
+        1920,
+        1080
+      ],
+      "dpr": 2
+    },
+    {
+      "file": "runs/m3i/screenshots/rollback-h-1366.png",
+      "sha256": "0580709df597ea26b11ff12f6b062194ef1a84e539b9adb230938535f9426212",
+      "bytes": 443225,
+      "profile": "m2h",
+      "device": "cpu",
+      "png_wh": [
+        1366,
+        768
+      ],
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "file": "runs/m3i/screenshots/simulation-1366.png",
+      "sha256": "d12cfdc6a55bc84b4cff1587d158fcc0cb75bb252bed9c227a8dd490d5025b10",
+      "bytes": 275556,
+      "profile": "m2f",
+      "device": "cuda",
+      "png_wh": [
+        1366,
+        768
+      ],
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    },
+    {
+      "file": "runs/m3i/screenshots/video-1366.png",
+      "sha256": "b287224cc88f9015136193521b9ece762b95d04a077ed0bf911d54c1b447afd2",
+      "bytes": 275982,
+      "profile": "m2f",
+      "device": "cuda",
+      "png_wh": [
+        1366,
+        768
+      ],
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "dpr": 1
+    }
+  ],
+  "visual_package": {
+    "status": "PASS",
+    "archive": "TrafficPerception_M3I_Visual_Review.zip",
+    "bytes": 9771698,
+    "sha256": "6715e5e57d754861f423132c945d9d0b014b261dcbb8babb6a6566304ba38888",
+    "crc": "PASS",
+    "manifest_sha256": "62a6631727e0133577cb437c044aecb493c6dacc40577d8fbffadacb66235358",
+    "member_verification": "PASS",
+    "png_count": 19,
+    "notebook_figure_count": 2
+  },
+  "fallback_check": "Real H CPU, original multipart bytes forwarded by local HTTP proxy; retained F result until H request.",
+  "fault_injection": [
+    "offline registry GET",
+    "invalid registry schema",
+    "controlled 503 queue_full"
+  ],
+  "optional_webcam": "NOT_RUN"
+}

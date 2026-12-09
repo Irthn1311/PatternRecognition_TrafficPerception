@@ -1,0 +1,138 @@
+{
+  "status": "PASS",
+  "state": "M3_I_FINAL_MODEL_READY",
+  "stop": "STOP_FOR_M3_I_REVIEW",
+  "profile": "m2f",
+  "branch": "feat/m3-i-final-model-integration",
+  "tested_application_commit": "2860c6bdd8ad178f75d8d8f3244b9b2de6603d74",
+  "spec_commit": "807088df4c77ff6aa8aff2868db34367086b700d",
+  "application_parent": "77e1110a4c23141cde0e69512dd950b4d063f3cf",
+  "model_source": "f35db13758aa9f4d1b2f3e513110ee202437733a",
+  "freeze_commit": "3c3c8a819400a2b34b91437be7f6dc9c26ca5562",
+  "merge_commit": "b06d948ec91580a2b815e29c4f47a8ccab5a2c87",
+  "device": "NVIDIA GeForce RTX 3050 Ti Laptop GPU CUDA FP32",
+  "gates": {
+    "I0": {
+      "status": "PASS",
+      "evidence": [
+        "integrity.json"
+      ]
+    },
+    "I1": {
+      "status": "PASS",
+      "evidence": [
+        "bundle_restore.json",
+        "integrity.json"
+      ]
+    },
+    "I2": {
+      "status": "PASS",
+      "evidence": [
+        "api_acceptance.json",
+        "registry_m2f.json",
+        "registry_m2h.json",
+        "api_samples.json"
+      ]
+    },
+    "I3": {
+      "status": "PASS",
+      "evidence": [
+        "browser_acceptance.json",
+        "visual_audit.md"
+      ]
+    },
+    "I4": {
+      "status": "PASS",
+      "evidence": [
+        "notebook.json"
+      ]
+    },
+    "I5": {
+      "status": "PASS",
+      "evidence": [
+        "runtime.json",
+        "tests.json",
+        "browser_acceptance.json"
+      ]
+    }
+  },
+  "benchmarks": {
+    "m2h": {
+      "http_p50_ms": 956.8781499992838,
+      "http_p95_ms": 1117.0964099995217,
+      "http_mean_ms": 843.4419820000221,
+      "throughput_per_s": 1.1854440243413693,
+      "cold_http_ms": 2386.09120000001
+    },
+    "m2f": {
+      "http_p50_ms": 890.7441499995912,
+      "http_p95_ms": 1065.6917000004796,
+      "http_mean_ms": 805.6233230000544,
+      "throughput_per_s": 1.2410631230667326,
+      "cold_http_ms": 2290.370200000325
+    }
+  },
+  "visual_package": {
+    "status": "PASS",
+    "archive": "TrafficPerception_M3I_Visual_Review.zip",
+    "bytes": 9771698,
+    "sha256": "6715e5e57d754861f423132c945d9d0b014b261dcbb8babb6a6566304ba38888",
+    "crc": "PASS",
+    "manifest_sha256": "62a6631727e0133577cb437c044aecb493c6dacc40577d8fbffadacb66235358",
+    "member_verification": "PASS",
+    "png_count": 19,
+    "notebook_figure_count": 2
+  },
+  "not_run": [
+    "new training",
+    "webcam or live M4",
+    "formal Word submission M6"
+  ],
+  "historical_bosch_fresh_test": "BLOCKED HTTP 403",
+  "sha256_index": {
+    "results/m3i/api_acceptance.json": {
+      "bytes": 1532,
+      "sha256": "9248d60d7ab310d236ed3c99770a6cdb013886e008cd4486105dd7208feb66fe"
+    },
+    "results/m3i/api_samples.json": {
+      "bytes": 8077,
+      "sha256": "caa15584487a502fec47307d8f12b7951e51f1e80a0c5e2345b27a7dd672d487"
+    },
+    "results/m3i/browser_acceptance.json": {
+      "bytes": 11008,
+      "sha256": "3c1bce6e223396babfde9fc3c41142e9b1986586c1f06140d1fa59544485baed"
+    },
+    "results/m3i/bundle_restore.json": {
+      "bytes": 17786,
+      "sha256": "85c31e58e2611cdca4136275132f71cc9e3d9f591d902ab6802070dc43ffdf7a"
+    },
+    "results/m3i/integrity.json": {
+      "bytes": 1430,
+      "sha256": "0a3430a4d787456a3ff3670b5ac413a48877856a3e2caf274668c21ef09d53f9"
+    },
+    "results/m3i/notebook.json": {
+      "bytes": 2808,
+      "sha256": "7bf718d2bbca9ce30fcd4363aacdf5ddd00f6878e71136c913ff54de278b5ca0"
+    },
+    "results/m3i/registry_m2f.json": {
+      "bytes": 4765,
+      "sha256": "4df5a3d42e0a2cf6d8788e5a3b038405e4b656d68ca09ba308227fdc5c0fbe9f"
+    },
+    "results/m3i/registry_m2h.json": {
+      "bytes": 4430,
+      "sha256": "e5b9acc439ce429985575f8fc98c0d5f08030bafd6ff2f1f1d219d8a59e1e65d"
+    },
+    "results/m3i/runtime.json": {
+      "bytes": 6770,
+      "sha256": "d5816cbb7730657d5900c785152e2837e2ad4c2b4055df968af6343a963561b0"
+    },
+    "results/m3i/tests.json": {
+      "bytes": 503,
+      "sha256": "011880f4710f5efae6f0a122dc2c1e7422ae6f69f7f822267d55e07b5519985f"
+    },
+    "results/m3i/visual_audit.md": {
+      "bytes": 1226,
+      "sha256": "f6bed4cf40cd7226ca9c98b99a949e942a5e05ef5a5c36c26443ff6a0eab7ad2"
+    }
+  }
+}

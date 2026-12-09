@@ -1,5 +1,9 @@
 # Master plan v1.2-M3 — TrafficPerception
 
+## Bàn giao tích hợp M3-I
+
+Profile M2-F được tích hợp vào ba project trên Windows. Bằng chứng tải checkpoint, inference TCP, replay, notebook và đối chiếu H/F nằm trong [handoff M3-I](handoffs/M3_I_HANDOFF.md). M4 live simulation và M6 bài nộp chính thức tiếp tục sau kiểm định tích hợp.
+
 ## M3-I integration decision — 2026-12-09 (active on integration branch)
 
 M2-F training and package closure approved at f35db13758aa9f4d1b2f3e513110ee202437733a, M3-R core accepted at 77e1110a4c23141cde0e69512dd950b4d063f3cf, independent visual review pending local screenshots. Both final ZIPs transferred to laptop. TASK-04I integrates pinned model and app histories on a separate branch, verifies actual archives and frozen code, completes three course projects on Windows using final m2f, updates research/actual notebook and tests/benchmark. No retrain or thresholds change. M4 live simulation and M6 final Word/ZIP after review. Preserve old source refs and evidence. See docs/tasks/M3_I_FINAL_MODEL_INTEGRATION.md.

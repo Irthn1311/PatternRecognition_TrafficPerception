@@ -29,7 +29,7 @@ Chỉ nghiên cứu trong mô phỏng; không phải hệ thống điều khiể
 6. [M0 — task bootstrap và kiểm chứng khả thi](docs/tasks/M0_BOOTSTRAP.md)
 7. [M1 — task nghiên cứu phân loại biển báo](docs/tasks/M1_SIGN_RECOGNITION.md)
 
-**TASK-04I · Final Model Integration.** [Đặc tả](docs/tasks/M3_I_FINAL_MODEL_INTEGRATION.md) · [Kiểm định nguồn](docs/reviews/M3_R_AND_M2_F_INTEGRATION_REVIEW.md) · [Handoff M3-R](docs/handoffs/M3_R_HANDOFF.md) · [Handoff M2-F](docs/handoffs/M2_F_HANDOFF.md) · [Ma trận môn học](docs/M3_COURSE_REQUIREMENT_MATRIX.md).
+**M3-I · Recognition Studio với profile M2-F.** [Handoff M3-I](docs/handoffs/M3_I_HANDOFF.md) · [Đặc tả](docs/tasks/M3_I_FINAL_MODEL_INTEGRATION.md) · [Handoff M2-F](docs/handoffs/M2_F_HANDOFF.md) · [Ma trận môn học](docs/M3_COURSE_REQUIREMENT_MATRIX.md).
 
 [Execution profile — Windows application / Linux training](docs/EXECUTION_PROFILE.md).
 

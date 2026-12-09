@@ -1,3 +1,5 @@
+from types import SimpleNamespace
+
 from fastapi.testclient import TestClient
 import pytest
 
@@ -5,6 +7,7 @@ from project1_api.app import create_app
 from project1_api.demo import active_profile_receipt, research
 from project1_api.final_model import FREEZE_COMMIT, FREEZE_SHA256, read_approved_freeze
 from project1_api.final_research import research_final
+from project1_api.traffic import load_m2f
 
 
 @pytest.mark.parametrize("present, status", [(False, "missing"), (True, "unavailable")])
@@ -56,3 +59,15 @@ def test_missing_research_does_not_remove_historical_view(monkeypatch):
     result = research()
     assert result["final"] is None and result["final_receipts_status"] == "unavailable"
     assert result["ablation"]["screening"]
+
+
+def test_explicit_unavailable_device_never_keeps_a_cpu_sign_roi(monkeypatch):
+    config = read_approved_freeze()
+    model_status = {"status": "ready", "sha256": config["models"]["sign"]["sha256"]}
+    app = SimpleNamespace(state=SimpleNamespace(bundle=(object(), {}), model_status=model_status, light=None))
+    status = {"full_frame": {"profile": "m2f", "status": "missing"}, "light": {"status": "missing"}}
+    monkeypatch.setenv("TRAFFIC_M2_DEVICE", "invalid-test-device")
+    load_m2f(app, status)
+    assert status["full_frame"]["reason"] == "device_unavailable"
+    assert status["light"]["status"] == "unavailable"
+    assert app.state.bundle is None and model_status["sha256"] is None
