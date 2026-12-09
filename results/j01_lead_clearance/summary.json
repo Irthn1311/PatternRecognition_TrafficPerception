@@ -1,0 +1,189 @@
+{
+  "status": "PASS",
+  "base_main": "cf5a69021058f13841511a293f73b93bc932de41",
+  "tested_fix": "64f724523ed496880fdbf84bc6299287ab6a5d9e",
+  "attempts": [
+    {
+      "id": "before-observe",
+      "world_commit": "cf5a69021058f13841511a293f73b93bc932de41",
+      "mode": "observe",
+      "variant": 0,
+      "outcome": "collision",
+      "distance_m": 164.66456604003906,
+      "sim_s": 42.8,
+      "wall_s": 75.96899999999732,
+      "ego_xy_m": [
+        169.66456604003906,
+        3.5
+      ],
+      "lead_xy_m": [
+        174.16238403320312,
+        3.5
+      ],
+      "approx_terminal_lateral_body_gap_m": -1.8520114229575135,
+      "contact_actors": [
+        "journey-lead"
+      ],
+      "accepted_api_responses": 112,
+      "action_reasons": {},
+      "receipt": "before-observe/receipt.json"
+    },
+    {
+      "id": "before-sync",
+      "world_commit": "cf5a69021058f13841511a293f73b93bc932de41",
+      "mode": "synchronous",
+      "variant": 0,
+      "outcome": "collision",
+      "distance_m": 164.64306640625,
+      "sim_s": 50.1,
+      "wall_s": 132.40600000000268,
+      "ego_xy_m": [
+        169.64306640625,
+        3.499999761581421
+      ],
+      "lead_xy_m": [
+        174.1190643310547,
+        3.5
+      ],
+      "approx_terminal_lateral_body_gap_m": -1.8520123869549705,
+      "contact_actors": [
+        "journey-lead"
+      ],
+      "accepted_api_responses": 167,
+      "action_reasons": {
+        "route_following": 138,
+        "stop_approach": 11,
+        "stop_observed_brake": 5,
+        "stop_observed_release": 1,
+        "signal_approach": 11,
+        "signal_observed_green": 1
+      },
+      "receipt": "before-sync/receipt.json"
+    },
+    {
+      "id": "after-observe",
+      "world_commit": "64f724523ed496880fdbf84bc6299287ab6a5d9e",
+      "mode": "observe",
+      "variant": 0,
+      "outcome": "completed",
+      "distance_m": 165.10670471191406,
+      "sim_s": 42.9,
+      "wall_s": 74.75,
+      "ego_xy_m": [
+        170.10670471191406,
+        3.5
+      ],
+      "lead_xy_m": [
+        171.4960174560547,
+        7.651879130321504e-09
+      ],
+      "approx_terminal_lateral_body_gap_m": 1.6479840603331362,
+      "contact_actors": [],
+      "accepted_api_responses": 121,
+      "action_reasons": {},
+      "receipt": "after-observe/receipt.json"
+    },
+    {
+      "id": "after-sync",
+      "world_commit": "64f724523ed496880fdbf84bc6299287ab6a5d9e",
+      "mode": "synchronous",
+      "variant": 0,
+      "outcome": "completed",
+      "distance_m": 165.04307556152344,
+      "sim_s": 50.2,
+      "wall_s": 132.6559999999954,
+      "ego_xy_m": [
+        170.04307556152344,
+        3.499999761581421
+      ],
+      "lead_xy_m": [
+        171.49484252929688,
+        1.2434933083227406e-08
+      ],
+      "approx_terminal_lateral_body_gap_m": 1.6479835165278112,
+      "contact_actors": [],
+      "accepted_api_responses": 168,
+      "action_reasons": {
+        "route_following": 139,
+        "stop_approach": 11,
+        "stop_observed_brake": 5,
+        "stop_observed_release": 1,
+        "signal_approach": 11,
+        "signal_observed_green": 1
+      },
+      "receipt": "after-sync/receipt.json"
+    },
+    {
+      "id": "after-sync-delayed",
+      "world_commit": "64f724523ed496880fdbf84bc6299287ab6a5d9e",
+      "mode": "synchronous",
+      "variant": 2,
+      "outcome": "completed",
+      "distance_m": 165.24807739257812,
+      "sim_s": 58.2,
+      "wall_s": 148.67199999999866,
+      "ego_xy_m": [
+        170.24807739257812,
+        3.4986424446105957
+      ],
+      "lead_xy_m": [
+        171.4936981201172,
+        1.7935731122520338e-08
+      ],
+      "approx_terminal_lateral_body_gap_m": 1.6463983409071052,
+      "contact_actors": [],
+      "accepted_api_responses": 194,
+      "action_reasons": {
+        "route_following": 139,
+        "stop_approach": 11,
+        "stop_observed_brake": 5,
+        "stop_observed_release": 1,
+        "signal_approach": 13,
+        "signal_observed_yellow": 6,
+        "signal_observed_red": 18,
+        "signal_observed_green": 1
+      },
+      "receipt": "after-sync-delayed/receipt.json"
+    }
+  ],
+  "before_sync_provenance": "The raw field source_commit was read at finish, after the audit Python process had already imported the baseline world. No lead_route setup was present and the actor reached the old in-lane stop point. The before-sync executed world is the original layout.",
+  "history": {
+    "directory": "results/product_demo/journey",
+    "original_attempts": [
+      "A0",
+      "B0",
+      "B1",
+      "B2"
+    ],
+    "existing_index_sha256": "6121198f168fe0c21604ee0b905f8f56e0be233a99d7bafdf1615920470ab669"
+  },
+  "runtime": {
+    "platform": "Windows",
+    "simulator": "MetaDrive 0.4.3",
+    "model": "M2-F CUDA FP32 via real Uvicorn TCP",
+    "unchanged_checkpoint_hashes": {
+      "general": "2767231c0bdef6498574216ba16d956e5465f3062259eec02f2c7a6bdd13e1ca",
+      "sign_detector": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+      "light_detector": "ccbebc6e534c7392ebb3eb3968a2f7e3384c88a8a7fcf2c5a3dd86db89ddaf53",
+      "sign": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "light": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    },
+    "physics_tick_s": 0.1,
+    "unchanged_goal_x": 170.0,
+    "route_m": 165.0
+  },
+  "tests": {
+    "pytest": {
+      "passed": 80,
+      "warnings": 1
+    },
+    "vite_production_build": "PASS",
+    "after_observe": "PASS",
+    "after_synchronous": "PASS",
+    "after_synchronous_delayed": "PASS",
+    "vitest": {
+      "passed": 18
+    }
+  },
+  "scope": "Scenario clearance only. Following/braking for vehicles and pedestrians remains unavailable in this supervisor."
+}

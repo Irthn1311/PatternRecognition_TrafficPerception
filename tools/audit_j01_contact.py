@@ -61,6 +61,8 @@ class TracedJourney(journey_world.JourneyWorld):
 
 def run(args):
     args.output.mkdir(parents=True, exist_ok=False)
+    source_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    world_source_sha256 = hashlib.sha256(Path(journey_world.__file__).read_bytes()).hexdigest()
     client = Perception(args.api_port)
     registry = client.registry()
     exchange = Exchange()
@@ -87,7 +89,7 @@ def run(args):
             actions = list(exchange.actions)
             timeline = list(exchange.timeline)
         summary = {
-            "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+            "source_commit": source_commit, "world_source_sha256": world_source_sha256,
             "mode": args.mode, "variant": args.variant, "wall_budget_s": args.timeout,
             "wall_s": elapsed, "final": final, "contacts": contacts,
             "crash_flags": {name: bool(getattr(world.env.agent, name)) for name in

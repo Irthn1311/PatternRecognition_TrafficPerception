@@ -12,6 +12,8 @@ Nhánh `feat/product-demo-final`, điểm bắt đầu `3c6f8874cdcf8732d33ac449
 
 ## Hành vi J01
 
+Cập nhật trên `main`: xe đỏ chuyển sang làn cùng chiều kế bên trước điểm dừng. Sau sửa, ba lượt mới đều qua mốc 165 m mà không va chạm, gồm một lượt quan sát và hai lượt đồng bộ M2-F. Lượt lệch pha cần 148,7 s wall với giới hạn mới 180 s. Bảng bên dưới ghi bốn lượt nghiệm thu ban đầu. [Báo cáo J01](../J01_LEAD_CLEARANCE.md) · [Kết quả sau sửa](../../results/j01_lead_clearance/summary.json).
+
 | Hành vi | Trạng thái | Giới hạn |
 |---|---|---|
 | STOP theo nhãn | PASS | 3/3 lượt đồng bộ dừng trước vạch, nhả ở 3,58 m và 0,0031 m/s sau bốn quyết định dừng liên tiếp. |

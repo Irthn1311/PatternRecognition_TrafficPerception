@@ -33,3 +33,5 @@ results/product_demo/**/*.json text eol=lf
 results/product_demo/**/*.ipynb text eol=lf
 results/product_demo/**/*.md text eol=lf
 results/product_demo/SHA256SUMS.txt text eol=lf
+results/j01_lead_clearance/**/*.json text eol=lf
+results/j01_lead_clearance/SHA256SUMS.txt text eol=lf

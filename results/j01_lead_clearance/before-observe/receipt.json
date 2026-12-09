@@ -1,0 +1,2587 @@
+{
+  "source_commit": "e34e096e811407ae1c14459697b402e0a89dcb65",
+  "mode": "observe",
+  "variant": 0,
+  "wall_budget_s": 130,
+  "wall_s": 75.96899999999732,
+  "final": {
+    "tick": 428,
+    "sim_time_s": 42.8,
+    "speed_mps": 1.8937042951760832,
+    "applied_action": [
+      2.7696875330107674e-06,
+      7.815360657161819e-06
+    ],
+    "controller": "Level A \u00b7 route geometry and ego state",
+    "ego_position": [
+      169.66456604003906,
+      3.5
+    ],
+    "progress": 0.9979670669093277,
+    "route_m": 165.0,
+    "travelled_m": 164.66456604003906,
+    "decision": null,
+    "outcome": "collision",
+    "stop_offset_m": -130.22206604003907,
+    "signal_offset_m": -64.72206604003905
+  },
+  "contacts": [
+    {
+      "node": "VEHICLE",
+      "actor": "journey-lead",
+      "distance_m": -0.011532306671142578,
+      "point_on_a_xyz": [
+        171.96836853027344,
+        4.425991535186768,
+        1.7108834981918335
+      ],
+      "point_on_b_xyz": [
+        171.9568328857422,
+        4.425991535186768,
+        1.710965633392334
+      ]
+    },
+    {
+      "node": "VEHICLE",
+      "actor": "journey-lead",
+      "distance_m": -0.011532306671142578,
+      "point_on_a_xyz": [
+        171.96836853027344,
+        4.425991535186768,
+        1.7108834981918335
+      ],
+      "point_on_b_xyz": [
+        171.9568328857422,
+        4.425991535186768,
+        1.710965633392334
+      ]
+    },
+    {
+      "node": "VEHICLE",
+      "actor": "journey-lead",
+      "distance_m": -0.011532306671142578,
+      "point_on_a_xyz": [
+        171.96836853027344,
+        4.425991535186768,
+        1.7108834981918335
+      ],
+      "point_on_b_xyz": [
+        171.9568328857422,
+        4.425991535186768,
+        1.710965633392334
+      ]
+    },
+    {
+      "node": "VEHICLE",
+      "actor": "journey-lead",
+      "distance_m": -0.011532306671142578,
+      "point_on_a_xyz": [
+        171.96836853027344,
+        4.425991535186768,
+        1.7108834981918335
+      ],
+      "point_on_b_xyz": [
+        171.9568328857422,
+        4.425991535186768,
+        1.710965633392334
+      ]
+    }
+  ],
+  "crash_flags": {
+    "crash_vehicle": true,
+    "crash_object": false,
+    "crash_human": false,
+    "crash_building": false
+  },
+  "actors": {
+    "ego": {
+      "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+      "kind": "DefaultVehicle",
+      "xy": [
+        169.66456604003906,
+        3.5
+      ],
+      "heading_rad": -3.062635252959467e-06,
+      "velocity_mps": [
+        1.8937042951583862,
+        -8.186908416973893e-06
+      ],
+      "length_m": 4.515,
+      "width_m": 1.852
+    },
+    "lead": {
+      "name": "journey-lead",
+      "kind": "TrafficDefaultVehicle",
+      "xy": [
+        174.16238403320312,
+        3.5
+      ],
+      "heading_rad": -1.997370817186095e-06,
+      "velocity_mps": [
+        2.094994068145752,
+        2.278693045809632e-06
+      ],
+      "length_m": 4.515,
+      "width_m": 1.852
+    },
+    "oncoming": {
+      "name": "journey-oncoming",
+      "kind": "XLVehicle",
+      "xy": [
+        7.724245548248291,
+        16.781578063964844
+      ],
+      "heading_rad": 3.006997024729406,
+      "velocity_mps": [
+        -0.0021059594582766294,
+        0.0002851505414582789
+      ],
+      "length_m": 5.74,
+      "width_m": 2.3
+    },
+    "crossing": {
+      "name": "journey-crossing",
+      "kind": "Pedestrian",
+      "xy": [
+        146.0,
+        7.291965961456299
+      ],
+      "heading_rad": 1.5706619703179021,
+      "velocity_mps": [
+        0.0,
+        0.0
+      ],
+      "length_m": 0.35,
+      "width_m": 0.35
+    }
+  },
+  "scene": {
+    "scene": "J01",
+    "seed": 31,
+    "timing": 0,
+    "map_seed": 31,
+    "route": [
+      [
+        ">",
+        ">>",
+        0
+      ],
+      [
+        ">>",
+        ">>>",
+        0
+      ],
+      [
+        ">>>",
+        "1X1_0_",
+        0
+      ],
+      [
+        "1X1_0_",
+        "1X1_1_",
+        0
+      ],
+      [
+        "1X1_1_",
+        "2X1_0_",
+        0
+      ],
+      [
+        "2X1_0_",
+        "2X1_1_",
+        0
+      ]
+    ],
+    "lanes_per_direction": 2,
+    "junctions": 2,
+    "stop_line_x": 41.7,
+    "signal_line_x": 107.2,
+    "crosswalk_x": 146.0,
+    "goal_x": 170.0,
+    "start_x": 5.0,
+    "initial_pose": [
+      5.0,
+      3.5
+    ]
+  },
+  "last_edge_lanes": [
+    {
+      "index": [
+        "2X1_0_",
+        "2X1_1_",
+        0
+      ],
+      "start_xy": [
+        140.0,
+        3.5
+      ],
+      "end_xy": [
+        175.0,
+        3.5
+      ]
+    },
+    {
+      "index": [
+        "2X1_0_",
+        "2X1_1_",
+        1
+      ],
+      "start_xy": [
+        140.0,
+        0.0
+      ],
+      "end_xy": [
+        175.0,
+        0.0
+      ]
+    }
+  ],
+  "model": {
+    "instance_id": "e2f460ce4ceb474a907d54db1858d170",
+    "profile": "m2f",
+    "device": "cuda",
+    "model_versions": [
+      "tpnet-m-quality-general-m2f-v1",
+      "tpnet-sign-specialist-v1",
+      "tpnet-light-quality-m2f-v1",
+      "gtsrb-e3-rescnn-s44-v1",
+      "lightcnn-f3-detroi-v1"
+    ],
+    "freeze_sha256": "e2f23331376efea7015654340fb6ea79345d0024b5ca59c9078f8a777d553781",
+    "hashes": {
+      "general": "2767231c0bdef6498574216ba16d956e5465f3062259eec02f2c7a6bdd13e1ca",
+      "sign_detector": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+      "light_detector": "ccbebc6e534c7392ebb3eb3968a2f7e3384c88a8a7fcf2c5a3dd86db89ddaf53",
+      "sign": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "light": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    }
+  },
+  "decisions": {},
+  "packets": {
+    "accepted": 112
+  },
+  "state": "ended",
+  "error": null,
+  "trajectory": [
+    {
+      "tick": 0,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          5.0,
+          3.5
+        ],
+        "heading_rad": 0.0,
+        "velocity_mps": [
+          0.0,
+          0.0
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          156.0,
+          3.5
+        ],
+        "heading_rad": 0.0,
+        "velocity_mps": [
+          0.0,
+          0.0
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        0.0,
+        0.0
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 10,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          5.828963279724121,
+          3.5
+        ],
+        "heading_rad": 1.331580543606492e-07,
+        "velocity_mps": [
+          1.7458813190460205,
+          3.373393440142536e-07
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          156.00112915039062,
+          3.5
+        ],
+        "heading_rad": -9.321063814127228e-07,
+        "velocity_mps": [
+          -0.0036746219266206026,
+          3.303771123341903e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        0.0,
+        0.5314628553390499
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 20,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          8.167705535888672,
+          3.5
+        ],
+        "heading_rad": 5.326322183307752e-07,
+        "velocity_mps": [
+          2.8721683025360107,
+          5.396391316025984e-07
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          156.00106811523438,
+          3.5
+        ],
+        "heading_rad": -1.065264435773372e-06,
+        "velocity_mps": [
+          -0.003532865084707737,
+          -1.9435276499280008e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        -1.3848437665053837e-06,
+        0.2659136724471604
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 30,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          11.336512565612793,
+          3.5
+        ],
+        "heading_rad": 5.326322183307752e-07,
+        "velocity_mps": [
+          3.435703992843628,
+          1.3147132449375931e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          156.00096130371094,
+          3.5
+        ],
+        "heading_rad": -1.065264435773372e-06,
+        "velocity_mps": [
+          -0.003551083616912365,
+          4.08010656371971e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        -5.193164131611639e-07,
+        0.13304624080652214
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 40,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          14.920626640319824,
+          3.5
+        ],
+        "heading_rad": 3.9947416397012603e-07,
+        "velocity_mps": [
+          3.7176578044891357,
+          1.353862785435922e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          156.00083923339844,
+          3.5
+        ],
+        "heading_rad": -1.065264435773372e-06,
+        "velocity_mps": [
+          -0.0035406271927058697,
+          1.5440772216379628e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        -1.7310547066884397e-07,
+        0.0665695142745617
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 50,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          18.712543487548828,
+          3.5
+        ],
+        "heading_rad": -5.326322183307752e-07,
+        "velocity_mps": [
+          3.8587300777435303,
+          -1.0638069625201751e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          156.00070190429688,
+          3.5
+        ],
+        "heading_rad": -1.065264435773372e-06,
+        "velocity_mps": [
+          -0.0035473275929689407,
+          1.2089536483017582e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        8.655273544988518e-07,
+        0.033307547569248815
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 60,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          22.608428955078125,
+          3.5
+        ],
+        "heading_rad": -1.7310547084647965e-06,
+        "velocity_mps": [
+          3.929321050643921,
+          -3.2969987842079718e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          156.0005645751953,
+          3.5
+        ],
+        "heading_rad": -1.065264435773372e-06,
+        "velocity_mps": [
+          -0.003553407732397318,
+          4.594152258619033e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.4234765916730796e-06,
+        0.01666450023622282
+      ],
+      "signal": "green"
+    },
+    {
+      "tick": 70,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          26.556346893310547,
+          3.5
+        ],
+        "heading_rad": -2.2636869267955717e-06,
+        "velocity_mps": [
+          3.9646403789520264,
+          -4.051554242323618e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          156.00042724609375,
+          3.5
+        ],
+        "heading_rad": -1.065264435773372e-06,
+        "velocity_mps": [
+          -0.0035459857899695635,
+          6.076126624066092e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.9427930048342432e-06,
+        0.008337206840003972
+      ],
+      "signal": "green"
+    },
+    {
+      "tick": 80,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          30.530288696289062,
+          3.5
+        ],
+        "heading_rad": -1.8642127628254457e-06,
+        "velocity_mps": [
+          3.982307195663452,
+          -3.3094227092078654e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          156.00027465820312,
+          3.5
+        ],
+        "heading_rad": -1.065264435773372e-06,
+        "velocity_mps": [
+          -0.0035505301784723997,
+          9.008312318314893e-09
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.4234765916730796e-06,
+        0.004171462058752029
+      ],
+      "signal": "green"
+    },
+    {
+      "tick": 90,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          34.51724624633789,
+          3.5
+        ],
+        "heading_rad": -1.8642127628254457e-06,
+        "velocity_mps": [
+          3.99115252494812,
+          -3.3430881103413412e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          156.00015258789062,
+          3.5
+        ],
+        "heading_rad": -1.065264435773372e-06,
+        "velocity_mps": [
+          -0.0035546021535992622,
+          6.409509012428316e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.4234765916730796e-06,
+        0.0020859670636092444
+      ],
+      "signal": "green"
+    },
+    {
+      "tick": 100,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          38.51072311401367,
+          3.5
+        ],
+        "heading_rad": -1.8642127628254457e-06,
+        "velocity_mps": [
+          3.995572805404663,
+          -3.189405333614559e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          156.0,
+          3.5
+        ],
+        "heading_rad": -1.065264435773372e-06,
+        "velocity_mps": [
+          -0.0035531020257622004,
+          8.279185337300987e-09
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.4234765916730796e-06,
+        0.0010442686078161855
+      ],
+      "signal": "green"
+    },
+    {
+      "tick": 110,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          42.50746154785156,
+          3.5
+        ],
+        "heading_rad": -1.997370817186095e-06,
+        "velocity_mps": [
+          3.9977805614471436,
+          -3.558394155334099e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          155.99986267089844,
+          3.5
+        ],
+        "heading_rad": -1.065264435773372e-06,
+        "velocity_mps": [
+          -0.0035443054512143135,
+          3.1250653620418234e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.5965820623419233e-06,
+        0.0005228948589443671
+      ],
+      "signal": "green"
+    },
+    {
+      "tick": 120,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          46.505828857421875,
+          3.5
+        ],
+        "heading_rad": -1.997370817186095e-06,
+        "velocity_mps": [
+          3.998891592025757,
+          -3.3902915674843825e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          155.999755859375,
+          3.5
+        ],
+        "heading_rad": -1.065264435773372e-06,
+        "velocity_mps": [
+          -0.0035522119142115116,
+          -1.6033201433174327e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.5965820623419233e-06,
+        0.00026168346373403925
+      ],
+      "signal": "yellow"
+    },
+    {
+      "tick": 130,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          50.50501251220703,
+          3.5
+        ],
+        "heading_rad": -1.997370817186095e-06,
+        "velocity_mps": [
+          3.9994494915008545,
+          -3.4639206205611117e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          155.9996337890625,
+          3.5
+        ],
+        "heading_rad": -1.065264435773372e-06,
+        "velocity_mps": [
+          -0.0035461406223475933,
+          1.558311524263445e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.5965820623419233e-06,
+        0.00012950420347974224
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 140,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          54.50461959838867,
+          3.5
+        ],
+        "heading_rad": -1.997370817186095e-06,
+        "velocity_mps": [
+          3.9997212886810303,
+          -3.463309212747845e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          155.99951171875,
+          3.5
+        ],
+        "heading_rad": -1.065264435773372e-06,
+        "velocity_mps": [
+          -0.0035550110042095184,
+          2.609497329331134e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.5965820623419233e-06,
+        6.551265683999219e-05
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 150,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          58.50441360473633,
+          3.5
+        ],
+        "heading_rad": -1.997370817186095e-06,
+        "velocity_mps": [
+          3.999859571456909,
+          -3.4326264994888334e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          155.99940490722656,
+          3.5
+        ],
+        "heading_rad": -1.065264435773372e-06,
+        "velocity_mps": [
+          -0.0035471648443490267,
+          2.066363080643896e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.5965820623419233e-06,
+        3.299236264409089e-05
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 160,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          62.50431442260742,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.9999263286590576,
+          -3.696165322253364e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          155.99925231933594,
+          3.5
+        ],
+        "heading_rad": -1.065264435773372e-06,
+        "velocity_mps": [
+          -0.003555294591933489,
+          1.836981233793722e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        1.7256736376394244e-05
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 170,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          66.50433349609375,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6256528801459353e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          155.9990997314453,
+          3.5
+        ],
+        "heading_rad": -1.065264435773372e-06,
+        "velocity_mps": [
+          -0.003549818880856037,
+          1.8318322858590363e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360648661951e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 180,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          70.50442504882812,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6839251151832286e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          155.9989776611328,
+          3.5
+        ],
+        "heading_rad": -1.065264435773372e-06,
+        "velocity_mps": [
+          -0.003546426072716713,
+          1.8422138481355432e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360658725013e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 190,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          74.5045166015625,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6768192330782767e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          155.99884033203125,
+          3.5
+        ],
+        "heading_rad": -1.065264435773372e-06,
+        "velocity_mps": [
+          -0.003546638647094369,
+          3.651534896675912e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360643386171e-06
+      ],
+      "signal": "green"
+    },
+    {
+      "tick": 200,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          78.50460815429688,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.673136689030798e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          159.4149169921875,
+          3.5
+        ],
+        "heading_rad": -9.321063814127228e-07,
+        "velocity_mps": [
+          3.463632822036743,
+          -2.20201536649256e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360655989423e-06
+      ],
+      "signal": "green"
+    },
+    {
+      "tick": 210,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          82.50469970703125,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6268706935516093e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          162.90032958984375,
+          3.5
+        ],
+        "heading_rad": -9.321063814127228e-07,
+        "velocity_mps": [
+          3.463632822036743,
+          -2.2807851109973853e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360649248149e-06
+      ],
+      "signal": "green"
+    },
+    {
+      "tick": 220,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          86.50479125976562,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6521294077829225e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          166.3857421875,
+          3.5
+        ],
+        "heading_rad": -9.321063814127228e-07,
+        "velocity_mps": [
+          3.463632822036743,
+          -2.3082054667611374e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.81536065423083e-06
+      ],
+      "signal": "green"
+    },
+    {
+      "tick": 230,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          90.5048828125,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.636801011452917e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          169.87115478515625,
+          3.5
+        ],
+        "heading_rad": -9.321063814127228e-07,
+        "velocity_mps": [
+          3.463632822036743,
+          -2.218930148956133e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360652569936e-06
+      ],
+      "signal": "green"
+    },
+    {
+      "tick": 240,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          94.50497436523438,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.661821665446041e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          173.3565673828125,
+          3.5
+        ],
+        "heading_rad": -9.321063814127228e-07,
+        "velocity_mps": [
+          3.463632822036743,
+          -2.559041604399681e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360661460602e-06
+      ],
+      "signal": "green"
+    },
+    {
+      "tick": 250,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          98.50506591796875,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6410197026270907e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.1227569580078,
+          3.5
+        ],
+        "heading_rad": -2.53000303551687e-06,
+        "velocity_mps": [
+          0.0035963025875389576,
+          3.5788506380640683e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360657357217e-06
+      ],
+      "signal": "yellow"
+    },
+    {
+      "tick": 260,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          102.50515747070312,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6470817121880827e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.12265014648438,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.003281109966337681,
+          -5.116121570836185e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.8153606621445e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 270,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          106.5052490234375,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6346032175060827e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.12252807617188,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.00328163243830204,
+          -6.020074039270185e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360657943415e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 280,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          110.50534057617188,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.662604967757943e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.12237548828125,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.0032783225178718567,
+          2.405974974806213e-09
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360658822713e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 290,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          114.50543212890625,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.650217649919796e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.12222290039062,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.0032776338048279285,
+          -4.3319190012880426e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360656184822e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 300,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          118.50552368164062,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.714991407832713e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.1220703125,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.0032791607081890106,
+          -3.878321663819406e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360647587255e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 310,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          122.505615234375,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.677624818010372e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.12191772460938,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.003284183796495199,
+          7.12826953019885e-09
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360649345849e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 320,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          126.50570678710938,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6373203329276294e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.12179565429688,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.0032754628919065,
+          8.943288776208647e-09
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360655305525e-06
+      ],
+      "signal": "green"
+    },
+    {
+      "tick": 330,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          130.50579833984375,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.622262966018752e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.1216583251953,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.003275727853178978,
+          2.330303061626182e-09
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360655696324e-06
+      ],
+      "signal": "green"
+    },
+    {
+      "tick": 340,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          134.50588989257812,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6685619306808803e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.12152099609375,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.003275588620454073,
+          -5.4729916598716954e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360659018112e-06
+      ],
+      "signal": "green"
+    },
+    {
+      "tick": 350,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          138.5059814453125,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6858380099147325e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.1213836669922,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.0032823202200233936,
+          -1.0222515278712763e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360647978054e-06
+      ],
+      "signal": "green"
+    },
+    {
+      "tick": 360,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          142.50607299804688,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6491223909251858e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.12123107910156,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.003277652896940708,
+          -2.6207450432025325e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360657650316e-06
+      ],
+      "signal": "green"
+    },
+    {
+      "tick": 370,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          146.50616455078125,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6630565318773733e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.12107849121094,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.003280387260019779,
+          6.5024412521097474e-09
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360653937732e-06
+      ],
+      "signal": "green"
+    },
+    {
+      "tick": 380,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          150.50625610351562,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6353167160996236e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.1209259033203,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.0032751811668276787,
+          -3.618839983232647e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360656380222e-06
+      ],
+      "signal": "yellow"
+    },
+    {
+      "tick": 390,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          154.50634765625,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.641069042714662e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.1208038330078,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.003286040388047695,
+          1.7096473570177295e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360653449232e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 400,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          158.50643920898438,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6154433473711833e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.12066650390625,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.00328178983181715,
+          -8.06367594918811e-09
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.81536065940891e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 409,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          162.1065216064453,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6248789001547266e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.12039184570312,
+          3.5
+        ],
+        "heading_rad": -3.062635252959467e-06,
+        "velocity_mps": [
+          -0.003554642666131258,
+          1.395931725767241e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360658627313e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 410,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          162.50653076171875,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6454575820243917e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.12051391601562,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.0032843858934938908,
+          -2.6863238744567752e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360661558302e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 411,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          162.9065399169922,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.645979404609534e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.120361328125,
+          3.5
+        ],
+        "heading_rad": -3.062635252959467e-06,
+        "velocity_mps": [
+          -0.0035488572902977467,
+          7.51215765149027e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360657454917e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 412,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          163.30654907226562,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.7092620459588943e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.1204833984375,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.0032750526443123817,
+          2.6934186436733398e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360657357217e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 413,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          163.70655822753906,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.654694637589273e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.12033081054688,
+          3.5
+        ],
+        "heading_rad": -3.062635252959467e-06,
+        "velocity_mps": [
+          -0.0035490996669977903,
+          1.5573613509900497e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360644558566e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 414,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          164.1065673828125,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6316066598374164e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.12045288085938,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.00328129343688488,
+          -4.1998191591119394e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360655598624e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 415,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          164.50657653808594,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.640084742073668e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.12030029296875,
+          3.5
+        ],
+        "heading_rad": -3.062635252959467e-06,
+        "velocity_mps": [
+          -0.0035561169497668743,
+          5.001597358500476e-09
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360660190507e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 416,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          164.90658569335938,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.69621443496726e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.12042236328125,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.003278049174696207,
+          1.2257640236157386e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360658529612e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 417,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          165.3065948486328,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.637607505879714e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.12026977539062,
+          3.5
+        ],
+        "heading_rad": -3.062635252959467e-06,
+        "velocity_mps": [
+          -0.003548730630427599,
+          4.958114274700165e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360647196457e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 418,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          165.70660400390625,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6320770959719084e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.12039184570312,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.0032810657285153866,
+          -3.114878666110599e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360659018112e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 419,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          166.1066131591797,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.684062221509521e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.1202392578125,
+          3.5
+        ],
+        "heading_rad": -3.062635252959467e-06,
+        "velocity_mps": [
+          -0.00355316000059247,
+          -3.8851832862007996e-09
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360660190507e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 420,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          166.50662231445312,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6269118481868645e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.120361328125,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.003273229580372572,
+          -5.947098813408047e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360649638948e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 421,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          166.90663146972656,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6307633308751974e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.12022399902344,
+          3.5
+        ],
+        "heading_rad": -3.062635252959467e-06,
+        "velocity_mps": [
+          -0.0035451515577733517,
+          2.0934704636488277e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360661167503e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 422,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          167.306640625,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.7122620142326923e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.12034606933594,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.0032734847627580166,
+          -1.527774529108683e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360660385905e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 423,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          167.70664978027344,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6559731597662903e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.1201934814453,
+          3.5
+        ],
+        "heading_rad": -3.062635252959467e-06,
+        "velocity_mps": [
+          -0.003548234235495329,
+          5.8446243400567255e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360643972369e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 424,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          168.10665893554688,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.63961362381815e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.1203155517578,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.0032757590524852276,
+          -7.54182849505014e-09
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360655403226e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 425,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          168.5066680908203,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6799303870793665e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.1201629638672,
+          3.5
+        ],
+        "heading_rad": -3.062635252959467e-06,
+        "velocity_mps": [
+          -0.0035488198045641184,
+          3.658987068888564e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360658627313e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 426,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          168.90667724609375,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6641824863181682e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.1202850341797,
+          3.5
+        ],
+        "heading_rad": -2.929477199486996e-06,
+        "velocity_mps": [
+          0.003273474983870983,
+          -2.661125542147147e-09
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360650518244e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 427,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          169.3066864013672,
+          3.5
+        ],
+        "heading_rad": -2.130528871546744e-06,
+        "velocity_mps": [
+          3.999964475631714,
+          -3.6469593851506943e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.12013244628906,
+          3.5
+        ],
+        "heading_rad": -3.062635252959467e-06,
+        "velocity_mps": [
+          -0.00355325429700315,
+          1.4577753226774348e-08
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360653742331e-06
+      ],
+      "signal": "red"
+    },
+    {
+      "tick": 428,
+      "ego": {
+        "name": "f2fac6f5-aa6e-43d6-af2d-07bbfe48cf0d",
+        "kind": "DefaultVehicle",
+        "xy": [
+          169.66456604003906,
+          3.5
+        ],
+        "heading_rad": -3.062635252959467e-06,
+        "velocity_mps": [
+          1.8937042951583862,
+          -8.186908416973893e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "lead": {
+        "name": "journey-lead",
+        "kind": "TrafficDefaultVehicle",
+        "xy": [
+          174.16238403320312,
+          3.5
+        ],
+        "heading_rad": -1.997370817186095e-06,
+        "velocity_mps": [
+          2.094994068145752,
+          2.278693045809632e-06
+        ],
+        "length_m": 4.515,
+        "width_m": 1.852
+      },
+      "action": [
+        2.7696875330107674e-06,
+        7.815360657161819e-06
+      ],
+      "signal": "red"
+    }
+  ],
+  "decision_log": [],
+  "terminal_image_sha256": "4246f383babbe0c343b3d45291d251a34abf94f5169bbd2c721b9734c4967073"
+}
