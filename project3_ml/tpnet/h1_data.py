@@ -10,6 +10,7 @@ import random
 import re
 import struct
 import subprocess
+import time
 import urllib.request
 from zipfile import ZipFile
 import zlib
@@ -45,8 +46,8 @@ COCO_TRAIN_IMG_BASE = "http://images.cocodataset.org/train2017/"
 COCO_VAL_IMG_BASE = "http://images.cocodataset.org/val2017/"
 
 
-def http_range_get(url: str, start: int, end: int, retries: int = 5) -> bytes:
-    """Fetch exact inclusive byte range [start, end] over HTTPS using standard urllib."""
+def http_range_get(url: str, start: int, end: int, retries: int = 8) -> bytes:
+    """Fetch exact inclusive byte range [start, end] over HTTPS using standard urllib with polite backoff."""
     for attempt in range(retries):
         try:
             req = urllib.request.Request(
@@ -60,6 +61,7 @@ def http_range_get(url: str, start: int, end: int, retries: int = 5) -> bytes:
         except Exception:
             if attempt == retries - 1:
                 raise
+            time.sleep(min(15.0, 1.5 * (2 ** attempt)))
     raise RuntimeError(f"Failed range request {start}-{end} for {url}")
 
 

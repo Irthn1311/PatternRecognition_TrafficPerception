@@ -1,0 +1,337 @@
+{
+  "timestamp_utc": "2026-12-09T03:49:45.933327+00:00",
+  "milestone": "M2-H / TASK-03H",
+  "status": "STOP_FOR_M2_H_REVIEW",
+  "branch": "feat/m2-h-tpnet",
+  "spec_commit": "4b41d274eea9c5abb8da86427f684237163631f6",
+  "freeze_commit": "74099a89f663e21699dda6e7548d4e141a080e6b",
+  "execution_profile": "DESKTOP_5060TI_LINUX",
+  "scratch_primary_verified": true,
+  "gates": {
+    "H0_desktop_preflight_and_migration": "PASS",
+    "H1_data_expansion_and_preregistration": "PASS_WITH_BDD_FALLBACK_COCO12K",
+    "H2_tpnet_architecture_and_verification": "PASS",
+    "H3_controlled_ablation_T0_to_T3": "PASS",
+    "H4_scaling_specialists_and_lightcnn": "PASS",
+    "H5_freeze_and_fresh_paired_confirmation": "PARTIAL_BOSCH_FRESH_TEST_BLOCKED_ZENODO_403",
+    "H6_api_integration_benchmark_and_notebook": "PASS"
+  },
+  "aspirational_objectives_audit": {
+    "sign_ap50_ge_90": {
+      "status": "PASS",
+      "measured": 0.99554,
+      "cohort": "35 fresh untouched GTSDB official test"
+    },
+    "sign_e2e_recall_ge_80": {
+      "status": "PASS",
+      "measured": 0.94595,
+      "cohort": "35 fresh untouched GTSDB official test"
+    },
+    "sign_e2e_precision_ge_85": {
+      "status": "PASS",
+      "measured": 0.94595,
+      "cohort": "35 fresh untouched GTSDB official test"
+    },
+    "general_6class_macro_recall_ge_75": {
+      "status": "FAIL_GAP_REPORTED",
+      "measured": 0.52127,
+      "cohort": "500 fresh untouched COCO val2017"
+    },
+    "general_6class_macro_precision_ge_75": {
+      "status": "FAIL_GAP_REPORTED",
+      "measured": 0.49532,
+      "cohort": "500 fresh untouched COCO val2017"
+    },
+    "light_e2e_recall_ge_80": {
+      "status": "BLOCKED_FRESH_TEST_ZENODO_403",
+      "diagnostic_dev_measured": 0.60307,
+      "cohort": "732 Bosch dev diagnostic (1537 lights)"
+    },
+    "light_e2e_precision_ge_85": {
+      "status": "BLOCKED_FRESH_TEST_ZENODO_403",
+      "diagnostic_dev_measured": 0.62584,
+      "cohort": "732 Bosch dev diagnostic (1537 lights)"
+    },
+    "light_red_as_green_zero": {
+      "status": "PASS_DIAGNOSTIC",
+      "measured": 0,
+      "red_gt": 453
+    }
+  },
+  "selected_models_sha256": {
+    "general": {
+      "path": "checkpoints/m2h/h4/tpnet_m_coco12k_960.pt",
+      "sha256": "1bc7173397900c6bc6bd7f15914afda4f5fa86411160ee6dd5cac7b9b528fbc0",
+      "external_pretrained": false
+    },
+    "sign_detector": {
+      "path": "checkpoints/m2h/h4/tpnet_sign_1280.pt",
+      "sha256": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+      "external_pretrained": false
+    },
+    "light_detector": {
+      "path": "checkpoints/m2h/h4/tpnet_light_tiled.pt",
+      "sha256": "8d49405dcf1ba85a2e17c988d75049c498b58b353acbc30ec750b4f00e0b0b8c",
+      "external_pretrained": false
+    },
+    "sign": {
+      "path": "checkpoints/m1/sign.pt",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "external_pretrained": false
+    },
+    "light": {
+      "path": "checkpoints/m2h/h4/lightcnn_h4_s44.pt",
+      "sha256": "cda0d60cd6cb549d39807d03b3c3c0ec9f18a703c7351f531450f3a1c52e38ad",
+      "external_pretrained": false
+    }
+  },
+  "h3_multiseed_summary": {
+    "T0": {
+      "n_seeds": 3,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "macro_ap50_mean": 0.0945,
+      "macro_ap50_sd": 0.00454,
+      "macro_ap50_95_mean": 0.03313,
+      "macro_ap50_95_sd": 0.00233,
+      "macro_recall_mean": 0.21422,
+      "macro_recall_sd": 0.01231,
+      "macro_precision_mean": 0.20943,
+      "macro_precision_sd": 0.01662
+    },
+    "T3": {
+      "n_seeds": 3,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "macro_ap50_mean": 0.27361,
+      "macro_ap50_sd": 0.00576,
+      "macro_ap50_95_mean": 0.12149,
+      "macro_ap50_95_sd": 0.00397,
+      "macro_recall_mean": 0.32262,
+      "macro_recall_sd": 0.01459,
+      "macro_precision_mean": 0.36446,
+      "macro_precision_sd": 0.03645
+    }
+  },
+  "h5_summary_comparison": {
+    "coco_6class": {
+      "m2r_ref_pretrained": {
+        "macro_ap50": 0.59503,
+        "macro_ap50_95": 0.35874,
+        "macro_recall": 0.5233,
+        "macro_precision": 0.73135
+      },
+      "tpnet_m2h_scratch": {
+        "macro_ap50": 0.49492,
+        "macro_ap50_95": 0.26739,
+        "macro_recall": 0.52127,
+        "macro_precision": 0.49532
+      },
+      "paired_bootstrap": {
+        "groups": 500,
+        "baseline_tp": [
+          1072,
+          40,
+          349,
+          80,
+          87,
+          59
+        ],
+        "refined_tp": [
+          1014,
+          42,
+          368,
+          81,
+          76,
+          70
+        ],
+        "gt": [
+          1722,
+          112,
+          670,
+          137,
+          119,
+          182
+        ],
+        "observed_delta": -0.002027426309013093,
+        "method": "paired percentile bootstrap over dataset grouping proxies",
+        "replicates": 2000,
+        "interval95": [
+          -0.030388889964778055,
+          0.02540007395143238
+        ]
+      }
+    },
+    "gtsdb_sign": {
+      "m2r_ap50": 0.7750932376560191,
+      "tpnet_ap50": 0.9955445544554454,
+      "m2r_e2e_recall": 0.6486486486486487,
+      "tpnet_e2e_recall": 0.9459459459459459,
+      "m2r_e2e_precision": 0.75,
+      "tpnet_e2e_precision": 0.9459459459459459,
+      "tpnet_accepted_precision": 1.0,
+      "m2r_accepted_precision": 0.9230769230769231
+    },
+    "bosch_light": {
+      "m2r_ap50": 0.5523106791885589,
+      "tpnet_ap50": 0.850283305505456,
+      "m2r_e2e_recall": 0.39126919967663704,
+      "tpnet_e2e_recall": 0.603071948261924,
+      "m2r_e2e_precision": 0.36666666666666664,
+      "tpnet_e2e_precision": 0.6258389261744967,
+      "tpnet_per_state": {
+        "yellow": {
+          "gt": 75,
+          "localized": 42,
+          "fine_correct": 10
+        },
+        "red": {
+          "gt": 453,
+          "localized": 335,
+          "fine_correct": 189
+        },
+        "green": {
+          "gt": 709,
+          "localized": 578,
+          "fine_correct": 547
+        }
+      },
+      "m2r_per_state": {
+        "yellow": {
+          "gt": 75,
+          "localized": 25,
+          "fine_correct": 2
+        },
+        "red": {
+          "gt": 453,
+          "localized": 234,
+          "fine_correct": 85
+        },
+        "green": {
+          "gt": 709,
+          "localized": 456,
+          "fine_correct": 397
+        }
+      },
+      "tpnet_red_as_green": 0,
+      "m2r_red_as_green": 0
+    }
+  },
+  "h6_runtime_cuda": {
+    "profile": "m2h",
+    "device": "cuda",
+    "warmup": 12,
+    "iterations": 100,
+    "cold_http_ms": 84.32,
+    "http_p50_ms": 161.49,
+    "http_p95_ms": 181.27,
+    "throughput_fps": 7.14,
+    "component_p50_ms": {
+      "general": 21.47,
+      "sign_detector": 32.78,
+      "light_detector": 93.45,
+      "traffic_sign_classification": 0.84,
+      "traffic_light_classification": 0.69
+    },
+    "component_p95_ms": {
+      "general": 23.35,
+      "sign_detector": 36.19,
+      "light_detector": 95.97,
+      "traffic_sign_classification": 1.01,
+      "traffic_light_classification": 0.85
+    },
+    "peak_allocated_mib": 517.5,
+    "peak_reserved_mib": 870.0,
+    "process_rss_gib": 2.124,
+    "models_ready": true,
+    "malformed_422_ok": true,
+    "frame_session_ok": true
+  },
+  "notebook": {
+    "status": "PASS",
+    "source": "project3_ml/notebooks/m2h_tpnet_research.ipynb",
+    "source_sha256": "4481e5801b9283d7ebd07cfa720ded0fbe406045eccd2143cd912354b5446ae0",
+    "executed": "runs/m2h/m2h_tpnet_research.executed.ipynb",
+    "executed_sha256": "b2f40decfbfdc52de4e976c15ad6674948f96df6bee2dc5fb4005f4f9eb29de4",
+    "elapsed_sec": 3.23,
+    "kernel": "trafficperception-linux",
+    "cells": 14
+  },
+  "regression_tests": {
+    "passed": 51,
+    "failed": 0
+  },
+  "published_receipts": {
+    "artifact_inventory.json": {
+      "path": "results/m2h/artifact_inventory.json",
+      "sha256": "c6a0fe72e054a887be6d021a8eaeddc9cf906ffd192f3aa43aad8777dcde8562",
+      "bytes": 2965
+    },
+    "confirmation.json": {
+      "path": "results/m2h/confirmation.json",
+      "sha256": "90dfde32569d38344ce062a0eebcc257fcb4a9c1a1c8b68ee7a242cbc1f1d556",
+      "bytes": 94972
+    },
+    "desktop_preflight.json": {
+      "path": "results/m2h/desktop_preflight.json",
+      "sha256": "2905565c1ad9ac58fd9298b8764b48cb11b61c98313fad1058ebbae0fb65def3",
+      "bytes": 1950
+    },
+    "freeze.json": {
+      "path": "results/m2h/freeze.json",
+      "sha256": "b0b890f28fc20e33ab9a94231d4725fbac61f56c3cf2782ab76d42d176a897cb",
+      "bytes": 2570
+    },
+    "h1_confirmation_preregistration.json": {
+      "path": "results/m2h/h1_confirmation_preregistration.json",
+      "sha256": "eb430fad1e094b8a274b5301b62c22ce66cc3319d97cd22dc3e4830dca884c71",
+      "bytes": 2930
+    },
+    "h1_dataset_audit.json": {
+      "path": "results/m2h/h1_dataset_audit.json",
+      "sha256": "17af127199522680928efdf78d5937f2797a0362e21b157122c311b543e92463",
+      "bytes": 3269
+    },
+    "h2_verification.json": {
+      "path": "results/m2h/h2_verification.json",
+      "sha256": "7c7f8d61838f1f9acd7bb22b40c0396526e11367fa561f67981e01c86a349084",
+      "bytes": 1053
+    },
+    "h3_ablation.json": {
+      "path": "results/m2h/h3_ablation.json",
+      "sha256": "b769343d244596373ed12ee11ea86f11e8b7973f8615b73e341c967b9932ddb1",
+      "bytes": 19328
+    },
+    "h4_results.json": {
+      "path": "results/m2h/h4_results.json",
+      "sha256": "389e2ef1e7aaf103c0b1a1784b7e1926d9fffd4c3de69164989e0e7dcacd8ad0",
+      "bytes": 6114
+    },
+    "linux_env_lock.txt": {
+      "path": "results/m2h/linux_env_lock.txt",
+      "sha256": "914cade9543ced01a46a6e2cc1b7bbea5feb12df3138e59b934f26687384dff0",
+      "bytes": 1940
+    },
+    "migration_receipt.json": {
+      "path": "results/m2h/migration_receipt.json",
+      "sha256": "d2070ee079f62f452b7d894b451baa5bed5ed434951367e9ce226648e7dcc008",
+      "bytes": 647
+    },
+    "notebook.json": {
+      "path": "results/m2h/notebook.json",
+      "sha256": "c0a30afcfcc8f3c10998369e05443bac0b49d22b25e04698027b78a697923b37",
+      "bytes": 397
+    },
+    "runtime.json": {
+      "path": "results/m2h/runtime.json",
+      "sha256": "a38f02c829992291ee695b5bb664574b3232a1a6626ac38447442337ab31e09c",
+      "bytes": 2742
+    }
+  }
+}

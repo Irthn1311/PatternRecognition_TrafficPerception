@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "source": "project3_ml/notebooks/m2h_tpnet_research.ipynb",
+  "source_sha256": "4481e5801b9283d7ebd07cfa720ded0fbe406045eccd2143cd912354b5446ae0",
+  "executed": "runs/m2h/m2h_tpnet_research.executed.ipynb",
+  "executed_sha256": "b2f40decfbfdc52de4e976c15ad6674948f96df6bee2dc5fb4005f4f9eb29de4",
+  "elapsed_sec": 3.23,
+  "kernel": "trafficperception-linux",
+  "cells": 14
+}

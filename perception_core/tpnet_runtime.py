@@ -198,7 +198,7 @@ class TPNetFullFrame(FullFrame):
         self.sign = sign
         self.sign_stats = sign_stats
         self.light = light
-        self.thresholds = config["thresholds"]
+        self.thresholds = {"fine_sign": 0.9, **config["thresholds"]}
         self.device = device
         self.model_versions = tuple(config["model_versions"])
         self.lock = Lock()

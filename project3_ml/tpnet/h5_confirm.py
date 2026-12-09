@@ -136,17 +136,25 @@ def materialize_confirmation_pixels() -> tuple[list[dict], list[dict], list[dict
     bosch_dir = PROCESSED / "confirm_bosch"
     bosch_dir.mkdir(parents=True, exist_ok=True)
     missing_bosch = [r for r in bosch_plan if not (bosch_dir / f"{r['id']:05d}.png").exists()]
+    bosch_blocked_reason = None
     if missing_bosch:
-        test_idx = RemoteZipIndex(BOSCH_TEST_URL, BOSCH_TEST_SIZE, DOWNLOADS / "bosch_test_index.json")
-        def _dl_b(r):
-            dest = bosch_dir / f"{r['id']:05d}.png"
-            dest.write_bytes(test_idx.read_member(r["member"]))
-        with ThreadPoolExecutor(max_workers=12) as pool:
-            list(pool.map(_dl_b, missing_bosch))
+        try:
+            test_idx = RemoteZipIndex(BOSCH_TEST_URL, BOSCH_TEST_SIZE, DOWNLOADS / "bosch_test_index.json")
+            # Quick single-frame probe before launching pool
+            first = missing_bosch[0]
+            (bosch_dir / f"{first['id']:05d}.png").write_bytes(test_idx.read_member(first["member"]))
+            def _dl_b(r):
+                dest = bosch_dir / f"{r['id']:05d}.png"
+                dest.write_bytes(test_idx.read_member(r["member"]))
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                list(pool.map(_dl_b, missing_bosch[1:]))
+        except Exception as exc:
+            bosch_blocked_reason = f"BLOCKED_ZENODO_403: {exc}"
+            bosch_plan = []
     for r in bosch_plan:
         r["file"] = (bosch_dir / f"{r['id']:05d}.png").as_posix()
 
-    return coco_rows, gtsdb_plan, bosch_plan
+    return coco_rows, gtsdb_plan, bosch_plan, bosch_blocked_reason
 
 
 def _run_e2e_predictions(engine, rows: list[dict]) -> dict:
@@ -170,7 +178,7 @@ def _run_e2e_predictions(engine, rows: list[dict]) -> dict:
 
 
 def _sign_mapper(box: dict) -> str | None:
-    cid = box.get("class_id")
+    cid = box.get("fine_id", box.get("class_id"))
     if cid is not None and 0 <= int(cid) < len(GTSRB_LABELS):
         return GTSRB_LABELS[int(cid)]
     lbl = box.get("label")
@@ -191,8 +199,13 @@ def run_paired_confirmation(freeze_commit: str) -> dict:
     m2r_freeze = json.loads(Path("results/m2r/freeze.json").read_text(encoding="utf-8"))
 
     print("[H5] Materializing fresh confirmation cohorts (post-freeze)...", flush=True)
-    coco_rows, gtsdb_rows, bosch_rows = materialize_confirmation_pixels()
-    print(f"[H5] Materialized: COCO={len(coco_rows)}, GTSDB={len(gtsdb_rows)}, Bosch={len(bosch_rows)}", flush=True)
+    coco_rows, gtsdb_rows, bosch_rows, bosch_blocked_reason = materialize_confirmation_pixels()
+    bosch_mode = "fresh_confirmation"
+    if not bosch_rows:
+        print(f"[H5] Fresh Bosch test blocked ({bosch_blocked_reason}); running clearly labeled paired DIAGNOSTIC on 732-frame Bosch dev...", flush=True)
+        bosch_rows = json.loads((PROCESSED / "bosch_dev.json").read_text(encoding="utf-8"))
+        bosch_mode = "DIAGNOSTIC_DEV_ONLY_FRESH_TEST_BLOCKED_ZENODO_403"
+    print(f"[H5] Materialized: COCO={len(coco_rows)}, GTSDB={len(gtsdb_rows)}, Bosch={len(bosch_rows)} ({bosch_mode})", flush=True)
 
     # Load both frozen engines on the SAME desktop RTX 5060 Ti
     tpnet_engine = build_tpnet_engine(freeze, "cuda")
@@ -263,7 +276,13 @@ def run_paired_confirmation(freeze_commit: str) -> dict:
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "freeze_commit": freeze_commit,
         "device": "cuda (RTX 5060 Ti 16GB)",
-        "cohorts": {"coco_frames": len(coco_rows), "gtsdb_frames": len(gtsdb_rows), "bosch_frames": len(bosch_rows)},
+        "cohorts": {
+            "coco_frames": len(coco_rows),
+            "gtsdb_frames": len(gtsdb_rows),
+            "bosch_frames": len(bosch_rows),
+            "bosch_mode": bosch_mode,
+            "bosch_fresh_blocked_reason": bosch_blocked_reason,
+        },
         "summary_comparison": {
             "coco_6class": {"m2r_ref_pretrained": _macro(m2r_coco), "tpnet_m2h_scratch": _macro(tpnet_coco), "paired_bootstrap": coco_boot},
             "gtsdb_sign": {

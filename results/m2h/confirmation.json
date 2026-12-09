@@ -1,0 +1,3624 @@
+{
+  "timestamp_utc": "2026-12-09T03:47:02.378003+00:00",
+  "freeze_commit": "74099a89f663e21699dda6e7548d4e141a080e6b",
+  "device": "cuda (RTX 5060 Ti 16GB)",
+  "cohorts": {
+    "coco_frames": 500,
+    "gtsdb_frames": 35,
+    "bosch_frames": 732,
+    "bosch_mode": "DIAGNOSTIC_DEV_ONLY_FRESH_TEST_BLOCKED_ZENODO_403",
+    "bosch_fresh_blocked_reason": "BLOCKED_ZENODO_403: HTTP Error 403: Forbidden"
+  },
+  "summary_comparison": {
+    "coco_6class": {
+      "m2r_ref_pretrained": {
+        "macro_ap50": 0.59503,
+        "macro_ap50_95": 0.35874,
+        "macro_recall": 0.5233,
+        "macro_precision": 0.73135
+      },
+      "tpnet_m2h_scratch": {
+        "macro_ap50": 0.49492,
+        "macro_ap50_95": 0.26739,
+        "macro_recall": 0.52127,
+        "macro_precision": 0.49532
+      },
+      "paired_bootstrap": {
+        "groups": 500,
+        "baseline_tp": [
+          1072,
+          40,
+          349,
+          80,
+          87,
+          59
+        ],
+        "refined_tp": [
+          1014,
+          42,
+          368,
+          81,
+          76,
+          70
+        ],
+        "gt": [
+          1722,
+          112,
+          670,
+          137,
+          119,
+          182
+        ],
+        "observed_delta": -0.002027426309013093,
+        "method": "paired percentile bootstrap over dataset grouping proxies",
+        "replicates": 2000,
+        "interval95": [
+          -0.030388889964778055,
+          0.02540007395143238
+        ]
+      }
+    },
+    "gtsdb_sign": {
+      "m2r_ap50": 0.7750932376560191,
+      "tpnet_ap50": 0.9955445544554454,
+      "m2r_e2e_recall": 0.6486486486486487,
+      "tpnet_e2e_recall": 0.9459459459459459,
+      "m2r_e2e_precision": 0.75,
+      "tpnet_e2e_precision": 0.9459459459459459,
+      "tpnet_accepted_precision": 1.0,
+      "m2r_accepted_precision": 0.9230769230769231
+    },
+    "bosch_light": {
+      "m2r_ap50": 0.5523106791885589,
+      "tpnet_ap50": 0.850283305505456,
+      "m2r_e2e_recall": 0.39126919967663704,
+      "tpnet_e2e_recall": 0.603071948261924,
+      "m2r_e2e_precision": 0.36666666666666664,
+      "tpnet_e2e_precision": 0.6258389261744967,
+      "tpnet_per_state": {
+        "yellow": {
+          "gt": 75,
+          "localized": 42,
+          "fine_correct": 10
+        },
+        "red": {
+          "gt": 453,
+          "localized": 335,
+          "fine_correct": 189
+        },
+        "green": {
+          "gt": 709,
+          "localized": 578,
+          "fine_correct": 547
+        }
+      },
+      "m2r_per_state": {
+        "yellow": {
+          "gt": 75,
+          "localized": 25,
+          "fine_correct": 2
+        },
+        "red": {
+          "gt": 453,
+          "localized": 234,
+          "fine_correct": 85
+        },
+        "green": {
+          "gt": 709,
+          "localized": 456,
+          "fine_correct": 397
+        }
+      },
+      "tpnet_red_as_green": 0,
+      "m2r_red_as_green": 0
+    }
+  },
+  "details": {
+    "coco": {
+      "m2r": {
+        "frames": 500,
+        "ap": {
+          "person": {
+            "ap50": 0.6570271820869767,
+            "ap50_95": 0.39267070926557845
+          },
+          "bicycle": {
+            "ap50": 0.4201890341616073,
+            "ap50_95": 0.2027880115298591
+          },
+          "car": {
+            "ap50": 0.5494663079502097,
+            "ap50_95": 0.30509886777282413
+          },
+          "motorcycle": {
+            "ap50": 0.7138758067984152,
+            "ap50_95": 0.4259961465133588
+          },
+          "bus": {
+            "ap50": 0.7670237744434003,
+            "ap50_95": 0.592896443791254
+          },
+          "truck": {
+            "ap50": 0.4626259217013419,
+            "ap50_95": 0.2330165120670497
+          }
+        },
+        "operating": {
+          "person": {
+            "tp": 1072,
+            "fp": 351,
+            "gt": 1722,
+            "predictions": 1423,
+            "crowd_ignored": 227,
+            "missed": 650,
+            "precision": 0.7533380182712579,
+            "recall": 0.6225319396051103,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 1,
+                "gt": 132,
+                "recall": 0.007575757575757576
+              },
+              "16-31": {
+                "tp": 83,
+                "gt": 312,
+                "recall": 0.266025641025641
+              },
+              "32-63": {
+                "tp": 227,
+                "gt": 403,
+                "recall": 0.5632754342431762
+              },
+              "64+": {
+                "tp": 761,
+                "gt": 875,
+                "recall": 0.8697142857142857
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 1276,
+              "proposal_iou_02_to_05": 242,
+              "proposal_iou_lt_02": 204
+            }
+          },
+          "bicycle": {
+            "tp": 40,
+            "fp": 16,
+            "gt": 112,
+            "predictions": 56,
+            "crowd_ignored": 0,
+            "missed": 72,
+            "precision": 0.7142857142857143,
+            "recall": 0.35714285714285715,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              },
+              "16-31": {
+                "tp": 0,
+                "gt": 20,
+                "recall": 0.0
+              },
+              "32-63": {
+                "tp": 5,
+                "gt": 28,
+                "recall": 0.17857142857142858
+              },
+              "64+": {
+                "tp": 35,
+                "gt": 60,
+                "recall": 0.5833333333333334
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_lt_02": 37,
+              "proposal_iou_ge_05": 58,
+              "proposal_iou_02_to_05": 17
+            }
+          },
+          "car": {
+            "tp": 349,
+            "fp": 198,
+            "gt": 670,
+            "predictions": 547,
+            "crowd_ignored": 14,
+            "missed": 321,
+            "precision": 0.6380255941499086,
+            "recall": 0.5208955223880597,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 3,
+                "gt": 93,
+                "recall": 0.03225806451612903
+              },
+              "16-31": {
+                "tp": 59,
+                "gt": 164,
+                "recall": 0.3597560975609756
+              },
+              "32-63": {
+                "tp": 122,
+                "gt": 199,
+                "recall": 0.6130653266331658
+              },
+              "64+": {
+                "tp": 165,
+                "gt": 214,
+                "recall": 0.7710280373831776
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 461,
+              "proposal_iou_lt_02": 117,
+              "proposal_iou_02_to_05": 92
+            }
+          },
+          "motorcycle": {
+            "tp": 80,
+            "fp": 14,
+            "gt": 137,
+            "predictions": 94,
+            "crowd_ignored": 0,
+            "missed": 57,
+            "precision": 0.851063829787234,
+            "recall": 0.583941605839416,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              },
+              "16-31": {
+                "tp": 0,
+                "gt": 6,
+                "recall": 0.0
+              },
+              "32-63": {
+                "tp": 10,
+                "gt": 22,
+                "recall": 0.45454545454545453
+              },
+              "64+": {
+                "tp": 70,
+                "gt": 108,
+                "recall": 0.6481481481481481
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 112,
+              "proposal_iou_02_to_05": 9,
+              "proposal_iou_lt_02": 16
+            }
+          },
+          "bus": {
+            "tp": 87,
+            "fp": 31,
+            "gt": 119,
+            "predictions": 118,
+            "crowd_ignored": 0,
+            "missed": 32,
+            "precision": 0.7372881355932204,
+            "recall": 0.7310924369747899,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 0,
+                "recall": null
+              },
+              "16-31": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              },
+              "32-63": {
+                "tp": 6,
+                "gt": 12,
+                "recall": 0.5
+              },
+              "64+": {
+                "tp": 81,
+                "gt": 103,
+                "recall": 0.7864077669902912
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 100,
+              "proposal_iou_02_to_05": 8,
+              "proposal_iou_lt_02": 11
+            }
+          },
+          "truck": {
+            "tp": 59,
+            "fp": 26,
+            "gt": 182,
+            "predictions": 85,
+            "crowd_ignored": 0,
+            "missed": 123,
+            "precision": 0.6941176470588235,
+            "recall": 0.3241758241758242,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 3,
+                "recall": 0.0
+              },
+              "16-31": {
+                "tp": 2,
+                "gt": 13,
+                "recall": 0.15384615384615385
+              },
+              "32-63": {
+                "tp": 5,
+                "gt": 43,
+                "recall": 0.11627906976744186
+              },
+              "64+": {
+                "tp": 52,
+                "gt": 123,
+                "recall": 0.42276422764227645
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 128,
+              "proposal_iou_lt_02": 39,
+              "proposal_iou_02_to_05": 15
+            }
+          }
+        },
+        "sizes": {
+          "person": {
+            "aspect": {
+              "compact": {
+                "tp": 522,
+                "gt": 869,
+                "recall": 0.6006904487917146
+              },
+              "thin": {
+                "tp": 550,
+                "gt": 853,
+                "recall": 0.6447831184056272
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 204,
+                "gt": 366,
+                "recall": 0.5573770491803278
+              },
+              "32+": {
+                "tp": 766,
+                "gt": 907,
+                "recall": 0.844542447629548
+              },
+              "8-15": {
+                "tp": 94,
+                "gt": 302,
+                "recall": 0.31125827814569534
+              },
+              "<8": {
+                "tp": 8,
+                "gt": 147,
+                "recall": 0.05442176870748299
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 196,
+                "gt": 357,
+                "recall": 0.5490196078431373
+              },
+              "32+": {
+                "tp": 776,
+                "gt": 925,
+                "recall": 0.8389189189189189
+              },
+              "8-15": {
+                "tp": 92,
+                "gt": 296,
+                "recall": 0.3108108108108108
+              },
+              "<8": {
+                "tp": 8,
+                "gt": 144,
+                "recall": 0.05555555555555555
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 204,
+                "gt": 366,
+                "recall": 0.5573770491803278
+              },
+              "32+": {
+                "tp": 766,
+                "gt": 907,
+                "recall": 0.844542447629548
+              },
+              "8-15": {
+                "tp": 94,
+                "gt": 302,
+                "recall": 0.31125827814569534
+              },
+              "<8": {
+                "tp": 8,
+                "gt": 147,
+                "recall": 0.05442176870748299
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 196,
+                "gt": 357,
+                "recall": 0.5490196078431373
+              },
+              "32+": {
+                "tp": 776,
+                "gt": 925,
+                "recall": 0.8389189189189189
+              },
+              "8-15": {
+                "tp": 92,
+                "gt": 296,
+                "recall": 0.3108108108108108
+              },
+              "<8": {
+                "tp": 8,
+                "gt": 144,
+                "recall": 0.05555555555555555
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 40,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 230,
+                "tp": 874,
+                "fp": 274,
+                "gt": 1482
+              },
+              "annotated_1_to_4": {
+                "frames": 230,
+                "tp": 198,
+                "fp": 77,
+                "gt": 240
+              }
+            }
+          },
+          "bicycle": {
+            "aspect": {
+              "compact": {
+                "tp": 30,
+                "gt": 82,
+                "recall": 0.36585365853658536
+              },
+              "thin": {
+                "tp": 10,
+                "gt": 30,
+                "recall": 0.3333333333333333
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 5,
+                "gt": 30,
+                "recall": 0.16666666666666666
+              },
+              "32+": {
+                "tp": 35,
+                "gt": 70,
+                "recall": 0.5
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 11,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 3,
+                "gt": 27,
+                "recall": 0.1111111111111111
+              },
+              "32+": {
+                "tp": 37,
+                "gt": 75,
+                "recall": 0.49333333333333335
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 9,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 5,
+                "gt": 30,
+                "recall": 0.16666666666666666
+              },
+              "32+": {
+                "tp": 35,
+                "gt": 70,
+                "recall": 0.5
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 11,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 3,
+                "gt": 27,
+                "recall": 0.1111111111111111
+              },
+              "32+": {
+                "tp": 37,
+                "gt": 75,
+                "recall": 0.49333333333333335
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 9,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 40,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 230,
+                "tp": 31,
+                "fp": 14,
+                "gt": 96
+              },
+              "annotated_1_to_4": {
+                "frames": 230,
+                "tp": 9,
+                "fp": 2,
+                "gt": 16
+              }
+            }
+          },
+          "car": {
+            "aspect": {
+              "compact": {
+                "tp": 273,
+                "gt": 484,
+                "recall": 0.5640495867768595
+              },
+              "thin": {
+                "tp": 76,
+                "gt": 186,
+                "recall": 0.40860215053763443
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 120,
+                "gt": 200,
+                "recall": 0.6
+              },
+              "32+": {
+                "tp": 202,
+                "gt": 258,
+                "recall": 0.7829457364341085
+              },
+              "8-15": {
+                "tp": 26,
+                "gt": 159,
+                "recall": 0.16352201257861634
+              },
+              "<8": {
+                "tp": 1,
+                "gt": 53,
+                "recall": 0.018867924528301886
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 62,
+                "gt": 171,
+                "recall": 0.36257309941520466
+              },
+              "32+": {
+                "tp": 280,
+                "gt": 390,
+                "recall": 0.717948717948718
+              },
+              "8-15": {
+                "tp": 7,
+                "gt": 97,
+                "recall": 0.07216494845360824
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 12,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 120,
+                "gt": 200,
+                "recall": 0.6
+              },
+              "32+": {
+                "tp": 202,
+                "gt": 258,
+                "recall": 0.7829457364341085
+              },
+              "8-15": {
+                "tp": 26,
+                "gt": 159,
+                "recall": 0.16352201257861634
+              },
+              "<8": {
+                "tp": 1,
+                "gt": 53,
+                "recall": 0.018867924528301886
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 62,
+                "gt": 171,
+                "recall": 0.36257309941520466
+              },
+              "32+": {
+                "tp": 280,
+                "gt": 390,
+                "recall": 0.717948717948718
+              },
+              "8-15": {
+                "tp": 7,
+                "gt": 97,
+                "recall": 0.07216494845360824
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 12,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 40,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 230,
+                "tp": 283,
+                "fp": 143,
+                "gt": 569
+              },
+              "annotated_1_to_4": {
+                "frames": 230,
+                "tp": 66,
+                "fp": 55,
+                "gt": 101
+              }
+            }
+          },
+          "motorcycle": {
+            "aspect": {
+              "compact": {
+                "tp": 70,
+                "gt": 112,
+                "recall": 0.625
+              },
+              "thin": {
+                "tp": 10,
+                "gt": 25,
+                "recall": 0.4
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 3,
+                "gt": 12,
+                "recall": 0.25
+              },
+              "32+": {
+                "tp": 77,
+                "gt": 120,
+                "recall": 0.6416666666666667
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 0,
+                "gt": 6,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 80,
+                "gt": 128,
+                "recall": 0.625
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 2,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 3,
+                "gt": 12,
+                "recall": 0.25
+              },
+              "32+": {
+                "tp": 77,
+                "gt": 120,
+                "recall": 0.6416666666666667
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 0,
+                "gt": 6,
+                "recall": 0.0
+              },
+              "32+": {
+                "tp": 80,
+                "gt": 128,
+                "recall": 0.625
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 2,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 40,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 230,
+                "tp": 53,
+                "fp": 8,
+                "gt": 101
+              },
+              "annotated_1_to_4": {
+                "frames": 230,
+                "tp": 27,
+                "fp": 6,
+                "gt": 36
+              }
+            }
+          },
+          "bus": {
+            "aspect": {
+              "compact": {
+                "tp": 64,
+                "gt": 85,
+                "recall": 0.7529411764705882
+              },
+              "thin": {
+                "tp": 23,
+                "gt": 34,
+                "recall": 0.6764705882352942
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 5,
+                "gt": 15,
+                "recall": 0.3333333333333333
+              },
+              "32+": {
+                "tp": 82,
+                "gt": 99,
+                "recall": 0.8282828282828283
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 1,
+                "gt": 5,
+                "recall": 0.2
+              },
+              "32+": {
+                "tp": 86,
+                "gt": 113,
+                "recall": 0.7610619469026548
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 5,
+                "gt": 15,
+                "recall": 0.3333333333333333
+              },
+              "32+": {
+                "tp": 82,
+                "gt": 99,
+                "recall": 0.8282828282828283
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 1,
+                "gt": 5,
+                "recall": 0.2
+              },
+              "32+": {
+                "tp": 86,
+                "gt": 113,
+                "recall": 0.7610619469026548
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 40,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 230,
+                "tp": 54,
+                "fp": 25,
+                "gt": 81
+              },
+              "annotated_1_to_4": {
+                "frames": 230,
+                "tp": 33,
+                "fp": 6,
+                "gt": 38
+              }
+            }
+          },
+          "truck": {
+            "aspect": {
+              "compact": {
+                "tp": 46,
+                "gt": 137,
+                "recall": 0.3357664233576642
+              },
+              "thin": {
+                "tp": 13,
+                "gt": 45,
+                "recall": 0.28888888888888886
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 2,
+                "gt": 38,
+                "recall": 0.05263157894736842
+              },
+              "32+": {
+                "tp": 57,
+                "gt": 134,
+                "recall": 0.4253731343283582
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 9,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 2,
+                "gt": 18,
+                "recall": 0.1111111111111111
+              },
+              "32+": {
+                "tp": 57,
+                "gt": 161,
+                "recall": 0.35403726708074534
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 3,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 2,
+                "gt": 38,
+                "recall": 0.05263157894736842
+              },
+              "32+": {
+                "tp": 57,
+                "gt": 134,
+                "recall": 0.4253731343283582
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 9,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 2,
+                "gt": 18,
+                "recall": 0.1111111111111111
+              },
+              "32+": {
+                "tp": 57,
+                "gt": 161,
+                "recall": 0.35403726708074534
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 3,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 40,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 230,
+                "tp": 34,
+                "fp": 19,
+                "gt": 116
+              },
+              "annotated_1_to_4": {
+                "frames": 230,
+                "tp": 25,
+                "fp": 7,
+                "gt": 66
+              }
+            }
+          }
+        }
+      },
+      "tpnet": {
+        "frames": 500,
+        "ap": {
+          "person": {
+            "ap50": 0.6283622585271756,
+            "ap50_95": 0.31220379423392164
+          },
+          "bicycle": {
+            "ap50": 0.33326674612915497,
+            "ap50_95": 0.1377063503238485
+          },
+          "car": {
+            "ap50": 0.5288986834397914,
+            "ap50_95": 0.29785730853044845
+          },
+          "motorcycle": {
+            "ap50": 0.6043714766936527,
+            "ap50_95": 0.3054801419234321
+          },
+          "bus": {
+            "ap50": 0.6035266861963946,
+            "ap50_95": 0.4197044229257013
+          },
+          "truck": {
+            "ap50": 0.2710955247839804,
+            "ap50_95": 0.13141796271280765
+          }
+        },
+        "operating": {
+          "person": {
+            "tp": 1014,
+            "fp": 476,
+            "gt": 1722,
+            "predictions": 1490,
+            "crowd_ignored": 656,
+            "missed": 708,
+            "precision": 0.6805369127516778,
+            "recall": 0.5888501742160279,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 17,
+                "gt": 132,
+                "recall": 0.12878787878787878
+              },
+              "16-31": {
+                "tp": 132,
+                "gt": 312,
+                "recall": 0.4230769230769231
+              },
+              "32-63": {
+                "tp": 220,
+                "gt": 403,
+                "recall": 0.5459057071960298
+              },
+              "64+": {
+                "tp": 645,
+                "gt": 875,
+                "recall": 0.7371428571428571
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 1438,
+              "proposal_iou_lt_02": 101,
+              "proposal_iou_02_to_05": 183
+            }
+          },
+          "bicycle": {
+            "tp": 42,
+            "fp": 79,
+            "gt": 112,
+            "predictions": 121,
+            "crowd_ignored": 0,
+            "missed": 70,
+            "precision": 0.34710743801652894,
+            "recall": 0.375,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              },
+              "16-31": {
+                "tp": 0,
+                "gt": 20,
+                "recall": 0.0
+              },
+              "32-63": {
+                "tp": 8,
+                "gt": 28,
+                "recall": 0.2857142857142857
+              },
+              "64+": {
+                "tp": 34,
+                "gt": 60,
+                "recall": 0.5666666666666667
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 77,
+              "proposal_iou_lt_02": 17,
+              "proposal_iou_02_to_05": 18
+            }
+          },
+          "car": {
+            "tp": 368,
+            "fp": 303,
+            "gt": 670,
+            "predictions": 671,
+            "crowd_ignored": 53,
+            "missed": 302,
+            "precision": 0.5484351713859911,
+            "recall": 0.5492537313432836,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 21,
+                "gt": 93,
+                "recall": 0.22580645161290322
+              },
+              "16-31": {
+                "tp": 87,
+                "gt": 164,
+                "recall": 0.5304878048780488
+              },
+              "32-63": {
+                "tp": 125,
+                "gt": 199,
+                "recall": 0.628140703517588
+              },
+              "64+": {
+                "tp": 135,
+                "gt": 214,
+                "recall": 0.6308411214953271
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_02_to_05": 82,
+              "proposal_iou_ge_05": 544,
+              "proposal_iou_lt_02": 44
+            }
+          },
+          "motorcycle": {
+            "tp": 81,
+            "fp": 60,
+            "gt": 137,
+            "predictions": 141,
+            "crowd_ignored": 0,
+            "missed": 56,
+            "precision": 0.574468085106383,
+            "recall": 0.5912408759124088,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              },
+              "16-31": {
+                "tp": 1,
+                "gt": 6,
+                "recall": 0.16666666666666666
+              },
+              "32-63": {
+                "tp": 13,
+                "gt": 22,
+                "recall": 0.5909090909090909
+              },
+              "64+": {
+                "tp": 67,
+                "gt": 108,
+                "recall": 0.6203703703703703
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 124,
+              "proposal_iou_02_to_05": 6,
+              "proposal_iou_lt_02": 7
+            }
+          },
+          "bus": {
+            "tp": 76,
+            "fp": 71,
+            "gt": 119,
+            "predictions": 147,
+            "crowd_ignored": 0,
+            "missed": 43,
+            "precision": 0.5170068027210885,
+            "recall": 0.6386554621848739,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 0,
+                "recall": null
+              },
+              "16-31": {
+                "tp": 2,
+                "gt": 4,
+                "recall": 0.5
+              },
+              "32-63": {
+                "tp": 3,
+                "gt": 12,
+                "recall": 0.25
+              },
+              "64+": {
+                "tp": 71,
+                "gt": 103,
+                "recall": 0.6893203883495146
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 107,
+              "proposal_iou_02_to_05": 7,
+              "proposal_iou_lt_02": 5
+            }
+          },
+          "truck": {
+            "tp": 70,
+            "fp": 160,
+            "gt": 182,
+            "predictions": 230,
+            "crowd_ignored": 0,
+            "missed": 112,
+            "precision": 0.30434782608695654,
+            "recall": 0.38461538461538464,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 3,
+                "recall": 0.0
+              },
+              "16-31": {
+                "tp": 4,
+                "gt": 13,
+                "recall": 0.3076923076923077
+              },
+              "32-63": {
+                "tp": 14,
+                "gt": 43,
+                "recall": 0.32558139534883723
+              },
+              "64+": {
+                "tp": 52,
+                "gt": 123,
+                "recall": 0.42276422764227645
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 140,
+              "proposal_iou_lt_02": 15,
+              "proposal_iou_02_to_05": 27
+            }
+          }
+        },
+        "sizes": {
+          "person": {
+            "aspect": {
+              "compact": {
+                "tp": 440,
+                "gt": 869,
+                "recall": 0.5063291139240507
+              },
+              "thin": {
+                "tp": 574,
+                "gt": 853,
+                "recall": 0.6729191090269636
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 203,
+                "gt": 366,
+                "recall": 0.5546448087431693
+              },
+              "32+": {
+                "tp": 641,
+                "gt": 907,
+                "recall": 0.7067254685777288
+              },
+              "8-15": {
+                "tp": 132,
+                "gt": 302,
+                "recall": 0.4370860927152318
+              },
+              "<8": {
+                "tp": 38,
+                "gt": 147,
+                "recall": 0.2585034013605442
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 197,
+                "gt": 357,
+                "recall": 0.5518207282913166
+              },
+              "32+": {
+                "tp": 647,
+                "gt": 925,
+                "recall": 0.6994594594594594
+              },
+              "8-15": {
+                "tp": 132,
+                "gt": 296,
+                "recall": 0.44594594594594594
+              },
+              "<8": {
+                "tp": 38,
+                "gt": 144,
+                "recall": 0.2638888888888889
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 203,
+                "gt": 366,
+                "recall": 0.5546448087431693
+              },
+              "32+": {
+                "tp": 641,
+                "gt": 907,
+                "recall": 0.7067254685777288
+              },
+              "8-15": {
+                "tp": 132,
+                "gt": 302,
+                "recall": 0.4370860927152318
+              },
+              "<8": {
+                "tp": 38,
+                "gt": 147,
+                "recall": 0.2585034013605442
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 197,
+                "gt": 357,
+                "recall": 0.5518207282913166
+              },
+              "32+": {
+                "tp": 647,
+                "gt": 925,
+                "recall": 0.6994594594594594
+              },
+              "8-15": {
+                "tp": 132,
+                "gt": 296,
+                "recall": 0.44594594594594594
+              },
+              "<8": {
+                "tp": 38,
+                "gt": 144,
+                "recall": 0.2638888888888889
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 40,
+                "tp": 0,
+                "fp": 8,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 230,
+                "tp": 867,
+                "fp": 374,
+                "gt": 1482
+              },
+              "annotated_1_to_4": {
+                "frames": 230,
+                "tp": 147,
+                "fp": 94,
+                "gt": 240
+              }
+            }
+          },
+          "bicycle": {
+            "aspect": {
+              "compact": {
+                "tp": 31,
+                "gt": 82,
+                "recall": 0.3780487804878049
+              },
+              "thin": {
+                "tp": 11,
+                "gt": 30,
+                "recall": 0.36666666666666664
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 8,
+                "gt": 30,
+                "recall": 0.26666666666666666
+              },
+              "32+": {
+                "tp": 34,
+                "gt": 70,
+                "recall": 0.4857142857142857
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 11,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 6,
+                "gt": 27,
+                "recall": 0.2222222222222222
+              },
+              "32+": {
+                "tp": 36,
+                "gt": 75,
+                "recall": 0.48
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 9,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 8,
+                "gt": 30,
+                "recall": 0.26666666666666666
+              },
+              "32+": {
+                "tp": 34,
+                "gt": 70,
+                "recall": 0.4857142857142857
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 11,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 6,
+                "gt": 27,
+                "recall": 0.2222222222222222
+              },
+              "32+": {
+                "tp": 36,
+                "gt": 75,
+                "recall": 0.48
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 9,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 40,
+                "tp": 0,
+                "fp": 3,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 230,
+                "tp": 35,
+                "fp": 64,
+                "gt": 96
+              },
+              "annotated_1_to_4": {
+                "frames": 230,
+                "tp": 7,
+                "fp": 12,
+                "gt": 16
+              }
+            }
+          },
+          "car": {
+            "aspect": {
+              "compact": {
+                "tp": 287,
+                "gt": 484,
+                "recall": 0.5929752066115702
+              },
+              "thin": {
+                "tp": 81,
+                "gt": 186,
+                "recall": 0.43548387096774194
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 128,
+                "gt": 200,
+                "recall": 0.64
+              },
+              "32+": {
+                "tp": 169,
+                "gt": 258,
+                "recall": 0.6550387596899225
+              },
+              "8-15": {
+                "tp": 63,
+                "gt": 159,
+                "recall": 0.39622641509433965
+              },
+              "<8": {
+                "tp": 8,
+                "gt": 53,
+                "recall": 0.1509433962264151
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 89,
+                "gt": 171,
+                "recall": 0.52046783625731
+              },
+              "32+": {
+                "tp": 250,
+                "gt": 390,
+                "recall": 0.6410256410256411
+              },
+              "8-15": {
+                "tp": 29,
+                "gt": 97,
+                "recall": 0.29896907216494845
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 12,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 128,
+                "gt": 200,
+                "recall": 0.64
+              },
+              "32+": {
+                "tp": 169,
+                "gt": 258,
+                "recall": 0.6550387596899225
+              },
+              "8-15": {
+                "tp": 63,
+                "gt": 159,
+                "recall": 0.39622641509433965
+              },
+              "<8": {
+                "tp": 8,
+                "gt": 53,
+                "recall": 0.1509433962264151
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 89,
+                "gt": 171,
+                "recall": 0.52046783625731
+              },
+              "32+": {
+                "tp": 250,
+                "gt": 390,
+                "recall": 0.6410256410256411
+              },
+              "8-15": {
+                "tp": 29,
+                "gt": 97,
+                "recall": 0.29896907216494845
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 12,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 40,
+                "tp": 0,
+                "fp": 2,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 230,
+                "tp": 314,
+                "fp": 229,
+                "gt": 569
+              },
+              "annotated_1_to_4": {
+                "frames": 230,
+                "tp": 54,
+                "fp": 72,
+                "gt": 101
+              }
+            }
+          },
+          "motorcycle": {
+            "aspect": {
+              "compact": {
+                "tp": 71,
+                "gt": 112,
+                "recall": 0.6339285714285714
+              },
+              "thin": {
+                "tp": 10,
+                "gt": 25,
+                "recall": 0.4
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 6,
+                "gt": 12,
+                "recall": 0.5
+              },
+              "32+": {
+                "tp": 75,
+                "gt": 120,
+                "recall": 0.625
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 1,
+                "gt": 6,
+                "recall": 0.16666666666666666
+              },
+              "32+": {
+                "tp": 80,
+                "gt": 128,
+                "recall": 0.625
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 2,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 6,
+                "gt": 12,
+                "recall": 0.5
+              },
+              "32+": {
+                "tp": 75,
+                "gt": 120,
+                "recall": 0.625
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 1,
+                "gt": 6,
+                "recall": 0.16666666666666666
+              },
+              "32+": {
+                "tp": 80,
+                "gt": 128,
+                "recall": 0.625
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 2,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 40,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 230,
+                "tp": 59,
+                "fp": 51,
+                "gt": 101
+              },
+              "annotated_1_to_4": {
+                "frames": 230,
+                "tp": 22,
+                "fp": 9,
+                "gt": 36
+              }
+            }
+          },
+          "bus": {
+            "aspect": {
+              "compact": {
+                "tp": 55,
+                "gt": 85,
+                "recall": 0.6470588235294118
+              },
+              "thin": {
+                "tp": 21,
+                "gt": 34,
+                "recall": 0.6176470588235294
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 7,
+                "gt": 15,
+                "recall": 0.4666666666666667
+              },
+              "32+": {
+                "tp": 69,
+                "gt": 99,
+                "recall": 0.696969696969697
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 2,
+                "gt": 5,
+                "recall": 0.4
+              },
+              "32+": {
+                "tp": 74,
+                "gt": 113,
+                "recall": 0.6548672566371682
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 7,
+                "gt": 15,
+                "recall": 0.4666666666666667
+              },
+              "32+": {
+                "tp": 69,
+                "gt": 99,
+                "recall": 0.696969696969697
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 4,
+                "recall": 0.0
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 2,
+                "gt": 5,
+                "recall": 0.4
+              },
+              "32+": {
+                "tp": 74,
+                "gt": 113,
+                "recall": 0.6548672566371682
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 40,
+                "tp": 0,
+                "fp": 1,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 230,
+                "tp": 49,
+                "fp": 56,
+                "gt": 81
+              },
+              "annotated_1_to_4": {
+                "frames": 230,
+                "tp": 27,
+                "fp": 14,
+                "gt": 38
+              }
+            }
+          },
+          "truck": {
+            "aspect": {
+              "compact": {
+                "tp": 51,
+                "gt": 137,
+                "recall": 0.3722627737226277
+              },
+              "thin": {
+                "tp": 19,
+                "gt": 45,
+                "recall": 0.4222222222222222
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 10,
+                "gt": 38,
+                "recall": 0.2631578947368421
+              },
+              "32+": {
+                "tp": 58,
+                "gt": 134,
+                "recall": 0.43283582089552236
+              },
+              "8-15": {
+                "tp": 2,
+                "gt": 9,
+                "recall": 0.2222222222222222
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 6,
+                "gt": 18,
+                "recall": 0.3333333333333333
+              },
+              "32+": {
+                "tp": 64,
+                "gt": 161,
+                "recall": 0.39751552795031053
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 3,
+                "recall": 0.0
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 10,
+                "gt": 38,
+                "recall": 0.2631578947368421
+              },
+              "32+": {
+                "tp": 58,
+                "gt": 134,
+                "recall": 0.43283582089552236
+              },
+              "8-15": {
+                "tp": 2,
+                "gt": 9,
+                "recall": 0.2222222222222222
+              },
+              "<8": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 6,
+                "gt": 18,
+                "recall": 0.3333333333333333
+              },
+              "32+": {
+                "tp": 64,
+                "gt": 161,
+                "recall": 0.39751552795031053
+              },
+              "8-15": {
+                "tp": 0,
+                "gt": 3,
+                "recall": 0.0
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 40,
+                "tp": 0,
+                "fp": 2,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 230,
+                "tp": 44,
+                "fp": 118,
+                "gt": 116
+              },
+              "annotated_1_to_4": {
+                "frames": 230,
+                "tp": 26,
+                "fp": 40,
+                "gt": 66
+              }
+            }
+          }
+        }
+      }
+    },
+    "gtsdb": {
+      "m2r_det": {
+        "frames": 35,
+        "ap": {
+          "traffic_sign": {
+            "ap50": 0.7750932376560191,
+            "ap50_95": 0.297908388125057
+          }
+        },
+        "operating": {
+          "traffic_sign": {
+            "tp": 26,
+            "fp": 5,
+            "gt": 37,
+            "predictions": 31,
+            "crowd_ignored": 0,
+            "missed": 11,
+            "precision": 0.8387096774193549,
+            "recall": 0.7027027027027027,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 0,
+                "recall": null
+              },
+              "16-31": {
+                "tp": 7,
+                "gt": 11,
+                "recall": 0.6363636363636364
+              },
+              "32-63": {
+                "tp": 15,
+                "gt": 20,
+                "recall": 0.75
+              },
+              "64+": {
+                "tp": 4,
+                "gt": 6,
+                "recall": 0.6666666666666666
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 34,
+              "proposal_iou_02_to_05": 3
+            }
+          }
+        },
+        "sizes": {
+          "traffic_sign": {
+            "aspect": {
+              "compact": {
+                "tp": 26,
+                "gt": 37,
+                "recall": 0.7027027027027027
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 7,
+                "gt": 11,
+                "recall": 0.6363636363636364
+              },
+              "32+": {
+                "tp": 19,
+                "gt": 26,
+                "recall": 0.7307692307692307
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 7,
+                "gt": 11,
+                "recall": 0.6363636363636364
+              },
+              "32+": {
+                "tp": 19,
+                "gt": 26,
+                "recall": 0.7307692307692307
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 7,
+                "gt": 11,
+                "recall": 0.6363636363636364
+              },
+              "32+": {
+                "tp": 19,
+                "gt": 26,
+                "recall": 0.7307692307692307
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 7,
+                "gt": 11,
+                "recall": 0.6363636363636364
+              },
+              "32+": {
+                "tp": 19,
+                "gt": 26,
+                "recall": 0.7307692307692307
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 8,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 0,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_1_to_4": {
+                "frames": 27,
+                "tp": 26,
+                "fp": 5,
+                "gt": 37
+              }
+            }
+          }
+        }
+      },
+      "tpnet_det": {
+        "frames": 35,
+        "ap": {
+          "traffic_sign": {
+            "ap50": 0.9955445544554454,
+            "ap50_95": 0.8651173974540312
+          }
+        },
+        "operating": {
+          "traffic_sign": {
+            "tp": 35,
+            "fp": 2,
+            "gt": 37,
+            "predictions": 37,
+            "crowd_ignored": 0,
+            "missed": 2,
+            "precision": 0.9459459459459459,
+            "recall": 0.9459459459459459,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 0,
+                "gt": 0,
+                "recall": null
+              },
+              "16-31": {
+                "tp": 11,
+                "gt": 11,
+                "recall": 1.0
+              },
+              "32-63": {
+                "tp": 19,
+                "gt": 20,
+                "recall": 0.95
+              },
+              "64+": {
+                "tp": 5,
+                "gt": 6,
+                "recall": 0.8333333333333334
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 37
+            }
+          }
+        },
+        "sizes": {
+          "traffic_sign": {
+            "aspect": {
+              "compact": {
+                "tp": 35,
+                "gt": 37,
+                "recall": 0.9459459459459459
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 11,
+                "gt": 11,
+                "recall": 1.0
+              },
+              "32+": {
+                "tp": 24,
+                "gt": 26,
+                "recall": 0.9230769230769231
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 11,
+                "gt": 11,
+                "recall": 1.0
+              },
+              "32+": {
+                "tp": 24,
+                "gt": 26,
+                "recall": 0.9230769230769231
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 11,
+                "gt": 11,
+                "recall": 1.0
+              },
+              "32+": {
+                "tp": 24,
+                "gt": 26,
+                "recall": 0.9230769230769231
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 11,
+                "gt": 11,
+                "recall": 1.0
+              },
+              "32+": {
+                "tp": 24,
+                "gt": 26,
+                "recall": 0.9230769230769231
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 8,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 0,
+                "tp": 0,
+                "fp": 0,
+                "gt": 0
+              },
+              "annotated_1_to_4": {
+                "frames": 27,
+                "tp": 35,
+                "fp": 2,
+                "gt": 37
+              }
+            }
+          }
+        }
+      },
+      "m2r_e2e": {
+        "compatible_gt": 37,
+        "localized_compatible": 26,
+        "fine_accepted": 24,
+        "correct": 24,
+        "predictions": 32,
+        "missing_or_wrong": 13,
+        "wrong_or_unmatched": 8,
+        "localization_recall": 0.7027027027027027,
+        "conditional_accuracy": 1.0,
+        "conditional_coverage": 0.9230769230769231,
+        "end_to_end_recall": 0.6486486486486487,
+        "end_to_end_precision": 0.75,
+        "accepted_predictions_all": 26,
+        "accepted_precision_all": 0.9230769230769231,
+        "accepted_off_or_unsupported": 0,
+        "excluded_incompatible_gt": 0,
+        "ignored_matched_incompatible": 0,
+        "red_as_green": 0,
+        "red_gt": 0,
+        "matched_confusion": {
+          "No passing for heavy vehicles->unknown": 1,
+          "Speed limit 70->Speed limit 70": 5,
+          "Yield->Yield": 1,
+          "No passing for heavy vehicles->No passing for heavy vehicles": 3,
+          "Speed limit 30->Speed limit 30": 3,
+          "Speed limit 50->Speed limit 50": 1,
+          "Speed limit 60->Speed limit 60": 1,
+          "Beware of ice or snow->Beware of ice or snow": 1,
+          "Children crossing->Children crossing": 1,
+          "Right-of-way at next intersection->Right-of-way at next intersection": 1,
+          "Stop->Stop": 2,
+          "Keep right->Keep right": 2,
+          "General caution->General caution": 1,
+          "Traffic signals->Traffic signals": 2,
+          "Speed limit 70->unknown": 1
+        },
+        "per_label": {
+          "No passing for heavy vehicles": {
+            "gt": 5,
+            "localized": 4,
+            "fine_correct": 3
+          },
+          "Speed limit 70": {
+            "gt": 7,
+            "localized": 6,
+            "fine_correct": 5
+          },
+          "Yield": {
+            "gt": 1,
+            "localized": 1,
+            "fine_correct": 1
+          },
+          "Speed limit 30": {
+            "gt": 5,
+            "localized": 3,
+            "fine_correct": 3
+          },
+          "Priority road": {
+            "gt": 2
+          },
+          "Keep right": {
+            "gt": 3,
+            "localized": 2,
+            "fine_correct": 2
+          },
+          "Speed limit 50": {
+            "gt": 3,
+            "localized": 1,
+            "fine_correct": 1
+          },
+          "Speed limit 60": {
+            "gt": 1,
+            "localized": 1,
+            "fine_correct": 1
+          },
+          "End speed limit 80": {
+            "gt": 2
+          },
+          "Beware of ice or snow": {
+            "gt": 1,
+            "localized": 1,
+            "fine_correct": 1
+          },
+          "Children crossing": {
+            "gt": 1,
+            "localized": 1,
+            "fine_correct": 1
+          },
+          "Right-of-way at next intersection": {
+            "gt": 1,
+            "localized": 1,
+            "fine_correct": 1
+          },
+          "Stop": {
+            "gt": 2,
+            "localized": 2,
+            "fine_correct": 2
+          },
+          "General caution": {
+            "gt": 1,
+            "localized": 1,
+            "fine_correct": 1
+          },
+          "Traffic signals": {
+            "gt": 2,
+            "localized": 2,
+            "fine_correct": 2
+          }
+        },
+        "per_width": {
+          "32+": {
+            "gt": 26,
+            "localized": 19,
+            "fine_correct": 18
+          },
+          "16-31": {
+            "gt": 11,
+            "localized": 7,
+            "fine_correct": 6
+          }
+        },
+        "box_localization_strata": {
+          "aspect": {
+            "compact": {
+              "tp": 26,
+              "gt": 37,
+              "recall": 0.7027027027027027
+            }
+          },
+          "input_min_side": {
+            "16-31": {
+              "tp": 7,
+              "gt": 11,
+              "recall": 0.6363636363636364
+            },
+            "32+": {
+              "tp": 19,
+              "gt": 26,
+              "recall": 0.7307692307692307
+            }
+          },
+          "input_width": {
+            "16-31": {
+              "tp": 7,
+              "gt": 11,
+              "recall": 0.6363636363636364
+            },
+            "32+": {
+              "tp": 19,
+              "gt": 26,
+              "recall": 0.7307692307692307
+            }
+          },
+          "min_side": {
+            "16-31": {
+              "tp": 7,
+              "gt": 11,
+              "recall": 0.6363636363636364
+            },
+            "32+": {
+              "tp": 19,
+              "gt": 26,
+              "recall": 0.7307692307692307
+            }
+          },
+          "width": {
+            "16-31": {
+              "tp": 7,
+              "gt": 11,
+              "recall": 0.6363636363636364
+            },
+            "32+": {
+              "tp": 19,
+              "gt": 26,
+              "recall": 0.7307692307692307
+            }
+          }
+        }
+      },
+      "tpnet_e2e": {
+        "compatible_gt": 37,
+        "localized_compatible": 35,
+        "fine_accepted": 35,
+        "correct": 35,
+        "predictions": 37,
+        "missing_or_wrong": 2,
+        "wrong_or_unmatched": 2,
+        "localization_recall": 0.9459459459459459,
+        "conditional_accuracy": 1.0,
+        "conditional_coverage": 1.0,
+        "end_to_end_recall": 0.9459459459459459,
+        "end_to_end_precision": 0.9459459459459459,
+        "accepted_predictions_all": 35,
+        "accepted_precision_all": 1.0,
+        "accepted_off_or_unsupported": 0,
+        "excluded_incompatible_gt": 0,
+        "ignored_matched_incompatible": 0,
+        "red_as_green": 0,
+        "red_gt": 0,
+        "matched_confusion": {
+          "No passing for heavy vehicles->No passing for heavy vehicles": 5,
+          "Speed limit 70->Speed limit 70": 7,
+          "Yield->Yield": 1,
+          "Priority road->Priority road": 1,
+          "Keep right->Keep right": 3,
+          "Speed limit 50->Speed limit 50": 3,
+          "Speed limit 30->Speed limit 30": 4,
+          "Speed limit 60->Speed limit 60": 1,
+          "End speed limit 80->End speed limit 80": 2,
+          "Beware of ice or snow->Beware of ice or snow": 1,
+          "Children crossing->Children crossing": 1,
+          "Right-of-way at next intersection->Right-of-way at next intersection": 1,
+          "Stop->Stop": 2,
+          "General caution->General caution": 1,
+          "Traffic signals->Traffic signals": 2
+        },
+        "per_label": {
+          "No passing for heavy vehicles": {
+            "gt": 5,
+            "localized": 5,
+            "fine_correct": 5
+          },
+          "Speed limit 70": {
+            "gt": 7,
+            "localized": 7,
+            "fine_correct": 7
+          },
+          "Yield": {
+            "gt": 1,
+            "localized": 1,
+            "fine_correct": 1
+          },
+          "Speed limit 30": {
+            "gt": 5,
+            "localized": 4,
+            "fine_correct": 4
+          },
+          "Priority road": {
+            "gt": 2,
+            "localized": 1,
+            "fine_correct": 1
+          },
+          "Keep right": {
+            "gt": 3,
+            "localized": 3,
+            "fine_correct": 3
+          },
+          "Speed limit 50": {
+            "gt": 3,
+            "localized": 3,
+            "fine_correct": 3
+          },
+          "Speed limit 60": {
+            "gt": 1,
+            "localized": 1,
+            "fine_correct": 1
+          },
+          "End speed limit 80": {
+            "gt": 2,
+            "localized": 2,
+            "fine_correct": 2
+          },
+          "Beware of ice or snow": {
+            "gt": 1,
+            "localized": 1,
+            "fine_correct": 1
+          },
+          "Children crossing": {
+            "gt": 1,
+            "localized": 1,
+            "fine_correct": 1
+          },
+          "Right-of-way at next intersection": {
+            "gt": 1,
+            "localized": 1,
+            "fine_correct": 1
+          },
+          "Stop": {
+            "gt": 2,
+            "localized": 2,
+            "fine_correct": 2
+          },
+          "General caution": {
+            "gt": 1,
+            "localized": 1,
+            "fine_correct": 1
+          },
+          "Traffic signals": {
+            "gt": 2,
+            "localized": 2,
+            "fine_correct": 2
+          }
+        },
+        "per_width": {
+          "32+": {
+            "gt": 26,
+            "localized": 24,
+            "fine_correct": 24
+          },
+          "16-31": {
+            "gt": 11,
+            "localized": 11,
+            "fine_correct": 11
+          }
+        },
+        "box_localization_strata": {
+          "aspect": {
+            "compact": {
+              "tp": 35,
+              "gt": 37,
+              "recall": 0.9459459459459459
+            }
+          },
+          "input_min_side": {
+            "16-31": {
+              "tp": 11,
+              "gt": 11,
+              "recall": 1.0
+            },
+            "32+": {
+              "tp": 24,
+              "gt": 26,
+              "recall": 0.9230769230769231
+            }
+          },
+          "input_width": {
+            "16-31": {
+              "tp": 11,
+              "gt": 11,
+              "recall": 1.0
+            },
+            "32+": {
+              "tp": 24,
+              "gt": 26,
+              "recall": 0.9230769230769231
+            }
+          },
+          "min_side": {
+            "16-31": {
+              "tp": 11,
+              "gt": 11,
+              "recall": 1.0
+            },
+            "32+": {
+              "tp": 24,
+              "gt": 26,
+              "recall": 0.9230769230769231
+            }
+          },
+          "width": {
+            "16-31": {
+              "tp": 11,
+              "gt": 11,
+              "recall": 1.0
+            },
+            "32+": {
+              "tp": 24,
+              "gt": 26,
+              "recall": 0.9230769230769231
+            }
+          }
+        }
+      }
+    },
+    "bosch": {
+      "m2r_det": {
+        "frames": 732,
+        "ap": {
+          "traffic_light": {
+            "ap50": 0.5523106791885589,
+            "ap50_95": 0.17147994865692665
+          }
+        },
+        "operating": {
+          "traffic_light": {
+            "tp": 914,
+            "fp": 573,
+            "gt": 1537,
+            "predictions": 1487,
+            "crowd_ignored": 0,
+            "missed": 623,
+            "precision": 0.6146603900470746,
+            "recall": 0.5946649316851008,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 289,
+                "gt": 618,
+                "recall": 0.46763754045307443
+              },
+              "16-31": {
+                "tp": 385,
+                "gt": 568,
+                "recall": 0.6778169014084507
+              },
+              "32-63": {
+                "tp": 213,
+                "gt": 295,
+                "recall": 0.7220338983050848
+              },
+              "64+": {
+                "tp": 27,
+                "gt": 56,
+                "recall": 0.48214285714285715
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_02_to_05": 328,
+              "proposal_iou_ge_05": 1139,
+              "proposal_iou_lt_02": 70
+            }
+          }
+        },
+        "sizes": {
+          "traffic_light": {
+            "aspect": {
+              "compact": {
+                "tp": 228,
+                "gt": 441,
+                "recall": 0.5170068027210885
+              },
+              "thin": {
+                "tp": 686,
+                "gt": 1096,
+                "recall": 0.6259124087591241
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 190,
+                "gt": 249,
+                "recall": 0.7630522088353414
+              },
+              "32+": {
+                "tp": 12,
+                "gt": 45,
+                "recall": 0.26666666666666666
+              },
+              "8-15": {
+                "tp": 378,
+                "gt": 530,
+                "recall": 0.7132075471698113
+              },
+              "<8": {
+                "tp": 334,
+                "gt": 713,
+                "recall": 0.4684431977559607
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 190,
+                "gt": 246,
+                "recall": 0.7723577235772358
+              },
+              "32+": {
+                "tp": 12,
+                "gt": 50,
+                "recall": 0.24
+              },
+              "8-15": {
+                "tp": 378,
+                "gt": 532,
+                "recall": 0.7105263157894737
+              },
+              "<8": {
+                "tp": 334,
+                "gt": 709,
+                "recall": 0.4710860366713681
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 190,
+                "gt": 249,
+                "recall": 0.7630522088353414
+              },
+              "32+": {
+                "tp": 12,
+                "gt": 45,
+                "recall": 0.26666666666666666
+              },
+              "8-15": {
+                "tp": 378,
+                "gt": 530,
+                "recall": 0.7132075471698113
+              },
+              "<8": {
+                "tp": 334,
+                "gt": 713,
+                "recall": 0.4684431977559607
+              }
+            },
+            "occlusion": {
+              "occluded": {
+                "tp": 3,
+                "gt": 22,
+                "recall": 0.13636363636363635
+              },
+              "visible": {
+                "tp": 911,
+                "gt": 1515,
+                "recall": 0.6013201320132013
+              }
+            },
+            "state": {
+              "green": {
+                "tp": 470,
+                "gt": 709,
+                "recall": 0.6629055007052186
+              },
+              "greenleft": {
+                "tp": 23,
+                "gt": 37,
+                "recall": 0.6216216216216216
+              },
+              "greenright": {
+                "tp": 1,
+                "gt": 2,
+                "recall": 0.5
+              },
+              "greenstraight": {
+                "tp": 1,
+                "gt": 1,
+                "recall": 1.0
+              },
+              "off": {
+                "tp": 41,
+                "gt": 113,
+                "recall": 0.36283185840707965
+              },
+              "red": {
+                "tp": 247,
+                "gt": 453,
+                "recall": 0.5452538631346578
+              },
+              "redleft": {
+                "tp": 106,
+                "gt": 145,
+                "recall": 0.7310344827586207
+              },
+              "redright": {
+                "tp": 0,
+                "gt": 1,
+                "recall": 0.0
+              },
+              "redstraight": {
+                "tp": 1,
+                "gt": 1,
+                "recall": 1.0
+              },
+              "yellow": {
+                "tp": 24,
+                "gt": 75,
+                "recall": 0.32
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 190,
+                "gt": 246,
+                "recall": 0.7723577235772358
+              },
+              "32+": {
+                "tp": 12,
+                "gt": 50,
+                "recall": 0.24
+              },
+              "8-15": {
+                "tp": 378,
+                "gt": 532,
+                "recall": 0.7105263157894737
+              },
+              "<8": {
+                "tp": 334,
+                "gt": 709,
+                "recall": 0.4710860366713681
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 267,
+                "tp": 0,
+                "fp": 91,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 103,
+                "tp": 336,
+                "fp": 154,
+                "gt": 561
+              },
+              "annotated_1_to_4": {
+                "frames": 362,
+                "tp": 578,
+                "fp": 328,
+                "gt": 976
+              }
+            }
+          }
+        }
+      },
+      "tpnet_det": {
+        "frames": 732,
+        "ap": {
+          "traffic_light": {
+            "ap50": 0.850283305505456,
+            "ap50_95": 0.4266547072605351
+          }
+        },
+        "operating": {
+          "traffic_light": {
+            "tp": 1209,
+            "fp": 186,
+            "gt": 1537,
+            "predictions": 1395,
+            "crowd_ignored": 0,
+            "missed": 328,
+            "precision": 0.8666666666666667,
+            "recall": 0.7865972674040338,
+            "recall_by_max_side": {
+              "<16": {
+                "tp": 425,
+                "gt": 618,
+                "recall": 0.6877022653721683
+              },
+              "16-31": {
+                "tp": 483,
+                "gt": 568,
+                "recall": 0.8503521126760564
+              },
+              "32-63": {
+                "tp": 252,
+                "gt": 295,
+                "recall": 0.8542372881355932
+              },
+              "64+": {
+                "tp": 49,
+                "gt": 56,
+                "recall": 0.875
+              }
+            },
+            "localization_diagnostic": {
+              "proposal_iou_ge_05": 1449,
+              "proposal_iou_lt_02": 5,
+              "proposal_iou_02_to_05": 83
+            }
+          }
+        },
+        "sizes": {
+          "traffic_light": {
+            "aspect": {
+              "compact": {
+                "tp": 304,
+                "gt": 441,
+                "recall": 0.6893424036281179
+              },
+              "thin": {
+                "tp": 905,
+                "gt": 1096,
+                "recall": 0.8257299270072993
+              }
+            },
+            "input_min_side": {
+              "16-31": {
+                "tp": 211,
+                "gt": 249,
+                "recall": 0.8473895582329317
+              },
+              "32+": {
+                "tp": 37,
+                "gt": 45,
+                "recall": 0.8222222222222222
+              },
+              "8-15": {
+                "tp": 452,
+                "gt": 530,
+                "recall": 0.8528301886792453
+              },
+              "<8": {
+                "tp": 509,
+                "gt": 713,
+                "recall": 0.7138849929873773
+              }
+            },
+            "input_width": {
+              "16-31": {
+                "tp": 211,
+                "gt": 246,
+                "recall": 0.8577235772357723
+              },
+              "32+": {
+                "tp": 37,
+                "gt": 50,
+                "recall": 0.74
+              },
+              "8-15": {
+                "tp": 454,
+                "gt": 532,
+                "recall": 0.8533834586466166
+              },
+              "<8": {
+                "tp": 507,
+                "gt": 709,
+                "recall": 0.7150916784203103
+              }
+            },
+            "min_side": {
+              "16-31": {
+                "tp": 211,
+                "gt": 249,
+                "recall": 0.8473895582329317
+              },
+              "32+": {
+                "tp": 37,
+                "gt": 45,
+                "recall": 0.8222222222222222
+              },
+              "8-15": {
+                "tp": 452,
+                "gt": 530,
+                "recall": 0.8528301886792453
+              },
+              "<8": {
+                "tp": 509,
+                "gt": 713,
+                "recall": 0.7138849929873773
+              }
+            },
+            "occlusion": {
+              "occluded": {
+                "tp": 12,
+                "gt": 22,
+                "recall": 0.5454545454545454
+              },
+              "visible": {
+                "tp": 1197,
+                "gt": 1515,
+                "recall": 0.7900990099009901
+              }
+            },
+            "state": {
+              "green": {
+                "tp": 598,
+                "gt": 709,
+                "recall": 0.843441466854725
+              },
+              "greenleft": {
+                "tp": 31,
+                "gt": 37,
+                "recall": 0.8378378378378378
+              },
+              "greenright": {
+                "tp": 2,
+                "gt": 2,
+                "recall": 1.0
+              },
+              "greenstraight": {
+                "tp": 1,
+                "gt": 1,
+                "recall": 1.0
+              },
+              "off": {
+                "tp": 40,
+                "gt": 113,
+                "recall": 0.35398230088495575
+              },
+              "red": {
+                "tp": 359,
+                "gt": 453,
+                "recall": 0.7924944812362031
+              },
+              "redleft": {
+                "tp": 130,
+                "gt": 145,
+                "recall": 0.896551724137931
+              },
+              "redright": {
+                "tp": 1,
+                "gt": 1,
+                "recall": 1.0
+              },
+              "redstraight": {
+                "tp": 1,
+                "gt": 1,
+                "recall": 1.0
+              },
+              "yellow": {
+                "tp": 46,
+                "gt": 75,
+                "recall": 0.6133333333333333
+              }
+            },
+            "width": {
+              "16-31": {
+                "tp": 211,
+                "gt": 246,
+                "recall": 0.8577235772357723
+              },
+              "32+": {
+                "tp": 37,
+                "gt": 50,
+                "recall": 0.74
+              },
+              "8-15": {
+                "tp": 454,
+                "gt": 532,
+                "recall": 0.8533834586466166
+              },
+              "<8": {
+                "tp": 507,
+                "gt": 709,
+                "recall": 0.7150916784203103
+              }
+            },
+            "frame_context": {
+              "annotated_empty": {
+                "frames": 267,
+                "tp": 0,
+                "fp": 36,
+                "gt": 0
+              },
+              "annotated_busy": {
+                "frames": 103,
+                "tp": 438,
+                "fp": 30,
+                "gt": 561
+              },
+              "annotated_1_to_4": {
+                "frames": 362,
+                "tp": 771,
+                "fp": 120,
+                "gt": 976
+              }
+            }
+          }
+        }
+      },
+      "m2r_e2e": {
+        "compatible_gt": 1237,
+        "localized_compatible": 715,
+        "fine_accepted": 488,
+        "correct": 484,
+        "predictions": 1320,
+        "missing_or_wrong": 753,
+        "wrong_or_unmatched": 836,
+        "localization_recall": 0.5780113177041228,
+        "conditional_accuracy": 0.9918032786885246,
+        "conditional_coverage": 0.6825174825174826,
+        "end_to_end_recall": 0.39126919967663704,
+        "end_to_end_precision": 0.36666666666666664,
+        "accepted_predictions_all": 725,
+        "accepted_precision_all": 0.6675862068965517,
+        "accepted_off_or_unsupported": 39,
+        "excluded_incompatible_gt": 300,
+        "ignored_matched_incompatible": 167,
+        "red_as_green": 0,
+        "red_gt": 453,
+        "matched_confusion": {
+          "yellow->unknown": 22,
+          "green->green": 397,
+          "non_actionable->green": 16,
+          "red->unknown": 146,
+          "red->red": 85,
+          "non_actionable->unknown": 128,
+          "green->unknown": 59,
+          "non_actionable->red": 23,
+          "yellow->yellow": 2,
+          "yellow->red": 1,
+          "red->yellow": 3
+        },
+        "per_label": {
+          "yellow": {
+            "gt": 75,
+            "localized": 25,
+            "fine_correct": 2
+          },
+          "red": {
+            "gt": 453,
+            "localized": 234,
+            "fine_correct": 85
+          },
+          "green": {
+            "gt": 709,
+            "localized": 456,
+            "fine_correct": 397
+          }
+        },
+        "per_width": {
+          "<8": {
+            "gt": 614,
+            "localized": 261,
+            "fine_correct": 136
+          },
+          "8-15": {
+            "gt": 416,
+            "localized": 294,
+            "fine_correct": 212
+          },
+          "16-31": {
+            "gt": 172,
+            "localized": 145,
+            "fine_correct": 123
+          },
+          "32+": {
+            "gt": 35,
+            "localized": 15,
+            "fine_correct": 13
+          }
+        },
+        "box_localization_strata": {
+          "aspect": {
+            "compact": {
+              "tp": 220,
+              "gt": 441,
+              "recall": 0.4988662131519274
+            },
+            "thin": {
+              "tp": 662,
+              "gt": 1096,
+              "recall": 0.6040145985401459
+            }
+          },
+          "input_min_side": {
+            "16-31": {
+              "tp": 195,
+              "gt": 249,
+              "recall": 0.7831325301204819
+            },
+            "32+": {
+              "tp": 16,
+              "gt": 45,
+              "recall": 0.35555555555555557
+            },
+            "8-15": {
+              "tp": 367,
+              "gt": 530,
+              "recall": 0.6924528301886792
+            },
+            "<8": {
+              "tp": 304,
+              "gt": 713,
+              "recall": 0.426367461430575
+            }
+          },
+          "input_width": {
+            "16-31": {
+              "tp": 195,
+              "gt": 246,
+              "recall": 0.7926829268292683
+            },
+            "32+": {
+              "tp": 16,
+              "gt": 50,
+              "recall": 0.32
+            },
+            "8-15": {
+              "tp": 367,
+              "gt": 532,
+              "recall": 0.6898496240601504
+            },
+            "<8": {
+              "tp": 304,
+              "gt": 709,
+              "recall": 0.4287729196050776
+            }
+          },
+          "min_side": {
+            "16-31": {
+              "tp": 195,
+              "gt": 249,
+              "recall": 0.7831325301204819
+            },
+            "32+": {
+              "tp": 16,
+              "gt": 45,
+              "recall": 0.35555555555555557
+            },
+            "8-15": {
+              "tp": 367,
+              "gt": 530,
+              "recall": 0.6924528301886792
+            },
+            "<8": {
+              "tp": 304,
+              "gt": 713,
+              "recall": 0.426367461430575
+            }
+          },
+          "occlusion": {
+            "occluded": {
+              "tp": 3,
+              "gt": 22,
+              "recall": 0.13636363636363635
+            },
+            "visible": {
+              "tp": 879,
+              "gt": 1515,
+              "recall": 0.5801980198019802
+            }
+          },
+          "state": {
+            "green": {
+              "tp": 456,
+              "gt": 709,
+              "recall": 0.6431593794076164
+            },
+            "greenleft": {
+              "tp": 22,
+              "gt": 37,
+              "recall": 0.5945945945945946
+            },
+            "greenright": {
+              "tp": 1,
+              "gt": 2,
+              "recall": 0.5
+            },
+            "greenstraight": {
+              "tp": 1,
+              "gt": 1,
+              "recall": 1.0
+            },
+            "off": {
+              "tp": 36,
+              "gt": 113,
+              "recall": 0.3185840707964602
+            },
+            "red": {
+              "tp": 234,
+              "gt": 453,
+              "recall": 0.5165562913907285
+            },
+            "redleft": {
+              "tp": 106,
+              "gt": 145,
+              "recall": 0.7310344827586207
+            },
+            "redright": {
+              "tp": 0,
+              "gt": 1,
+              "recall": 0.0
+            },
+            "redstraight": {
+              "tp": 1,
+              "gt": 1,
+              "recall": 1.0
+            },
+            "yellow": {
+              "tp": 25,
+              "gt": 75,
+              "recall": 0.3333333333333333
+            }
+          },
+          "width": {
+            "16-31": {
+              "tp": 195,
+              "gt": 246,
+              "recall": 0.7926829268292683
+            },
+            "32+": {
+              "tp": 16,
+              "gt": 50,
+              "recall": 0.32
+            },
+            "8-15": {
+              "tp": 367,
+              "gt": 532,
+              "recall": 0.6898496240601504
+            },
+            "<8": {
+              "tp": 304,
+              "gt": 709,
+              "recall": 0.4287729196050776
+            }
+          }
+        }
+      },
+      "tpnet_e2e": {
+        "compatible_gt": 1237,
+        "localized_compatible": 955,
+        "fine_accepted": 761,
+        "correct": 746,
+        "predictions": 1192,
+        "missing_or_wrong": 491,
+        "wrong_or_unmatched": 446,
+        "localization_recall": 0.7720291026677445,
+        "conditional_accuracy": 0.9802890932982917,
+        "conditional_coverage": 0.7968586387434555,
+        "end_to_end_recall": 0.603071948261924,
+        "end_to_end_precision": 0.6258389261744967,
+        "accepted_predictions_all": 917,
+        "accepted_precision_all": 0.8135223555070883,
+        "accepted_off_or_unsupported": 29,
+        "excluded_incompatible_gt": 300,
+        "ignored_matched_incompatible": 203,
+        "red_as_green": 0,
+        "red_gt": 453,
+        "matched_confusion": {
+          "red->red": 189,
+          "yellow->unknown": 18,
+          "green->green": 547,
+          "non_actionable->green": 11,
+          "green->unknown": 31,
+          "non_actionable->unknown": 174,
+          "red->unknown": 145,
+          "yellow->red": 13,
+          "yellow->green": 1,
+          "non_actionable->red": 18,
+          "yellow->yellow": 10,
+          "red->yellow": 1
+        },
+        "per_label": {
+          "yellow": {
+            "gt": 75,
+            "localized": 42,
+            "fine_correct": 10
+          },
+          "red": {
+            "gt": 453,
+            "localized": 335,
+            "fine_correct": 189
+          },
+          "green": {
+            "gt": 709,
+            "localized": 578,
+            "fine_correct": 547
+          }
+        },
+        "per_width": {
+          "<8": {
+            "gt": 614,
+            "localized": 400,
+            "fine_correct": 286
+          },
+          "8-15": {
+            "gt": 416,
+            "localized": 374,
+            "fine_correct": 295
+          },
+          "16-31": {
+            "gt": 172,
+            "localized": 155,
+            "fine_correct": 142
+          },
+          "32+": {
+            "gt": 35,
+            "localized": 26,
+            "fine_correct": 23
+          }
+        },
+        "box_localization_strata": {
+          "aspect": {
+            "compact": {
+              "tp": 296,
+              "gt": 441,
+              "recall": 0.671201814058957
+            },
+            "thin": {
+              "tp": 862,
+              "gt": 1096,
+              "recall": 0.7864963503649635
+            }
+          },
+          "input_min_side": {
+            "16-31": {
+              "tp": 214,
+              "gt": 249,
+              "recall": 0.8594377510040161
+            },
+            "32+": {
+              "tp": 38,
+              "gt": 45,
+              "recall": 0.8444444444444444
+            },
+            "8-15": {
+              "tp": 454,
+              "gt": 530,
+              "recall": 0.8566037735849057
+            },
+            "<8": {
+              "tp": 452,
+              "gt": 713,
+              "recall": 0.6339410939691444
+            }
+          },
+          "input_width": {
+            "16-31": {
+              "tp": 214,
+              "gt": 246,
+              "recall": 0.8699186991869918
+            },
+            "32+": {
+              "tp": 38,
+              "gt": 50,
+              "recall": 0.76
+            },
+            "8-15": {
+              "tp": 455,
+              "gt": 532,
+              "recall": 0.8552631578947368
+            },
+            "<8": {
+              "tp": 451,
+              "gt": 709,
+              "recall": 0.6361071932299013
+            }
+          },
+          "min_side": {
+            "16-31": {
+              "tp": 214,
+              "gt": 249,
+              "recall": 0.8594377510040161
+            },
+            "32+": {
+              "tp": 38,
+              "gt": 45,
+              "recall": 0.8444444444444444
+            },
+            "8-15": {
+              "tp": 454,
+              "gt": 530,
+              "recall": 0.8566037735849057
+            },
+            "<8": {
+              "tp": 452,
+              "gt": 713,
+              "recall": 0.6339410939691444
+            }
+          },
+          "occlusion": {
+            "occluded": {
+              "tp": 12,
+              "gt": 22,
+              "recall": 0.5454545454545454
+            },
+            "visible": {
+              "tp": 1146,
+              "gt": 1515,
+              "recall": 0.7564356435643564
+            }
+          },
+          "state": {
+            "green": {
+              "tp": 578,
+              "gt": 709,
+              "recall": 0.8152327221438646
+            },
+            "greenleft": {
+              "tp": 31,
+              "gt": 37,
+              "recall": 0.8378378378378378
+            },
+            "greenright": {
+              "tp": 2,
+              "gt": 2,
+              "recall": 1.0
+            },
+            "greenstraight": {
+              "tp": 1,
+              "gt": 1,
+              "recall": 1.0
+            },
+            "off": {
+              "tp": 37,
+              "gt": 113,
+              "recall": 0.3274336283185841
+            },
+            "red": {
+              "tp": 335,
+              "gt": 453,
+              "recall": 0.739514348785872
+            },
+            "redleft": {
+              "tp": 130,
+              "gt": 145,
+              "recall": 0.896551724137931
+            },
+            "redright": {
+              "tp": 1,
+              "gt": 1,
+              "recall": 1.0
+            },
+            "redstraight": {
+              "tp": 1,
+              "gt": 1,
+              "recall": 1.0
+            },
+            "yellow": {
+              "tp": 42,
+              "gt": 75,
+              "recall": 0.56
+            }
+          },
+          "width": {
+            "16-31": {
+              "tp": 214,
+              "gt": 246,
+              "recall": 0.8699186991869918
+            },
+            "32+": {
+              "tp": 38,
+              "gt": 50,
+              "recall": 0.76
+            },
+            "8-15": {
+              "tp": 455,
+              "gt": 532,
+              "recall": 0.8552631578947368
+            },
+            "<8": {
+              "tp": 451,
+              "gt": 709,
+              "recall": 0.6361071932299013
+            }
+          }
+        }
+      }
+    }
+  }
+}
