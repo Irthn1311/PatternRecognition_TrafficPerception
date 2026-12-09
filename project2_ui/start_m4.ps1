@@ -6,6 +6,7 @@ param(
     [ValidateRange(2, 10)][int]$CaptureHz = 5,
     [string]$WorldPython,
     [string]$MlPython,
+    [ValidateSet('fp32', 'fp32-lookup')][string]$ExecutionPolicy = 'fp32',
     [switch]$ReuseApi
 )
 
@@ -34,6 +35,7 @@ $saved = @{}
 $variables = @{
     TRAFFIC_PERCEPTION_PROFILE = 'm2f'
     TRAFFIC_M2_DEVICE = 'cuda'
+    TRAFFIC_M2F_EXECUTION = $ExecutionPolicy
     TRAFFIC_API_ORIGIN = "http://127.0.0.1:$ApiPort"
     TRAFFIC_SIM_ORIGIN = "http://127.0.0.1:$BridgePort"
 }
@@ -64,10 +66,11 @@ try {
         $owned += $startedApi
     }
     $registry = Wait-LocalService "http://127.0.0.1:$ApiPort/models" $startedApi
+    $reportedPolicy = if ($registry.full_frame.execution) { $registry.full_frame.execution.policy } else { 'fp32' }
     if (!$registry.instance_id -or $registry.full_frame.status -ne 'ready' -or
         $registry.full_frame.device -ne 'cuda' -or $registry.full_frame.profile -ne 'm2f' -or
-        $registry.full_frame.precision -ne 'FP32') {
-        throw "The M4 launcher requires a ready M2-F CUDA FP32 API. See $logs"
+        $registry.full_frame.precision -ne 'FP32' -or $reportedPolicy -ne $ExecutionPolicy) {
+        throw "The M4 launcher requires a ready M2-F CUDA API with policy $ExecutionPolicy. See $logs"
     }
     $studio = @{
         FilePath = $node
@@ -82,7 +85,7 @@ try {
     Write-Host "Simulation Lab http://127.0.0.1:$PreviewPort/#simulation"
     Write-Host "Logs $logs"
     $bridgeArgs = @('-m','project2_ui.simulator.m4_live','--api-port',"$ApiPort",'--port',"$BridgePort",
-                    '--step-hz',"$StepHz",'--capture-hz',"$CaptureHz",'--receipt',(Join-Path $logs 'bridge_receipt.json'))
+                    '--execution-policy',"$ExecutionPolicy",'--step-hz',"$StepHz",'--capture-hz',"$CaptureHz",'--receipt',(Join-Path $logs 'bridge_receipt.json'))
     & $WorldPython @bridgeArgs
     if ($LASTEXITCODE -ne 0) { throw "MetaDrive bridge exited with code $LASTEXITCODE." }
 }

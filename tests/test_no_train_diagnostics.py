@@ -93,7 +93,7 @@ def test_live_pins_runtime_policy_even_when_model_weights_match(monkeypatch):
         "full_frame": {
             "profile": "m2f", "status": "ready", "device": "cuda", "precision": "FP32",
             "freeze_sha256": FREEZE_SHA, "models": freeze["models"], "model_versions": freeze["model_versions"],
-            "execution": {"policy": "fp32-lookup"},
+            "execution": {"policy": "fp32-lookup"}, "thresholds": freeze["thresholds"],
         },
         **{family: {"status": "ready", "device": "cuda", "sha256": freeze["models"][family]["sha256"]}
            for family in ("sign", "light")},

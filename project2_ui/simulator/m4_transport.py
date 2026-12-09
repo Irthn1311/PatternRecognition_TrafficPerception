@@ -64,7 +64,7 @@ class Perception:
                 (profile["profile"], profile["status"], profile["device"], profile["precision"]) !=
                 ("m2f", "ready", "cuda", "FP32") or
                 not isinstance(execution, dict) or execution.get("policy") != self.execution_policy or
-                profile["freeze_sha256"] != FREEZE_SHA or
+                profile["freeze_sha256"] != FREEZE_SHA or profile.get("thresholds") != wanted["thresholds"] or
                 profile["model_versions"] != wanted["model_versions"] or profile["models"] != wanted["models"] or
                 any(registry[key]["status"] != "ready" or registry[key]["device"] != "cuda" or
                     registry[key]["sha256"] != wanted["models"][key]["sha256"] for key in ("light", "sign"))):

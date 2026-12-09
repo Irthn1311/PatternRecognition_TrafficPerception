@@ -33,11 +33,20 @@ def decode_image(data):
 
 
 def create_app(checkpoint: Path | None = None, *, allow_m0: bool = False,
-               execution_policy: str = "fp32") -> FastAPI:
+               execution_policy: str | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app):
         app.state.instance_id = uuid4().hex
-        app.state.execution_policy = execution_policy
+        selected_policy = execution_policy
+        if selected_policy is None:
+            selected_policy = os.environ.get("TRAFFIC_M2F_EXECUTION", "fp32")
+            if selected_policy not in {"fp32", "fp32-lookup"}:
+                raise ValueError("Use fp32 or fp32-lookup in TRAFFIC_M2F_EXECUTION")
+            if selected_policy == "fp32-lookup" and (
+                    os.environ.get("TRAFFIC_PERCEPTION_PROFILE") != "m2f"
+                    or os.environ.get("TRAFFIC_M2_DEVICE", "cpu") != "cuda"):
+                raise ValueError("fp32-lookup requires the M2-F CUDA profile")
+        app.state.execution_policy = selected_policy
         artifact = checkpoint or Path(os.environ.get("TRAFFIC_SIGN_CHECKPOINT", "checkpoints/m1/sign.pt"))
         app.state.bundle = None
         app.state.model_status = {"model_id": MODEL_VERSION, "status": "missing", "sha256": None,
