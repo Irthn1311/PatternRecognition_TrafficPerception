@@ -14,20 +14,20 @@
   },
   "coco_train_30k": {
     "manifest": "datasets/processed/m2f/coco_train_30k.json",
-    "manifest_sha256": "158ec1598a689d3f24825168b10aeb59964aaeb481a6853aede55ff0137011ba",
-    "total_images": 30000,
+    "manifest_sha256": "6f2a7cd2a67fd0182032648a9f0614f6f734ae2772dea633a0b520d98f4e1b7c",
+    "total_images": 29400,
     "retained_from_m2h": 12000,
-    "added_in_m2f": 18000,
+    "added_in_m2f": 17400,
     "failed_downloads": 0,
     "class_boxes": {
-      "person": 144031,
-      "truck": 9407,
-      "bicycle": 6435,
-      "car": 35153,
-      "bus": 5601,
-      "motorcycle": 7977
+      "person": 141726,
+      "truck": 9169,
+      "bicycle": 6254,
+      "car": 34168,
+      "bus": 5456,
+      "motorcycle": 7744
     },
-    "empty_negative_images": 2760
+    "empty_negative_images": 2712
   },
   "coco_dev_1k_unchanged": {
     "manifest": "datasets/processed/m2h/coco_dev_1k.json",
@@ -38,14 +38,18 @@
     "source": "coco_train2017_heldout_disjoint",
     "val2017_exhaustion_note": "After excluding 1,714 prior M2/M2-R/M2-H val2017 IDs, 0 untouched val2017 images remained for bicycle, bus, and motorcycle. Pre-registered 600 strictly disjoint unseen images from remaining 87,287 untouched train2017 images (0 overlap with coco_train_30k or coco_dev_1k).",
     "plan_path": "datasets/processed/m2f/coco_confirm_f_plan.json",
-    "plan_sha256": "5ab39cfdb1eac6389f7d89d33da187edd6ab44e958b1bff8a3ce2a54a042751a",
+    "plan_sha256": "987ae6a4ae0869fc7674af3efc03acedb2a103e378c6796418da74e1f8f656b6",
     "instances_train2017_sha256": "610fce4944abdeb15354cc765333805529359d12d88f2f711393ca586901d01d",
     "confirm_images": 600,
     "confirm_class_boxes": {
-      "person": 1310,
-      "car": 282
+      "bus": 145,
+      "person": 2305,
+      "car": 985,
+      "truck": 238,
+      "motorcycle": 233,
+      "bicycle": 181
     },
-    "confirm_empty_negatives": 50,
+    "confirm_empty_negatives": 48,
     "confirm_pixels_decoded": false
   },
   "bosch_retained": {
