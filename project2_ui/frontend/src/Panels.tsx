@@ -156,18 +156,20 @@ function drawOverlay(input: Picture, items: OverlayItem[]) {
 }
 
 function layoutOverlay(input: Picture, rows: BoxRow[], size: number, selected: number | null | undefined,
-  hovered: number | null | undefined): OverlayItem[] {
+  hovered: number | null | undefined, compact: boolean): OverlayItem[] {
   if (!rows.length) return []
   const context = document.createElement('canvas').getContext('2d')
   if (context) context.font = font.replace('size', String(size))
   const measure = (text: string) => context?.measureText(text).width ?? text.length * size
   const height = Math.min(input.height, size * 1.4)
-  return rows.map(({ row, index }) => {
+  const items = rows.map(({ row, index }) => {
     const [x, y] = row.bbox_xyxy_px
     const active = selected === index || hovered === index
     const fullLabel = overlayLabel(row)
     const capacity = Math.min(input.width * .72, 36 * size)
-    const label = fitLabel(fullLabel, measure, capacity - size * .76)
+    const short = row.coarse_class === 'traffic_sign' ? fineLabel(row) :
+      row.coarse_class === 'traffic_light' ? 'Đèn · ' + fineLabel(row) : className(row.coarse_class)
+    const label = fitLabel(compact ? short : fullLabel, measure, capacity - size * .76)
     const width = Math.min(input.width, measure(label) + size * .76)
     return { row, index, active, color: boxColor(row), label, fullLabel, size, height, width,
       show: !!label && (active || rows.length <= 8),
@@ -175,11 +177,30 @@ function layoutOverlay(input: Picture, rows: BoxRow[], size: number, selected: n
       y: Math.max(0, Math.min(y >= height ? y - height : y, input.height - height)),
       stroke: (active ? 3 : 1.5) * size / 12 }
   })
+  if (compact) {
+    const placed: OverlayItem[] = []
+    for (const item of [...items].sort((a, b) => Number(b.active) - Number(a.active))) {
+      if (!item.show) continue
+      const anchor = item.y
+      const fits = [0, -1, 1, -2, 2, -3, 3].map(offset =>
+        Math.max(0, Math.min(anchor + offset * (height + 2), input.height - height)))
+      const y = fits.find(top => placed.every(other =>
+        item.x + item.width + 2 <= other.x || other.x + other.width + 2 <= item.x ||
+        top + height + 1 <= other.y || other.y + other.height + 1 <= top))
+      if (y === undefined) item.show = false
+      else {
+        item.y = y
+        placed.push(item)
+      }
+    }
+  }
+  return items
 }
 
-export function PictureStage({ input, rows = [], selection, canExport = false, onDrop, placeholder, overlayEnabled = true, title = 'Khung quan sát' }: {
+export function PictureStage({ input, rows = [], selection, canExport = false, onDrop, placeholder, overlayEnabled = true,
+  compactLabels = false, title = 'Khung quan sát' }: {
   input: Picture | null; rows?: BoxRow[]; selection?: Selection; canExport?: boolean
-  onDrop?: (file: File) => void; placeholder?: string; overlayEnabled?: boolean; title?: string
+  onDrop?: (file: File) => void; placeholder?: string; overlayEnabled?: boolean; title?: string; compactLabels?: boolean
 }) {
   const viewport = useRef<HTMLDivElement>(null)
   const dragOrigin = useRef<{ x: number; y: number; baseX: number; baseY: number } | null>(null)
@@ -197,8 +218,8 @@ export function PictureStage({ input, rows = [], selection, canExport = false, o
   const fit = input && fitRect(input.width, input.height, size.w, size.h, zoom)
   const textSize = input && fit && fit.width > 0 ? 12 * input.width / fit.width : 12
   const selected = selection?.selected, hovered = selection?.hovered
-  const items = useMemo(() => input && boxes ? layoutOverlay(input, rows, textSize, selected, hovered) : [],
-    [input, boxes, rows, textSize, selected, hovered])
+  const items = useMemo(() => input && boxes ? layoutOverlay(input, rows, textSize, selected, hovered, compactLabels) : [],
+    [input, boxes, rows, textSize, selected, hovered, compactLabels])
   function startPan(event: ReactPointer) {
     if (zoom <= 1 || (event.target as Element).closest('[data-box]')) return
     event.currentTarget.setPointerCapture(event.pointerId)

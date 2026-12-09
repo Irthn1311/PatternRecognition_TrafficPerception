@@ -221,7 +221,8 @@ export function LiveSimulation() {
     <div className="live-toolbar">
       <div className="live-controls">
         <label htmlFor="live-scene">Cảnh</label>
-        <select id="live-scene" value={scene} disabled={busy || !canStart} onChange={e => setScene(e.target.value)}>
+        <select id="live-scene" value={!canStart && bridge?.scene ? bridge.scene : scene}
+          disabled={busy || !canStart} onChange={e => setScene(e.target.value)}>
           {Object.entries(sceneNames).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
         </select>
         <button className="button compact primary" disabled={busy || !(canStart || state === 'paused')}
@@ -262,7 +263,7 @@ export function LiveSimulation() {
         <section className="live-analysis">
           <header><span><Radio size={16}/> {review ? 'Khung hình xem lại' : 'Khung hình đã phân tích'}</span>
             {parsed && <code>#{parsed.frame.capture_seq} · {parsed.frame.scene}</code>}</header>
-          <PictureStage input={shown?.picture ?? null} rows={rows} selection={selection} canExport
+          <PictureStage input={shown?.picture ?? null} rows={rows} selection={selection} canExport compactLabels
             placeholder="Đang chờ khung hình phân tích" title="Ảnh đúng thời điểm nhận dạng"/>
           {parsed && <div className="live-timing">
             <span>{numberLabel(parsed.capture_response_ms)} ms từ chụp đến phản hồi</span>
