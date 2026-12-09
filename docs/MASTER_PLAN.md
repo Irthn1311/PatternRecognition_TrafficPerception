@@ -1,5 +1,9 @@
 # Master plan v1.2-M3 — TrafficPerception
 
+## M3-I integration decision — 2026-12-09 (active on integration branch)
+
+M2-F training and package closure approved at f35db13758aa9f4d1b2f3e513110ee202437733a, M3-R core accepted at 77e1110a4c23141cde0e69512dd950b4d063f3cf, independent visual review pending local screenshots. Both final ZIPs transferred to laptop. TASK-04I integrates pinned model and app histories on a separate branch, verifies actual archives and frozen code, completes three course projects on Windows using final m2f, updates research/actual notebook and tests/benchmark. No retrain or thresholds change. M4 live simulation and M6 final Word/ZIP after review. Preserve old source refs and evidence. See docs/tasks/M3_I_FINAL_MODEL_INTEGRATION.md.
+
 ## M3-R decision — 2026-12-09 (active on application branch)
 
 M3 functional core accepted scoped, independent UI screenshot review pending. TASK-04R is one bounded product quality pass: robust readiness/outage/session handling, exact analyzed-snapshot replay, visual label/UX refinement, model profile integration seam and reproducible launch. Preserve M2-H weights and receipts, M3 historical evidence, three course projects; no retrain or new research. M2-F desktop independent, actual integration after approval; M4/M5 live world/controller and M6 final Word/ZIP later. See docs/tasks/M3_R_PRODUCT_POLISH.md and docs/reviews/M3_INDEPENDENT_REVIEW.md.
