@@ -1,0 +1,56 @@
+{
+  "timestamp_utc": "2026-12-09T05:43:32.918786+00:00",
+  "bdd100k_probe": {
+    "url": "https://dl.cv.ethz.ch/bdd100k/data/",
+    "returncode": 6,
+    "status_line": "",
+    "stderr": ""
+  },
+  "bosch_zenodo_test_probe": {
+    "url": "https://zenodo.org/records/12706046/files/dataset_test_rgb.zip?download=1",
+    "returncode": 0,
+    "status_line": "HTTP/1.1 403 Forbidden",
+    "stderr": ""
+  },
+  "coco_train_30k": {
+    "manifest": "datasets/processed/m2f/coco_train_30k.json",
+    "manifest_sha256": "158ec1598a689d3f24825168b10aeb59964aaeb481a6853aede55ff0137011ba",
+    "total_images": 30000,
+    "retained_from_m2h": 12000,
+    "added_in_m2f": 18000,
+    "failed_downloads": 0,
+    "class_boxes": {
+      "person": 144031,
+      "truck": 9407,
+      "bicycle": 6435,
+      "car": 35153,
+      "bus": 5601,
+      "motorcycle": 7977
+    },
+    "empty_negative_images": 2760
+  },
+  "coco_dev_1k_unchanged": {
+    "manifest": "datasets/processed/m2h/coco_dev_1k.json",
+    "manifest_sha256": "b834ac9b295abbe1913cc2b902b242c05b1ed3af947fd3f586b40114df9e1967",
+    "images": 1000
+  },
+  "coco_confirm_f_preregistration": {
+    "source": "coco_train2017_heldout_disjoint",
+    "val2017_exhaustion_note": "After excluding 1,714 prior M2/M2-R/M2-H val2017 IDs, 0 untouched val2017 images remained for bicycle, bus, and motorcycle. Pre-registered 600 strictly disjoint unseen images from remaining 87,287 untouched train2017 images (0 overlap with coco_train_30k or coco_dev_1k).",
+    "plan_path": "datasets/processed/m2f/coco_confirm_f_plan.json",
+    "plan_sha256": "5ab39cfdb1eac6389f7d89d33da187edd6ab44e958b1bff8a3ce2a54a042751a",
+    "instances_train2017_sha256": "610fce4944abdeb15354cc765333805529359d12d88f2f711393ca586901d01d",
+    "confirm_images": 600,
+    "confirm_class_boxes": {
+      "person": 1310,
+      "car": 282
+    },
+    "confirm_empty_negatives": 50,
+    "confirm_pixels_decoded": false
+  },
+  "bosch_retained": {
+    "train_manifest": "datasets/processed/m2h/bosch_train.json",
+    "dev_manifest": "datasets/processed/m2h/bosch_dev.json",
+    "note": "Reusing verified 2,070 Bosch train (7,060 boxes) + 732 Bosch dev (1,537 boxes) + CARLA train."
+  }
+}

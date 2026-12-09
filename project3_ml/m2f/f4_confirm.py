@@ -27,6 +27,7 @@ RESULTS_F = Path("results/m2f")
 FREEZE_PATH = RESULTS_F / "freeze.json"
 
 COCO_VAL_HTTPS = "https://s3.amazonaws.com/images.cocodataset.org/val2017/"
+COCO_TRAIN_HTTPS = "https://s3.amazonaws.com/images.cocodataset.org/train2017/"
 
 FROZEN_CODE_FILES = [
     "perception_core/m2f_runtime.py",
@@ -41,11 +42,12 @@ def _git_head() -> str:
     return subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
 
 
-def _download_val_https(file_name: str, out_dir: Path) -> tuple[str, bool]:
+def _download_confirm_https(file_name: str, out_dir: Path, source: str) -> tuple[str, bool]:
     dest = out_dir / file_name
     if dest.exists() and dest.stat().st_size > 1000:
         return file_name, True
-    url = COCO_VAL_HTTPS + file_name
+    base = COCO_TRAIN_HTTPS if "train2017" in source else COCO_VAL_HTTPS
+    url = base + file_name
     for _ in range(3):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "TrafficPerception-F4/1.0"})
@@ -212,12 +214,12 @@ def run_paired_confirmation(freeze_commit: str) -> dict:
     ver = verify_freeze_fail_closed(freeze, freeze_commit)
     print(f"[F4] Fail-closed freeze verification PASS: {ver}", flush=True)
 
-    # Materialize 600 fresh untouched COCO val2017 images over S3 HTTPS
+    # Materialize 600 fresh untouched COCO confirmation images over S3 HTTPS
     coco_plan = json.loads((PROCESSED_F / "coco_confirm_f_plan.json").read_text(encoding="utf-8"))
     coco_dir = PROCESSED_F / "confirm_coco_f"
     coco_dir.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(max_workers=24) as pool:
-        futs = [pool.submit(_download_val_https, r["file_name"], coco_dir) for r in coco_plan]
+        futs = [pool.submit(_download_confirm_https, r["file_name"], coco_dir, r["source"]) for r in coco_plan]
         ok = {fn for fn, status in (f.result() for f in futs) if status}
     coco_rows = []
     for r in coco_plan:
