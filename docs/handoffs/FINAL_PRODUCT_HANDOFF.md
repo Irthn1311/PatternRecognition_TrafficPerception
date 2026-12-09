@@ -34,3 +34,7 @@ Hồi quy ghi 80 pytest, 18 Vitest và 19 Edge legacy PASS. Test Edge thứ 20 c
 3. Giữ [các vấn đề mở](../OPEN_ISSUES_AND_NEXT_STEPS.md) làm phạm vi phát triển của nhóm nhận. Khi cần bản mốc cũ, dùng [05R tại 5bcbe817](https://github.com/Irthn1311/PatternRecognition_TrafficPerception/tree/5bcbe817) với tài nguyên đã chuyển giao lúc đó.
 
 **STOP_FOR_TEAM_TRANSFER**.
+
+## Kiểm tra sau bàn giao
+
+Đợt không huấn luyện có benchmark mới, kiểm định điều khiển dựa trên RGB và chạy lại J01 sau bản sửa xe đỏ. Điểm đóng băng và các bảng nghiệm thu lịch sử ở trên dùng để đối chứng. [Báo cáo bổ sung](../POST_HANDOFF_NO_TRAIN_RESULTS.md) · [Bằng chứng](../../results/post_handoff_no_train/).

@@ -23,3 +23,5 @@ flowchart LR
 ```
 
 Khi đưa số vào báo cáo, ghi đơn vị, cohort, kiểu trung bình và mốc validation/test. Thời gian GPU desktop và laptop cần bảng riêng. J01 cho thấy tác động của một dự đoán vào ga/phanh trong mô phỏng và ghi cả va chạm. [So sánh model](EXPERIMENTS.md) · [Nghiệm thu J01](handoffs/FINAL_PRODUCT_HANDOFF.md).
+
+Đợt sau bàn giao có benchmark ghép cặp trên RTX 3050 Ti và các cảnh kiểm chứng lead/người đi bộ riêng. Dùng phần performance cho latency và parity trên gallery. Dùng phần control cho sai số có điều kiện, lượt mất detection, hành vi phanh, kết cục và giới hạn trong mô phỏng. [Phương pháp và bằng chứng](POST_HANDOFF_NO_TRAIN_RESULTS.md).

@@ -87,3 +87,5 @@ Mở [notebook](../project3_ml/notebooks/final_product_recognition.ipynb), chọ
 - Cần reset tên receipt local: chọn tên mới sau `--receipt`. File lịch sử ở `results/m3i/` dùng để đối chiếu.
 
 [Handoff kỹ thuật](handoffs/FINAL_PRODUCT_HANDOFF.md) · [API](API.md) · [Nguồn báo cáo](TEAM_REPORT_SOURCE.md) · [Giới hạn](OPEN_ISSUES_AND_NEXT_STEPS.md).
+
+Thử nghiệm không huấn luyện sau bàn giao có bằng chứng riêng. Cách chạy Studio và cấu hình M2-F CUDA FP32 mặc định dùng để trình diễn J01 ở trên. Các cảnh lead/người đi bộ dùng công cụ chẩn đoán riêng. [Kết quả và lệnh tái lập](POST_HANDOFF_NO_TRAIN_RESULTS.md).
