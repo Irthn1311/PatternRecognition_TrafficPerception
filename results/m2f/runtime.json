@@ -1,0 +1,72 @@
+{
+  "timestamp_utc": "2026-12-09T08:05:40.167276+00:00",
+  "desktop": "RTX 5060 Ti 16GB / i5-14600KF / 32GB RAM",
+  "transport": "Real Uvicorn TCP loopback HTTP (httpx client -> 127.0.0.1)",
+  "sample_count": 15,
+  "benchmarks": {
+    "m2f_cuda": {
+      "profile": "m2f",
+      "device": "cuda",
+      "transport": "uvicorn_tcp_loopback",
+      "server_load_sec": 1.61,
+      "true_cold_http_ms": 400.32,
+      "warmup": 12,
+      "iterations": 100,
+      "http_p50_ms": 152.72,
+      "http_p95_ms": 175.57,
+      "http_mean_ms": 134.56,
+      "throughput_fps": 7.43,
+      "component_p50_ms": {
+        "general": 20.01,
+        "sign_detector": 32.27,
+        "light_detector": 86.43,
+        "traffic_sign_classification": 0.85,
+        "traffic_light_classification": 0.61
+      },
+      "component_p95_ms": {
+        "general": 21.68,
+        "sign_detector": 35.56,
+        "light_detector": 91.06,
+        "traffic_sign_classification": 0.99,
+        "traffic_light_classification": 0.83
+      },
+      "device_vram_used_mib": 1723,
+      "server_rss_gib": 2.144,
+      "models_ready": true,
+      "malformed_422_ok": true,
+      "frame_session_200_409_ok": true
+    },
+    "m2h_cuda": {
+      "profile": "m2h",
+      "device": "cuda",
+      "transport": "uvicorn_tcp_loopback",
+      "server_load_sec": 1.85,
+      "true_cold_http_ms": 400.44,
+      "warmup": 12,
+      "iterations": 100,
+      "http_p50_ms": 162.22,
+      "http_p95_ms": 182.39,
+      "http_mean_ms": 140.97,
+      "throughput_fps": 7.09,
+      "component_p50_ms": {
+        "general": 21.64,
+        "sign_detector": 33.01,
+        "light_detector": 93.52,
+        "traffic_sign_classification": 0.83,
+        "traffic_light_classification": 0.67
+      },
+      "component_p95_ms": {
+        "general": 22.94,
+        "sign_detector": 35.91,
+        "light_detector": 96.52,
+        "traffic_sign_classification": 0.99,
+        "traffic_light_classification": 0.89
+      },
+      "device_vram_used_mib": 1699,
+      "server_rss_gib": 2.091,
+      "models_ready": true,
+      "malformed_422_ok": true,
+      "frame_session_200_409_ok": true
+    }
+  }
+}

@@ -7,3 +7,14 @@ results/m3/*.json text eol=lf
 results/m3r/*.json text eol=lf
 results/m3r/*.md text eol=lf
 project3_ml/notebooks/m3_course_recognition.ipynb text eol=lf
+results/m2f/*.json text eol=lf
+# The published M2-F curve CSV blobs use CRLF and their hashes are immutable.
+results/m2f/*.csv -text whitespace=cr-at-eol
+results/m3i/*.json text eol=lf
+project3_ml/notebooks/m2f_final_model.ipynb text eol=lf
+project3_ml/notebooks/final_course_recognition.ipynb text eol=lf
+perception_core/m2f_runtime.py text eol=lf
+perception_core/tpnet_runtime.py text eol=lf
+project3_ml/m2f/model_f.py text eol=lf
+project3_ml/m2f/f4_confirm.py text eol=lf
+project3_ml/m2r/metrics.py text eol=lf

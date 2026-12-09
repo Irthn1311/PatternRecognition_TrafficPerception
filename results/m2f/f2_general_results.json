@@ -1,0 +1,98 @@
+{
+  "timestamp_utc": "2026-12-09T07:57:06.075703+00:00",
+  "checkpoint": "checkpoints/m2f/tpnet_m_general_f2.pt",
+  "checkpoint_sha256": "2767231c0bdef6498574216ba16d956e5465f3062259eec02f2c7a6bdd13e1ca",
+  "parent_checkpoint": "checkpoints/m2h/h4/tpnet_m_coco12k_960.pt",
+  "parent_sha256": "1bc7173397900c6bc6bd7f15914afda4f5fa86411160ee6dd5cac7b9b528fbc0",
+  "train_images": 29400,
+  "dev_images": 1000,
+  "epochs_completed": 25,
+  "best_epoch": 14,
+  "total_optimizer_steps": 20425,
+  "elapsed_sec": 5739.3,
+  "peak_allocated_mib": 2450.0,
+  "peak_reserved_mib": 4294.0,
+  "beta_sweep_dev": {
+    "0.0": {
+      "macro_ap50": 0.52469,
+      "macro_ap50_95": 0.28246,
+      "per_class_ap50": {
+        "person": 0.64413,
+        "bicycle": 0.41569,
+        "car": 0.54202,
+        "motorcycle": 0.55869,
+        "bus": 0.67282,
+        "truck": 0.31478
+      }
+    },
+    "0.5": {
+      "macro_ap50": 0.52933,
+      "macro_ap50_95": 0.28643,
+      "per_class_ap50": {
+        "person": 0.64725,
+        "bicycle": 0.42356,
+        "car": 0.54634,
+        "motorcycle": 0.56218,
+        "bus": 0.67796,
+        "truck": 0.31869
+      }
+    },
+    "1.0": {
+      "macro_ap50": 0.53161,
+      "macro_ap50_95": 0.28852,
+      "per_class_ap50": {
+        "person": 0.6469,
+        "bicycle": 0.42598,
+        "car": 0.54631,
+        "motorcycle": 0.56806,
+        "bus": 0.68197,
+        "truck": 0.32046
+      }
+    }
+  },
+  "selected_qual_beta": 1.0,
+  "dev_macro_ap50": 0.53161,
+  "dev_macro_ap50_95": 0.28852,
+  "dev_macro_recall": 0.46652,
+  "dev_macro_precision": 0.66694,
+  "selected_thresholds": {
+    "person": 0.2,
+    "bicycle": 0.15,
+    "car": 0.2,
+    "motorcycle": 0.2,
+    "bus": 0.2,
+    "truck": 0.15
+  },
+  "per_class_dev_operating": {
+    "person": {
+      "threshold": 0.2,
+      "recall": 0.52565,
+      "precision": 0.79473
+    },
+    "bicycle": {
+      "threshold": 0.15,
+      "recall": 0.40097,
+      "precision": 0.55955
+    },
+    "car": {
+      "threshold": 0.2,
+      "recall": 0.45318,
+      "precision": 0.72192
+    },
+    "motorcycle": {
+      "threshold": 0.2,
+      "recall": 0.45052,
+      "precision": 0.77411
+    },
+    "bus": {
+      "threshold": 0.2,
+      "recall": 0.56739,
+      "precision": 0.76765
+    },
+    "truck": {
+      "threshold": 0.15,
+      "recall": 0.40142,
+      "precision": 0.3837
+    }
+  }
+}

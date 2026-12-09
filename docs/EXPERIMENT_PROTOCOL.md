@@ -1,5 +1,9 @@
 # Experiment protocol v1.1
 
+## Active M2-F amendment — 2026-12-09
+
+User explicitly stops multi-seed and broad ablation campaigns. H/M1 existing comparisons retained. M2-F optimizes selected own-trained model with one fixed seed per new configuration, expanded train data, measured hardware throughput, validation-only checkpoint/threshold selection, and a locked fresh paired confirmation on available valid sources. Do not train or tune on any past confirmation. Preserve H history; verify freeze code, model and plan hashes fail-closed; report source/block/state/size/count and precision denominators, no claim of independent Bosch result when blocked. No causal claims for combined optimization, no extra seed study required. Follow docs/tasks/M2_F_FINAL_MODEL.md when conflicts with old H research requirements.
+
 Active H task amendment (2026-12-08): TPNet scratch own backbone/FPN/head/assignment/loss, T0–T6 as defined in docs/tasks/M2_H_TPNET.md; external pretrained detectors reference only. Active desktop execution profile supersedes laptop rules. Fresh disjoint confirmation after push freeze; prior M1/M2/M2-R heldouts archived only, no selection or training on them. Partial annotation, state support, precision denominator, paired metrics, seed and source provenance per H task. Historical protocol below retains previous definitions for reproduction; do not overwrite historical results.
 
 Status: proposed, to be frozen after dataset audit and pilot, before official test.

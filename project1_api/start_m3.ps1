@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('m2', 'm2r', 'm2h')][string]$Profile = 'm2h',
+    [ValidateSet('m2', 'm2r', 'm2h', 'm2f')][string]$Profile = 'm2f',
     [ValidateSet('cuda', 'cpu')][string]$Device = 'cuda',
     [ValidateRange(1, 65535)][int]$Port = 8000,
     [string]$Python

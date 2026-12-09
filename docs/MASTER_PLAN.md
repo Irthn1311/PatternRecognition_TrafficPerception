@@ -12,6 +12,10 @@ M3 functional core accepted scoped, independent UI screenshot review pending. TA
 
 User quyết định phát triển sản phẩm trên laptop Windows với Codex, desktop Linux RTX5060Ti tiếp tục M2-F độc lập. M3 xuất phát từ M2-H fdd44559, model bundle chuyển về laptop; giữ API/DetectionResult contract ổn định, tích hợp profile M2-F sau khi hoàn thành và kiểm định. Ba project bắt buộc: Python REST API input/output JSON thực, UI gọi API, notebook xây dựng/huấn luyện/đánh giá/chọn model với >=3 thử nghiệm đã có. Báo cáo Word và nộp cuối M6, M3 chuẩn bị evidence. Không retrain, không đa seed, không sửa SAC, M4 world/M5 supervisor sau. M3 task và design là nguồn ưu tiên, các phần lịch sử giữ để truy vết.
 
+## Cập nhật điều hành M2-F — 2026-12-09 (lịch sử huấn luyện)
+
+TASK-03F mở rộng dữ liệu thực, tối ưu pipeline desktop và fine-tune general, light từ checkpoint tự huấn luyện. TPNet-Sign và E3 được giữ nguyên. Checkpoint được chọn bằng dev trước đánh giá xác nhận. [Handoff M2-F](handoffs/M2_F_HANDOFF.md).
+
 ## Cập nhật điều hành 2026-12-08 (ưu tiên hiện hành)
 
 User yêu cầu mô hình do nhóm tự thiết kế và tự huấn luyện từ đầu, tăng chất lượng nhận dạng trước UI. RTX5060Ti16GB Linux RAM32GB là máy chính duy nhất; bỏ laptop-first. M0/M1 đã nghiệm thu phạm vi, M2/M2-R baseline chức năng và cải thiện paired nhưng chất lượng PARTIAL. Mốc H0–H6 TPNet thay thế các ý định M2-H pretrained, đọc docs/tasks/M2_H_TPNET.md và execution profile. Project3 training/ablation, Project1 model thật, Project2 app là yêu cầu cốt lõi; M4 demo A và M5 điều khiển B là mở rộng không chặn nộp khi môn học đủ. Không RL training. SAC mới 75d3934 cần 409D encoder ->818D temporal + TTC, không mặc định tương thích world mới. Các phần bên dưới là kế hoạch gốc giữ để truy vết, khi mâu thuẫn ưu tiên cập nhật này và task hiện hành.

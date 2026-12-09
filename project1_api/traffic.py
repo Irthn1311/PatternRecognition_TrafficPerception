@@ -15,9 +15,10 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 from starlette.concurrency import run_in_threadpool
 
 from perception_core.contracts import FrameIdentity
+from project1_api.final_model import FREEZE, FREEZE_SHA256, read_approved_freeze
 from project3_ml.gtsrb import sha256
 
-SUPPORTED_PROFILES = ("m2", "m2r", "m2h")
+SUPPORTED_PROFILES = ("m2", "m2r", "m2h", "m2f")
 
 
 class FrameMeta(BaseModel):
@@ -93,7 +94,7 @@ def load_traffic(app):
     app.state.light = None
     app.state.full_frame = None
     profile = os.environ.get("TRAFFIC_PERCEPTION_PROFILE", "m2")
-    app.state.sessions = Sessions(refined=profile in {"m2r", "m2h"})
+    app.state.sessions = Sessions(refined=profile in {"m2r", "m2h", "m2f"})
     app.state.admission = BoundedSemaphore(4)
     status = {"light": {"status": "missing"},
               "full_frame": {"status": "missing", "profile": profile, "available_categories": []}}
@@ -103,6 +104,9 @@ def load_traffic(app):
         return
     if profile == "m2h":
         load_tpnet(app, status)
+        return
+    if profile == "m2f":
+        load_m2f(app, status)
         return
     if profile != "m2":
         status["full_frame"].update(status="unavailable", profile=profile)
@@ -238,6 +242,75 @@ def load_tpnet(app, status):
             except (ImportError, OSError, ValueError, TypeError, RuntimeError, KeyError, AttributeError,
                     EOFError, pickle.UnpicklingError):
                 pass
+
+
+def load_m2f(app, status):
+    frame = status["full_frame"]
+    path = Path(os.environ.get("TRAFFIC_M2F_FREEZE", FREEZE))
+    try:
+        config = read_approved_freeze(path)
+    except (OSError, ValueError):
+        missing = not path.is_file()
+        frame.update(status="missing" if missing else "unavailable",
+                     reason="freeze_missing" if missing else "freeze_invalid")
+        app.state.model_status.update(status="unavailable", sha256=None)
+        app.state.bundle = None
+        return
+    frame["freeze_sha256"] = FREEZE_SHA256
+    if app.state.bundle and app.state.model_status["sha256"] != config["models"]["sign"]["sha256"]:
+        app.state.model_status.update(status="invalid", sha256=None)
+        app.state.bundle = None
+    device = os.environ.get("TRAFFIC_M2_DEVICE", "cuda")
+    try:
+        import torch
+        from perception_core.light import LIGHT_LABELS
+        from perception_core.m2f_runtime import LightModelF, build_m2f_engine
+
+        if device not in {"cpu", "cuda"} or (device == "cuda" and not torch.cuda.is_available()):
+            frame.update(status="unavailable", reason="device_unavailable")
+            status["light"].update(status="unavailable")
+            return
+    except (ImportError, OSError, RuntimeError):
+        frame.update(status="unavailable", reason="runtime_unavailable")
+        status["light"].update(status="unavailable")
+        return
+
+    def publish_light(light):
+        status["light"] = {
+            "status": "ready", "model_id": config["model_versions"][-1],
+            "sha256": config["models"]["light"]["sha256"], "device": device, "labels": LIGHT_LABELS,
+            "preprocess": {"size_hw": [64, 32], "resize": "PIL bilinear", "normalization": light.stats,
+                           "pad_ratio": light.pad_ratio},
+            "threshold": light.threshold,
+            "per_state_thresholds": {label: light.per_state[index] for index, label in enumerate(LIGHT_LABELS[:3])},
+        }
+        app.state.light = light
+
+    load_errors = (OSError, ValueError, TypeError, RuntimeError, KeyError, AttributeError, EOFError, pickle.UnpicklingError)
+    try:
+        if app.state.bundle is None:
+            raise ValueError("M2-F requires the verified sign weights")
+        sign, stats = app.state.bundle
+        engine = build_m2f_engine(config, device, sign, stats)
+        publish_light(engine.light)
+        app.state.full_frame = engine
+        app.state.model_status["device"] = device
+        frame.update(
+            status="ready", device=device, precision=config["precision"],
+            available_categories=config["full_frame_categories"], models=config["models"],
+            model_versions=config["model_versions"], thresholds=config["thresholds"],
+            roi_caps=config.get("roi_caps", {}), scratch_primary=True,
+        )
+    except load_errors:
+        frame.update(status="unavailable", reason="checkpoint_or_runtime_unavailable")
+        status["light"].update(status="unavailable")
+        try:
+            artifact = config["models"]["light"]
+            checkpoint = Path(artifact["path"])
+            if sha256(checkpoint) == artifact["sha256"]:
+                publish_light(LightModelF(checkpoint, device))
+        except load_errors:
+            pass
 
 
 def register_traffic(app, decode, max_bytes):
