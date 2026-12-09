@@ -27,6 +27,7 @@ project3_ml/m2f/f4_confirm.py text eol=lf
 project3_ml/m2r/metrics.py text eol=lf
 docs/PRODUCT_JOURNEY_PROTOCOL.md text eol=lf
 demo_gallery/manifest.json text eol=lf
+demo_gallery/README.md text eol=lf
 project3_ml/notebooks/final_product_recognition.ipynb text eol=lf
 results/product_demo/**/*.json text eol=lf
 results/product_demo/**/*.ipynb text eol=lf

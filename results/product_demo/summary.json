@@ -1,0 +1,179 @@
+{
+  "state": "TEAM_TRANSFER_READY_SCOPED",
+  "stop": "STOP_FOR_TEAM_TRANSFER",
+  "branch": "feat/product-demo-final",
+  "starting_commit": "3c6f8874cdcf8732d33ac4496699fa5c098c2e99",
+  "tested_application_commit": "df536ea8f55800badba83a6e188e93c7565708c0",
+  "tested_terminal_view_commit": "948fe7edab61b0cbb2d71b5c8a0f4227be7db836",
+  "primary_evidence_commit": "5f27f83747f6ec7ed3dcf8d1f5408e4b1611d0a5",
+  "gates": {
+    "A1": {
+      "status": "PASS",
+      "evidence": "visual-audit.md",
+      "scope": "Six workspaces at three viewport widths."
+    },
+    "A2": {
+      "status": "PASS",
+      "evidence": "feasibility.json",
+      "scope": "Seven development frames. Geometry-derived ROI for diagnosis."
+    },
+    "B1": {
+      "status": "PASS",
+      "evidence": "journey-metrics.json",
+      "scope": "165 m and two actual two-lane-per-direction junctions; route outcome evaluated in B5."
+    },
+    "B2": {
+      "status": "PASS",
+      "evidence": "browser-product.json",
+      "scope": "Chase, driver and hood RGB; overhead derived from simulator geometry."
+    },
+    "B3": {
+      "status": "PASS",
+      "evidence": "browser-product.json",
+      "scope": "Live lifecycle, playback and view switches; one pending and one in-flight inference."
+    },
+    "B4": {
+      "status": "PARTIAL",
+      "evidence": "journey-metrics.json",
+      "scope": "Synchronous STOP and traffic-light decisions. No range-aware pedestrian/lead action."
+    },
+    "B5": {
+      "status": "PARTIAL",
+      "evidence": "journey-metrics.json",
+      "scope": "All four predeclared attempts retained; no successful full completion."
+    },
+    "C": {
+      "status": "PASS",
+      "evidence": "browser-product.json",
+      "scope": "46 samples: 14 images, 19 signs, 9 light samples and 4 videos."
+    },
+    "D1": {
+      "status": "PASS",
+      "evidence": [
+        "api-cpu.json",
+        "api-cuda.json"
+      ],
+      "scope": "All four endpoints on each device, plus 92 sample/thumbnail link reads per API."
+    },
+    "D2": {
+      "status": "PASS",
+      "evidence": "notebook/receipt.json",
+      "scope": "Six CPU code cells, five frozen weights and training NOT_RUN."
+    },
+    "D3": {
+      "status": "PASS",
+      "evidence": "../../docs/EXPERIMENTS.md"
+    },
+    "D4": {
+      "status": "PASS",
+      "evidence": "../../docs/TEAM_REPORT_SOURCE.md"
+    },
+    "E1": {
+      "status": "PASS",
+      "evidence": "tests.json",
+      "scope": "New Windows worktree on the same laptop, npm ci, verified existing interpreters, original M2-F bundles and upstream TRAIN sample. Teammate PCs NOT_RUN."
+    },
+    "E2": {
+      "status": "PASS",
+      "evidence": "bundle-restore.json",
+      "scope": "Two original bundles verified and stored separately."
+    },
+    "E3": {
+      "status": "PASS",
+      "evidence": "../../docs/handoffs/FINAL_PRODUCT_HANDOFF.md"
+    },
+    "E4": {
+      "status": "PASS",
+      "evidence": [
+        "integrity.json",
+        "SHA256SUMS.txt"
+      ]
+    }
+  },
+  "locked_attempts": [
+    {
+      "id": "A0",
+      "mode": "observe",
+      "frames": 107,
+      "actions": 0,
+      "travelled_m": 164.66456604003906,
+      "wall_s": 74.46799999999712,
+      "simulation_s": 42.8,
+      "outcome": "collision"
+    },
+    {
+      "id": "B0",
+      "mode": "synchronous",
+      "frames": 167,
+      "actions": 167,
+      "travelled_m": 164.64306640625,
+      "wall_s": 132.23400000000038,
+      "simulation_s": 50.1,
+      "outcome": "collision"
+    },
+    {
+      "id": "B1",
+      "mode": "synchronous",
+      "frames": 167,
+      "actions": 167,
+      "travelled_m": 164.64306640625,
+      "wall_s": 127.6720000000023,
+      "simulation_s": 50.1,
+      "outcome": "collision"
+    },
+    {
+      "id": "B2",
+      "mode": "synchronous",
+      "frames": 185,
+      "actions": 185,
+      "travelled_m": 154.4478302001953,
+      "wall_s": 145.125,
+      "simulation_s": 55.5,
+      "outcome": "wall_limit"
+    }
+  ],
+  "j01_behaviors": {
+    "stop": {
+      "status": "PASS",
+      "runs": "3/3"
+    },
+    "red_hold": {
+      "status": "PASS",
+      "scope": "B2 only",
+      "decisions": 18
+    },
+    "yellow_hold": {
+      "status": "PASS",
+      "scope": "B2 only",
+      "decisions": 6
+    },
+    "green_release": {
+      "status": "PASS",
+      "runs": "3/3"
+    },
+    "unavailable_api": {
+      "status": "PASS",
+      "evidence": "journey-offline.json"
+    },
+    "unknown_with_ready_api": {
+      "status": "NOT_RUN",
+      "note": "Guard has unit coverage. No unknown-hold event occurred in the locked live attempts."
+    },
+    "pedestrian_and_lead_action": {
+      "status": "BLOCKED",
+      "reason": "No validated range/lane association."
+    },
+    "complete_route": {
+      "status": "FAIL",
+      "collisions": 3,
+      "wall_limit": 1,
+      "completed": 0
+    }
+  },
+  "provenance": {
+    "no_new_training": true,
+    "hardware": "Windows 11 and RTX 3050 Ti Laptop with 4096 MiB",
+    "external_assets": "Original M2-F model/training receipt bundles and official assets linked from TEAM_START_HERE.md."
+  },
+  "open_issues": "../../docs/OPEN_ISSUES_AND_NEXT_STEPS.md"
+}

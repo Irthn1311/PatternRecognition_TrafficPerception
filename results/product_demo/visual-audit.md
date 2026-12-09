@@ -1,6 +1,6 @@
 # Kiểm giao diện từ góc nhìn người chấm
 
-Edge trên Windows. [Ảnh trước](screenshots/before/) là bản 05R tại điểm bắt đầu. [Ảnh sau](screenshots/after/) chụp bản bàn giao. Các thư mục ghi sáu workspace tại 1366×768, 1920×1080 và 1024×768, kèm JSON kích thước trang. Bộ ảnh [tương tác](screenshots/interaction/) dùng input thật và response thật.
+Edge trên Windows. [Ảnh trước](screenshots/before/) là bản 05R tại điểm bắt đầu. [Ảnh sau](screenshots/after/) chụp bản bàn giao trên CPU sau khi dữ liệu Research tải xong. Các thư mục ghi sáu workspace tại 1366×768, 1920×1080 và 1024×768, kèm JSON kích thước trang. Bộ ảnh [tương tác](screenshots/interaction/) dùng input và response CUDA thật, gồm camera và replay.
 
 | Workspace | Vấn đề nhìn thấy trước nâng cấp | Thay đổi kiểm chứng trên giao diện |
 |---|---|---|

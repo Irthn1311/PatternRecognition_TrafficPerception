@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "packet": "6d2b2617ad1c445b9b47b941a3c84dc0-0",
+  "jpeg_sha256": "5993079c38ae5fa1909d807490bf87835991b18ef446b3ef34e575507b8a4f06",
+  "device": "cuda",
+  "capture_to_response_ms": 530.9999999990396,
+  "capture_to_observed_browser_raf_ms": [
+    107514.09999999776,
+    107550.29999999702
+  ],
+  "bracket_width_ms_including_host_timer_allowance": 36.19999999925494,
+  "method": "Paused-world observation of the actual displayed JPEG. Offset bound by loopback request/response; 16ms host timer allowance per edge. Browser request for the exact JPEG, checksum of DOM image bytes, decode then next RAF. Includes time since the original capture, pause, QA steps and network. Physical panel scanout NOT_RUN.",
+  "trial": {
+    "samples": [
+      {
+        "lower": 25922459.1,
+        "upper": 25922465.400000002
+      },
+      {
+        "lower": 25922451.2,
+        "upper": 25922459
+      },
+      {
+        "lower": 25922463,
+        "upper": 25922467.2
+      },
+      {
+        "lower": 25922458.5,
+        "upper": 25922463
+      },
+      {
+        "lower": 25922454,
+        "upper": 25922458.5
+      },
+      {
+        "lower": 25922464.400000002,
+        "upper": 25922470
+      },
+      {
+        "lower": 25922459.7,
+        "upper": 25922464.400000002
+      }
+    ],
+    "started": 17540.300000000745,
+    "received": 17548.199999999255,
+    "decoded": 17550.599999997765,
+    "nextRaf": 17567.099999997765,
+    "displayedHash": "5993079c38ae5fa1909d807490bf87835991b18ef446b3ef34e575507b8a4f06"
+  }
+}

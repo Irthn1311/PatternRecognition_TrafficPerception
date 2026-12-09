@@ -49,7 +49,7 @@
     "route": "research",
     "file": "1366-research.png",
     "documentWidth": 1366,
-    "bodyHeight": 768,
+    "bodyHeight": 3433,
     "title": "Research & Models",
     "errors": []
   },
@@ -103,7 +103,7 @@
     "route": "research",
     "file": "1920-research.png",
     "documentWidth": 1920,
-    "bodyHeight": 1080,
+    "bodyHeight": 3507,
     "title": "Research & Models",
     "errors": []
   },
@@ -157,7 +157,7 @@
     "route": "research",
     "file": "1024-research.png",
     "documentWidth": 1024,
-    "bodyHeight": 768,
+    "bodyHeight": 3452,
     "title": "Research & Models",
     "errors": []
   }

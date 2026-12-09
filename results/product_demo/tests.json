@@ -1,0 +1,187 @@
+{
+  "status": "PASS",
+  "python": {
+    "pytest": 80,
+    "warnings": 1,
+    "focused_journey_policy": 3
+  },
+  "frontend": {
+    "vitest": 18,
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "vite_build": "PASS"
+  },
+  "edge_legacy": {
+    "stats": {
+      "startTime": "2026-12-09T11:55:13.233Z",
+      "duration": 174192.971,
+      "expected": 19,
+      "skipped": 1,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "checks": [
+      {
+        "test": "M4 real CUDA, exact RGB replay, scene lifecycle and responsive screenshots",
+        "outcomes": [
+          "expected"
+        ]
+      },
+      {
+        "test": "J1 real sign and traffic light ROI",
+        "outcomes": [
+          "expected"
+        ]
+      },
+      {
+        "test": "J2 actual upload, exact geometric box and linked inspector, JSON and PNG downloads",
+        "outcomes": [
+          "expected"
+        ]
+      },
+      {
+        "test": "J3 malformed file, model unavailable through TCP",
+        "outcomes": [
+          "expected"
+        ]
+      },
+      {
+        "test": "J4 video from local file, exact frame identity, pause/resume/seek and export",
+        "outcomes": [
+          "expected"
+        ]
+      },
+      {
+        "test": "J5 actual research provenance and live registry at high DPI",
+        "outcomes": [
+          "expected"
+        ]
+      },
+      {
+        "test": "J6 recorded MetaDrive RGB uses frame API and responsive inspector",
+        "outcomes": [
+          "expected"
+        ]
+      },
+      {
+        "test": "J7 EXIF-oriented upload and pixel mapping at DPR 2",
+        "outcomes": [
+          "expected"
+        ]
+      },
+      {
+        "test": "J8 cancelling a pending real frame cannot replace current results",
+        "outcomes": [
+          "expected"
+        ]
+      },
+      {
+        "test": "R1 lost connection and malformed registry preserve the image, selection and filters",
+        "outcomes": [
+          "expected"
+        ]
+      },
+      {
+        "test": "R1 partial runtime keeps the verified LightCNN ROI usable",
+        "outcomes": [
+          "expected"
+        ]
+      },
+      {
+        "test": "R2 replay shows the exact uploaded snapshots without sending inference",
+        "outcomes": [
+          "expected"
+        ]
+      },
+      {
+        "test": "R2 queue saturation fault keeps accepted frames and resumes in a distinct episode",
+        "outcomes": [
+          "expected"
+        ]
+      },
+      {
+        "test": "R2 real short-TTL Uvicorn preserves pre-expiry frames and requires a new episode",
+        "outcomes": [
+          "expected"
+        ]
+      },
+      {
+        "test": "R1 backend-instance change ends old video continuity without renaming old results",
+        "outcomes": [
+          "expected"
+        ]
+      },
+      {
+        "test": "R2 transient outage while paused keeps video and its accepted episode",
+        "outcomes": [
+          "expected"
+        ]
+      },
+      {
+        "test": "I3 verified final research and active F registry appear in the real application",
+        "outcomes": [
+          "expected"
+        ]
+      },
+      {
+        "test": "I5 actual H rollback keeps the prior F image result until explicit re-analysis",
+        "outcomes": [
+          "expected"
+        ]
+      },
+      {
+        "test": "release CPU samples, video, exact replay and research",
+        "outcomes": [
+          "skipped"
+        ]
+      },
+      {
+        "test": "bounded browser clock correlation for an actual live JPEG",
+        "outcomes": [
+          "expected"
+        ]
+      }
+    ],
+    "catalog_mode": "05R regression fixture, loopback only",
+    "skipped_covered_by": "The old CPU test expects the old four-item gallery. The current CPU recipient flow is in browser-cpu.json."
+  },
+  "edge_current": {
+    "cuda_product_checks": 6,
+    "cpu_product_checks": 5,
+    "research_journey_rows": 4,
+    "screenshots_before": 18,
+    "screenshots_after": 18,
+    "widths_css_px": [
+      1024,
+      1366,
+      1920
+    ]
+  },
+  "terminal_view": {
+    "status": "PASS",
+    "mode": "Observe",
+    "source": "Real MetaDrive bridge TCP with API unavailable",
+    "outcome": "collision",
+    "viewed": "hood",
+    "tick": 428,
+    "simulator_steps_unchanged": true,
+    "command_id": 2
+  },
+  "unavailable_tcp": {
+    "wait_seconds": 5,
+    "tick_before": 0,
+    "tick_after": 0,
+    "api_status": "unavailable",
+    "status": "PASS",
+    "transport": "Actual localhost TCP unavailable",
+    "decision": {
+      "reason": "api_wait",
+      "applied": false
+    },
+    "counts": {
+      "command_depth_max": 1,
+      "world_episodes": 1,
+      "spectator_captures": 9
+    }
+  }
+}

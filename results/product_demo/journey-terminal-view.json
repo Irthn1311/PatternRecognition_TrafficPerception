@@ -1,0 +1,10 @@
+{
+    "status":  "PASS",
+    "mode":  "Observe",
+    "source":  "Real MetaDrive bridge TCP with API unavailable",
+    "outcome":  "collision",
+    "viewed":  "hood",
+    "tick":  428,
+    "simulator_steps_unchanged":  true,
+    "command_id":  2
+}
