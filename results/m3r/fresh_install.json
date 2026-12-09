@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "kind": "isolated Windows runtime environment",
+  "packages": 28,
+  "uv_pip_check_exit": 0,
+  "started_from_repo_subdirectory": true,
+  "python": "3.10.21",
+  "torch": "2.9.1+cu128",
+  "torchvision": "0.24.1+cu128",
+  "cuda_visible": true,
+  "cpu_scene_http_ms": 2746.24219999896,
+  "cpu_scene_detections": 1,
+  "restart_old_expected_instance": 409
+}

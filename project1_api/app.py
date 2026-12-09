@@ -11,7 +11,7 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 from perception_core.sign import MODEL_ID, SIZE, load_sign, predict_sign
 from perception_core.sign_m1 import MODEL_VERSION, load_m1
-from project1_api.traffic import load_traffic, register_traffic
+from project1_api.traffic import SUPPORTED_PROFILES, load_traffic, register_traffic
 from project1_api.demo import register_demo
 from project3_ml.gtsrb import LABELS, sha256
 
@@ -69,7 +69,8 @@ def create_app(checkpoint: Path | None = None, *, allow_m0: bool = False) -> Fas
 
     @app.get("/models")
     def models():
-        return {"instance_id": app.state.instance_id, "sign": app.state.model_status, **app.state.traffic_status}
+        return {"instance_id": app.state.instance_id, "supported_profiles": SUPPORTED_PROFILES,
+                "sign": app.state.model_status, **app.state.traffic_status}
 
     @app.post("/predict/sign")
     def predict(file: UploadFile = File(...), top_k: int = Query(5, ge=1, le=len(LABELS))):

@@ -1,7 +1,7 @@
 import { Activity, ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Boxes, ChartNoAxesCombined, Code2, Film,
   FlaskConical, ImageIcon, Layers3, LayoutGrid, Network, ScanLine, TrafficCone } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { getRegistry, getSamples, type Registry, type Sample } from './api'
+import { ApiError, ContractError, checkHealth, getRegistry, getSamples, type Reachability, type Registry, type Sample } from './api'
 import { ClassificationLab, ImageLab } from './ImageLabs'
 import { Research } from './Research'
 import { VideoLab } from './VideoLab'
@@ -27,10 +27,14 @@ const routeFromHash = (): Route => {
   return sections.find(e => e.id === page)?.id ?? 'overview'
 }
 
-function mark(registry: Registry | null, offline: boolean) {
-  if (offline) return { tone: 'offline', text: 'API ngoại tuyến' }
-  if (!registry) return { tone: 'waiting', text: 'Đang kiểm tra API' }
-  if (registry.full_frame.status !== 'ready') return { tone: 'waiting', text: 'Model chưa sẵn sàng' }
+function mark(registry: Registry | null, connection: Reachability) {
+  if (connection === 'offline') return { tone: 'offline', text: 'API ngoại tuyến' }
+  if (connection === 'contract') return { tone: 'offline', text: 'Registry sai hợp đồng' }
+  if (connection === 'error') return { tone: 'offline', text: 'API trả lỗi' }
+  if (connection === 'checking' || !registry) return { tone: 'waiting', text: 'Đang kiểm tra API' }
+  const count = [registry.sign, registry.light, registry.full_frame].filter(model => model.status === 'ready').length
+  if (!count) return { tone: 'waiting', text: 'Model chưa sẵn sàng' }
+  if (count !== 3) return { tone: 'waiting', text: 'Model sẵn sàng một phần' }
   return { tone: 'ready', text: 'API sẵn sàng' }
 }
 
@@ -73,7 +77,8 @@ function Overview({ registry, samples }: { registry: Registry | null; samples: S
 export function App() {
   const [route, setRoute] = useState(routeFromHash)
   const [registry, setRegistry] = useState<Registry | null>(null)
-  const [offline, setOffline] = useState(false)
+  const [connection, setConnection] = useState<Reachability>('checking')
+  const [retry, setRetry] = useState(0)
   const [samples, setSamples] = useState<Sample[]>([])
   useEffect(() => {
     const change = () => setRoute(routeFromHash())
@@ -87,21 +92,29 @@ export function App() {
       try {
         const value = await getRegistry(controller.signal)
         if (controller.signal.aborted) return
-        setRegistry(value); setOffline(false)
-        const available = await getSamples(controller.signal).catch(() => null)
-        if (available && !controller.signal.aborted) setSamples(available)
-      } catch {
-        if (!controller.signal.aborted) { setRegistry(null); setOffline(true) }
+        setRegistry(value); setConnection('online')
+      } catch (error) {
+        if (controller.signal.aborted) return
+        const state = error instanceof ContractError ? 'contract' :
+          error instanceof ApiError && error.code === 0 ? 'offline' :
+          await checkHealth(controller.signal) ? 'error' : 'offline'
+        if (!controller.signal.aborted) setConnection(state)
       } finally {
-        if (!controller.signal.aborted) timer = setTimeout(poll, 5000)
+        if (!controller.signal.aborted) timer = setTimeout(poll, 3000)
       }
     }
     void poll()
     return () => { controller.abort(); clearTimeout(timer) }
-  }, [])
+  }, [retry])
+  useEffect(() => {
+    if (connection !== 'online') return
+    const controller = new AbortController()
+    void getSamples(controller.signal).then(setSamples).catch(() => undefined)
+    return () => controller.abort()
+  }, [connection, registry?.instance_id])
   const current = sections.find(s => s.id === route)!
-  const status = mark(registry, offline)
-  const instance = registry?.instance_id ?? registry?.full_frame.profile ?? 'offline'
+  const status = mark(registry, connection)
+  const stale = connection !== 'online' && registry
   return <div className="shell">
     <aside className="sidebar">
       <a className="brand" href="#overview">
@@ -120,17 +133,21 @@ export function App() {
     <div className="app-content">
       <header className="topbar"><div className="breadcrumb"><span>Workspace</span><ArrowDown size={12}/><strong>{current.crumb}</strong></div>
         <div className="runtime-pills"><span className={'status-pill ' + status.tone} role="status"><i/>{status.text}</span>
-          {registry?.full_frame.profile && <span className="pill profile-pill">{registry.full_frame.profile}{registry.full_frame.device && ' · ' + registry.full_frame.device.toUpperCase()}</span>}</div>
+          {registry?.full_frame.profile && <span className="pill profile-pill">{registry.full_frame.profile}{registry.full_frame.device && ' · ' + registry.full_frame.device.toUpperCase()}{stale && ' · lần trước'}</span>}</div>
       </header>
       <main>
         <header className="page-title"><h1>{current.title}</h1><p>{current.desc}</p></header>
-        <div key={route + ':' + instance}>
+        {status.tone === 'offline' && <div className="notice connection-notice" role="status">
+          <span>{status.text}. Studio giữ dữ liệu đã mở và tạm ngừng gửi yêu cầu mới.</span>
+          <button className="button compact" onClick={() => setRetry(value => value + 1)}>Kết nối lại</button>
+        </div>}
+        <div key={route}>
           {route === 'overview' && <Overview registry={registry} samples={samples}/>}
-          {route === 'classification' && <ClassificationLab registry={registry} samples={samples}/>}
-          {route === 'image' && <ImageLab registry={registry} samples={samples}/>}
-          {route === 'video' && <VideoLab simulation={false} registry={registry} samples={samples}/>}
-          {route === 'simulation' && <VideoLab simulation registry={registry} samples={samples}/>}
-          {route === 'research' && <Research registry={registry}/>}
+          {route === 'classification' && <ClassificationLab registry={registry} connection={connection} samples={samples}/>}
+          {route === 'image' && <ImageLab registry={registry} connection={connection} samples={samples}/>}
+          {route === 'video' && <VideoLab simulation={false} registry={registry} connection={connection} samples={samples}/>}
+          {route === 'simulation' && <VideoLab simulation registry={registry} connection={connection} samples={samples}/>}
+          {route === 'research' && <Research registry={registry} connection={connection}/>}
         </div>
       </main>
     </div>

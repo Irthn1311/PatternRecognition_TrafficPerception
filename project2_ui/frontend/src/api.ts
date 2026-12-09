@@ -1,16 +1,18 @@
 export type JsonObject = Record<string, unknown>
+export type Readiness = 'ready' | 'missing' | 'invalid' | 'unavailable'
 
 export type Model = {
-  status: string
+  status: Readiness
   model_id?: string
-  sha256?: string
+  sha256?: string | null
   device?: string
   labels?: string[]
   threshold?: number
 }
 
 export type Registry = {
-  instance_id?: string
+  instance_id: string
+  supported_profiles?: string[]
   sign: Model
   light: Model
   full_frame: Model & {
@@ -18,7 +20,7 @@ export type Registry = {
     profile?: string
     precision?: string
     model_versions?: string[]
-    models?: Record<string, { sha256: string; external_pretrained?: boolean }>
+    models?: Record<string, { sha256?: string | null; external_pretrained?: boolean }>
     scratch_primary?: boolean
   }
 }
@@ -74,30 +76,75 @@ const score = (v: unknown) => number(v) && v >= 0 && v <= 1
 const strings = (v: unknown): v is string[] => Array.isArray(v) && v.every(str)
 const label = (v: unknown) => v === null || str(v)
 const id = (v: unknown): v is number => number(v) && Number.isInteger(v) && v >= 0
+const identifier = (v: unknown): v is string => str(v) && v.trim().length > 0 && v.length <= 256
+const hash = (v: unknown): v is string => str(v) && /^[a-f0-9]{64}$/i.test(v)
+const status = (v: unknown): v is Readiness => ['ready', 'missing', 'invalid', 'unavailable'].includes(String(v))
 
-export class ApiError extends Error {
-  constructor(public readonly code: number, message: string) { super(message) }
+export type Reachability = 'checking' | 'online' | 'offline' | 'contract' | 'error'
+export type Runtime = { registry: Registry | null; connection: Reachability }
+export type Provenance = {
+  instance_id: string
+  profile: string
+  device?: string
+  model_versions: string[]
+  hashes: Record<string, string>
 }
 
-export async function request(path: string, body?: FormData, signal?: AbortSignal): Promise<unknown> {
-  const timeout = AbortSignal.timeout(55_000)
+export function provenance(registry: Registry, task: 'sign' | 'light' | 'full_frame'): Provenance {
+  const model = registry[task]
+  const entries = task === 'full_frame' ?
+    [...Object.entries(registry.full_frame.models ?? {}), ['sign', registry.sign], ['light', registry.light]] as
+      [string, { sha256?: string | null }][] : [[task, model]] as [string, Model][]
+  return { instance_id: registry.instance_id, profile: registry.full_frame.profile ?? '—',
+    device: model.device ?? (task === 'full_frame' ? undefined : registry.full_frame.device),
+    model_versions: task === 'full_frame' ? registry.full_frame.model_versions ?? [] : model.model_id ? [model.model_id] : [],
+    hashes: Object.fromEntries(entries.filter(([, row]) => hash(row.sha256))
+      .sort(([a], [b]) => a.localeCompare(b)).map(([name, row]) => [name, row.sha256!])) }
+}
+
+export const ready = ({ registry, connection }: Runtime, task: 'sign' | 'light' | 'full_frame') =>
+  connection === 'online' && registry?.[task].status === 'ready'
+
+export function runtimeKey(registry: Registry | null, task: 'sign' | 'light' | 'full_frame') {
+  return registry ? JSON.stringify(provenance(registry, task)) : ''
+}
+
+export class ContractError extends Error {}
+
+export class ApiError extends Error {
+  constructor(public readonly code: number, message: string, public readonly reason?: string) { super(message) }
+}
+
+export async function request(path: string, body?: FormData, signal?: AbortSignal,
+  expected?: Provenance, timeoutMs = 55_000): Promise<unknown> {
+  const timeout = AbortSignal.timeout(timeoutMs)
   try {
     const response = await fetch(path, {
       method: body ? 'POST' : 'GET', body, cache: 'no-store',
+      headers: expected ? { 'X-Traffic-Instance': expected.instance_id } : undefined,
       signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
     })
     if (!response.ok) {
       const detail: unknown = await response.json().catch(() => null)
+      const reason = response.headers.get('X-Traffic-Error') ?? undefined
       const hints: Record<number, string> = {
-        409: 'Phiên video đã lệch hoặc frame bị trùng. Đặt lại phiên và thử lại.',
+        409: reason === 'instance_changed' ? 'API đã khởi động lại. Chờ kết nối và gửi yêu cầu mới.' :
+          'Phiên theo dõi đã hết hạn hoặc bị gián đoạn.',
         413: 'File vượt giới hạn 5 MiB.',
         422: 'Ảnh hoặc dữ liệu yêu cầu không hợp lệ.',
-        503: 'Model chưa sẵn sàng hoặc hàng đợi đang đầy.',
+        503: reason === 'queue_full' ? 'Hàng đợi đầy. Thử lại sau khi API xử lý xong.' : 'Model chưa sẵn sàng.',
       }
       throw new ApiError(response.status, (hints[response.status] ?? 'API trả lỗi') +
-        (object(detail) && str(detail.detail) ? ' · ' + detail.detail : ''))
+        (object(detail) && str(detail.detail) ? ' · ' + detail.detail : ''), reason)
     }
-    return await response.json()
+    if (expected && response.headers.get('X-Traffic-Instance') !== expected.instance_id) {
+      throw new ApiError(409, 'Phản hồi đến từ phiên API khác. Gửi một yêu cầu mới.', 'instance_changed')
+    }
+    try { return await response.json() }
+    catch (error) {
+      if (timeout.aborted || signal?.aborted) throw error
+      throw new ContractError('API trả nội dung khác JSON.')
+    }
   } catch (error) {
     if (signal?.aborted || error instanceof ApiError) throw error
     if (timeout.aborted) throw new ApiError(0, 'Hết thời gian chờ phản hồi từ API.')
@@ -106,23 +153,41 @@ export async function request(path: string, body?: FormData, signal?: AbortSigna
   }
 }
 
-function model(value: unknown) {
-  return object(value) && str(value.status) &&
-    [value.device, value.model_id, value.sha256].every(v => v === undefined || str(v)) &&
-    (value.labels === undefined || strings(value.labels))
+function model(value: unknown, roi = false) {
+  return object(value) && status(value.status) &&
+    [value.device, value.model_id].every(v => v === undefined || identifier(v)) &&
+    (value.sha256 === undefined || value.sha256 === null || hash(value.sha256)) &&
+    (value.status !== 'ready' || (roi ? identifier(value.model_id) && hash(value.sha256) : value.sha256 !== null)) &&
+    (value.labels === undefined || strings(value.labels)) &&
+    (value.threshold === undefined || score(value.threshold))
+}
+
+export function parseRegistry(value: unknown): Registry {
+  if (!object(value) || !model(value.sign, true) || !model(value.light, true) || !model(value.full_frame) ||
+      !object(value.full_frame) || !strings(value.full_frame.available_categories) ||
+      !identifier(value.instance_id) ||
+      (value.supported_profiles !== undefined && (!Array.isArray(value.supported_profiles) ||
+        !value.supported_profiles.every(identifier))) ||
+      ![value.full_frame.profile, value.full_frame.precision].every(v => v === undefined || identifier(v)) ||
+      (value.full_frame.status === 'ready' && !identifier(value.full_frame.profile)) ||
+      (value.full_frame.model_versions !== undefined && (!Array.isArray(value.full_frame.model_versions) ||
+        !value.full_frame.model_versions.every(identifier))) ||
+      (value.full_frame.models !== undefined && (!object(value.full_frame.models) ||
+        !Object.values(value.full_frame.models).every(row => object(row) &&
+          (hash(row.sha256) || (value.full_frame as JsonObject).status !== 'ready' && (row.sha256 === null || row.sha256 === undefined)) &&
+          (row.external_pretrained === undefined || typeof row.external_pretrained === 'boolean'))))) {
+    throw new ContractError('Dữ liệu registry không hợp lệ.')
+  }
+  return value as Registry
 }
 
 export async function getRegistry(signal?: AbortSignal): Promise<Registry> {
-  const value = await request('/models', undefined, signal)
-  if (!object(value) || !model(value.sign) || !model(value.light) || !model(value.full_frame) ||
-      !object(value.full_frame) || !strings(value.full_frame.available_categories) ||
-      ![value.instance_id, value.full_frame.profile, value.full_frame.precision].every(v => v === undefined || str(v)) ||
-      (value.full_frame.model_versions !== undefined && !strings(value.full_frame.model_versions)) ||
-      (value.full_frame.models !== undefined && (!object(value.full_frame.models) ||
-        !Object.values(value.full_frame.models).every(row => object(row) && str(row.sha256))))) {
-    throw new Error('Dữ liệu registry không hợp lệ.')
-  }
-  return value as Registry
+  return parseRegistry(await request('/models', undefined, signal, undefined, 2200))
+}
+
+export async function checkHealth(signal: AbortSignal) {
+  const value = await request('/health', undefined, signal, undefined, 1200).catch(() => null)
+  return object(value) && value.status === 'ok'
 }
 
 export async function getSamples(signal: AbortSignal): Promise<Sample[]> {
@@ -167,8 +232,15 @@ function upload(blob: Blob, filename: string) {
   return form
 }
 
-export async function detect(file: File, signal: AbortSignal) {
-  return parseScene(await request('/analyze/image', upload(file, file.name), signal))
+function checkVersions(scene: Scene, expected: Provenance) {
+  if (expected.model_versions.length && JSON.stringify(scene.model_versions) !== JSON.stringify(expected.model_versions)) {
+    throw new ContractError('Phiên bản model trong kết quả khác registry lúc gửi.')
+  }
+  return scene
+}
+
+export async function detect(file: File, signal: AbortSignal, expected: Provenance) {
+  return checkVersions(parseScene(await request('/analyze/image', upload(file, file.name), signal, expected)), expected)
 }
 
 export type SourceFrame = {
@@ -178,12 +250,13 @@ export type SourceFrame = {
   source_timestamp_s: number
   clock_domain: 'media'
   reset: boolean
+  strict_session: true
 }
 
-export async function analyzeFrame(image: Blob, meta: SourceFrame, signal: AbortSignal) {
+export async function analyzeFrame(image: Blob, meta: SourceFrame, signal: AbortSignal, expected: Provenance) {
   const form = upload(image, 'frame.jpg')
   form.append('metadata', JSON.stringify(meta))
-  const scene = parseScene(await request('/analyze/frame', form, signal))
+  const scene = checkVersions(parseScene(await request('/analyze/frame', form, signal, expected)), expected)
   if (scene.frame.episode_id !== meta.episode_id || scene.frame.source !== meta.source ||
       scene.frame.frame_id !== meta.frame_id || scene.timing?.clock_domain !== 'media' ||
       Math.abs((scene.timing?.source_timestamp_s ?? -1) - meta.source_timestamp_s) > .000001) {
@@ -192,9 +265,10 @@ export async function analyzeFrame(image: Blob, meta: SourceFrame, signal: Abort
   return scene
 }
 
-export async function classify(file: File, kind: 'sign' | 'light', signal: AbortSignal): Promise<Classification> {
-  const value = await request('/predict/' + kind, upload(file, file.name), signal)
-  if (!object(value) || !str(value.sha256)) throw new Error('Kết quả phân loại không hợp lệ.')
+export async function classify(file: File, kind: 'sign' | 'light', signal: AbortSignal, expected: Provenance): Promise<Classification> {
+  const value = await request('/predict/' + kind, upload(file, file.name), signal, expected)
+  if (!object(value) || !hash(value.sha256) || value.sha256 !== expected.hashes[kind] ||
+      (value.model_id ?? value.model) !== expected.model_versions[0]) throw new ContractError('Kết quả phân loại khác model trong registry.')
   if (kind === 'sign' && (!str(value.model_id) || !Array.isArray(value.predictions) ||
       !value.predictions.every(row => object(row) && id(row.class_id) && str(row.label) && score(row.score)))) {
     throw new Error('Kết quả phân loại biển báo không hợp lệ.')

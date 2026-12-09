@@ -17,6 +17,8 @@ from starlette.concurrency import run_in_threadpool
 from perception_core.contracts import FrameIdentity
 from project3_ml.gtsrb import sha256
 
+SUPPORTED_PROFILES = ("m2", "m2r", "m2h")
+
 
 class FrameMeta(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
@@ -24,12 +26,15 @@ class FrameMeta(BaseModel):
     source: Annotated[str, Field(min_length=1, max_length=128)]
     frame_id: Annotated[int, Field(ge=0)]
     reset: bool = False
+    strict_session: bool = False
     source_timestamp_s: Annotated[float, Field(ge=0, allow_inf_nan=False)] | None = None
     source_fps: Annotated[float, Field(gt=0, le=1000, allow_inf_nan=False)] | None = None
     clock_domain: Literal["media", "host_monotonic"] | None = None
 
     @model_validator(mode="after")
     def timing(self):
+        if self.strict_session and (self.reset != (self.frame_id == 0)):
+            raise ValueError("A strict episode starts at frame 0 with reset=true")
         if self.source_fps is not None:
             if self.clock_domain != "media" or self.source_timestamp_s is not None:
                 raise ValueError("Frame rate is an alternative to an explicit media timestamp")
@@ -41,27 +46,43 @@ class FrameMeta(BaseModel):
 
 
 class Sessions:
-    def __init__(self, capacity=24, ttl=120., refined=False):
+    def __init__(self, capacity=24, ttl=120., refined=False, clock=time.monotonic):
         self.capacity, self.ttl = capacity, ttl
         self.values = OrderedDict()
         self.lock = Lock()
         self.refined = refined
+        self.clock = clock
 
-    def apply(self, identity, detections, reset=False, domain="server_receive"):
+    def _current(self, identity, reset, domain, strict, now):
+        for key in [k for k, (_, updated, _, _) in self.values.items() if now - updated > self.ttl]:
+            del self.values[key]
+        current = self.values.get((identity.episode_id, identity.source))
+        if strict:
+            if reset and current is not None:
+                raise ValueError("Strict episode already exists. Start a new episode.")
+            if not reset and (current is None or not current[3]):
+                raise ValueError("Tracking session expired or unavailable. Start a new episode.")
+        if current and not reset and current[2] != domain:
+            raise ValueError("Session clock domain changed. Start a new episode or reset.")
+        return current
+
+    def check(self, identity, reset, domain):
+        with self.lock:
+            current = self._current(identity, reset, domain, True, self.clock())
+            return current[0] if current else None
+
+    def apply(self, identity, detections, reset=False, domain="server_receive", *, strict=False, expected=None):
         from perception_core.tracking import Tracker
 
         key = (identity.episode_id, identity.source)
-        now = time.monotonic()
         with self.lock:
-            expired = [k for k, (_, updated, _) in self.values.items() if now - updated > self.ttl]
-            for k in expired:
-                del self.values[k]
-            current = self.values.get(key)
-            if current and not reset and current[2] != domain:
-                raise ValueError("Session clock domain changed. Reset the session first.")
+            now = self.clock()
+            current = self._current(identity, reset, domain, strict, now)
+            if strict and not reset and current[0] is not expected:
+                raise ValueError("Tracking session changed during inference. Start a new episode.")
             tracker = Tracker(allow_id_gaps=self.refined) if current is None or reset else current[0]
             result = tracker.update(identity, detections)
-            self.values[key] = (tracker, now, domain)
+            self.values[key] = (tracker, now, domain, strict or bool(current and not reset and current[3]))
             self.values.move_to_end(key)
             while len(self.values) > self.capacity:
                 self.values.popitem(last=False)
@@ -74,7 +95,8 @@ def load_traffic(app):
     profile = os.environ.get("TRAFFIC_PERCEPTION_PROFILE", "m2")
     app.state.sessions = Sessions(refined=profile in {"m2r", "m2h"})
     app.state.admission = BoundedSemaphore(4)
-    status = {"light": {"status": "missing"}, "full_frame": {"status": "missing", "available_categories": []}}
+    status = {"light": {"status": "missing"},
+              "full_frame": {"status": "missing", "profile": profile, "available_categories": []}}
     app.state.traffic_status = status
     if profile == "m2r":
         load_refined(app, status)
@@ -170,6 +192,17 @@ def load_tpnet(app, status):
     path = Path(os.environ.get("TRAFFIC_M2H_FREEZE", "results/m2h/freeze.json"))
     if not path.exists():
         return
+    config, device = None, None
+
+    def use_light(light):
+        status["light"] = {
+            "status": "ready", "model_id": config["model_versions"][-1],
+            "sha256": config["models"]["light"]["sha256"], "device": device, "labels": LIGHT_LABELS,
+            "preprocess": {"size_hw": [64, 32], "resize": "PIL bilinear", "normalization": light.stats},
+            "threshold": light.threshold,
+        }
+        app.state.light = light
+
     try:
         import torch
         from perception_core.light import LIGHT_LABELS
@@ -183,13 +216,8 @@ def load_tpnet(app, status):
             raise ValueError("TPNet profile requires the frozen M1 sign model")
         sign, stats = app.state.bundle
         engine = build_tpnet_engine(config, device, sign, stats)
-        app.state.full_frame, app.state.light = engine, engine.light
-        status["light"] = {
-            "status": "ready", "model_id": config["model_versions"][-1],
-            "sha256": config["models"]["light"]["sha256"], "device": device, "labels": LIGHT_LABELS,
-            "preprocess": {"size_hw": [64, 32], "resize": "PIL bilinear", "normalization": engine.light.stats},
-            "threshold": engine.light.threshold,
-        }
+        use_light(engine.light)
+        app.state.full_frame = engine
         status["full_frame"].update(
             status="ready", device=device, precision=config["precision"],
             available_categories=config["full_frame_categories"], models=config["models"],
@@ -199,17 +227,38 @@ def load_tpnet(app, status):
     except (ImportError, OSError, ValueError, TypeError, RuntimeError, KeyError, AttributeError,
             EOFError, pickle.UnpicklingError):
         status["light"]["status"] = status["full_frame"]["status"] = "unavailable"
+        if isinstance(config, dict) and config.get("profile") == "m2h" and device in {"cpu", "cuda"}:
+            try:
+                from perception_core.light import LightModel
+
+                artifact = config["models"]["light"]
+                checkpoint = Path(artifact["path"])
+                if sha256(checkpoint) == artifact["sha256"]:
+                    use_light(LightModel(checkpoint, device))
+            except (ImportError, OSError, ValueError, TypeError, RuntimeError, KeyError, AttributeError,
+                    EOFError, pickle.UnpicklingError):
+                pass
 
 
 def register_traffic(app, decode, max_bytes):
     @app.middleware("http")
     async def receive_time(request, call_next):
         request.state.received = time.monotonic()
-        return await call_next(request)
+        instance = app.state.instance_id
+        expected = request.headers.get("X-Traffic-Instance")
+        if request.method == "POST" and expected is not None and expected != instance:
+            from fastapi.responses import JSONResponse
+
+            response = JSONResponse({"detail": "API instance changed."}, status_code=409)
+            response.headers["X-Traffic-Error"] = "instance_changed"
+        else:
+            response = await call_next(request)
+        response.headers["X-Traffic-Instance"] = instance
+        return response
 
     async def analyze(engine, request, file, allowed, identity):
         if not app.state.admission.acquire(blocking=False):
-            raise HTTPException(503, "Perception inference queue is full")
+            raise HTTPException(503, "Perception inference queue is full", headers={"X-Traffic-Error": "queue_full"})
         try:
             image = await decode_request(request, file, allowed)
             if hasattr(engine, "analyze_with_stats"):
@@ -247,7 +296,9 @@ def register_traffic(app, decode, max_bytes):
         return result.model_dump(mode="json") | ({"runtime": details} if details else {})
 
     @app.post("/analyze/frame")
-    async def analyze_frame(request: Request, file: UploadFile = File(...), metadata: str = Form(..., max_length=1024)):
+    async def analyze_frame(request: Request, file: UploadFile = File(...), metadata: str = Form(
+        ..., max_length=1024, description="Frame metadata JSON. strict_session=true requires a fresh frame 0/reset and continuous tracking."
+    )):
         engine = app.state.full_frame
         if engine is None:
             raise HTTPException(503, "Full-frame models unavailable")
@@ -270,16 +321,21 @@ def register_traffic(app, decode, max_bytes):
         stamp = received if source_time is None else source_time
         identity = FrameIdentity(episode_id=meta.episode_id, source=meta.source, frame_id=meta.frame_id,
                                  captured_monotonic_s=stamp if domain == "host_monotonic" else received)
+        source_identity = identity.model_copy(update={"captured_monotonic_s": stamp})
+        try:
+            expected = app.state.sessions.check(source_identity, meta.reset, domain) if meta.strict_session else None
+        except ValueError as exc:
+            raise HTTPException(409, str(exc), headers={"X-Traffic-Error": "tracking_conflict"}) from exc
         result, details = await analyze(engine, request, file, {"file", "metadata"}, identity)
         finished = time.monotonic()
         age = finished - source_time if domain == "host_monotonic" else None
         stale = age is not None and age > .35
         try:
-            source_identity = identity.model_copy(update={"captured_monotonic_s": stamp})
             detections, temporal = app.state.sessions.apply(source_identity, () if stale else result.detections,
-                                                             meta.reset, domain)
+                                                             meta.reset, domain, strict=meta.strict_session,
+                                                             expected=expected)
         except ValueError as exc:
-            raise HTTPException(409, str(exc)) from exc
+            raise HTTPException(409, str(exc), headers={"X-Traffic-Error": "tracking_conflict"}) from exc
         payload = result.model_copy(update={"detections": result.detections if stale else detections}).model_dump(mode="json")
         payload.update(temporal=temporal, timing={"clock_domain": domain, "source_timestamp_s": source_time,
                                                 "server_received_monotonic_s": received,

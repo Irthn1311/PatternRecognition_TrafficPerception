@@ -135,7 +135,7 @@ dd { margin: 0; overflow-wrap: anywhere; font-weight: 600; }
 .overlay { overflow: visible; pointer-events: none; }
 .overlay [data-box] { cursor: pointer; pointer-events: all; }
 .overlay [data-box]:focus .detection-outline { stroke-width: 3; }
-.overlay text { font-weight: 700; font-family: "Segoe UI", sans-serif; }
+.overlay text { font-weight: 600; font-family: "Segoe UI", sans-serif; }
 .stage-empty { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 8px; text-align: center; padding: 18px; color: #ecf6f6; }
 .stage-empty span { color: #a9bfc4; font-size: 12px; }
 .empty-icon { background: #243b43; color: #b0dfd4; padding: 14px; border-radius: 13px; margin-bottom: 4px; }
@@ -208,6 +208,15 @@ input[type=range] { accent-color: #14685b; width: 100%; margin: 0; }
 .video-progress { margin-top: 8px; font-size: 11px; }
 .video-progress progress { flex: 1; min-width: 65px; accent-color: var(--teal); }
 .frame-caption { padding-top: 8px; color: var(--muted); font-size: 12px; }
+.frame-caption small { display: block; margin-top: 3px; font-size: 11px; }
+.connection-notice { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.object-detail h3 small { margin-left: auto; font-size: 10px; }
+.fine-outcome { font-size: 13px; font-weight: 680; margin: 0 0 5px; }
+.top-score { background: #edf7f3; border-radius: 7px; margin-top: 6px; padding: 8px; }
+.transport-controls .mode-switch { margin: 0 0 0 auto; flex: none; }
+.video-settings input[type=range] { flex: 1; min-width: 44px; }
+.video-settings .source-time { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.video-budget { margin-top: 4px; }
 .research-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
 .research-grid .wide { grid-column: 1 / -1; }
 .research-card { padding: 14px 16px; min-width: 0; }

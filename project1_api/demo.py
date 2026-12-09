@@ -26,6 +26,28 @@ RECEIPTS = {
     "data": "results/m2h/h1_dataset_audit.json",
 }
 H_COMMIT = "fdd44559fad6aad14dafdb5ef43f11e1fecfedef"
+PROFILE_RECEIPTS = {
+    "m2h": ("results/m2h/freeze.json", "b0b890f28fc20e33ab9a94231d4725fbac61f56c3cf2782ab76d42d176a897cb",
+            H_COMMIT, "results/m2h/summary.json"),
+}
+
+
+def active_profile_receipt(runtime):
+    profile = runtime.get("profile")
+    descriptor = PROFILE_RECEIPTS.get(profile)
+    if runtime.get("status") != "ready" or descriptor is None:
+        return None
+    freeze, expected, revision, research = descriptor
+    raw = (ROOT / freeze).read_bytes().replace(b"\r\n", b"\n")
+    if hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError("Unverified profile freeze")
+    frozen = json.loads(raw)
+    if frozen["models"] != runtime.get("models") or frozen["model_versions"] != runtime.get("model_versions"):
+        raise ValueError("Live model registry differs from approved profile")
+    return {"profile": profile, "commit": revision, "freeze": {"path": freeze, "sha256": expected},
+            "models": {key: value["sha256"] for key, value in frozen["models"].items()},
+            "model_versions": frozen["model_versions"], "device": runtime.get("device"),
+            "research": {"scope": "historical", "summary_path": research}}
 
 
 def research():
@@ -95,3 +117,10 @@ def register_demo(app):
             return research()
         except (OSError, KeyError, ValueError) as exc:
             raise HTTPException(503, "Research receipts unavailable or invalid") from exc
+
+    @app.get("/demo/profile-receipt", tags=["Application"])
+    def profile_receipt():
+        try:
+            return active_profile_receipt(app.state.traffic_status["full_frame"])
+        except (OSError, KeyError, ValueError) as exc:
+            raise HTTPException(503, "Active profile receipt unavailable or invalid") from exc

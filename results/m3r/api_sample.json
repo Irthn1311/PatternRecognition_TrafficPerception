@@ -1,0 +1,37 @@
+{
+  "input": "project1_api/samples/stop.png",
+  "request_sha256": "9bdd246171526d05939e8c81dd5d9a6555ed0f18574d414140463f074b164856",
+  "response": {
+    "model_id": "sign-recognition-gtsrb-m1-v1",
+    "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+    "predictions": [
+      {
+        "class_id": 14,
+        "label": "Stop",
+        "score": 0.9849814176559448
+      },
+      {
+        "class_id": 17,
+        "label": "No entry",
+        "score": 0.010928546078503132
+      },
+      {
+        "class_id": 12,
+        "label": "Priority road",
+        "score": 0.0015666469698771834
+      },
+      {
+        "class_id": 10,
+        "label": "No passing for heavy vehicles",
+        "score": 0.0007246590103022754
+      },
+      {
+        "class_id": 5,
+        "label": "Speed limit 80",
+        "score": 0.00035765994107350707
+      }
+    ]
+  },
+  "device": "cuda",
+  "profile": "m2h"
+}

@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 
-const output = resolve('../../runs/m3/screenshots')
+const output = resolve('../../runs/m3r/screenshots/after')
 async function shot(page: Page, name: string, fullPage = false) {
   await mkdir(output, { recursive: true })
   await page.evaluate(() => window.scrollTo(0, 0))
@@ -65,11 +65,19 @@ test('J2 actual upload, exact geometric box and linked inspector, JSON and PNG d
   await page.getByRole('searchbox', { name: 'Tìm đối tượng' }).fill('khong-the-co-lop-nay')
   await expect(page.getByText('Bộ lọc không còn đối tượng hiển thị.')).toBeVisible()
   await page.getByRole('searchbox', { name: 'Tìm đối tượng' }).clear()
+  const signRow = page.locator('.object-list button').filter({ hasText: 'Biển báo' })
+  if (await signRow.count()) await signRow.first().click()
   await page.getByText('JSON gốc', { exact: true }).click()
+  await shot(page, 'image-inspector-1366', true)
   const [json] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Tải JSON' }).click()])
   expect(JSON.parse(await readFile((await json.path())!, 'utf8'))).toEqual(actual)
   const [png] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Tải ảnh có bounding box' }).click()])
-  expect((await readFile((await png.path())!)).subarray(1,4).toString()).toBe('PNG')
+  const bytes = await readFile((await png.path())!)
+  expect(bytes.subarray(1,4).toString()).toBe('PNG')
+  expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([actual.width, actual.height])
+  await page.getByRole('button', { name: 'Ẩn bounding box' }).click()
+  const [plain] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Tải ảnh không có bounding box' }).click()])
+  expect((await readFile((await plain.path())!)).equals(bytes)).toBe(false)
 })
 
 test('J3 malformed file, model unavailable through TCP', async ({ page }) => {
@@ -80,7 +88,7 @@ test('J3 malformed file, model unavailable through TCP', async ({ page }) => {
   const missing = process.env.M3_UNAVAILABLE_ORIGIN
   expect(missing).toBeTruthy()
   await page.goto(missing + '/#image')
-  await expect(page.getByText('Model chưa sẵn sàng', { exact: true })).toBeVisible()
+  await expect(page.getByText('Model sẵn sàng một phần', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Phân tích ảnh' })).toBeDisabled()
   const response = await page.request.post(missing + '/analyze/image', {
     multipart: { file: { name: 'input.png', mimeType: 'image/png', buffer: Buffer.from('none') } },
@@ -133,7 +141,7 @@ test('J4 video from local file, exact frame identity, pause/resume/seek and expo
   expect(calls[6].episode).not.toBe(calls[0].episode)
   const after = await metrics.send('Runtime.getHeapUsage')
   await metrics.detach()
-  await writeFile(resolve(output, '../video_acceptance.json'), JSON.stringify({
+  await writeFile(resolve(output, '../../video_acceptance.json'), JSON.stringify({
     interval_s: .25, accepted_frames: lines[0].received, source_size_wh: lines[0].source_size_wh,
     actual_media_timestamps_s: calls.slice(0, 6).map(row => row.t),
     max_in_flight: high, measured_frames_per_second: lines[0].measured_frames_per_second,
@@ -141,7 +149,7 @@ test('J4 video from local file, exact frame identity, pause/resume/seek and expo
     seek_new_episode: true,
     browser_page_v8_heap_bytes: { before: before.usedSize, after: after.usedSize },
   }) + '\n')
-  await writeFile(resolve(output, '../video_acceptance.jsonl'), raw)
+  await writeFile(resolve(output, '../../video_acceptance.jsonl'), raw)
 })
 
 test('J5 actual research provenance and live registry at high DPI', async ({ browser }) => {
@@ -159,6 +167,7 @@ test('J5 actual research provenance and live registry at high DPI', async ({ bro
   await shot(page, 'research-1920-dpr2', true)
   await page.getByRole('button', { name: 'Model registry' }).click()
   await expect(page.getByText('ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c')).toBeVisible()
+  await shot(page, 'registry-1920-dpr2', true)
   await page.close()
 })
 
@@ -213,4 +222,200 @@ test('J8 cancelling a pending real frame cannot replace current results', async 
   await page.getByRole('button', { name: 'Phân tích đoạn' }).click()
   await expect(page.getByText(/1\/1 frame.*Đã hoàn tất/)).toBeVisible()
   await expect(page.getByTestId('processed-frame')).toHaveText('Frame 0 · 0.00 s')
+})
+
+test('R1 lost connection and malformed registry preserve the image, selection and filters', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 })
+  await open(page, 'image')
+  await shot(page, 'empty-1024')
+  await page.getByLabel('Chọn ảnh').setInputFiles(resolve('../../runs/m3/samples/m2h_api_smoke/coco_dev_0.jpg'))
+  await page.getByRole('button', { name: 'Phân tích ảnh' }).click()
+  const objects = page.locator('.object-list button')
+  await objects.first().click()
+  await expect(objects.first()).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('searchbox', { name: 'Tìm đối tượng' }).fill('Xe')
+  const plane = page.locator('.image-plane img')
+  const original = await plane.getAttribute('src')
+  await shot(page, 'image-1024')
+  // Controlled GET faults only; underlying inference and recovery use the real service.
+  await page.route('**/models', route => route.abort('connectionfailed'))
+  await expect(page.locator('.status-pill')).toHaveText('API ngoại tuyến')
+  await expect(plane).toHaveAttribute('src', original!)
+  await expect(objects.first()).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('searchbox', { name: 'Tìm đối tượng' })).toHaveValue('Xe')
+  await expect(page.getByRole('button', { name: 'Phân tích ảnh' })).toBeDisabled()
+  await shot(page, 'offline-1024', true)
+  await page.unroute('**/models')
+  await page.route('**/models', route => route.fulfill({ json: { sign: 'malformed' } }))
+  await page.getByRole('button', { name: 'Kết nối lại' }).click()
+  await expect(page.locator('.status-pill')).toHaveText('Registry sai hợp đồng')
+  await expect(plane).toHaveAttribute('src', original!)
+  await shot(page, 'contract-1024', true)
+  await page.unroute('**/models')
+  await page.getByRole('button', { name: 'Kết nối lại' }).click()
+  await expect(page.locator('.status-pill')).toHaveText('API sẵn sàng')
+  await expect(page.getByLabel('Ảnh ROI cắt theo tọa độ API')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Phân tích ảnh' })).toBeEnabled()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1024)
+})
+
+test('R1 partial runtime keeps the verified LightCNN ROI usable', async ({ page }) => {
+  await page.goto(process.env.M3_UNAVAILABLE_ORIGIN + '/#classification')
+  await expect(page.locator('.status-pill')).toHaveText('Model sẵn sàng một phần')
+  await page.getByRole('button', { name: 'Biển STOP', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Phân loại', exact: true })).toBeDisabled()
+  await page.getByRole('button', { name: 'Đèn giao thông', exact: true }).first().click()
+  await page.getByRole('button', { name: 'Đèn giao thông', exact: true }).last().click()
+  const response = page.waitForResponse(r => r.url().endsWith('/predict/light'))
+  await page.getByRole('button', { name: 'Phân loại', exact: true }).click()
+  expect((await response).ok()).toBe(true)
+  await expect(page.locator('.signal-result')).toBeVisible()
+  await shot(page, 'partial-light-1366')
+})
+
+test('R2 replay shows the exact uploaded snapshots without sending inference', async ({ page }) => {
+  const posted: string[] = []
+  await page.exposeFunction('recordReplayDigest', (digest: string) => posted.push(digest))
+  await page.addInitScript(() => {
+    type TestWindow = Window & { recordReplayDigest: (digest: string) => Promise<void> }
+    const original = window.fetch.bind(window)
+    window.fetch = async (url, init) => {
+      if (String(url) === '/analyze/frame' && init?.body instanceof FormData) {
+        const file = init.body.get('file')
+        if (file instanceof Blob) {
+          const bytes = await crypto.subtle.digest('SHA-256', await file.arrayBuffer())
+          const digest = Array.from(new Uint8Array(bytes)).map(x => x.toString(16).padStart(2, '0')).join('')
+          await (window as unknown as TestWindow).recordReplayDigest(digest)
+        }
+      }
+      return original(url, init)
+    }
+  })
+  await open(page, 'video')
+  await page.getByLabel('Chọn video').setInputFiles(resolve('../../runs/m3/demo/simulator.mp4'))
+  await page.getByLabel('Kết thúc (giây)').fill('.75')
+  await page.getByRole('button', { name: 'Phân tích đoạn' }).click()
+  await expect(page.getByText(/3\/3 frame.*Đã hoàn tất/)).toBeVisible()
+  expect(posted).toHaveLength(3)
+  await page.getByRole('button', { name: 'Frame trước' }).click()
+  await expect(page.getByTestId('processed-frame')).toHaveText('Frame 1 · 0.25 s')
+  const snapshot = await page.locator('.image-plane img').evaluate(async el => {
+    const data = await (await fetch((el as HTMLImageElement).src)).arrayBuffer()
+    const sha = await crypto.subtle.digest('SHA-256', data)
+    return Array.from(new Uint8Array(sha)).map(x => x.toString(16).padStart(2, '0')).join('')
+  })
+  expect(snapshot).toBe(posted[1])
+  await expect(page.locator('.overlay [aria-label*="Dừng (STOP)"]')).toBeVisible()
+  await expect(page.getByLabel('Ảnh ROI cắt theo tọa độ API')).toBeVisible()
+  await shot(page, 'replay-1366', true)
+  await page.getByRole('button', { name: 'Frame sau' }).click()
+  await expect(page.getByTestId('processed-frame')).toHaveText('Frame 2 · 0.50 s')
+  await page.getByRole('slider', { name: 'Timeline frame đã xử lý' }).press('Home')
+  await expect(page.getByTestId('processed-frame')).toHaveText('Frame 0 · 0.00 s')
+  await page.getByRole('button', { name: 'Phát replay' }).click()
+  await expect(page.getByRole('button', { name: 'Tạm dừng replay' })).toBeVisible()
+  await page.getByRole('button', { name: 'Tạm dừng replay' }).click()
+  await page.getByRole('button', { name: 'Nguồn', exact: true }).click()
+  await expect(page.locator('.overlay')).toHaveCount(0)
+  expect(posted).toHaveLength(3)
+  await page.getByLabel('Chọn video').setInputFiles(resolve('../../runs/m3r/original-artwork.mp4'))
+  await expect(page.getByRole('button', { name: 'JSONL', exact: true })).toHaveCount(0)
+  await page.getByLabel('Kết thúc (giây)').fill('.25')
+  await page.getByRole('button', { name: 'Phân tích đoạn' }).click()
+  await expect(page.getByText(/1\/1 frame.*Đã hoàn tất/)).toBeVisible()
+})
+
+test('R2 queue saturation fault keeps accepted frames and resumes in a distinct episode', async ({ page }) => {
+  await open(page, 'video')
+  await page.getByRole('button', { name: 'Mẫu MetaDrive' }).click()
+  await expect(page.getByRole('button', { name: 'Phân tích đoạn' })).toBeEnabled()
+  await page.getByLabel('Kết thúc (giây)').fill('.75')
+  let frame = 0
+  await page.route('**/analyze/frame', async route => {
+    frame++
+    if (frame === 2) {
+      await route.fulfill({ status: 503, headers: { 'X-Traffic-Error': 'queue_full' },
+        json: { detail: 'Perception inference queue is full' } })
+    } else await route.continue()
+  })
+  await page.getByRole('button', { name: 'Phân tích đoạn' }).click()
+  await expect(page.getByRole('alert')).toContainText('Hàng đợi đầy')
+  await expect(page.getByText(/1\/3 frame.*Cần phiên/)).toBeVisible()
+  await page.getByRole('button', { name: 'Tiếp tục bằng phiên mới' }).click()
+  await expect(page.getByText(/3\/3 frame.*Đã hoàn tất/)).toBeVisible()
+  const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'JSON', exact: true }).click()])
+  const data = JSON.parse(await readFile((await file.path())!, 'utf8'))
+  expect(data.segments.map((segment: { first_sample_index: number }) => segment.first_sample_index)).toEqual([0, 1])
+  expect(data.frames.map((row: { response: { frame: { frame_id: number } } }) => row.response.frame.frame_id)).toEqual([0, 0, 1])
+  expect(data.frames.map((row: { sample_index: number }) => row.sample_index)).toEqual([0, 1, 2])
+})
+
+test('R2 real short-TTL Uvicorn preserves pre-expiry frames and requires a new episode', async ({ page }) => {
+  test.setTimeout(105_000)
+  const ttl = process.env.M3_TTL_API
+  expect(ttl).toBeTruthy()
+  await page.route(/\/(models|analyze\/frame)$/, async route => {
+    const response = await route.fetch({ url: new URL(new URL(route.request().url()).pathname, ttl).href, timeout: 55_000 })
+    await route.fulfill({ response })
+  })
+  await page.goto('/#video')
+  await expect(page.locator('.status-pill')).toHaveText('API sẵn sàng')
+  await page.getByRole('button', { name: 'Mẫu MetaDrive' }).click()
+  await expect(page.getByRole('button', { name: 'Phân tích đoạn' })).toBeEnabled()
+  await page.getByLabel('Kết thúc (giây)').fill('.5')
+  await page.getByRole('button', { name: 'Phân tích đoạn' }).click()
+  await page.getByRole('button', { name: 'Tạm dừng', exact: true }).click()
+  await expect(page.getByText(/1\/2 frame.*Đã tạm dừng/)).toBeVisible({ timeout: 35_000 })
+  await page.waitForTimeout(10_500)
+  const expired = page.waitForResponse(res => res.url().endsWith('/analyze/frame') && res.status() === 409)
+  await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click()
+  expect((await expired).headers()['x-traffic-error']).toBe('tracking_conflict')
+  await expect(page.getByText(/1\/2 frame.*Cần phiên/)).toBeVisible()
+  await page.getByRole('button', { name: 'Tiếp tục bằng phiên mới' }).click()
+  await expect(page.getByText(/2\/2 frame.*Đã hoàn tất/)).toBeVisible({ timeout: 35_000 })
+  await expect(page.getByTestId('processed-frame')).toHaveText('Frame 1 · 0.25 s')
+})
+
+test('R1 backend-instance change ends old video continuity without renaming old results', async ({ page }) => {
+  const alternate = process.env.M3_TTL_API
+  expect(alternate).toBeTruthy()
+  await open(page, 'video')
+  await page.getByRole('button', { name: 'Mẫu MetaDrive' }).click()
+  await page.getByLabel('Kết thúc (giây)').fill('.5')
+  await page.getByRole('button', { name: 'Phân tích đoạn' }).click()
+  await page.getByRole('button', { name: 'Tạm dừng', exact: true }).click()
+  await expect(page.getByText(/1\/2 frame.*Đã tạm dừng/)).toBeVisible()
+  await page.route('**/models', async route => {
+    await route.fulfill({ response: await route.fetch({ url: new URL('/models', alternate).href }) })
+  })
+  await expect(page.locator('.profile-pill')).toHaveText('m2h · CPU')
+  await expect(page.getByText(/1\/2 frame.*Phiên API đã đổi/)).toBeVisible()
+  await expect(page.locator('.scene-meta')).toContainText('m2h · phiên trước')
+  const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'JSON', exact: true }).click()])
+  const data = JSON.parse(await readFile((await file.path())!, 'utf8'))
+  expect(data.provenance.device).toBe('cuda')
+  await expect(page.getByRole('button', { name: 'Phân tích đoạn' })).toBeEnabled()
+})
+
+test('R2 transient outage while paused keeps video and its accepted episode', async ({ page }) => {
+  await open(page, 'video')
+  await page.getByLabel('Chọn video').setInputFiles(resolve('../../runs/m3r/original-artwork.mp4'))
+  await expect(page.getByRole('button', { name: 'Phân tích đoạn' })).toBeEnabled()
+  await page.getByLabel('Kết thúc (giây)').fill('.5')
+  await page.getByRole('button', { name: 'Phân tích đoạn' }).click()
+  await page.getByRole('button', { name: 'Tạm dừng', exact: true }).click()
+  await expect(page.getByText(/1\/2 frame.*Đã tạm dừng/)).toBeVisible()
+  await page.route('**/models', route => route.abort('connectionfailed'))
+  await expect(page.locator('.status-pill')).toHaveText('API ngoại tuyến')
+  await expect(page.getByTestId('processed-frame')).toHaveText('Frame 0 · 0.00 s')
+  await expect(page.getByRole('button', { name: 'Tiếp tục', exact: true })).toBeDisabled()
+  await page.unroute('**/models')
+  await page.getByRole('button', { name: 'Kết nối lại' }).click()
+  await expect(page.locator('.status-pill')).toHaveText('API sẵn sàng')
+  await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click()
+  await expect(page.getByText(/2\/2 frame.*Đã hoàn tất/)).toBeVisible()
+  const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'JSON', exact: true }).click()])
+  const data = JSON.parse(await readFile((await file.path())!, 'utf8'))
+  expect(data.segments).toHaveLength(1)
+  expect(data.frames[1].response.frame.frame_id).toBe(1)
 })

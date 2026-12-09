@@ -1,5 +1,17 @@
 # M3 · Ma trận yêu cầu môn học
 
+## Bổ sung M3-R
+
+| Thành phần | Bằng chứng bổ sung |
+|---|---|
+| Project 1 | [Cài đặt, mẫu đầu vào và contract](../project1_api/README.md) · [Response CUDA cho ảnh STOP](../results/m3r/api_sample.json) · [Parity và lỗi từng model](../results/m3r/api_acceptance.json) |
+| Project 2 | [Hướng dẫn replay, export và phục hồi kết nối](../project2_ui/frontend/README.md) · [Visual audit](../results/m3r/visual_audit.md) |
+| Project 3 | [Notebook và cách khởi chạy](../project3_ml/notebooks/README.md) · [Kết quả thực thi đã khóa](../results/m3/notebook.json) |
+
+Trạng thái bài nộp cuối và kết quả M2-F vẫn chờ tích hợp riêng. [Handoff M3-R](handoffs/M3_R_HANDOFF.md).
+
+## Yêu cầu và thực nghiệm M3
+
 | Yêu cầu | Trạng thái | Bằng chứng |
 |---|---|---|
 | Project 1 · REST API nhận mẫu thật, gọi model nhóm huấn luyện và trả JSON | PASS | [Endpoint, Swagger và curl](../project1_api/README.md) · [Response CUDA thật](../results/m3/api_samples.json) · [Nghiệm thu TCP](../results/m3/api_acceptance.json) |

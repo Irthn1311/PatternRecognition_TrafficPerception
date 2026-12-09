@@ -1,6 +1,6 @@
 import { Code2, Copy, Crosshair, Download, Expand, Eye, EyeOff, FileImage, Focus, ImageIcon, LoaderCircle, MapPin, Plus, Minus, Upload } from 'lucide-react'
-import { useEffect, useRef, useState, type ChangeEvent, type PointerEvent as ReactPointer } from 'react'
-import { type Detection, type Sample, type Scene } from './api'
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type PointerEvent as ReactPointer } from 'react'
+import { type Detection, type Provenance, type Sample, type Scene } from './api'
 import { download, fitRect } from './media'
 
 const palette: Record<string, [string, string]> = {
@@ -25,6 +25,16 @@ const translatedSigns = [
   'Thú hoang qua đường', 'Hết hạn chế tốc độ và vượt', 'Rẽ phải', 'Rẽ trái',
   'Đi thẳng', 'Đi thẳng hoặc rẽ phải', 'Đi thẳng hoặc rẽ trái', 'Đi bên phải',
   'Đi bên trái', 'Vòng xuyến bắt buộc', 'Hết cấm vượt', 'Hết cấm xe tải vượt',
+]
+const gtsrbLabels = [
+  'Speed limit 20', 'Speed limit 30', 'Speed limit 50', 'Speed limit 60', 'Speed limit 70', 'Speed limit 80',
+  'End speed limit 80', 'Speed limit 100', 'Speed limit 120', 'No passing', 'No passing for heavy vehicles',
+  'Right-of-way at next intersection', 'Priority road', 'Yield', 'Stop', 'No vehicles', 'Heavy vehicles prohibited',
+  'No entry', 'General caution', 'Curve left', 'Curve right', 'Double curve', 'Bumpy road', 'Slippery road',
+  'Road narrows on right', 'Road work', 'Traffic signals', 'Pedestrians', 'Children crossing', 'Bicycles crossing',
+  'Beware of ice or snow', 'Wild animals crossing', 'End speed and passing restrictions', 'Turn right ahead',
+  'Turn left ahead', 'Ahead only', 'Ahead or right', 'Ahead or left', 'Keep right', 'Keep left', 'Roundabout mandatory',
+  'End no passing', 'End no passing for heavy vehicles',
 ]
 
 export const className = (key: string) => palette[key]?.[0] ?? key
@@ -80,7 +90,41 @@ export type Picture = { url: string; width: number; height: number; name: string
 export type BoxRow = { row: Detection; index: number }
 export type Selection = { selected: number | null; hovered: number | null; select: (i: number | null) => void; hover: (i: number | null) => void }
 
-function drawOverlay(input: Picture, rows: BoxRow[]) {
+export function fineLabel(row: Detection) {
+  if (row.classifier_status !== 'known' || !row.classifier_label) return fineName(row.classifier_status)
+  return row.coarse_class === 'traffic_sign' ? signName(gtsrbLabels.indexOf(row.classifier_label), row.classifier_label) :
+    fineName(row.classifier_label)
+}
+
+export function overlayLabel(row: Detection) {
+  const target = row.coarse_class === 'traffic_sign' || row.coarse_class === 'traffic_light'
+  const detector = 'D ' + percent(row.detector_score)
+  if (!target) return className(row.coarse_class) + ' · ' + detector
+  const kind = row.coarse_class === 'traffic_sign' ? 'Biển' : 'Đèn'
+  const classifier = row.classifier_status === 'known' && row.classifier_score !== null ? ' · C ' + percent(row.classifier_score) : ''
+  return kind + ' · ' + fineLabel(row) + ' · ' + detector + classifier
+}
+
+function boxColor(row: Detection) {
+  if (row.coarse_class === 'traffic_light' && row.classifier_status === 'known') {
+    const color = { red: '#ff8a91', yellow: '#ffe074', green: '#81efaf' }[row.classifier_label ?? '']
+    if (color) return color
+  }
+  return hue(row.coarse_class)
+}
+
+const font = '600 sizepx "Segoe UI", sans-serif'
+type OverlayItem = { row: Detection; index: number; color: string; active: boolean; show: boolean; label: string;
+  fullLabel: string; x: number; y: number; width: number; height: number; size: number; stroke: number }
+
+export function fitLabel(fullLabel: string, measure: (text: string) => number, capacity: number) {
+  if (measure(fullLabel) <= capacity) return fullLabel
+  let end = fullLabel.length
+  while (end > 0 && measure(fullLabel.slice(0, end) + '…') > capacity) end--
+  return end ? fullLabel.slice(0, end).trimEnd() + '…' : ''
+}
+
+function drawOverlay(input: Picture, items: OverlayItem[]) {
   const image = new Image()
   image.onload = () => {
     const canvas = document.createElement('canvas')
@@ -89,25 +133,53 @@ function drawOverlay(input: Picture, rows: BoxRow[]) {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
     ctx.drawImage(image, 0, 0, input.width, input.height)
-    ctx.lineWidth = 2
-    ctx.font = '14px Segoe UI'
-    for (const { row } of rows) {
+    for (const item of items) {
+      const { row, color } = item
       const [x, y, x2, y2] = row.bbox_xyxy_px
-      const title = row.classifier_label ? fineName(row.classifier_label) : className(row.coarse_class)
-      ctx.strokeStyle = ctx.fillStyle = hue(row.coarse_class)
+      ctx.strokeStyle = color
+      ctx.lineWidth = item.stroke
+      if (item.active) { ctx.fillStyle = color + '35'; ctx.fillRect(x, y, x2-x, y2-y) }
       ctx.strokeRect(x, y, x2 - x, y2 - y)
-      ctx.fillRect(x, Math.max(0, y - 20), ctx.measureText(title).width + 10, 19)
-      ctx.fillStyle = '#111c23'
-      ctx.fillText(title, x + 5, Math.max(0, y - 20) + 14)
+    }
+    for (const item of items.filter(item => item.show)) {
+      ctx.font = font.replace('size', String(item.size))
+      ctx.fillStyle = item.color
+      ctx.beginPath()
+      ctx.roundRect(item.x, item.y, item.width, item.height, item.size * .23)
+      ctx.fill()
+      ctx.fillStyle = '#15242d'
+      ctx.fillText(item.label, item.x + item.size * .38, item.y + item.size)
     }
     canvas.toBlob(blob => { if (blob) download('trafficperception-overlay.png', blob) }, 'image/png')
   }
   image.src = input.url
 }
 
-export function PictureStage({ input, rows = [], selection, canExport = false, onDrop, placeholder, overlayEnabled = true }: {
+function layoutOverlay(input: Picture, rows: BoxRow[], size: number, selected: number | null | undefined,
+  hovered: number | null | undefined): OverlayItem[] {
+  if (!rows.length) return []
+  const context = document.createElement('canvas').getContext('2d')
+  if (context) context.font = font.replace('size', String(size))
+  const measure = (text: string) => context?.measureText(text).width ?? text.length * size
+  const height = Math.min(input.height, size * 1.4)
+  return rows.map(({ row, index }) => {
+    const [x, y] = row.bbox_xyxy_px
+    const active = selected === index || hovered === index
+    const fullLabel = overlayLabel(row)
+    const capacity = Math.min(input.width * .72, 36 * size)
+    const label = fitLabel(fullLabel, measure, capacity - size * .76)
+    const width = Math.min(input.width, measure(label) + size * .76)
+    return { row, index, active, color: boxColor(row), label, fullLabel, size, height, width,
+      show: !!label && (active || rows.length <= 8),
+      x: Math.max(0, Math.min(x, input.width - width)),
+      y: Math.max(0, Math.min(y >= height ? y - height : y, input.height - height)),
+      stroke: (active ? 3 : 1.5) * size / 12 }
+  })
+}
+
+export function PictureStage({ input, rows = [], selection, canExport = false, onDrop, placeholder, overlayEnabled = true, title = 'Khung quan sát' }: {
   input: Picture | null; rows?: BoxRow[]; selection?: Selection; canExport?: boolean
-  onDrop?: (file: File) => void; placeholder?: string; overlayEnabled?: boolean
+  onDrop?: (file: File) => void; placeholder?: string; overlayEnabled?: boolean; title?: string
 }) {
   const viewport = useRef<HTMLDivElement>(null)
   const dragOrigin = useRef<{ x: number; y: number; baseX: number; baseY: number } | null>(null)
@@ -124,6 +196,9 @@ export function PictureStage({ input, rows = [], selection, canExport = false, o
   }, [])
   const fit = input && fitRect(input.width, input.height, size.w, size.h, zoom)
   const textSize = input && fit && fit.width > 0 ? 12 * input.width / fit.width : 12
+  const selected = selection?.selected, hovered = selection?.hovered
+  const items = useMemo(() => input && boxes ? layoutOverlay(input, rows, textSize, selected, hovered) : [],
+    [input, boxes, rows, textSize, selected, hovered])
   function startPan(event: ReactPointer) {
     if (zoom <= 1 || (event.target as Element).closest('[data-box]')) return
     event.currentTarget.setPointerCapture(event.pointerId)
@@ -143,9 +218,10 @@ export function PictureStage({ input, rows = [], selection, canExport = false, o
   }
   return <div className="viewer">
     <div className="viewer-toolbar">
-      <span><Crosshair size={15} /> Khung quan sát</span>
+      <span><Crosshair size={15} /> {title}</span>
       <div className="viewer-actions">
-        {input && canExport && <button aria-label="Tải ảnh có bounding box" title="Tải ảnh có bounding box" onClick={() => drawOverlay(input, rows)} className="icon-button"><Download size={16} /></button>}
+        {input && canExport && <button aria-label={boxes ? 'Tải ảnh có bounding box' : 'Tải ảnh không có bounding box'}
+          title="Tải PNG theo bộ lọc và lớp overlay đang hiển thị" onClick={() => drawOverlay(input, items)} className="icon-button"><Download size={16} /></button>}
         <button className="icon-button" aria-label="Thu nhỏ" title="Thu nhỏ" disabled={!input || zoom <= 1} onClick={() => setScale(zoom / 1.25)}><Minus size={16}/></button>
         <span className="zoom-value">{Math.round(zoom*100)}%</span>
         <button className="icon-button" aria-label="Phóng to" title="Phóng to" disabled={!input || zoom >= 4} onClick={() => setScale(zoom * 1.25)}><Plus size={16}/></button>
@@ -166,25 +242,21 @@ export function PictureStage({ input, rows = [], selection, canExport = false, o
         <img src={input.url} alt={input.name} draggable={false} />
         {boxes && rows.length > 0 && <svg className="overlay" viewBox={'0 0 ' + input.width + ' ' + input.height}
           preserveAspectRatio="none" aria-label="Các hộp phát hiện">
-          {rows.map(({ row, index }) => {
+          {items.map(({ row, index, active, color, fullLabel }) => {
             const [x, y, x2, y2] = row.bbox_xyxy_px
-            const active = selection?.selected === index || selection?.hovered === index
-            const title = className(row.coarse_class) + ' ' + percent(row.detector_score)
-            const tagWidth = Math.min(input.width, title.length * textSize * .57 + textSize)
-            const xx = Math.min(x, input.width - tagWidth)
-            const yy = y > textSize * 1.6 ? y - textSize * 1.45 : y
-            return <g data-box={index} tabIndex={0} role="button" aria-label={title} key={index}
+            return <g data-box={index} tabIndex={0} role="button" aria-label={fullLabel} key={index}
               onClick={e => { e.stopPropagation(); selection?.select(index) }}
               onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selection?.select(index) } }}
               onPointerEnter={() => selection?.hover(index)} onPointerLeave={() => selection?.hover(null)}>
-              <rect className="detection-outline" x={x} y={y} width={x2 - x} height={y2 - y} stroke={hue(row.coarse_class)}
-                fill={active ? hue(row.coarse_class) + '35' : 'transparent'} strokeWidth={active ? 3 : 1.5} vectorEffect="non-scaling-stroke"/>
-              {(active || rows.length <= 15) && <>
-                <rect x={xx} y={yy} width={tagWidth} height={textSize*1.39} rx={textSize*.23} fill={hue(row.coarse_class)} />
-                <text x={xx+textSize*.38} y={yy+textSize} fontSize={textSize} fill="#15242d">{title}</text>
-              </>}
+              <title>{fullLabel}</title>
+              <rect className="detection-outline" x={x} y={y} width={x2 - x} height={y2 - y} stroke={color}
+                fill={active ? color + '35' : 'transparent'} strokeWidth={active ? 3 : 1.5} vectorEffect="non-scaling-stroke"/>
             </g>
           })}
+          {items.filter(item => item.show).map(item => <g key={item.index} aria-hidden="true">
+            <rect x={item.x} y={item.y} width={item.width} height={item.height} rx={item.size*.23} fill={item.color}/>
+            <text x={item.x+item.size*.38} y={item.y+item.size} fontSize={item.size} fill="#15242d">{item.label}</text>
+          </g>)}
         </svg>}
       </div>}
     </div>
@@ -211,8 +283,8 @@ function Roi({ input, row }: { input: Picture; row: Detection }) {
   return <div className="roi"><canvas ref={canvas} aria-label="Ảnh ROI cắt theo tọa độ API"/></div>
 }
 
-export function Inspector({ result, frame, rows, selection, profile, children }: {
-  result: Scene | null; frame: Picture | null; rows: BoxRow[]; selection: Selection; profile?: string
+export function Inspector({ result, frame, rows, selection, origin, historical, children }: {
+  result: Scene | null; frame: Picture | null; rows: BoxRow[]; selection: Selection; origin?: Provenance; historical?: boolean
   children?: React.ReactNode
 }) {
   const active = result && selection.selected !== null ? result.detections[selection.selected] : undefined
@@ -224,7 +296,8 @@ export function Inspector({ result, frame, rows, selection, profile, children }:
     {children}
     {!result && <div className="inspector-empty"><Focus size={28}/><strong>Chưa có kết quả</strong><p>Kết quả nhận dạng và ROI xuất hiện sau khi phân tích.</p></div>}
     {result && <>
-      <div className="scene-meta"><span>{profile ?? 'API'}</span><span>{numberLabel(result.latency_ms)} ms</span></div>
+      <div className="scene-meta"><span title={result.model_versions.join(' · ')}>{origin?.profile ?? 'API'}{historical && ' · phiên trước'}</span>
+        <span>{numberLabel(result.latency_ms)} ms</span></div>
       {categories.length > 0 && <div className="class-legend">{categories.map(category =>
         <span key={category}><i style={{ backgroundColor: hue(category) }}/>{className(category)}{' '}
           {result.detections.filter(r => r.coarse_class === category).length}</span>)}</div>}
@@ -234,18 +307,20 @@ export function Inspector({ result, frame, rows, selection, profile, children }:
           (selection.selected === index ? ' chosen' : '') + (selection.hovered === index ? ' hovered' : '')}
           aria-pressed={selection.selected === index} onClick={() => selection.select(index)}
           onPointerEnter={() => selection.hover(index)} onPointerLeave={() => selection.hover(null)}>
-          <i style={{ backgroundColor: hue(row.coarse_class) }}/><span><b>{className(row.coarse_class)}</b>
-            <small>{row.classifier_label ? fineName(row.classifier_label) : row.track_id ? 'Track ' + row.track_id : fineName(row.classifier_status)}</small></span>
+          <i style={{ backgroundColor: boxColor(row) }}/><span><b>{className(row.coarse_class)}</b>
+            <small>{row.coarse_class === 'traffic_sign' || row.coarse_class === 'traffic_light' ? fineLabel(row) :
+              row.track_id ? 'Track ' + row.track_id : fineName(row.classifier_status)}</small></span>
           <strong>{percent(row.detector_score)}</strong>
         </button>)}
       </div>
-      {active && frame && <section className="object-detail"><h3><MapPin size={14}/> ROI đã chọn</h3>
+      {active && frame && <section className="object-detail"><h3><MapPin size={14}/> ROI đã chọn <small>{active.track_id && 'Track ' + active.track_id}</small></h3>
+        {(active.coarse_class === 'traffic_sign' || active.coarse_class === 'traffic_light') && <p className="fine-outcome">{fineLabel(active)}</p>}
         <Roi input={frame} row={active}/>
         <dl><dt>Bounding box</dt><dd>[{active.bbox_xyxy_px.join(', ')}]</dd>
-          <dt>Detector</dt><dd>{percent(active.detector_score)}</dd>
-          <dt>Phân loại</dt><dd>{active.classifier_label ? fineName(active.classifier_label) : fineName(active.classifier_status)}</dd>
-          <dt>Điểm phân loại</dt><dd>{active.classifier_score === null ? '—' : percent(active.classifier_score)}</dd>
-          {temporal && <><dt>Temporal</dt><dd>{temporal.label ? fineName(temporal.label) : fineName(temporal.status)}</dd></>}
+          <dt>Điểm detector (D)</dt><dd>{percent(active.detector_score)}</dd>
+          <dt>Điểm classifier (C)</dt><dd>{active.classifier_score === null ? '—' : percent(active.classifier_score)}</dd>
+          {temporal && <><dt>Qua các frame</dt><dd>{temporal.label ? fineName(temporal.label) : fineName(temporal.status)}
+            {!temporal.observed && ' · từ frame trước'}</dd></>}
           <dt>Model</dt><dd>{active.model_id}</dd>
         </dl></section>}
       <JsonPanel value={result}/>
