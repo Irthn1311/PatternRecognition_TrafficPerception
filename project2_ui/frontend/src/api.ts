@@ -31,6 +31,9 @@ export type Sample = {
   source: string
   kind: 'image' | 'sign' | 'light' | 'video'
   url: string
+  thumbnail?: string
+  tags?: string[]
+  license?: string
 }
 
 export type Detection = {
@@ -194,7 +197,9 @@ export async function getSamples(signal: AbortSignal): Promise<Sample[]> {
   const value = await request('/demo/samples', undefined, signal)
   if (!Array.isArray(value) || !value.every(item => object(item) &&
       str(item.id) && str(item.name) && str(item.source) && str(item.url) &&
-      item.url === '/demo/samples/' + item.id && ['image', 'sign', 'light', 'video'].includes(String(item.kind)))) {
+      item.url === '/demo/samples/' + item.id && ['image', 'sign', 'light', 'video'].includes(String(item.kind)) &&
+      (item.thumbnail === undefined || item.thumbnail === item.url || item.thumbnail === item.url + '/thumbnail') &&
+      (item.tags === undefined || strings(item.tags)) && (item.license === undefined || str(item.license)))) {
     throw new Error('Danh mục mẫu không hợp lệ.')
   }
   return value as Sample[]

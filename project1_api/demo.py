@@ -1,6 +1,7 @@
 """Read-only, fixed-path recognition application samples and research receipts."""
 import hashlib
 import json
+import os
 from pathlib import Path
 
 from fastapi import HTTPException
@@ -8,6 +9,7 @@ from fastapi.responses import FileResponse
 
 from project1_api.final_model import FREEZE, FREEZE_COMMIT, FREEZE_SHA256, MODEL_SOURCE
 from project1_api.final_research import SUMMARY, SUMMARY_SHA256, approved_summary, research_final
+from project1_api.product_catalog import DIRECTORY, catalog as product_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN = "runs/m3"
@@ -121,6 +123,8 @@ def research():
 
 
 def register_demo(app):
+    public = {} if os.environ.get("TRAFFIC_LEGACY_DEMO") == "1" else product_catalog()
+
     def catalog():
         if (ROOT / TEAM / "provenance.json").is_file():
             return TEAM_SAMPLES
@@ -133,11 +137,28 @@ def register_demo(app):
 
     @app.get("/demo/samples", tags=["Application"])
     def samples():
+        if public:
+            return [{field: row[field] for field in ("id", "name", "kind", "source", "license", "split",
+                                                      "attribution", "tags", "sha256")}
+                    | {"url": f"/demo/samples/{key}",
+                       "thumbnail": f"/demo/samples/{key}/thumbnail" if row.get("thumbnail") else f"/demo/samples/{key}"}
+                    for key, row in public.items()]
         return [{"id": key, "name": title, "kind": kind, "source": source, "url": f"/demo/samples/{key}"}
                 for key, (relative, title, kind, source) in catalog().items() if (ROOT / relative).is_file()]
 
+    @app.get("/demo/samples/{sample_id}/thumbnail", tags=["Application"])
+    def thumbnail(sample_id: str):
+        row = public.get(sample_id)
+        if row is None or not row.get("thumbnail"):
+            raise HTTPException(404, "Thumbnail unavailable")
+        return FileResponse(DIRECTORY / row["thumbnail"])
+
     @app.get("/demo/samples/{sample_id}", tags=["Application"])
     def sample(sample_id: str):
+        if sample_id in public:
+            return FileResponse(DIRECTORY / public[sample_id]["file"])
+        if public:
+            raise HTTPException(404, "Sample unavailable")
         item = catalog().get(sample_id)
         if item is None or not (path := ROOT / item[0]).is_file():
             raise HTTPException(404, "Local sample unavailable")

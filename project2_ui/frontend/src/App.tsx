@@ -39,22 +39,25 @@ function mark(registry: Registry | null, connection: Reachability) {
   return { tone: 'ready', text: 'API sẵn sàng' }
 }
 
-function Overview({ registry, samples }: { registry: Registry | null; samples: Sample[] }) {
-  const street = samples.find(item => item.id === 'street')
+function Overview({ registry, samples, openJourney }: {
+  registry: Registry | null; samples: Sample[]; openJourney: () => void
+}) {
+  const street = samples.find(item => item.id.startsWith('scene-j01')) ?? samples.find(item => item.id === 'street')
+  const production = street?.id !== 'street'
   return <>
     <section className="overview-banner">
-      <div className="banner-copy"><span className="overline">PHÂN TÍCH VÀ NHẬN DẠNG MẪU</span>
+      <div className="banner-copy"><span className="overline">ĐỒ ÁN NHẬN DIỆN MẪU · SGU</span>
         <h2>Nhận dạng<br/>giao thông</h2>
-        <p>Kiểm tra biển báo, đèn và phương tiện bằng ảnh hoặc video. Mỗi kết quả đến từ mô hình của nhóm qua REST API local.</p>
+        <p>Quan sát biển báo, đèn tín hiệu và phương tiện qua mô hình do nhóm huấn luyện. Đối chiếu từng khung hình với vùng nhận dạng và JSON gốc.</p>
         <div className="banner-actions"><a href="#image" className="button primary"><ScanLine size={17}/> Mở Image Lab <ArrowRight size={16}/></a>
-          <a href="#research" className="button banner-link">Xem thực nghiệm <ArrowUpRight size={15}/></a></div>
+          <a href="#simulation" className="button banner-link" onClick={openJourney}>Hành trình giao thông <ArrowUpRight size={15}/></a></div>
       </div>
       <figure className="banner-media">
-        {street ? <img src={street.url} alt="Cảnh đường phố từ COCO development"/> :
+        {street ? <img src={street.url} alt={production ? 'Khung RGB thật từ tuyến hai giao lộ' : 'Cảnh đường phố từ COCO development'}/> :
           <div className="banner-placeholder"><ScanLine size={72}/></div>}
         <span className="camera-corner tl"/><span className="camera-corner tr"/>
         <span className="camera-corner bl"/><span className="camera-corner br"/>
-        {street && <figcaption><ImageIcon size={14}/> COCO · ảnh đầu vào mẫu</figcaption>}
+        {street && <figcaption><ImageIcon size={14}/> {production ? 'MetaDrive · camera RGB · tuyến hai giao lộ' : 'COCO · ảnh đầu vào mẫu'}</figcaption>}
       </figure>
     </section>
     <div className="overview-lower">
@@ -77,6 +80,7 @@ function Overview({ registry, samples }: { registry: Registry | null; samples: S
 
 export function App() {
   const [simulationMode, setSimulationMode] = useState<'recorded' | 'live'>('recorded')
+  const [journey, setJourney] = useState(false)
   const [route, setRoute] = useState(routeFromHash)
   const [registry, setRegistry] = useState<Registry | null>(null)
   const [connection, setConnection] = useState<Reachability>('checking')
@@ -144,7 +148,8 @@ export function App() {
           <button className="button compact" onClick={() => setRetry(value => value + 1)}>Kết nối lại</button>
         </div>}
         <div key={route}>
-          {route === 'overview' && <Overview registry={registry} samples={samples}/>}
+          {route === 'overview' && <Overview registry={registry} samples={samples}
+            openJourney={() => { setJourney(true); setSimulationMode('live') }}/>}
           {route === 'classification' && <ClassificationLab registry={registry} connection={connection} samples={samples}/>}
           {route === 'image' && <ImageLab registry={registry} connection={connection} samples={samples}/>}
           {route === 'video' && <VideoLab simulation={false} registry={registry} connection={connection} samples={samples}/>}
@@ -153,7 +158,7 @@ export function App() {
               <button className="button compact" aria-pressed={simulationMode === 'live'} onClick={() => setSimulationMode('live')}>MetaDrive trực tiếp</button>
               <button className="button compact" aria-pressed={simulationMode === 'recorded'} onClick={() => setSimulationMode('recorded')}>Bản ghi RGB</button>
             </div>
-            {simulationMode === 'live' ? <LiveSimulation/> :
+            {simulationMode === 'live' ? <LiveSimulation journey={journey}/> :
               <VideoLab simulation registry={registry} connection={connection} samples={samples}/>}
           </>}
           {route === 'research' && <Research registry={registry} connection={connection}/>}

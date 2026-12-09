@@ -1,8 +1,8 @@
 # TrafficPerception
 
-**Bản kỹ thuật cuối của nhóm** dùng nhánh `feat/m4-final-handoff` và ZIP riêng `TrafficPerception_FINAL_TEAM_HANDOFF.zip`. Bản này có REST API M2-F, Recognition Studio, notebook và MetaDrive Level A. M5 được hoãn. Thành viên nhận bàn giao sẽ soạn báo cáo và slides của môn học. [Hướng dẫn bắt đầu](docs/TEAM_START_HERE.md) · [Handoff cuối](docs/handoffs/M4_FINAL_TEAM_HANDOFF.md)
+**Bản bàn giao sản phẩm** nằm trên nhánh `feat/product-demo-final`. Từ bản clone mới, khôi phục hai bundle M2-F đã phát hành, rồi chạy API, Recognition Studio hoặc notebook. [Bắt đầu](docs/TEAM_START_HERE.md) · [Handoff](docs/handoffs/FINAL_PRODUCT_HANDOFF.md) · [Nguồn báo cáo](docs/TEAM_REPORT_SOURCE.md) · [Giới hạn và việc tiếp nối](docs/OPEN_ISSUES_AND_NEXT_STEPS.md).
 
-**Simulation Lab M4** chạy nhận dạng trực tiếp trên ảnh RGB MetaDrive qua API M2-F CUDA. Studio giữ camera hiện tại và kết quả trên hai khung riêng; bộ điều khiển Level A chỉ đọc hình học làn và trạng thái ego. [Chạy live trên Windows](docs/M4_LIVE_STUDIO.md) · [Handoff M4](docs/handoffs/M4_HANDOFF.md)
+**Simulation Lab** giữ các cảnh Level A và thêm hành trình J01 hai giao lộ với bốn góc quan sát. Chế độ đồng bộ chờ nhận dạng M2-F CUDA tại tick hiện tại rồi mới tiến vật lý, với phạm vi điều khiển giới hạn. CPU chạy phân loại, ảnh, bản ghi và notebook. [Giao thức J01](docs/PRODUCT_JOURNEY_PROTOCOL.md) · [Thư viện mẫu](demo_gallery/README.md).
 
 **Đồ án cuối kỳ — Phân tích và Nhận dạng mẫu, Đại học Sài Gòn**
 
@@ -37,6 +37,6 @@ Chỉ nghiên cứu trong mô phỏng; không phải hệ thống điều khiể
 
 [Execution profile — Windows application / Linux training](docs/EXECUTION_PROFILE.md).
 
-- [Project 1 · Python REST API](project1_api/README.md)
+- [Project 1 · Python REST API](docs/API.md)
 - [Project 2 · Recognition Studio](project2_ui/frontend/README.md)
-- [Project 3 · Notebook và training](project3_ml/notebooks/README.md)
+- [Project 3 · Notebook cuối](project3_ml/notebooks/final_product_recognition.ipynb)

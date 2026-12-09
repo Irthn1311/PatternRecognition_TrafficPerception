@@ -1,5 +1,15 @@
 # M3 · Ma trận yêu cầu môn học
 
+## Bản sản phẩm bàn giao
+
+| Yêu cầu | Điểm vào hiện hành |
+|---|---|
+| Project 1 | [REST API, input và JSON thật](API.md) |
+| Project 2 | [Demo Studio, thử ảnh, replay và J01](TEAM_START_HERE.md) · [Nghiệm thu](../results/product_demo/summary.json) |
+| Project 3 | [Notebook cuối](../project3_ml/notebooks/final_product_recognition.ipynb) · [Ba chuỗi thực nghiệm](EXPERIMENTS.md) |
+| Năm phần báo cáo | [Sơ đồ, dataset, bảng, code và ảnh nguồn](TEAM_REPORT_SOURCE.md) |
+| Rủi ro và phạm vi | [Giới hạn nhận dạng và điều khiển](OPEN_ISSUES_AND_NEXT_STEPS.md) |
+
 ## Bàn giao M3-I · Model cuối
 
 | Thành phần | Bằng chứng |

@@ -1,0 +1,774 @@
+[
+  {
+    "id": "scene-s01-000",
+    "name": "Đường thẳng · 0.0 s",
+    "kind": "image",
+    "file": "scene-s01-000.jpg",
+    "tags": [
+      "Biển STOP",
+      "Đối tượng nhỏ"
+    ],
+    "source": "Camera MetaDrive",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team. MetaDrive 0.4.3 scene render; where present: Nathan Animated 003 by Renderpeople and Old Bicycle by Tidominer, CC BY 4.0. See demo_gallery/README.md.",
+    "sha256": "ae5fa8160d8d065dff0908c0bbb9c03485ff3ea3b3865fa1aebe1068729eedbe",
+    "bytes": 36493,
+    "license": "CC BY 4.0 · thuộc tính từng asset upstream",
+    "scenario": "S01",
+    "sim_tick": 0,
+    "seed": 53
+  },
+  {
+    "id": "scene-s01-021",
+    "name": "Đường thẳng · 2.1 s",
+    "kind": "image",
+    "file": "scene-s01-021.jpg",
+    "tags": [
+      "Biển STOP",
+      "Đối tượng nhỏ"
+    ],
+    "source": "Camera MetaDrive",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team. MetaDrive 0.4.3 scene render; where present: Nathan Animated 003 by Renderpeople and Old Bicycle by Tidominer, CC BY 4.0. See demo_gallery/README.md.",
+    "sha256": "c4c96ae77e3644e1a66bb5ae757d6c8bcf7d765391320d3b6339ce430983be3f",
+    "bytes": 37294,
+    "license": "CC BY 4.0 · thuộc tính từng asset upstream",
+    "scenario": "S01",
+    "sim_tick": 21,
+    "seed": 53
+  },
+  {
+    "id": "scene-s01-042",
+    "name": "Đường thẳng · 4.2 s",
+    "kind": "image",
+    "file": "scene-s01-042.jpg",
+    "tags": [
+      "Biển STOP",
+      "Đối tượng nhỏ"
+    ],
+    "source": "Camera MetaDrive",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team. MetaDrive 0.4.3 scene render; where present: Nathan Animated 003 by Renderpeople and Old Bicycle by Tidominer, CC BY 4.0. See demo_gallery/README.md.",
+    "sha256": "3e56533e1e94747a479cc702569229a2a2e79b134815109f8533d3684a844f94",
+    "bytes": 37912,
+    "license": "CC BY 4.0 · thuộc tính từng asset upstream",
+    "scenario": "S01",
+    "sim_tick": 42,
+    "seed": 53
+  },
+  {
+    "id": "video-s01",
+    "name": "Đường thẳng · bản ghi RGB",
+    "kind": "video",
+    "file": "video-s01.mp4",
+    "tags": [
+      "Biển STOP",
+      "Đối tượng nhỏ"
+    ],
+    "source": "Camera MetaDrive",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team. MetaDrive 0.4.3 scene render; where present: Nathan Animated 003 by Renderpeople and Old Bicycle by Tidominer, CC BY 4.0. See demo_gallery/README.md.",
+    "sha256": "dbee1bb701ca8886ac26720a420b733f19a8fae1d013918a4d2184e0fe5a949c",
+    "bytes": 580729,
+    "license": "CC BY 4.0 · thuộc tính từng asset upstream",
+    "scenario": "S01",
+    "seed": 53,
+    "thumbnail": "scene-s01-000.jpg",
+    "thumbnail_sha256": "ae5fa8160d8d065dff0908c0bbb9c03485ff3ea3b3865fa1aebe1068729eedbe"
+  },
+  {
+    "id": "scene-s02-004",
+    "name": "Giao lộ đèn · 0.4 s",
+    "kind": "image",
+    "file": "scene-s02-004.jpg",
+    "tags": [
+      "Đèn tín hiệu",
+      "Giao lộ"
+    ],
+    "source": "Camera MetaDrive",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team. MetaDrive 0.4.3 scene render; where present: Nathan Animated 003 by Renderpeople and Old Bicycle by Tidominer, CC BY 4.0. See demo_gallery/README.md.",
+    "sha256": "c6841fcacf4df8887fdec251cfd22fce01c6537a90de0b0e1be8196bf0cae8c4",
+    "bytes": 36896,
+    "license": "CC BY 4.0 · thuộc tính từng asset upstream",
+    "scenario": "S02",
+    "sim_tick": 4,
+    "seed": 53
+  },
+  {
+    "id": "scene-s02-016",
+    "name": "Giao lộ đèn · 1.6 s",
+    "kind": "image",
+    "file": "scene-s02-016.jpg",
+    "tags": [
+      "Đèn tín hiệu",
+      "Giao lộ"
+    ],
+    "source": "Camera MetaDrive",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team. MetaDrive 0.4.3 scene render; where present: Nathan Animated 003 by Renderpeople and Old Bicycle by Tidominer, CC BY 4.0. See demo_gallery/README.md.",
+    "sha256": "4032481e9181bb5bb46bdfb3725244d84043c033071a67dce8519c0ad3dfdd9b",
+    "bytes": 37149,
+    "license": "CC BY 4.0 · thuộc tính từng asset upstream",
+    "scenario": "S02",
+    "sim_tick": 16,
+    "seed": 53
+  },
+  {
+    "id": "scene-s02-031",
+    "name": "Giao lộ đèn · 3.1 s",
+    "kind": "image",
+    "file": "scene-s02-031.jpg",
+    "tags": [
+      "Đèn tín hiệu",
+      "Giao lộ"
+    ],
+    "source": "Camera MetaDrive",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team. MetaDrive 0.4.3 scene render; where present: Nathan Animated 003 by Renderpeople and Old Bicycle by Tidominer, CC BY 4.0. See demo_gallery/README.md.",
+    "sha256": "06b48049fed00db1b831a9c03d86b54a41c651e60d84c938d559b00f6dcab887",
+    "bytes": 37408,
+    "license": "CC BY 4.0 · thuộc tính từng asset upstream",
+    "scenario": "S02",
+    "sim_tick": 31,
+    "seed": 53
+  },
+  {
+    "id": "video-s02",
+    "name": "Giao lộ đèn · bản ghi RGB",
+    "kind": "video",
+    "file": "video-s02.mp4",
+    "tags": [
+      "Đèn tín hiệu",
+      "Giao lộ"
+    ],
+    "source": "Camera MetaDrive",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team. MetaDrive 0.4.3 scene render; where present: Nathan Animated 003 by Renderpeople and Old Bicycle by Tidominer, CC BY 4.0. See demo_gallery/README.md.",
+    "sha256": "9b9cb75700a687d49519543ec23ed968ece6414eb96e9c8b12f5a07fabc43a1b",
+    "bytes": 559920,
+    "license": "CC BY 4.0 · thuộc tính từng asset upstream",
+    "scenario": "S02",
+    "seed": 53,
+    "thumbnail": "scene-s02-004.jpg",
+    "thumbnail_sha256": "c6841fcacf4df8887fdec251cfd22fce01c6537a90de0b0e1be8196bf0cae8c4"
+  },
+  {
+    "id": "scene-s03-000",
+    "name": "Giao thông hỗn hợp · 0.0 s",
+    "kind": "image",
+    "file": "scene-s03-000.jpg",
+    "tags": [
+      "Ô tô",
+      "Xe tải",
+      "Người đi bộ",
+      "Xe đạp"
+    ],
+    "source": "Camera MetaDrive",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team. MetaDrive 0.4.3 scene render; where present: Nathan Animated 003 by Renderpeople and Old Bicycle by Tidominer, CC BY 4.0. See demo_gallery/README.md.",
+    "sha256": "94e14a712862ab243df7a8d0523eadd8c966e9fd4459da3e282710860e28069a",
+    "bytes": 38695,
+    "license": "CC BY 4.0 · thuộc tính từng asset upstream",
+    "scenario": "S03",
+    "sim_tick": 0,
+    "seed": 53
+  },
+  {
+    "id": "scene-s03-026",
+    "name": "Giao thông hỗn hợp · 2.6 s",
+    "kind": "image",
+    "file": "scene-s03-026.jpg",
+    "tags": [
+      "Ô tô",
+      "Xe tải",
+      "Người đi bộ",
+      "Xe đạp"
+    ],
+    "source": "Camera MetaDrive",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team. MetaDrive 0.4.3 scene render; where present: Nathan Animated 003 by Renderpeople and Old Bicycle by Tidominer, CC BY 4.0. See demo_gallery/README.md.",
+    "sha256": "ac8094aa16c4d81b40907dfb094f1d4fbc5e2a582b109b279b2270092b31652b",
+    "bytes": 39482,
+    "license": "CC BY 4.0 · thuộc tính từng asset upstream",
+    "scenario": "S03",
+    "sim_tick": 26,
+    "seed": 53
+  },
+  {
+    "id": "scene-s03-049",
+    "name": "Giao thông hỗn hợp · 4.9 s",
+    "kind": "image",
+    "file": "scene-s03-049.jpg",
+    "tags": [
+      "Ô tô",
+      "Xe tải",
+      "Người đi bộ",
+      "Xe đạp"
+    ],
+    "source": "Camera MetaDrive",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team. MetaDrive 0.4.3 scene render; where present: Nathan Animated 003 by Renderpeople and Old Bicycle by Tidominer, CC BY 4.0. See demo_gallery/README.md.",
+    "sha256": "6031d5e93b82df37032c239c2c30536ae9705586858f7d2f6ac333cad8d6be2f",
+    "bytes": 40071,
+    "license": "CC BY 4.0 · thuộc tính từng asset upstream",
+    "scenario": "S03",
+    "sim_tick": 49,
+    "seed": 53
+  },
+  {
+    "id": "video-s03",
+    "name": "Giao thông hỗn hợp · bản ghi RGB",
+    "kind": "video",
+    "file": "video-s03.mp4",
+    "tags": [
+      "Ô tô",
+      "Xe tải",
+      "Người đi bộ",
+      "Xe đạp"
+    ],
+    "source": "Camera MetaDrive",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team. MetaDrive 0.4.3 scene render; where present: Nathan Animated 003 by Renderpeople and Old Bicycle by Tidominer, CC BY 4.0. See demo_gallery/README.md.",
+    "sha256": "aa6dc53f90dc31298b37ecb513f72e735adb0d4c3377971ae539dbf7d45e7e82",
+    "bytes": 610496,
+    "license": "CC BY 4.0 · thuộc tính từng asset upstream",
+    "scenario": "S03",
+    "seed": 53,
+    "thumbnail": "scene-s03-000.jpg",
+    "thumbnail_sha256": "94e14a712862ab243df7a8d0523eadd8c966e9fd4459da3e282710860e28069a"
+  },
+  {
+    "id": "scene-j01-017",
+    "name": "Tuyến hai giao lộ · 1.7 s",
+    "kind": "image",
+    "file": "scene-j01-017.jpg",
+    "tags": [
+      "Tuyến đường",
+      "Ô tô",
+      "Giao lộ"
+    ],
+    "source": "Camera MetaDrive",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team. MetaDrive 0.4.3 scene render; where present: Nathan Animated 003 by Renderpeople and Old Bicycle by Tidominer, CC BY 4.0. See demo_gallery/README.md.",
+    "sha256": "1992c6db37d78ca27315318f4dfd595190fe3c4cdd2e6c57d2f60032562d003b",
+    "bytes": 38024,
+    "license": "CC BY 4.0 · thuộc tính từng asset upstream",
+    "scenario": "J01",
+    "sim_tick": 17,
+    "seed": 53,
+    "map_seed": 31
+  },
+  {
+    "id": "scene-j01-052",
+    "name": "Tuyến hai giao lộ · 5.2 s",
+    "kind": "image",
+    "file": "scene-j01-052.jpg",
+    "tags": [
+      "Tuyến đường",
+      "Ô tô",
+      "Giao lộ"
+    ],
+    "source": "Camera MetaDrive",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team. MetaDrive 0.4.3 scene render; where present: Nathan Animated 003 by Renderpeople and Old Bicycle by Tidominer, CC BY 4.0. See demo_gallery/README.md.",
+    "sha256": "446554d3cbcaf4fa55b98fa14f8917c4bc77f29f8cfd2c00a12c5127062b9c9b",
+    "bytes": 37655,
+    "license": "CC BY 4.0 · thuộc tính từng asset upstream",
+    "scenario": "J01",
+    "sim_tick": 52,
+    "seed": 53,
+    "map_seed": 31
+  },
+  {
+    "id": "scene-j01-088",
+    "name": "Tuyến hai giao lộ · 8.8 s",
+    "kind": "image",
+    "file": "scene-j01-088.jpg",
+    "tags": [
+      "Tuyến đường",
+      "Ô tô",
+      "Giao lộ"
+    ],
+    "source": "Camera MetaDrive",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team. MetaDrive 0.4.3 scene render; where present: Nathan Animated 003 by Renderpeople and Old Bicycle by Tidominer, CC BY 4.0. See demo_gallery/README.md.",
+    "sha256": "ca4d71d6c525558a82077b9beeeb094ac40da0fc891a9618e09ecce2500b7f1e",
+    "bytes": 37429,
+    "license": "CC BY 4.0 · thuộc tính từng asset upstream",
+    "scenario": "J01",
+    "sim_tick": 88,
+    "seed": 53,
+    "map_seed": 31
+  },
+  {
+    "id": "video-j01",
+    "name": "Tuyến hai giao lộ · bản ghi RGB",
+    "kind": "video",
+    "file": "video-j01.mp4",
+    "tags": [
+      "Tuyến đường",
+      "Ô tô",
+      "Giao lộ"
+    ],
+    "source": "Camera MetaDrive",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team. MetaDrive 0.4.3 scene render; where present: Nathan Animated 003 by Renderpeople and Old Bicycle by Tidominer, CC BY 4.0. See demo_gallery/README.md.",
+    "sha256": "47d5203f79350a1145d7b289c5aff4db2c401fdef7884e80e01cdee1d499881d",
+    "bytes": 579344,
+    "license": "CC BY 4.0 · thuộc tính từng asset upstream",
+    "scenario": "J01",
+    "seed": 53,
+    "map_seed": 31,
+    "thumbnail": "scene-j01-017.jpg",
+    "thumbnail_sha256": "1992c6db37d78ca27315318f4dfd595190fe3c4cdd2e6c57d2f60032562d003b"
+  },
+  {
+    "id": "sign-00",
+    "name": "Giới hạn 20",
+    "kind": "sign",
+    "file": "sign-00.jpg",
+    "tags": [
+      "Giới hạn tốc độ"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "a99f7e73caf1d232a445ede1e6b4254e54b3891e442859ca490b07ee3e506df3",
+    "bytes": 8745,
+    "license": "CC BY 4.0",
+    "class_id": 0
+  },
+  {
+    "id": "sign-01",
+    "name": "Giới hạn 30",
+    "kind": "sign",
+    "file": "sign-01.jpg",
+    "tags": [
+      "Giới hạn tốc độ"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "5bed7416604f92e1fe4cd6d7cf56645b85be70e81767111ea7bbf9b4b9f7a2c2",
+    "bytes": 8923,
+    "license": "CC BY 4.0",
+    "class_id": 1
+  },
+  {
+    "id": "sign-02",
+    "name": "Giới hạn 50",
+    "kind": "sign",
+    "file": "sign-02.jpg",
+    "tags": [
+      "Giới hạn tốc độ"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "1f788e3b0c2cc4c8be39483d9b08552694f82a543480389e9ddb9102b212bf0d",
+    "bytes": 8808,
+    "license": "CC BY 4.0",
+    "class_id": 2
+  },
+  {
+    "id": "sign-03",
+    "name": "Giới hạn 60",
+    "kind": "sign",
+    "file": "sign-03.jpg",
+    "tags": [
+      "Giới hạn tốc độ"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "5e825a2e9991f767b36b054e0f950526c06ac0215e03fbd2cbb9d809b636c6fc",
+    "bytes": 8805,
+    "license": "CC BY 4.0",
+    "class_id": 3
+  },
+  {
+    "id": "sign-04",
+    "name": "Giới hạn 70",
+    "kind": "sign",
+    "file": "sign-04.jpg",
+    "tags": [
+      "Giới hạn tốc độ"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "0ded6105fd2be58bcec15cf3a8fc32c23f79effe9c70e2d2320b2f9ef4940c3b",
+    "bytes": 8604,
+    "license": "CC BY 4.0",
+    "class_id": 4
+  },
+  {
+    "id": "sign-05",
+    "name": "Giới hạn 80",
+    "kind": "sign",
+    "file": "sign-05.jpg",
+    "tags": [
+      "Giới hạn tốc độ"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "b0cf10d96718649285afd4f6bd2a31fbf15a355601a21d92915e09ab5a242ffa",
+    "bytes": 8901,
+    "license": "CC BY 4.0",
+    "class_id": 5
+  },
+  {
+    "id": "sign-07",
+    "name": "Giới hạn 100",
+    "kind": "sign",
+    "file": "sign-07.jpg",
+    "tags": [
+      "Giới hạn tốc độ"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "b5fa9500f1a1918e37d82af9a5e18ffcba8c48c29aeecab2ac50e2af167765aa",
+    "bytes": 8739,
+    "license": "CC BY 4.0",
+    "class_id": 7
+  },
+  {
+    "id": "sign-08",
+    "name": "Giới hạn 120",
+    "kind": "sign",
+    "file": "sign-08.jpg",
+    "tags": [
+      "Giới hạn tốc độ"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "838627252ec2e5013243e68e92f10ab0c0962d18b3ab16a861a1acfc6833a634",
+    "bytes": 8748,
+    "license": "CC BY 4.0",
+    "class_id": 8
+  },
+  {
+    "id": "sign-09",
+    "name": "Cấm vượt",
+    "kind": "sign",
+    "file": "sign-09.jpg",
+    "tags": [
+      "Biển giao thông"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "405920bdf655125f407eeb1f8ccf1eddc14d7e152f13d5de9315f88f624af50d",
+    "bytes": 9166,
+    "license": "CC BY 4.0",
+    "class_id": 9
+  },
+  {
+    "id": "sign-12",
+    "name": "Đường ưu tiên",
+    "kind": "sign",
+    "file": "sign-12.jpg",
+    "tags": [
+      "Biển giao thông"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "09808afe8eb249a3cc594c21392e6b482c6279a744ce8a01bdef026f1516cc3e",
+    "bytes": 7130,
+    "license": "CC BY 4.0",
+    "class_id": 12
+  },
+  {
+    "id": "sign-13",
+    "name": "Nhường đường",
+    "kind": "sign",
+    "file": "sign-13.jpg",
+    "tags": [
+      "Biển giao thông"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "03893af62df4db50fb26f752a2f6ca7b3ca112fde1dce28c117a2a4b920c8e52",
+    "bytes": 6348,
+    "license": "CC BY 4.0",
+    "class_id": 13
+  },
+  {
+    "id": "sign-14",
+    "name": "Dừng (STOP)",
+    "kind": "sign",
+    "file": "sign-14.jpg",
+    "tags": [
+      "Biển giao thông"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "07bd380086b1dcf2a0445e5ec48c293687f4ec0f490c46413c78b3e068a40f22",
+    "bytes": 8721,
+    "license": "CC BY 4.0",
+    "class_id": 14
+  },
+  {
+    "id": "sign-15",
+    "name": "Cấm phương tiện",
+    "kind": "sign",
+    "file": "sign-15.jpg",
+    "tags": [
+      "Biển giao thông"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "0afed5e70b25afa21339dc5d4893cfa6c866a0df7e120b9b60f99e7549e3f8a8",
+    "bytes": 7140,
+    "license": "CC BY 4.0",
+    "class_id": 15
+  },
+  {
+    "id": "sign-17",
+    "name": "Cấm đi vào",
+    "kind": "sign",
+    "file": "sign-17.jpg",
+    "tags": [
+      "Biển giao thông"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "792f6304618a8f839a254425bee9b9a29b45234c8557b63195b090684fd4a4af",
+    "bytes": 5364,
+    "license": "CC BY 4.0",
+    "class_id": 17
+  },
+  {
+    "id": "sign-18",
+    "name": "Cảnh báo chung",
+    "kind": "sign",
+    "file": "sign-18.jpg",
+    "tags": [
+      "Biển giao thông"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "8292e59688d2c1e6e1f8ec7f14bd03cba935b314a6c01b8bdfa81db869f68f16",
+    "bytes": 6289,
+    "license": "CC BY 4.0",
+    "class_id": 18
+  },
+  {
+    "id": "sign-33",
+    "name": "Rẽ phải",
+    "kind": "sign",
+    "file": "sign-33.jpg",
+    "tags": [
+      "Hiệu lệnh"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "14f601530c40dc8d76f514f649797f62cf9314327d74efdaccfa71f8f3c72c64",
+    "bytes": 6101,
+    "license": "CC BY 4.0",
+    "class_id": 33
+  },
+  {
+    "id": "sign-34",
+    "name": "Rẽ trái",
+    "kind": "sign",
+    "file": "sign-34.jpg",
+    "tags": [
+      "Hiệu lệnh"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "0486b26bdf25c746cf47fb25338785374cd922af72f96a115833e58dff851f1f",
+    "bytes": 6112,
+    "license": "CC BY 4.0",
+    "class_id": 34
+  },
+  {
+    "id": "sign-35",
+    "name": "Đi thẳng",
+    "kind": "sign",
+    "file": "sign-35.jpg",
+    "tags": [
+      "Hiệu lệnh"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "bc19a00b9eb6441e0e344f7189dd3d6d082aaca11086e47b5c0f244d60a84733",
+    "bytes": 5835,
+    "license": "CC BY 4.0",
+    "class_id": 35
+  },
+  {
+    "id": "sign-38",
+    "name": "Đi bên phải",
+    "kind": "sign",
+    "file": "sign-38.jpg",
+    "tags": [
+      "Hiệu lệnh"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "d0dab7fbc108a034377f4646104fb5dd9043665780353b0bbd9aa0316cda605a",
+    "bytes": 6226,
+    "license": "CC BY 4.0",
+    "class_id": 38
+  },
+  {
+    "id": "light-red-0",
+    "name": "Đèn đỏ · ban ngày",
+    "kind": "light",
+    "file": "light-red-0.jpg",
+    "tags": [
+      "Đỏ"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "815d2e40a60b100942623d15030550914457904eb5fe4a31796c40bec106a18f",
+    "bytes": 4299,
+    "license": "CC BY 4.0",
+    "light_state": "red"
+  },
+  {
+    "id": "light-red-1",
+    "name": "Đèn đỏ · tối màu",
+    "kind": "light",
+    "file": "light-red-1.jpg",
+    "tags": [
+      "Đỏ"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "b37f0f117094f584a43b46da007088684f89f7be07da5f41cbdb77d77ffbd4c4",
+    "bytes": 4276,
+    "license": "CC BY 4.0",
+    "light_state": "red"
+  },
+  {
+    "id": "light-red-2",
+    "name": "Đèn đỏ · ánh vàng",
+    "kind": "light",
+    "file": "light-red-2.jpg",
+    "tags": [
+      "Đỏ"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "8bb7625201fb5bb0a61b1a58ce4860237519f231fb03c017d38f08f4967ba283",
+    "bytes": 3996,
+    "license": "CC BY 4.0",
+    "light_state": "red"
+  },
+  {
+    "id": "light-yellow-0",
+    "name": "Đèn vàng · ban ngày",
+    "kind": "light",
+    "file": "light-yellow-0.jpg",
+    "tags": [
+      "Vàng"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "26e1b2bc2687c1eee0d8d93f973b7ef3f4c48433acf380d3989cdad69beba080",
+    "bytes": 4380,
+    "license": "CC BY 4.0",
+    "light_state": "yellow"
+  },
+  {
+    "id": "light-yellow-1",
+    "name": "Đèn vàng · tối màu",
+    "kind": "light",
+    "file": "light-yellow-1.jpg",
+    "tags": [
+      "Vàng"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "2f7df7d796d2698556ed36d26095e18148539a5dca07ef908b2fb3374e302280",
+    "bytes": 4358,
+    "license": "CC BY 4.0",
+    "light_state": "yellow"
+  },
+  {
+    "id": "light-yellow-2",
+    "name": "Đèn vàng · ánh vàng",
+    "kind": "light",
+    "file": "light-yellow-2.jpg",
+    "tags": [
+      "Vàng"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "7b16e378c7139f03c3b8ebd0732b89c7aacf0af885c12ec4ef7d8bc0d7a1a873",
+    "bytes": 4084,
+    "license": "CC BY 4.0",
+    "light_state": "yellow"
+  },
+  {
+    "id": "light-green-0",
+    "name": "Đèn xanh · ban ngày",
+    "kind": "light",
+    "file": "light-green-0.jpg",
+    "tags": [
+      "Xanh"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "f55e54cd934ab7f8251edca3341ea595f25e6ca49b2b6b8af85bb1fdac6b0ea0",
+    "bytes": 4282,
+    "license": "CC BY 4.0",
+    "light_state": "green"
+  },
+  {
+    "id": "light-green-1",
+    "name": "Đèn xanh · tối màu",
+    "kind": "light",
+    "file": "light-green-1.jpg",
+    "tags": [
+      "Xanh"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "1d9fe4e8fe3dac2f577d6b9531dde54583e5a78175e172f9f7d2d171441d58b0",
+    "bytes": 4256,
+    "license": "CC BY 4.0",
+    "light_state": "green"
+  },
+  {
+    "id": "light-green-2",
+    "name": "Đèn xanh · ánh vàng",
+    "kind": "light",
+    "file": "light-green-2.jpg",
+    "tags": [
+      "Xanh"
+    ],
+    "source": "Minh họa do nhóm tạo",
+    "split": "demo_development",
+    "attribution": "TrafficPerception team",
+    "sha256": "034ab928d308e0c3d19a5d33f9c2433cf62c117b85b927a75879ab6e5b4ab80a",
+    "bytes": 3987,
+    "license": "CC BY 4.0",
+    "light_state": "green"
+  }
+]

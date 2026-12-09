@@ -1,5 +1,6 @@
 """Execute the portable default notebook and record exact inputs and outputs."""
 
+import argparse
 import json
 import os
 import sys
@@ -12,13 +13,16 @@ from nbclient import NotebookClient
 from project3_ml.team_handoff import ROOT, TRAIN_RECEIPTS, sha, training_example, verify
 
 
-def main():
+def main(product=False):
     if Path.cwd() != ROOT:
         raise SystemExit("Run from project root with the project's ML interpreter.")
     verified = verify()
     example = training_example()
-    source = Path("project3_ml/notebooks/team_handoff_recognition.ipynb")
-    destination = Path("runs/m4handoff/notebook")
+    name = "final_product_recognition" if product else "team_handoff_recognition"
+    source = Path("project3_ml/notebooks") / f"{name}.ipynb"
+    destination = Path("runs/product_demo/notebook" if product else "runs/m4handoff/notebook")
+    samples = ("demo_gallery/light-green-0.jpg", "demo_gallery/scene-s03-026.jpg") if product else (
+        "team_samples/light-roi.png", "team_samples/mixed.jpg")
     destination.mkdir(parents=True, exist_ok=False)
     notebook = nbformat.read(source, as_version=4)
     os.environ.pop("TRAFFIC_FINAL_COURSE_TRAIN", None)
@@ -27,7 +31,7 @@ def main():
     start = perf_counter()
     NotebookClient(notebook, kernel_name="python3", timeout=180,
                    resources={"metadata": {"path": str(ROOT)}}).execute()
-    executed = destination / "team_handoff_recognition.executed.ipynb"
+    executed = destination / f"{name}.executed.ipynb"
     nbformat.write(notebook, executed)
     cells = [cell for cell in notebook.cells if cell.cell_type == "code"]
     streams = [line for cell in cells for output in cell.outputs if output.output_type == "stream"
@@ -49,11 +53,13 @@ def main():
                "source": source.as_posix(), "source_sha256": sha(source.read_bytes()),
                "executed": executed.as_posix(), "executed_sha256": sha(executed.read_bytes()),
                "inputs": {path: sha(Path(path).read_bytes()) for path in
-                          (example["file"], "team_samples/light-roi.png", "team_samples/mixed.jpg", *TRAIN_RECEIPTS)},
+                          (example["file"], *samples, *TRAIN_RECEIPTS)},
                "train_id": example["id"], "inference": json.loads(inference_line.split(" ", 1)[1]), "figures": figures}
     (destination / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(receipt, indent=2))
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--product", action="store_true")
+    main(parser.parse_args().product)

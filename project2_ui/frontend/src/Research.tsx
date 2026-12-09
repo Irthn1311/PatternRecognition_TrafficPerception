@@ -90,6 +90,16 @@ export function Research({ registry, connection }: Runtime) {
     (registry.full_frame.status === 'ready' ? 'M2-F đang chạy' : 'M2-F đã chọn, đang thiếu runtime hoặc checkpoint') :
     registry?.supported_profiles?.includes('m2f') ? 'M2-F có runtime, chưa được chọn' : 'M2-F chưa cài đặt'
   return <>
+    <section className="panel research-intro">
+      <div><h2>Từ thí nghiệm đến mô hình phục vụ</h2>
+        <p>Đọc theo thứ tự phân loại ROI, detector đa tỉ lệ, rồi so sánh M2-H và M2-F trên cùng ảnh xác nhận.</p></div>
+      <div className="banner-actions">
+        <a className="button" target="_blank" rel="noreferrer"
+          href="https://github.com/Irthn1311/PatternRecognition_TrafficPerception/blob/feat/product-demo-final/project3_ml/notebooks/final_product_recognition.ipynb">Notebook <ArrowUpRight size={15}/></a>
+        <a className="button" target="_blank" rel="noreferrer"
+          href="https://github.com/Irthn1311/PatternRecognition_TrafficPerception/blob/feat/product-demo-final/docs/EXPERIMENTS.md">Giao thức &amp; số liệu <ArrowUpRight size={15}/></a>
+      </div>
+    </section>
     <div className="segmented"><button aria-pressed={tab === 'research'} onClick={() => setTab('research')}><FlaskConical size={16}/> Thực nghiệm</button>
       <button aria-pressed={tab === 'registry'} onClick={() => setTab('registry')}><Boxes size={16}/> Model registry</button></div>
     {tab === 'registry' ? <RegistryPanel registry={registry} receipt={approved} connected={connection === 'online'}/> : <>

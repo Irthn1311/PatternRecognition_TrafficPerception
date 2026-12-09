@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight, Download, Film, Pause, Play, RotateCcw, Scan
 import { useEffect, useRef, useState } from 'react'
 import { analyzeFrame, ApiError, provenance, ready, runtimeKey,
   type Provenance, type Runtime, type Sample, type Scene, type SourceFrame } from './api'
-import { Busy, Empty, ErrorNotice, errorText, Inspector, PictureStage, timeLabel, UploadButton, type Picture } from './Panels'
+import { Busy, Empty, ErrorNotice, errorText, Inspector, PictureStage, SampleGallery, timeLabel, UploadButton, type Picture } from './Panels'
 import { capture, download, RequestGate, sampleTimes, seek } from './media'
 import { MAX_REPLAY_BYTES, fitsReplay, type Segment } from './replay'
 
@@ -248,7 +248,9 @@ export function VideoLab({ simulation, registry, connection, samples }: Runtime 
     download(jsonl ? 'video-analysis.jsonl' : 'video-analysis.json', new Blob([data], { type: jsonl ? 'application/x-ndjson' : 'application/json' }))
   }
 
-  const demo = samples.find(s => s.kind === 'video')
+  const clips = samples.filter(s => s.kind === 'video')
+  const demo = clips[0]
+  const chooseDemo = (sample: Sample) => choose({ url: sample.url, title: sample.name, local: false, origin: sample.source })
   const rows = (scene?.detections ?? []).map((row, index) => ({ row, index }))
   const selection = { selected: rows.some(item => item.index === selected) ? selected : rows[0]?.index ?? null, hovered, select, hover }
   const resume = !seeking && !oldResult && (status === 'paused' || status === 'interrupted' || status === 'cancelled' && entries.length > 0)
@@ -256,7 +258,7 @@ export function VideoLab({ simulation, registry, connection, samples }: Runtime 
   return <div className="lab-workspace video-workspace">
     <div className="lab-main">
       <div className="command-row"><UploadButton title={simulation ? 'Nhập video RGB' : 'Chọn video'} accept="video/*,.mp4,.webm" onFile={chooseFile}/>
-        {demo && <button className="button" onClick={() => choose({ url: demo.url, title: demo.name, local: false, origin: demo.source })}><Film size={16}/> Mẫu MetaDrive</button>}
+        {demo && <button className="button" onClick={() => chooseDemo(demo)}><Film size={16}/> Mẫu MetaDrive</button>}
         <button className="button primary" disabled={!mediaReady || busy || !online}
           onClick={() => void start(resume)}><ScanLine size={16}/>{startLabel}</button>
         {busy && <><button className="button" onClick={() => { pauseRequested.current = true }}><Pause size={16}/> Tạm dừng</button>
@@ -323,6 +325,9 @@ export function VideoLab({ simulation, registry, connection, samples }: Runtime 
         {frame && inputSize && (frame.width !== inputSize[0] || frame.height !== inputSize[1]) &&
           <p className="provenance">Snapshot gửi API: {frame.width} × {frame.height} px, giảm từ {inputSize.join(' × ')} px.</p>}
       </div>
+      {clips.length > 1 && <section className="panel video-gallery"><h2>Bản ghi RGB mẫu</h2>
+        <SampleGallery samples={clips} choose={chooseDemo} active={clips.find(sample => sample.url === clip?.url)?.id}/>
+      </section>}
     </div>
     <Inspector result={scene} frame={frame} rows={rows} selection={selection} origin={origin} historical={oldResult}>
       {frame && <div className="frame-caption"><strong data-testid="processed-frame">Frame {entry.sample_index} · {timeLabel(entry.source_timestamp_s)}</strong>

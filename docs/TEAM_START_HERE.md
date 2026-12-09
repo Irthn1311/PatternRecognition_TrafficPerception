@@ -1,70 +1,89 @@
 # Bắt đầu từ đây · TrafficPerception
 
-Mã ứng dụng đã thử tại commit **@TESTED_COMMIT@** trên nhánh feat/m4-final-handoff. Phạm vi gồm REST API, Recognition Studio, notebook và demo MetaDrive Level A. Báo cáo và slides do thành viên nhận bàn giao thực hiện.
+## 1. Lấy code và khôi phục model
 
-## 1. Giải nén và cài đặt
+Trên Windows, cài Git, Python 3.10 x64, uv và Node 22. Dùng PowerShell. Lần cài đầu cần Internet. Chọn một thư mục mới.
 
-Giải nén ZIP vào thư mục mới và mở PowerShell tại **project** trong gói. Năm checkpoint đã đặt sẵn đúng chỗ. Đối chiếu SHA của ZIP với biên bản bàn giao. Cài Python 3.10 x64, uv và Node 22. Lần cài đầu cần Internet.
+```powershell
+git clone --branch feat/product-demo-final https://github.com/Irthn1311/PatternRecognition_TrafficPerception.git
+cd PatternRecognition_TrafficPerception
+uv venv --python 3.10 .venv-ml
+$ml = '.\.venv-ml\Scripts\python.exe'
+```
 
-    py -3.10 --version
-    uv venv --python 3.10 .venv-ml
-    $ml = '.\.venv-ml\Scripts\python.exe'
+Chọn đúng **một** dòng Torch theo máy.
 
-Chọn **một** bản Torch. Nếu GPU NVIDIA hỗ trợ CUDA 12.8:
+```powershell
+# CUDA 12.8 với driver NVIDIA tương thích
+uv pip install --python $ml --index https://download.pytorch.org/whl/cu128 'torch==2.9.1+cu128' 'torchvision==0.24.1+cu128'
+# CPU
+uv pip install --python $ml --index https://download.pytorch.org/whl/cpu 'torch==2.9.1+cpu' 'torchvision==0.24.1+cpu'
+```
 
-    uv pip install --python $ml --index https://download.pytorch.org/whl/cu128 'torch==2.9.1+cu128' 'torchvision==0.24.1+cu128'
+Lấy hai bundle gốc đã có trong nhóm theo bảng dưới và đặt cùng một thư mục ngoài repo. Helper xác minh CRC, SHA cả bundle, manifest và năm checkpoint rồi mới khôi phục, giữ file trùng bytes và báo lỗi khi đích có nội dung khác.
 
-Nếu chỉ chạy CPU:
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| TrafficPerception_M2F_Model_Bundle.zip | 63.108.342 | `52b8a9de3a124d38210a956a23994e0eba8d195d3f9e2aaea4c95c760cdbb374` |
+| TrafficPerception_M2F_Training_Receipts_Bundle.zip | 156.344 | `ee362ad5eaaa9943e17182ee695377e85c0d8ed243047fa84ef7427713cded38` |
 
-    uv pip install --python $ml --index https://download.pytorch.org/whl/cpu 'torch==2.9.1+cpu' 'torchvision==0.24.1+cpu'
+```powershell
+uv pip install --python $ml -r project1_api/requirements-team-win.txt
+uv pip check --python $ml
+& $ml -m project1_api.restore_m2f '<thư mục chứa hai bundle>' --receipt runs/product_demo/bundle-restore.json
+& $ml -m project3_ml.team_handoff verify
+Push-Location project2_ui/frontend
+npm ci
+npm run build
+Pop-Location
+```
 
-Cho cả hai chế độ:
+## 2. Chạy Recognition Studio
 
-    uv pip install --python $ml -r project1_api/requirements-team-win.txt
-    uv pip check --python $ml
-    & $ml -m project3_ml.team_handoff verify
-    Push-Location project2_ui/frontend
-    npm ci
-    npm run build
-    Pop-Location
+**NVIDIA CUDA với mô phỏng trực tiếp.** Cài renderer vào môi trường riêng.
 
-## 2. Chạy demo
+```powershell
+uv venv --python 3.10 .venv-world
+$world = '.\.venv-world\Scripts\python.exe'
+uv pip install --python $world -r project2_ui/simulator/requirements-m0.txt
+& $world -m project2_ui.simulator.team_assets
+.\project2_ui\start_m4.ps1
+```
 
-**Live NVIDIA CUDA.** Cài world env riêng:
+Mở [Studio](http://127.0.0.1:4195) và [Swagger](http://127.0.0.1:8043/docs). Studio → **Hành trình giao thông** mở J01. Chọn **Quan sát theo tuyến** hoặc **Điều khiển đồng bộ từ M2-F** trước khi bắt đầu. Camera trái hiển thị đúng JPEG đã phân tích; camera phải đổi theo góc quan sát. Sơ đồ từ trên lấy hình học simulator. Bấm **Dừng** trước khi đổi cảnh. Ctrl+C tại launcher đóng tiến trình do launcher mở. Các cổng 8043/8091/4195 có thể đổi bằng `-ApiPort`, `-BridgePort`, `-PreviewPort`.
 
-    uv venv --python 3.10 .venv-world
-    $world = '.\.venv-world\Scripts\python.exe'
-    uv pip install --python $world -r project2_ui/simulator/requirements-m0.txt
-    & $world -m project2_ui.simulator.team_assets
-    uv pip check --python $world
-    .\project2_ui\start_m4.ps1
+**CPU hoặc chỉ trình diễn ảnh và video.** Terminal 1 tại gốc repo:
 
-Mở http://127.0.0.1:4195/#simulation. Chọn **MetaDrive trực tiếp → Giao thông hỗn hợp → Bắt đầu**. Bấm vào một box hoặc dòng Inspector để xem ROI và điểm. Tạm dừng để chọn snapshot trong lịch sử và xuất JSON/JSONL/PNG. Bấm **Dừng** trước khi đổi cảnh. Ctrl+C ở terminal launcher để đóng các tiến trình của launcher. Ba cổng mặc định là API 8043, bridge 8091, Studio 4195. Có thể dùng ba cổng khác nhau qua -ApiPort, -BridgePort, -PreviewPort.
+```powershell
+.\project1_api\start_m3.ps1 -Profile m2f -Device cpu -Port 8043
+```
 
-**CPU và bản ghi.** Terminal 1 tại project:
+Terminal 2 tại gốc repo:
 
-    .\project1_api\start_m3.ps1 -Profile m2f -Device cpu -Port 8043
+```powershell
+$env:TRAFFIC_API_ORIGIN = 'http://127.0.0.1:8043'
+npm --prefix project2_ui/frontend run preview -- --host 127.0.0.1 --port 4195
+```
 
-Terminal 2 tại project:
+**Demo 3–5 phút:** mở Swagger và xác nhận `/models`; trong Studio, phân loại crop STOP và một crop đèn, sau đó mở ảnh hỗn hợp, chọn một box để xem ROI và bật điểm D/C. Ở Video Lab, phân tích ba giây và lùi một snapshot trong replay; xuất JSONL. Mở Research để đối chiếu thí nghiệm. Trên CUDA có thể chuyển sang J01, đổi góc, tạm dừng rồi xem gói JPEG/JSON đã nhận dạng. Trên CPU mở **Mô phỏng → Bản ghi RGB → Tuyến hai giao lộ**.
 
-    $env:TRAFFIC_API_ORIGIN = 'http://127.0.0.1:8043'
-    npm --prefix project2_ui/frontend run preview -- --port 4195
+## 3. Notebook cuối
 
-Mở Studio 4195, chọn **Mô phỏng → Bản ghi RGB → Mẫu MetaDrive**. Classification Lab có hai ROI mô phỏng, Image Lab có ảnh RGB. Swagger ở http://127.0.0.1:8043/docs. CPU dùng cho ảnh/video, bản ghi và notebook. Live cần M2-F CUDA FP32. Sau khi cài môi trường và tài sản, inference dùng loopback. FFmpeg chỉ cần để tạo lại hoặc kiểm media.
+GTSDB TRAIN 00000 lấy từ nguồn chính thức bằng HTTP Range và đối chiếu SHA. Nếu mạng chặn Range, dùng `fetch-train --archive '<đường dẫn đến FullIJCNN2013.zip>'` với ZIP chính thức. Mặc định chạy CPU với năm checkpoint và hai training receipt từ các bundle ở bước 1.
 
-## 3. Notebook
+```powershell
+& $ml -m project3_ml.team_handoff fetch-train
+& $ml -m tools.execute_team_notebook --product
+& $ml -m ipykernel install --user --name trafficperception --display-name "TrafficPerception"
+```
 
-Mẫu GTSDB TRAIN 00000 được lấy từ nguồn chính thức theo HTTP Range và kiểm SHA-256. Nếu máy chặn Range, lấy ZIP từ nhà phát hành và thêm --archive 'đường-dẫn\FullIJCNN2013.zip'. Không cần COCO 29.400 ảnh, GTSRB hoặc Bosch chỉ để chạy notebook mặc định.
+Mở [notebook](../project3_ml/notebooks/final_product_recognition.ipynb), chọn kernel TrafficPerception và working directory gốc repo. Bản thực thi mới xuất ở `runs/product_demo/notebook`. Huấn luyện mặc định **NOT_RUN**. Opt-in chỉ dùng cho tái lập lịch sử với dataset và manifest đã khóa.
 
-    & $ml -m project3_ml.team_handoff fetch-train
-    & $ml -m tools.execute_team_notebook
+## 4. Xử lý lỗi nhanh
 
-Mở **project3_ml/notebooks/team_handoff_recognition.ipynb** với working directory project. Bản đã thực thi và hình minh họa nằm trong evidence/recipient/notebook nếu lượt nghiệm thu chạy xong. Training NOT_RUN. Chế độ opt-in cần dataset và môi trường huấn luyện theo tài liệu lịch sử.
+- `/models` hiện missing/invalid: chạy `verify` để biết file chính xác; dùng bundle có SHA trong bảng.
+- Chọn CUDA nhưng registry chưa sẵn sàng: kiểm tra `nvidia-smi`, đúng Torch CUDA và đợi backend báo ready. CPU được chọn bằng tham số rõ ràng.
+- Live không kết nối: kiểm API, bridge, cổng proxy, MetaDrive assets và thư mục làm việc. Replay bản ghi có thể dùng khi bridge ngoại tuyến. Kết quả trước khi API restart được giữ trong workspace với provenance cũ.
+- Cần reset tên receipt local: chọn tên mới sau `--receipt`. File lịch sử ở `results/m3i/` dùng để đối chiếu.
 
-## 4. Kiểm tra trước buổi trình diễn
-
-- /models có profile m2f và đúng thiết bị bạn chọn. Thiếu model thì kiểm checkpoints với lệnh verify phía trên.
-- Camera mới và ảnh AI đã xử lý là hai thời điểm riêng. Model có thể bỏ sót đèn đỏ/vàng và xe đạp. Kết quả quá 350 ms dùng để xem từng ảnh. Demo Level A giữ bộ điều khiển độc lập với perception.
-- Máy nghiệm thu dùng Windows x64, Python 3.10.21, Node 22.20.0, Edge và RTX 3050 Ti 4 GiB. Khi cần chạy kiểm ZIP bằng Python, từ project dùng python -m tools.team_archive verify và đường dẫn ZIP.
-
-[Nguồn báo cáo và slides](TEAM_REPORT_SOURCE.md) · [Handoff kỹ thuật](handoffs/M4_FINAL_TEAM_HANDOFF.md)
+[Handoff kỹ thuật](handoffs/FINAL_PRODUCT_HANDOFF.md) · [API](API.md) · [Nguồn báo cáo](TEAM_REPORT_SOURCE.md) · [Giới hạn](OPEN_ISSUES_AND_NEXT_STEPS.md).

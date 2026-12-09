@@ -82,7 +82,12 @@ def sha_manifest(path, manifest):
         return sha(archive.read(manifest))
 
 
-def restore(directory):
+def restore(directory, receipt_path=None):
+    path = ROOT / "results/m3i/bundle_restore.json" if receipt_path is None else ROOT / receipt_path
+    if not path.resolve().is_relative_to(ROOT):
+        raise ValueError("Restore receipt must be inside the repository")
+    if receipt_path is not None and path.exists():
+        raise FileExistsError(f"Restore receipt already exists: {receipt_path}")
     freeze, sources, _ = locked_sources()
     models = {row["path"]: row["sha256"] for row in freeze["models"].values()}
     payloads, bundles = zip(*(validate_archive(directory / spec[0], spec, freeze) for spec in BUNDLES))
@@ -136,14 +141,16 @@ def restore(directory):
                 shutil.copyfileobj(saved, new)
     report = {"status": "PASS", "bundles": bundles, "model_source": MODEL_SOURCE, "freeze_commit": FREEZE_COMMIT,
               "models": models, "verified_frozen_sources": sources, "files": receipt}
-    path = ROOT / "results/m3i/bundle_restore.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
+    with path.open("w" if receipt_path is None else "x", encoding="utf-8", newline="\n") as handle:
+        handle.write(json.dumps(report, indent=2) + "\n")
     return report
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    report = restore(parser.parse_args().directory)
+    parser.add_argument("--receipt", type=Path, help="Write a new receipt inside the repository")
+    args = parser.parse_args()
+    report = restore(args.directory, args.receipt)
     print(f"Verified {len(report['files'])} payloads and {len(report['models'])} checkpoints.")

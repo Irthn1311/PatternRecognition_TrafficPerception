@@ -156,7 +156,7 @@ function drawOverlay(input: Picture, items: OverlayItem[]) {
 }
 
 function layoutOverlay(input: Picture, rows: BoxRow[], size: number, selected: number | null | undefined,
-  hovered: number | null | undefined, compact: boolean): OverlayItem[] {
+  hovered: number | null | undefined, compact: boolean, scores: boolean): OverlayItem[] {
   if (!rows.length) return []
   const context = document.createElement('canvas').getContext('2d')
   if (context) context.font = font.replace('size', String(size))
@@ -169,7 +169,8 @@ function layoutOverlay(input: Picture, rows: BoxRow[], size: number, selected: n
     const capacity = Math.min(input.width * .72, 36 * size)
     const short = row.coarse_class === 'traffic_sign' ? fineLabel(row) :
       row.coarse_class === 'traffic_light' ? 'Đèn · ' + fineLabel(row) : className(row.coarse_class)
-    const label = fitLabel(compact ? short : fullLabel, measure, capacity - size * .76)
+    const visible = scores ? fullLabel : short + (row.track_id ? ' · #' + row.track_id : '')
+    const label = fitLabel(visible, measure, capacity - size * .76)
     const width = Math.min(input.width, measure(label) + size * .76)
     return { row, index, active, color: boxColor(row), label, fullLabel, size, height, width,
       show: !!label && (active || rows.length <= 8),
@@ -208,6 +209,7 @@ export function PictureStage({ input, rows = [], selection, canExport = false, o
   const [zoom, setZoom] = useState(1)
   const [pan, setPan] = useState({ x: 0, y: 0 })
   const [boxes, setBoxes] = useState(true)
+  const [scores, setScores] = useState(false)
   useEffect(() => {
     const node = viewport.current
     if (!node) return
@@ -218,8 +220,8 @@ export function PictureStage({ input, rows = [], selection, canExport = false, o
   const fit = input && fitRect(input.width, input.height, size.w, size.h, zoom)
   const textSize = input && fit && fit.width > 0 ? 12 * input.width / fit.width : 12
   const selected = selection?.selected, hovered = selection?.hovered
-  const items = useMemo(() => input && boxes ? layoutOverlay(input, rows, textSize, selected, hovered, compactLabels) : [],
-    [input, boxes, rows, textSize, selected, hovered, compactLabels])
+  const items = useMemo(() => input && boxes ? layoutOverlay(input, rows, textSize, selected, hovered, compactLabels, scores) : [],
+    [input, boxes, rows, textSize, selected, hovered, compactLabels, scores])
   function startPan(event: ReactPointer) {
     if (zoom <= 1 || (event.target as Element).closest('[data-box]')) return
     event.currentTarget.setPointerCapture(event.pointerId)
@@ -241,6 +243,8 @@ export function PictureStage({ input, rows = [], selection, canExport = false, o
     <div className="viewer-toolbar">
       <span><Crosshair size={15} /> {title}</span>
       <div className="viewer-actions">
+        {!!rows.length && overlayEnabled && <label className="score-toggle"><input type="checkbox"
+          checked={scores} disabled={!boxes} onChange={event => setScores(event.target.checked)}/> Điểm D/C</label>}
         {input && canExport && <button aria-label={boxes ? 'Tải ảnh có bounding box' : 'Tải ảnh không có bounding box'}
           title="Tải PNG theo bộ lọc và lớp overlay đang hiển thị" onClick={() => drawOverlay(input, items)} className="icon-button"><Download size={16} /></button>}
         <button className="icon-button" aria-label="Thu nhỏ" title="Thu nhỏ" disabled={!input || zoom <= 1} onClick={() => setScale(zoom / 1.25)}><Minus size={16}/></button>
@@ -343,17 +347,34 @@ export function Inspector({ result, frame, rows, selection, origin, historical, 
           {temporal && <><dt>Qua các frame</dt><dd>{temporal.label ? fineName(temporal.label) : fineName(temporal.status)}
             {!temporal.observed && ' · từ frame trước'}</dd></>}
           <dt>Model</dt><dd>{active.model_id}</dd>
-        </dl></section>}
+        </dl><p className="provenance">D chấm phát hiện vùng ảnh. C chấm nhãn của vùng đã phát hiện.</p></section>}
       <JsonPanel value={result}/>
     </>}
   </aside>
 }
 
 export function SampleGallery({ samples, choose, active }: { samples: Sample[]; choose: (item: Sample) => void; active?: string }) {
-  return <div className="sample-gallery" aria-label="Ảnh mẫu local">
-    {samples.map(({ id, name, source, url, kind }) => <button key={id} className={'sample' + (id === active ? ' sample-active' : '')}
-      onClick={() => choose({ id, name, source, url, kind })} title={source}>
-      <img src={url} alt="" loading="lazy"/><span>{name}</span>
-    </button>)}
+  const [query, setQuery] = useState('')
+  const [group, setGroup] = useState('')
+  const tags = [...new Set(samples.flatMap(item => item.tags ?? []))]
+  const selected = tags.includes(group) ? group : ''
+  const display = samples.filter(item => (!selected || item.tags?.includes(selected)) &&
+    [item.name, ...(item.tags ?? [])].join(' ').toLocaleLowerCase('vi').includes(query.trim().toLocaleLowerCase('vi')))
+  if (!samples.length) return null
+  return <div className="sample-library">
+    {samples.length > 4 && <div className="sample-filter">
+      <label>Tìm <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Tên hoặc nhóm mẫu"/></label>
+      {!!tags.length && <label>Nhóm <select value={selected} onChange={event => setGroup(event.target.value)}>
+        <option value="">Tất cả</option>{tags.map(tag => <option key={tag}>{tag}</option>)}</select></label>}
+      <output>{display.length} / {samples.length} mẫu</output></div>}
+    <div className="sample-gallery" aria-label="Thư viện mẫu">
+      {display.map(item => <button type="button" key={item.id} aria-pressed={item.id === active}
+        className={'sample' + (item.id === active ? ' sample-active' : '')} onClick={() => choose(item)}
+        title={[item.source, item.license].filter(Boolean).join(' · ')}>
+        {(item.thumbnail || item.kind !== 'video') && <img src={item.thumbnail ?? item.url} alt="" loading="lazy"/>}
+        <span>{item.name}</span>
+      </button>)}
+      {!display.length && <p>Không có mẫu phù hợp.</p>}
+    </div>
   </div>
 }

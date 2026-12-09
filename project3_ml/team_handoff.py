@@ -38,13 +38,22 @@ def verify():
              json.loads((ROOT / "results/m3i/bundle_restore.json").read_bytes())["files"]}
     for path in TRAIN_RECEIPTS:
         require_file(path, files[path])
-    samples = json.loads((ROOT / "team_samples/provenance.json").read_bytes())
-    for path, row in samples["files"].items():
-        if Path(path).name != path:
-            raise ValueError(f"Unexpected sample name: {path}")
-        require_file(f"team_samples/{path}", row["sha256"])
+    from project1_api.product_catalog import catalog
+
+    samples = catalog()
+    if samples:
+        for row in samples.values():
+            require_file("demo_gallery/" + row["file"], row["sha256"])
+            if row.get("thumbnail"):
+                require_file("demo_gallery/" + row["thumbnail"], row["thumbnail_sha256"])
+    else:
+        samples = json.loads((ROOT / "team_samples/provenance.json").read_bytes())["files"]
+        for path, row in samples.items():
+            if Path(path).name != path:
+                raise ValueError(f"Unexpected sample name: {path}")
+            require_file(f"team_samples/{path}", row["sha256"])
     return {"verified_weights": len(freeze["models"]), "verified_frozen_sources": len(freeze["frozen_code_sha256"]),
-            "verified_samples": len(samples["files"]), "training_receipts": len(TRAIN_RECEIPTS),
+            "verified_samples": len(samples), "training_receipts": len(TRAIN_RECEIPTS),
             "gtsdb_acquired": GTSDB_SAMPLE.is_file() and sha(GTSDB_SAMPLE.read_bytes()) == EXPECTED_GTSDB}
 
 
