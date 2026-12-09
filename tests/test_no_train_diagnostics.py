@@ -81,3 +81,33 @@ def test_lookup_preprocessing_matches_frozen_float32_normalization_bitwise():
         assert actual == info
         assert tensor.numpy().strides == expected.strides
         assert np.array_equal(tensor.numpy(), expected)
+
+
+def test_live_pins_runtime_policy_even_when_model_weights_match(monkeypatch):
+    from project2_ui.simulator.m4_transport import ApiFailure, FREEZE_SHA, Perception
+
+    client = Perception(8043)
+    freeze = client.freeze
+    registry = {
+        "instance_id": "same-instance",
+        "full_frame": {
+            "profile": "m2f", "status": "ready", "device": "cuda", "precision": "FP32",
+            "freeze_sha256": FREEZE_SHA, "models": freeze["models"], "model_versions": freeze["model_versions"],
+            "execution": {"policy": "fp32-lookup"},
+        },
+        **{family: {"status": "ready", "device": "cuda", "sha256": freeze["models"][family]["sha256"]}
+           for family in ("sign", "light")},
+    }
+    monkeypatch.setattr(Perception, "request", lambda self, path: (registry, registry["instance_id"]))
+    candidate = Perception(8043, execution_policy="fp32-lookup")
+    try:
+        with pytest.raises(ApiFailure, match="pinned"):
+            client.registry()
+        assert candidate.registry()["execution_policy"] == "fp32-lookup"
+        registry["full_frame"].pop("execution")
+        assert client.registry()["execution_policy"] == "fp32"
+        with pytest.raises(ApiFailure, match="pinned"):
+            candidate.registry()
+    finally:
+        client.http.close()
+        candidate.http.close()
