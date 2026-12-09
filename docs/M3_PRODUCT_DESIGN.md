@@ -1,4 +1,8 @@
 # M3 product design — TrafficPerception
+
+## M3-R amendment (2026-12-09)
+
+Preserve functioning M3 layout and actual APIs. Review actual local screenshots before visual change, then improve fine sign/light labels and score semantics, inspector hierarchy, model readiness, recoverable workspace state, bounded exact analyzed-snapshot timeline/replay without new inference, and profile-aware deployment. Snapshot/media timestamps must be truthful; tracking discontinuity explicit. M2-F pending actual integration. No new model training, live world/controller, arbitrary redesign or fake metrics. See docs/tasks/M3_R_PRODUCT_POLISH.md; historic design below retained.
 ## Goal
 Recognition workspace for final Pattern Recognition course, not autonomous driving dashboard first. Vietnamese UI (English technical terms where useful). Design for actual Windows laptop, 1366x768/1920x1080. The user should understand what is input, what is predicted, which model produced it and inspect JSON. Keep three course projects traceable.
 

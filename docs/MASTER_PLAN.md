@@ -1,5 +1,9 @@
 # Master plan v1.2-M3 — TrafficPerception
 
+## M3-R decision — 2026-12-09 (active on application branch)
+
+M3 functional core accepted scoped, independent UI screenshot review pending. TASK-04R is one bounded product quality pass: robust readiness/outage/session handling, exact analyzed-snapshot replay, visual label/UX refinement, model profile integration seam and reproducible launch. Preserve M2-H weights and receipts, M3 historical evidence, three course projects; no retrain or new research. M2-F desktop independent, actual integration after approval; M4/M5 live world/controller and M6 final Word/ZIP later. See docs/tasks/M3_R_PRODUCT_POLISH.md and docs/reviews/M3_INDEPENDENT_REVIEW.md.
+
 ## Cập nhật điều hành M3 — 2026-12-09 (ưu tiên hiện hành trên nhánh ứng dụng)
 
 User quyết định phát triển sản phẩm trên laptop Windows với Codex, desktop Linux RTX5060Ti tiếp tục M2-F độc lập. M3 xuất phát từ M2-H fdd44559, model bundle chuyển về laptop; giữ API/DetectionResult contract ổn định, tích hợp profile M2-F sau khi hoàn thành và kiểm định. Ba project bắt buộc: Python REST API input/output JSON thực, UI gọi API, notebook xây dựng/huấn luyện/đánh giá/chọn model với >=3 thử nghiệm đã có. Báo cáo Word và nộp cuối M6, M3 chuẩn bị evidence. Không retrain, không đa seed, không sửa SAC, M4 world/M5 supervisor sau. M3 task và design là nguồn ưu tiên, các phần lịch sử giữ để truy vết.

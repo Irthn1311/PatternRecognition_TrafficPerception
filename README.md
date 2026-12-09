@@ -29,9 +29,9 @@ Chỉ nghiên cứu trong mô phỏng; không phải hệ thống điều khiể
 6. [M0 — task bootstrap và kiểm chứng khả thi](docs/tasks/M0_BOOTSTRAP.md)
 7. [M1 — task nghiên cứu phân loại biển báo](docs/tasks/M1_SIGN_RECOGNITION.md)
 
-**M3_H_APPLICATION_READY · FINAL_MODEL_INTEGRATION_PENDING.** [TASK-04 / M3](docs/tasks/M3_RECOGNITION_APPLICATION.md) · [Handoff M3](docs/handoffs/M3_HANDOFF.md) · [Ma trận yêu cầu môn học](docs/M3_COURSE_REQUIREMENT_MATRIX.md).
+**M3_CORE_FUNCTIONAL_ACCEPTED · M3_R_READY_TO_START · FINAL_MODEL_INTEGRATION_PENDING.** [TASK-04R / M3-R](docs/tasks/M3_R_PRODUCT_POLISH.md) · [Independent M3 review](docs/reviews/M3_INDEPENDENT_REVIEW.md). [TASK-04 / M3](docs/tasks/M3_RECOGNITION_APPLICATION.md) · [Handoff M3](docs/handoffs/M3_HANDOFF.md) · [Ma trận yêu cầu môn học](docs/M3_COURSE_REQUIREMENT_MATRIX.md).
 
-[Execution profile — Linux desktop RTX 5060 Ti 16 GB](docs/EXECUTION_PROFILE.md).
+[Execution profile — Windows application / Linux training](docs/EXECUTION_PROFILE.md).
 
 - [Project 1 · Python REST API](project1_api/README.md)
 - [Project 2 · Recognition Studio](project2_ui/frontend/README.md)
