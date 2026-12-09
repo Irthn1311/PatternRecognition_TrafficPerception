@@ -1,5 +1,9 @@
 # Master plan v1.2-M3 — TrafficPerception
 
+## M4 Live Traffic World
+
+M4 đưa camera RGB MetaDrive vào Simulation Lab và giữ chế độ bản ghi. Dữ liệu nhận dạng chạy qua API M2-F đóng băng trên laptop. Level A và đánh giá miền mô phỏng dùng tách biệt. [Task M4](tasks/M4_LIVE_TRAFFIC_PERCEPTION.md) · [Handoff, bằng chứng và quyết định M5](handoffs/M4_HANDOFF.md)
+
 ## Bàn giao tích hợp M3-I
 
 Profile M2-F được tích hợp vào ba project trên Windows. Bằng chứng tải checkpoint, inference TCP, replay, notebook và đối chiếu H/F nằm trong [handoff M3-I](handoffs/M3_I_HANDOFF.md). M4 live simulation và M6 bài nộp chính thức tiếp tục sau kiểm định tích hợp.

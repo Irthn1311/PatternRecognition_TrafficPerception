@@ -1,5 +1,7 @@
 # Project 1 · Python REST API
 
+M4 gửi frame camera thật vào `/analyze/frame` với `strict_session=true` và `host_monotonic`. Đây vẫn là cùng API ảnh/video và cùng checkpoint. [Thời gian, bridge và ví dụ M4](../docs/M4_LIVE_STUDIO.md)
+
 Profile mặc định của launcher là M2-F. Bộ model gồm TPNet-M Quality, TPNet Sign, TPNet-Light Quality, SignCNN E3 seed 44 và LightCNN F3 có ngưỡng theo màu. Dùng `/health` kiểm tra tiến trình và `/models` kiểm tra profile, thiết bị, hash và readiness từng thành phần.
 
 ## Chạy trên Windows

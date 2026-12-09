@@ -5,7 +5,7 @@ import { createServer, request as httpRequest } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { resolve } from 'node:path'
 
-const output = resolve('../../runs/m3i/screenshots')
+const output = resolve(process.env.M3_BROWSER_RUN_DIR ?? '../../runs/m3i', 'screenshots')
 const profile = process.env.M3I_MODEL_PROFILE ?? 'm2f'
 async function shot(page: Page, name: string, fullPage = false) {
   await mkdir(output, { recursive: true })

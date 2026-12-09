@@ -1,0 +1,34 @@
+.sim-mode { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0 0 1rem; }
+.sim-mode .button[aria-pressed="true"] { color: #0a6559; background: #e1f1eb; border-color: #6aa598; }
+.live-lab { display: grid; gap: .85rem; }
+.live-toolbar, .live-review { display: grid; gap: .65rem; padding: .8rem; border: 1px solid #c9d9df; background: white; border-radius: 12px; }
+.live-controls, .live-status, .live-timing { display: flex; gap: .55rem .8rem; align-items: center; flex-wrap: wrap; }
+.live-controls select { max-width: 100%; padding: .45rem .55rem; color: #203744; background: #f7fafb; border: 1px solid #afc2cd; border-radius: 7px; }
+.live-controls select:disabled { opacity: 1; color: #435c6a; background: #e9eff2; }
+.live-controls label { font-size: .83rem; font-weight: 600; color: #203744; }
+.live-status, .live-timing { color: #435c6a; font-size: .79rem; }
+.live-status .pill { display: inline-flex; gap: .4rem; align-items: center; }
+.live-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); gap: .85rem; align-items: start; }
+.live-views { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; min-width: 0; }
+.live-source, .live-analysis { min-width: 0; overflow: hidden; border: 1px solid #294052; background: #101b25; border-radius: 12px; }
+.live-source header, .live-analysis > header { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .65rem .75rem; font-size: .84rem; font-weight: 650; color: #e1edf4; }
+.live-source header span, .live-analysis > header span { display: flex; align-items: center; gap: .45rem; }
+.live-source code, .live-analysis code { color: #a7b6c7; }
+.live-source img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; display: block; }
+.live-camera { position: relative; aspect-ratio: 16/9; }
+.live-camera .stage-empty { min-height: 100%; color: #e1edf4; }
+.live-analysis .viewer { border: 0; border-radius: 0; }
+.live-analysis .viewport { height: auto; min-height: 200px; aspect-ratio: 16/9; }
+.live-timing { padding: .65rem .75rem; color: #c9d9e4; }
+.live-stale { color: #ffcd86; }
+.live-review p { margin: 0; }
+.live-provenance { color: #435c6a; font-size: .8rem; }
+.live-provenance summary { cursor: pointer; }
+.live-provenance dd { margin: 0 0 .45rem; overflow-wrap: anywhere; font-family: monospace; }
+@media (min-width: 1000px) {
+  .live-views { grid-template-columns: minmax(0, .68fr) minmax(0, 1fr); align-items: start; }
+  .live-review { grid-column: 1 / -1; }
+}
+@media (max-width: 800px) {
+  .live-workspace { grid-template-columns: minmax(0, 1fr); }
+}

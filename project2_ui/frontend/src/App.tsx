@@ -5,6 +5,7 @@ import { ApiError, ContractError, checkHealth, getRegistry, getSamples, type Rea
 import { ClassificationLab, ImageLab } from './ImageLabs'
 import { Research } from './Research'
 import { VideoLab } from './VideoLab'
+import { LiveSimulation } from './LiveSimulation'
 
 const sections = [
   { id: 'overview', label: 'Tổng quan', crumb: 'Overview', icon: LayoutGrid, title: 'Recognition Studio',
@@ -16,7 +17,7 @@ const sections = [
   { id: 'video', label: 'Video', crumb: 'Video Lab', icon: Film, title: 'Video Lab',
     desc: 'Lấy mẫu theo thời gian nguồn, phân tích tuần tự và kiểm tra track theo phiên.' },
   { id: 'simulation', label: 'Mô phỏng', crumb: 'Simulation Lab', icon: Boxes, title: 'Simulation Lab',
-    desc: 'Phân tích bản ghi RGB của simulator qua cùng REST API.' },
+    desc: 'Quan sát MetaDrive trực tiếp hoặc phân tích bản ghi RGB qua cùng REST API.' },
   { id: 'research', label: 'Nghiên cứu & Model', crumb: 'Research & Models', icon: ChartNoAxesCombined, title: 'Research & Models',
     desc: 'Đối chiếu thực nghiệm đã công bố và kiểm tra các model đang chạy.' },
 ] as const
@@ -75,6 +76,7 @@ function Overview({ registry, samples }: { registry: Registry | null; samples: S
 }
 
 export function App() {
+  const [simulationMode, setSimulationMode] = useState<'recorded' | 'live'>('recorded')
   const [route, setRoute] = useState(routeFromHash)
   const [registry, setRegistry] = useState<Registry | null>(null)
   const [connection, setConnection] = useState<Reachability>('checking')
@@ -146,7 +148,14 @@ export function App() {
           {route === 'classification' && <ClassificationLab registry={registry} connection={connection} samples={samples}/>}
           {route === 'image' && <ImageLab registry={registry} connection={connection} samples={samples}/>}
           {route === 'video' && <VideoLab simulation={false} registry={registry} connection={connection} samples={samples}/>}
-          {route === 'simulation' && <VideoLab simulation registry={registry} connection={connection} samples={samples}/>}
+          {route === 'simulation' && <>
+            <div className="sim-mode" role="group" aria-label="Nguồn mô phỏng">
+              <button className="button compact" aria-pressed={simulationMode === 'live'} onClick={() => setSimulationMode('live')}>MetaDrive trực tiếp</button>
+              <button className="button compact" aria-pressed={simulationMode === 'recorded'} onClick={() => setSimulationMode('recorded')}>Bản ghi RGB</button>
+            </div>
+            {simulationMode === 'live' ? <LiveSimulation/> :
+              <VideoLab simulation registry={registry} connection={connection} samples={samples}/>}
+          </>}
           {route === 'research' && <Research registry={registry} connection={connection}/>}
         </div>
       </main>

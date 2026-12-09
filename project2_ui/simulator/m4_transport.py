@@ -127,6 +127,7 @@ class Exchange:
         self.api = {"status": "checking"}
         self.command_id = 0
         self.last_command = None
+        self.applying = False
 
     def invalidate(self, *, clear_camera=False):
         self.epoch += 1
@@ -233,6 +234,8 @@ def dispatch_loop(exchange, client):
             event = {"frame": frame.metadata(), "metadata": metadata, "outcome": outcome, **timings}
             if failure:
                 event["detail"] = failure
+                if exchange.pending:
+                    exchange.metrics["pending_discarded"] += 1
                 exchange.pending = None
             if result is not None:
                 exchange.metrics["completed"] += 1

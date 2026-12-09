@@ -41,7 +41,7 @@ def score(truth, detections):
             side = min(x2 - x1, y2 - y1)
             sizes[f"{kind}:{'<16' if side < 16 else '16-31' if side < 32 else '>=32'}"] += 1
         for pred in sorted(candidates, key=lambda value: -value["detector_score"]):
-            accepted = pred.get("classifier_status") == "accepted" and pred.get("classifier_label") is not None
+            accepted = pred.get("classifier_status") == "known" and pred.get("classifier_label") is not None
             overlaps = [(iou(pred["bbox_xyxy_px"], eligible[index]["bbox_xyxy_px"]), -index) for index in unmatched]
             overlap, neg_idx = max(overlaps, default=(0, 0))
             if overlap >= .5:
@@ -162,25 +162,13 @@ def record(output):
 
 
 def evaluate(output, port, receipts):
-    manifest = output / "manifest.json"
     truths = json.loads((output / "ground_truth.json").read_text("utf-8"))
     client = Perception(port)
     model = client.registry()
-    counts = {}
-    confusion = Counter()
-    sizes = Counter()
-    visibility = Counter()
-    episodes = {}
-    missing = []
-    negatives = Counter()
-    latencies = []
-    receipts.mkdir(parents=True, exist_ok=True)
     with (output / "predictions.jsonl").open("x", encoding="utf-8") as raw:
         for row in truths:
             episode = row["episode"]
-            per = episodes.setdefault(episode, {"valid": 0, "classes": {}})
             if "missing" in row:
-                missing.append(row)
                 continue
             image = (output / row["path"]).read_bytes()
             if sha(image) != row["sha256"]:
@@ -188,45 +176,74 @@ def evaluate(output, port, receipts):
             started = time.monotonic()
             response = client.infer(image, model)
             duration = (time.monotonic() - started) * 1000
-            latencies.append(duration)
             info = {"episode": episode, "tick": row["tick"], "sha256": row["sha256"], "tcp_ms": duration}
             raw.write(json.dumps(info | {"model": model, "response": response}) + "\n")
             raw.flush()
-            per["valid"] += 1
-            detections = response["detections"]
-            stats, labels, bins = score(row["annotations"], detections)
-            for obj in row["annotations"]:
-                visibility[f"{obj['coarse_class']}:{obj['fine']}:{obj['visibility']}"] += 1
-            for kind, data in stats.items():
-                counts.setdefault(kind, Counter()).update(data)
-                per["classes"].setdefault(kind, Counter()).update(data)
-                if not data["support"] and not data["ignored"]:
-                    negatives[kind] += data["fp"]
-            confusion.update(labels)
-            sizes.update(bins)
-            print(episode, row["tick"], len(detections), round(duration), flush=True)
+            print(episode, row["tick"], len(response["detections"]), round(duration), flush=True)
+    report(output, receipts)
+
+
+def report(output, receipts):
+    manifest = output / "manifest.json"
+    truths = json.loads((output / "ground_truth.json").read_text("utf-8"))
+    raw = (output / "predictions.jsonl").read_bytes()
+    predictions = [json.loads(line) for line in raw.splitlines()]
+    indexed = {(row["episode"], row["tick"]): row for row in predictions}
+    if len(indexed) != len(predictions):
+        raise ValueError("Duplicate raw prediction identities")
+    counts, episodes = {}, {}
+    confusion, sizes, visibility, negatives = Counter(), Counter(), Counter(), Counter()
+    missing = []
+    model = predictions[0]["model"]
+    for row in truths:
+        episode = row["episode"]
+        per = episodes.setdefault(episode, {"valid": 0, "classes": {}})
+        prediction = indexed.pop((episode, row["tick"]), None)
+        if not prediction:
+            missing.append(row if "missing" in row else
+                           {"episode": episode, "tick": row["tick"], "missing": "Prediction unavailable"})
+            continue
+        if prediction["sha256"] != row["sha256"] or prediction["model"] != model:
+            raise ValueError("Raw prediction digest or provenance does not match")
+        per["valid"] += 1
+        stats, labels, bins = score(row["annotations"], prediction["response"]["detections"])
+        for obj in row["annotations"]:
+            visibility[f"{obj['coarse_class']}:{obj['fine']}:{obj['visibility']}"] += 1
+        for kind, data in stats.items():
+            counts.setdefault(kind, Counter()).update(data)
+            per["classes"].setdefault(kind, Counter()).update(data)
+            if not data["support"] and not data["ignored"]:
+                negatives[kind] += data["fp"]
+        confusion.update(labels)
+        sizes.update(bins)
+    if indexed:
+        raise ValueError("Unexpected raw prediction identities")
     eligible = [row["f1"] for row in ratios(counts).values() if row["support"]]
-    result = {"status": "PASS" if len(latencies) == 90 else "PARTIAL", "planned": 90,
-              "valid": len(latencies), "missing": missing, "model": model,
+    result = {"status": "PASS" if len(predictions) == 90 and not missing else "PARTIAL", "planned": 90,
+              "valid": len(predictions), "missing": missing, "model": model,
               "manifest_sha256": sha(manifest.read_bytes()), "protocol_lock": json.loads(manifest.read_bytes())["lock_commit"],
               "ground_truth_sha256": sha((output / "ground_truth.json").read_bytes()),
-              "predictions_sha256": sha((output / "predictions.jsonl").read_bytes()),
+              "predictions_sha256": sha(raw),
+              "fine_acceptance": "API classifier_status=known plus non-null classifier_label",
               "classes": ratios(counts), "macro_f1": sum(eligible) / len(eligible) if eligible else None,
               "fine_confusion": dict(confusion), "size_support": dict(sizes), "visibility": dict(visibility),
               "negative_frame_fp_by_class": dict(negatives),
               "episodes": {key: value | {"classes": ratios(value["classes"])} for key, value in episodes.items()}}
+    receipts.mkdir(parents=True, exist_ok=True)
     write(receipts / "evaluation.json", result)
     write(receipts / "evaluation_manifest.json", json.loads(manifest.read_bytes()))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("record", "evaluate"))
+    parser.add_argument("operation", choices=("record", "evaluate", "report"))
     parser.add_argument("--output", type=Path, default=Path("runs/m4/evaluation"))
     parser.add_argument("--receipts", type=Path, default=Path("results/m4"))
     parser.add_argument("--api-port", type=int, default=8043)
     args = parser.parse_args()
     if args.operation == "record":
         record(args.output)
-    else:
+    elif args.operation == "evaluate":
         evaluate(args.output, args.api_port, args.receipts)
+    else:
+        report(args.output, args.receipts)

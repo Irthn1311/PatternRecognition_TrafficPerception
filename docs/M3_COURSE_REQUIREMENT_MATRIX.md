@@ -5,7 +5,7 @@
 | Thành phần | Bằng chứng |
 |---|---|
 | Project 1 · API thực | [Swagger, lệnh curl](../project1_api/README.md) · [4 response M2-F từ Uvicorn TCP](../results/m3i/api_samples.json) · [Đối chiếu trực tiếp engine và API](../results/m3i/api_acceptance.json) |
-| Project 2 · Sản phẩm nhận dạng | [Recognition Studio và quy trình replay](../project2_ui/frontend/README.md) · [Edge acceptance và chỉ mục ảnh](../results/m3i/browser_acceptance.json) |
+| Project 2 · Sản phẩm nhận dạng | [Recognition Studio và quy trình replay](../project2_ui/frontend/README.md) · [Edge M3-I](../results/m3i/browser_acceptance.json) · [Simulation Lab live M4](M4_LIVE_STUDIO.md) · [Edge M4](../results/m4/browser_acceptance.json) |
 | Project 3 · Notebook xây dựng, huấn luyện và chọn model | [Notebook cuối kỳ](../project3_ml/notebooks/final_course_recognition.ipynb) · [Receipt Windows](../results/m3i/notebook.json) · [Cấu hình, cohort và nguồn metrics F](handoffs/M2_F_HANDOFF.md) |
 | Ít nhất ba thực nghiệm có so sánh | GTSRB E1–E3, TPNet T0–T3 và đánh giá ghép cặp M2-H/M2-F. [GTSRB](../results/m1/summary.json) · [TPNet H3](../results/m2h/h3_ablation.json) · [Kết quả F](../results/m2f/confirmation.json) |
 | Model được chọn đưa vào sản phẩm | [Freeze F](../results/m2f/freeze.json) · [5 checkpoint và SHA-256](../results/m3i/registry_m2f.json) |

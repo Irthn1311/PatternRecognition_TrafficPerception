@@ -1,5 +1,7 @@
 # Project 2 · Recognition Studio
 
+Simulation Lab có hai nguồn: **MetaDrive trực tiếp** và **Bản ghi RGB**. Để chạy live với API CUDA và bridge, dùng [launcher Windows M4](../../docs/M4_LIVE_STUDIO.md).
+
 React, TypeScript và Vite. Recognition Studio gọi API qua proxy cùng origin trên loopback. Profile và readiness đọc trực tiếp từ `GET /models`. Project 1 chạy một worker để giữ trạng thái tracking trong cùng phiên.
 
 ## Chạy trên Windows

@@ -1,5 +1,7 @@
 # TrafficPerception
 
+**Simulation Lab M4** chạy nhận dạng trực tiếp trên ảnh RGB MetaDrive qua API M2-F CUDA. Studio giữ camera hiện tại và kết quả trên hai khung riêng; bộ điều khiển Level A chỉ đọc hình học làn và trạng thái ego. [Chạy live trên Windows](docs/M4_LIVE_STUDIO.md) · [Handoff M4](docs/handoffs/M4_HANDOFF.md)
+
 **Đồ án cuối kỳ — Phân tích và Nhận dạng mẫu, Đại học Sài Gòn**
 
 Xây dựng hệ thống nhận thức môi trường giao thông hỗ trợ xe tự hành bằng Deep Learning.
