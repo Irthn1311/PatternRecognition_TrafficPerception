@@ -1,0 +1,23 @@
+param(
+    [ValidateSet('cuda', 'cpu')][string]$Device = 'cuda',
+    [ValidateRange(1, 65535)][int]$Port = 8000,
+    [string]$Python
+)
+
+$ErrorActionPreference = 'Stop'
+$repo = Split-Path -Parent $PSScriptRoot
+if (-not $Python) { $Python = Join-Path $repo '.venv-ml\Scripts\python.exe' }
+$vars = @('TRAFFIC_PERCEPTION_PROFILE', 'TRAFFIC_M2_DEVICE')
+$previous = @{}
+foreach ($name in $vars) { $previous[$name] = [Environment]::GetEnvironmentVariable($name, 'Process') }
+Push-Location -LiteralPath $repo
+try {
+    $env:TRAFFIC_PERCEPTION_PROFILE = 'm2h'
+    $env:TRAFFIC_M2_DEVICE = $Device
+    & $Python -m uvicorn project1_api.app:app --host 127.0.0.1 --port $Port --workers 1
+    if ($LASTEXITCODE -ne 0) { throw "Uvicorn exited with code $LASTEXITCODE." }
+}
+finally {
+    foreach ($name in $vars) { [Environment]::SetEnvironmentVariable($name, $previous[$name], 'Process') }
+    Pop-Location
+}

@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "python": {
+    "command": ".venv-ml/Scripts/python.exe -m pytest -q",
+    "passed": 51,
+    "failed": 0,
+    "warnings": 1,
+    "note": "Existing Starlette TestClient deprecation warning; separate Uvicorn TCP acceptance ran with real weights."
+  },
+  "dependencies": {
+    "command": "uv pip check --python .venv-ml/Scripts/python.exe",
+    "status": "PASS",
+    "python_packages_checked": 83,
+    "node": "22.20.0",
+    "npm": "11.16.0",
+    "npm_audit_vulnerabilities": 0
+  },
+  "frontend": {
+    "typecheck": "PASS",
+    "eslint": "PASS",
+    "vite_build": "PASS",
+    "vitest_passed": 5,
+    "vitest_failed": 0,
+    "playwright": "results/m3/browser_acceptance.json"
+  },
+  "tcp": "results/m3/api_acceptance.json"
+}

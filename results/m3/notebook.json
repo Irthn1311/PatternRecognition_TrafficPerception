@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "source": "project3_ml/notebooks/m3_course_recognition.ipynb",
+  "source_sha256": "e53bff0e173399f823f1f4bf62222afed749680c5a5c6a8ee0b79d1e4127b434",
+  "executed": "runs/m3/m3_course_recognition.executed.ipynb",
+  "executed_sha256": "880c24725ee5241bfcca0372afa8fd82a929e985badfe0c0d2d7df4dde847222",
+  "kernel": "trafficperception-m3",
+  "python": "3.10.21",
+  "code_cells": 6,
+  "elapsed_s": 34.841963199998645,
+  "training": "NOT_RUN",
+  "device": "cpu",
+  "sample": "runs/m3/demo/sim_first.jpg",
+  "model_versions": [
+    "tpnet-tpnet-m-general-v1",
+    "tpnet-sign-specialist-v1",
+    "tpnet-light-specialist-v1",
+    "gtsrb-e3-rescnn-s44-v1",
+    "lightcnn-h4-bosch-carla-v1"
+  ],
+  "detections": 3,
+  "target_loss_forward": "PASS",
+  "latency_ms": 5828.822999999829
+}

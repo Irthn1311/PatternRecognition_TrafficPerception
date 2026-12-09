@@ -39,6 +39,14 @@ def research():
         item = provenance[key]
         if historical[Path(item["path"]).name]["sha256"] != item["sha256"]:
             raise ValueError("Historical M2-H receipt digest differs")
+    runtime_path = ROOT / "results/m3/runtime.json"
+    laptop = None
+    if runtime_path.is_file():
+        data = runtime_path.read_bytes()
+        laptop = json.loads(data)
+        provenance["laptop_runtime"] = {
+            "path": "results/m3/runtime.json", "sha256": hashlib.sha256(data).hexdigest(),
+        }
     m1, h, ablation, scaling, data = (records[key] for key in RECEIPTS)
     return {
         "source_commit": H_COMMIT, "provenance": provenance,
@@ -64,6 +72,7 @@ def research():
                                      "train_supervised_frames", "confirm_untouched_frames", "confirm_frames"}}
                     for source in ("coco", "gtsdb", "bosch")},
         "desktop_runtime": h["h6_runtime_cuda"],
+        "laptop_runtime": laptop,
     }
 
 

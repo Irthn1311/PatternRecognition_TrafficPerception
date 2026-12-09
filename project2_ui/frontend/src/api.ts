@@ -1,0 +1,214 @@
+export type JsonObject = Record<string, unknown>
+
+export type Model = {
+  status: string
+  model_id?: string
+  sha256?: string
+  device?: string
+  labels?: string[]
+  threshold?: number
+}
+
+export type Registry = {
+  instance_id?: string
+  sign: Model
+  light: Model
+  full_frame: Model & {
+    available_categories: string[]
+    profile?: string
+    precision?: string
+    model_versions?: string[]
+    models?: Record<string, { sha256: string; external_pretrained?: boolean }>
+    scratch_primary?: boolean
+  }
+}
+
+export type Sample = {
+  id: string
+  name: string
+  source: string
+  kind: 'image' | 'sign' | 'light' | 'video'
+  url: string
+}
+
+export type Detection = {
+  bbox_xyxy_px: [number, number, number, number]
+  coarse_class: string
+  detector_score: number
+  classifier_status: string
+  classifier_label: string | null
+  classifier_score: number | null
+  track_id: string | null
+  model_id: string
+  calibrated_range?: { value_m?: number | null; valid?: boolean }
+}
+
+export type Scene = {
+  status: 'ok'
+  width: number
+  height: number
+  latency_ms: number
+  model_versions: string[]
+  frame: { frame_id: number; episode_id: string; source: string }
+  detections: Detection[]
+  temporal?: { track_id: string; status: string; label: string | null; observed: boolean }[]
+  timing?: { source_timestamp_s: number | null; clock_domain: string; stale_for_fusion: boolean }
+}
+
+export type Classification = {
+  predictions?: { class_id: number; label: string; score: number }[]
+  prediction?: { label: string | null; raw_label: string; status: string; score: number }
+  model?: string
+  model_id?: string
+  sha256: string
+}
+
+export const MAX_BYTES = 5 * 1024 * 1024
+export const MAX_PIXELS = 4_000_000
+
+export const object = (value: unknown): value is JsonObject =>
+  value !== null && typeof value === 'object' && !Array.isArray(value)
+const str = (v: unknown): v is string => typeof v === 'string'
+const number = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
+const score = (v: unknown) => number(v) && v >= 0 && v <= 1
+const strings = (v: unknown): v is string[] => Array.isArray(v) && v.every(str)
+const label = (v: unknown) => v === null || str(v)
+const id = (v: unknown): v is number => number(v) && Number.isInteger(v) && v >= 0
+
+export class ApiError extends Error {
+  constructor(public readonly code: number, message: string) { super(message) }
+}
+
+export async function request(path: string, body?: FormData, signal?: AbortSignal): Promise<unknown> {
+  const timeout = AbortSignal.timeout(55_000)
+  try {
+    const response = await fetch(path, {
+      method: body ? 'POST' : 'GET', body, cache: 'no-store',
+      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+    })
+    if (!response.ok) {
+      const detail: unknown = await response.json().catch(() => null)
+      const hints: Record<number, string> = {
+        409: 'Phiên video đã lệch hoặc frame bị trùng. Đặt lại phiên và thử lại.',
+        413: 'File vượt giới hạn 5 MiB.',
+        422: 'Ảnh hoặc dữ liệu yêu cầu không hợp lệ.',
+        503: 'Model chưa sẵn sàng hoặc hàng đợi đang đầy.',
+      }
+      throw new ApiError(response.status, (hints[response.status] ?? 'API trả lỗi') +
+        (object(detail) && str(detail.detail) ? ' · ' + detail.detail : ''))
+    }
+    return await response.json()
+  } catch (error) {
+    if (signal?.aborted || error instanceof ApiError) throw error
+    if (timeout.aborted) throw new ApiError(0, 'Hết thời gian chờ phản hồi từ API.')
+    if (error instanceof TypeError) throw new ApiError(0, 'Không kết nối được API local.')
+    throw error
+  }
+}
+
+function model(value: unknown) {
+  return object(value) && str(value.status) &&
+    [value.device, value.model_id, value.sha256].every(v => v === undefined || str(v)) &&
+    (value.labels === undefined || strings(value.labels))
+}
+
+export async function getRegistry(signal?: AbortSignal): Promise<Registry> {
+  const value = await request('/models', undefined, signal)
+  if (!object(value) || !model(value.sign) || !model(value.light) || !model(value.full_frame) ||
+      !object(value.full_frame) || !strings(value.full_frame.available_categories) ||
+      ![value.instance_id, value.full_frame.profile, value.full_frame.precision].every(v => v === undefined || str(v)) ||
+      (value.full_frame.model_versions !== undefined && !strings(value.full_frame.model_versions)) ||
+      (value.full_frame.models !== undefined && (!object(value.full_frame.models) ||
+        !Object.values(value.full_frame.models).every(row => object(row) && str(row.sha256))))) {
+    throw new Error('Dữ liệu registry không hợp lệ.')
+  }
+  return value as Registry
+}
+
+export async function getSamples(signal: AbortSignal): Promise<Sample[]> {
+  const value = await request('/demo/samples', undefined, signal)
+  if (!Array.isArray(value) || !value.every(item => object(item) &&
+      str(item.id) && str(item.name) && str(item.source) && str(item.url) &&
+      item.url === '/demo/samples/' + item.id && ['image', 'sign', 'light', 'video'].includes(String(item.kind)))) {
+    throw new Error('Danh mục mẫu không hợp lệ.')
+  }
+  return value as Sample[]
+}
+
+export function parseScene(value: unknown): Scene {
+  if (!object(value) || value.status !== 'ok' || !id(value.width) || !id(value.height) ||
+      !value.width || !value.height || !number(value.latency_ms) || !strings(value.model_versions) ||
+      !object(value.frame) || !id(value.frame.frame_id) || !str(value.frame.episode_id) || !str(value.frame.source) ||
+      !Array.isArray(value.detections)) throw new Error('Kết quả toàn cảnh không hợp lệ.')
+  const width = value.width, height = value.height
+  for (const row of value.detections) {
+    if (!object(row) || !str(row.coarse_class) || !score(row.detector_score) ||
+        !str(row.model_id) || !['known', 'unknown', 'rejected', 'not_run'].includes(String(row.classifier_status)) ||
+        !label(row.classifier_label) || !(row.classifier_score === null || score(row.classifier_score)) ||
+        !label(row.track_id) || !Array.isArray(row.bbox_xyxy_px) || row.bbox_xyxy_px.length !== 4 ||
+        !row.bbox_xyxy_px.every(id)) throw new Error('Đối tượng trả về không hợp lệ.')
+    const [x1, y1, x2, y2] = row.bbox_xyxy_px as number[]
+    if (!(x1 < x2 && y1 < y2 && x2 <= width && y2 <= height)) throw new Error('API trả hộp vượt kích thước ảnh.')
+  }
+  if (value.temporal !== undefined && (!Array.isArray(value.temporal) || !value.temporal.every(row =>
+    object(row) && str(row.track_id) && str(row.status) && label(row.label) && typeof row.observed === 'boolean'))) {
+    throw new Error('Dữ liệu temporal không hợp lệ.')
+  }
+  if (value.timing !== undefined && (!object(value.timing) || !str(value.timing.clock_domain) ||
+    !(number(value.timing.source_timestamp_s) || value.timing.source_timestamp_s === null))) {
+    throw new Error('Mốc thời gian frame không hợp lệ.')
+  }
+  return value as Scene
+}
+
+function upload(blob: Blob, filename: string) {
+  const form = new FormData()
+  form.append('file', blob, filename)
+  return form
+}
+
+export async function detect(file: File, signal: AbortSignal) {
+  return parseScene(await request('/analyze/image', upload(file, file.name), signal))
+}
+
+export type SourceFrame = {
+  episode_id: string
+  source: string
+  frame_id: number
+  source_timestamp_s: number
+  clock_domain: 'media'
+  reset: boolean
+}
+
+export async function analyzeFrame(image: Blob, meta: SourceFrame, signal: AbortSignal) {
+  const form = upload(image, 'frame.jpg')
+  form.append('metadata', JSON.stringify(meta))
+  const scene = parseScene(await request('/analyze/frame', form, signal))
+  if (scene.frame.episode_id !== meta.episode_id || scene.frame.source !== meta.source ||
+      scene.frame.frame_id !== meta.frame_id || scene.timing?.clock_domain !== 'media' ||
+      Math.abs((scene.timing?.source_timestamp_s ?? -1) - meta.source_timestamp_s) > .000001) {
+    throw new Error('API trả nhầm phiên, frame hoặc mốc thời gian.')
+  }
+  return scene
+}
+
+export async function classify(file: File, kind: 'sign' | 'light', signal: AbortSignal): Promise<Classification> {
+  const value = await request('/predict/' + kind, upload(file, file.name), signal)
+  if (!object(value) || !str(value.sha256)) throw new Error('Kết quả phân loại không hợp lệ.')
+  if (kind === 'sign' && (!str(value.model_id) || !Array.isArray(value.predictions) ||
+      !value.predictions.every(row => object(row) && id(row.class_id) && str(row.label) && score(row.score)))) {
+    throw new Error('Kết quả phân loại biển báo không hợp lệ.')
+  }
+  if (kind === 'light' && (!str(value.model) || !object(value.prediction) || !score(value.prediction.score) ||
+      !label(value.prediction.label) || !str(value.prediction.raw_label) || !str(value.prediction.status))) {
+    throw new Error('Kết quả phân loại đèn không hợp lệ.')
+  }
+  return value as Classification
+}
+
+export async function getSampleFile(item: Sample, signal: AbortSignal) {
+  const response = await fetch(item.url, { signal })
+  if (!response.ok) throw new Error('Không mở được ảnh mẫu local.')
+  const blob = await response.blob()
+  return new File([blob], item.id + (blob.type === 'image/jpeg' ? '.jpg' : '.png'), { type: blob.type })
+}

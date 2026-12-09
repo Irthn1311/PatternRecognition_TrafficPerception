@@ -1,0 +1,201 @@
+{
+  "status": "PASS",
+  "browser": "Microsoft Edge 158.0.4370.61",
+  "runner": "Playwright 1.65.2",
+  "platform": "Windows",
+  "frontend": "Vite production build via loopback preview",
+  "backend": "Uvicorn TCP, m2h CUDA; isolated missing-bundle backend for J3",
+  "started_utc": "2026-12-09T07:32:15.324Z",
+  "duration_ms": 29194.05,
+  "passed": 8,
+  "failed": 0,
+  "cases": [
+    {
+      "name": "J1 real sign and traffic light ROI",
+      "status": "PASS",
+      "duration_ms": 1190
+    },
+    {
+      "name": "J2 actual upload, exact geometric box and linked inspector, JSON and PNG downloads",
+      "status": "PASS",
+      "duration_ms": 4116
+    },
+    {
+      "name": "J3 malformed file, model unavailable through TCP",
+      "status": "PASS",
+      "duration_ms": 1802
+    },
+    {
+      "name": "J4 video from local file, exact frame identity, pause/resume/seek and export",
+      "status": "PASS",
+      "duration_ms": 6678
+    },
+    {
+      "name": "J5 actual research provenance and live registry at high DPI",
+      "status": "PASS",
+      "duration_ms": 3287
+    },
+    {
+      "name": "J6 recorded MetaDrive RGB uses frame API and responsive inspector",
+      "status": "PASS",
+      "duration_ms": 2439
+    },
+    {
+      "name": "J7 EXIF-oriented upload and pixel mapping at DPR 2",
+      "status": "PASS",
+      "duration_ms": 3100
+    },
+    {
+      "name": "J8 cancelling a pending real frame cannot replace current results",
+      "status": "PASS",
+      "duration_ms": 2872
+    }
+  ],
+  "video": {
+    "interval_s": 0.25,
+    "accepted_frames": 6,
+    "source_size_wh": [
+      640,
+      360
+    ],
+    "actual_media_timestamps_s": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.25
+    ],
+    "max_in_flight": 1,
+    "measured_frames_per_second": 1.8069567836169251,
+    "exported_bytes": 11563,
+    "sha256": "04f895fe9efc50349248b03e11ae1c7ba76e91a100eb4c62631134c2ee86746c",
+    "seek_new_episode": true,
+    "browser_page_v8_heap_bytes": {
+      "before": 4732668,
+      "after": 6332600
+    },
+    "local_path": "runs/m3/video_acceptance.jsonl"
+  },
+  "review": [
+    "Reviewed real browser screenshots. Search and class filter share a row to expose the ROI at 1366x768.",
+    "Short-window video layout keeps the transport and JSONL button in the viewport at 1366x768.",
+    "Keyboard box selection, actual browser bounding boxes at DPR 1 and 2, and 1024px width tested.",
+    "Screenshots are retained locally; V8 heap excludes browser decoder and GPU memory."
+  ],
+  "screenshots": [
+    {
+      "path": "runs/m3/screenshots/classification-1366.png",
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "device_pixel_ratio": 1,
+      "png_wh": [
+        1366,
+        768
+      ],
+      "bytes": 146103,
+      "sha256": "0b3ab90b17efc8a48858c5a726565b319252c383488dfb9941a4623b882e3495"
+    },
+    {
+      "path": "runs/m3/screenshots/image-1366.png",
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "device_pixel_ratio": 1,
+      "png_wh": [
+        1366,
+        768
+      ],
+      "bytes": 440584,
+      "sha256": "ece51cdd87596929c542d95d732d2b4572bc986f4ba991a1526c5fee5ea961e1"
+    },
+    {
+      "path": "runs/m3/screenshots/image-1920-dpr2.png",
+      "viewport_wh": [
+        1920,
+        1080
+      ],
+      "device_pixel_ratio": 2,
+      "png_wh": [
+        3840,
+        2160
+      ],
+      "bytes": 1890521,
+      "sha256": "536d5bb7fee8a05974796d81af0664a8b607f563c334f08b9f076c282c7c1ecb"
+    },
+    {
+      "path": "runs/m3/screenshots/light-1366.png",
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "device_pixel_ratio": 1,
+      "png_wh": [
+        1366,
+        768
+      ],
+      "bytes": 83805,
+      "sha256": "7c28920bcca904bbd772716b3cfb6a4eb71eae5dd8607b68e842fc5f7454ea9a"
+    },
+    {
+      "path": "runs/m3/screenshots/overview-1920-dpr2.png",
+      "viewport_wh": [
+        1920,
+        1080
+      ],
+      "device_pixel_ratio": 2,
+      "png_wh": [
+        3840,
+        2160
+      ],
+      "bytes": 2012692,
+      "sha256": "6746c164e83eba73727bb3a57aaf070a007b5b4d18e7c503bed7a36340e089d2"
+    },
+    {
+      "path": "runs/m3/screenshots/research-1920-dpr2.png",
+      "viewport_wh": [
+        1920,
+        1080
+      ],
+      "device_pixel_ratio": 2,
+      "png_wh": [
+        3840,
+        3458
+      ],
+      "bytes": 518919,
+      "sha256": "b65bc751b91d6faea7e28780e0071fe4e55e71a493a4473f18355322c5283f7b"
+    },
+    {
+      "path": "runs/m3/screenshots/simulation-1366.png",
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "device_pixel_ratio": 1,
+      "png_wh": [
+        1366,
+        768
+      ],
+      "bytes": 268852,
+      "sha256": "4b100dfb38d7fabd74dd649256d319c1db2bea3e98521ecd57bb03b0b35a89f4"
+    },
+    {
+      "path": "runs/m3/screenshots/video-1366.png",
+      "viewport_wh": [
+        1366,
+        768
+      ],
+      "device_pixel_ratio": 1,
+      "png_wh": [
+        1366,
+        768
+      ],
+      "bytes": 269097,
+      "sha256": "39a67c64ffc5daf7788d67196c3b4f3b2dff6e08eb402f4f0c1c76b980a62ef3"
+    }
+  ],
+  "optional_webcam": "NOT_RUN"
+}

@@ -17,19 +17,21 @@
     "platform": "Windows-10-10.0.26300-SP0",
     "python": "3.10.21",
     "cuda_nms": "PASS",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 20,
     "ram_bytes": 16962281472,
-    "free_disk_bytes": 134078423040
+    "free_disk_bytes": 134040231936
   },
-  "startup_to_models_ms": 13884.382299999743,
-  "cold_http_ms": 2781.6443000001527,
+  "startup_to_models_ms": 15059.178299999985,
+  "cold_http_ms": 2750.5387000001065,
   "warmup": 12,
   "requests": 100,
-  "http_p50_ms": 1079.4121500002802,
-  "http_p95_ms": 1267.7349049992245,
-  "http_mean_ms": 943.9640459999556,
-  "throughput_per_s": 1.059362381689744,
-  "engine_p50_ms": 987.4140500000976,
-  "elapsed_s": 123.57965400000012,
+  "http_p50_ms": 978.5654999996041,
+  "http_p95_ms": 1154.4266549992244,
+  "http_mean_ms": 864.228473000021,
+  "throughput_per_s": 1.1571014277378195,
+  "engine_p50_ms": 908.2806500000515,
+  "elapsed_s": 114.75074350000068,
   "source_sizes_wh": {
     "bosch_dev_0.png": [
       1280,
@@ -56,13 +58,14 @@
       800
     ]
   },
+  "server_cpu_core_equivalents": 1.166461063518304,
   "memory": {
-    "rss_bytes": 1554841600,
-    "peak_rss_bytes": 1606291456,
-    "peak_allocated_bytes": 541752832,
+    "rss_bytes": 1580093440,
+    "peak_rss_bytes": 1631096832,
+    "peak_allocated_bytes": 551491072,
     "peak_reserved_bytes": 895483904
   },
-  "device_snapshot_mib": 2789,
+  "device_snapshot_mib": 2616,
   "driver": "576.52",
-  "temperature_c": 58
+  "temperature_c": 59
 }

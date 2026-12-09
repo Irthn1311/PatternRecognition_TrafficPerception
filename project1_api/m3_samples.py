@@ -11,6 +11,12 @@ from project1_api.demo import ROOT
 def main():
     output = ROOT / "runs/m3/demo"
     output.mkdir(parents=True, exist_ok=True)
+    street = ROOT / "runs/m3/samples/m2h_api_smoke/coco_dev_0.jpg"
+    if street.is_file():
+        with Image.open(street) as source:
+            orientation = Image.Exif()
+            orientation[274] = 6
+            source.transpose(Image.Transpose.ROTATE_90).save(output / "exif-test.jpg", exif=orientation)
     cache = ROOT / "datasets/processed/gtsrb-m1"
     if (cache / "val_labels.npy").exists():
         labels = np.load(cache / "val_labels.npy", allow_pickle=False)

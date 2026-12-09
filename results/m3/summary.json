@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "milestone": "M3_H_APPLICATION_READY",
+  "next": "FINAL_MODEL_INTEGRATION_PENDING",
+  "stop": "STOP_FOR_M3_REVIEW",
+  "branch": "feat/m3-recognition-application",
+  "spec_commit": "d314090a1690c7cee672d83148ab70ea126aff24",
+  "source_m2h_commit": "fdd44559fad6aad14dafdb5ef43f11e1fecfedef",
+  "profile": "m2h",
+  "bench_device": "cuda",
+  "processor": "Intel Core i7-12700H",
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidence": [
+        "results/m3/model_restore.json",
+        "results/m3/runtime.json"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidence": [
+        "results/m3/api_acceptance.json",
+        "results/m3/api_samples.json"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidence": [
+        "results/m3/browser_acceptance.json",
+        "results/m3/simulator_recording.json"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidence": [
+        "results/m3/notebook.json",
+        "docs/M3_COURSE_REQUIREMENT_MATRIX.md"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidence": [
+        "results/m3/tests.json",
+        "results/m3/runtime.json",
+        "results/m3/browser_acceptance.json",
+        "results/m3/simulator_concurrency.json"
+      ]
+    }
+  },
+  "tests": {
+    "python_passed": 51,
+    "vitest_passed": 5,
+    "edge_journeys_passed": 8,
+    "cuda_tensor_and_nms": "PASS",
+    "api_tcp": "PASS"
+  },
+  "windows_tcp_benchmark": {
+    "warmup": 12,
+    "images": 100,
+    "p50_ms": 978.5654999996041,
+    "p95_ms": 1154.4266549992244,
+    "throughput_per_s": 1.1571014277378195,
+    "peak_allocated_bytes": 551491072,
+    "peak_reserved_bytes": 895483904,
+    "device_snapshot_mib": 2616
+  },
+  "not_run": {
+    "new_training": "Historical models were used.",
+    "m2f_runtime": "Awaiting an independently approved bundle/runtime and acceptance.",
+    "webcam_and_live_m4": "The recorded simulator route was exercised; live adapter and control are future work.",
+    "word_submission": "M6 milestone."
+  },
+  "historical_blocker": {
+    "bosch_fresh_test": "HTTP 403 in M2-H; M3 uses development samples only."
+  },
+  "sha256_index": {
+    "results/m3/api_acceptance.json": {
+      "sha256": "13750f97e596b3c27ac7059fd0bb6721165219b34c2f7d4bd9dad4a27b94aaae",
+      "bytes": 651
+    },
+    "results/m3/api_samples.json": {
+      "sha256": "e28114efc1d6db91e5335d6352ac137ad6ccf437041f483f8fc14c941f3d46a1",
+      "bytes": 9928
+    },
+    "results/m3/browser_acceptance.json": {
+      "sha256": "1167e8de227b197d535dc67f3c5f3b800a9f54555e960676db7e18c8779fbecc",
+      "bytes": 5116
+    },
+    "results/m3/model_restore.json": {
+      "sha256": "e211096bbc86a0a7f82e94b1d7490264b8ad527bdbd3fc99d98d30fb8a8ca1b1",
+      "bytes": 4223
+    },
+    "results/m3/notebook.json": {
+      "sha256": "a9cd9bff660bff4adff9f21e7e250673eeece7402ba0afc30915ca6258da494e",
+      "bytes": 799
+    },
+    "results/m3/runtime.json": {
+      "sha256": "11f1530866f814be8c5ae51573f5ee1a92b29d036c76e1055dafecd453ec1889",
+      "bytes": 1581
+    },
+    "results/m3/simulator_concurrency.json": {
+      "sha256": "fa036e27bbac15d7e846d7bafd95c245be71de50f1bcce1a2ccadb96b518cb2c",
+      "bytes": 917
+    },
+    "results/m3/simulator_recording.json": {
+      "sha256": "cca6e9b39e1367e82de06c5d1ed26627a86ad28907b8da607cd68b8676f4bc4a",
+      "bytes": 462
+    },
+    "results/m3/tests.json": {
+      "sha256": "240cf07acc5cf043642def10e082f77ee1750b8c8eee7ce6225479de712a475c",
+      "bytes": 745
+    }
+  }
+}

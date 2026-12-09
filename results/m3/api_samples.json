@@ -30,6 +30,55 @@
   },
   "samples": {
     "sign": {
+      "request_sha256": "bd61f9330b8e15aa7c8702cb761f632079db7695e261a8b52cdedb3d5f6bf01a",
+      "request_source": "GTSRB validation · crop 64×64",
+      "response": {
+        "model_id": "sign-recognition-gtsrb-m1-v1",
+        "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+        "predictions": [
+          {
+            "class_id": 14,
+            "label": "Stop",
+            "score": 0.9996681213378906
+          },
+          {
+            "class_id": 12,
+            "label": "Priority road",
+            "score": 0.00016831593529786915
+          },
+          {
+            "class_id": 1,
+            "label": "Speed limit 30",
+            "score": 4.7029650886543095e-05
+          },
+          {
+            "class_id": 5,
+            "label": "Speed limit 80",
+            "score": 3.058040238101967e-05
+          },
+          {
+            "class_id": 2,
+            "label": "Speed limit 50",
+            "score": 2.394389230175875e-05
+          }
+        ]
+      }
+    },
+    "light": {
+      "request_sha256": "1b1fa5f257c675c168849bff6571cf30aea22259e9cd667d391f401d85a07d5c",
+      "request_source": "Bosch development · crop ROI",
+      "response": {
+        "prediction": {
+          "status": "known",
+          "label": "green",
+          "raw_label": "green",
+          "score": 0.9593281149864197
+        },
+        "model": "lightcnn-h4-bosch-carla-v1",
+        "sha256": "cda0d60cd6cb549d39807d03b3c3c0ec9f18a703c7351f531450f3a1c52e38ad"
+      }
+    },
+    "original_drawing": {
       "request_sha256": "9bdd246171526d05939e8c81dd5d9a6555ed0f18574d414140463f074b164856",
       "request_source": "Hình vẽ gốc của dự án",
       "response": {
@@ -64,28 +113,14 @@
         ]
       }
     },
-    "light": {
-      "request_sha256": "1b1fa5f257c675c168849bff6571cf30aea22259e9cd667d391f401d85a07d5c",
-      "request_source": "Bosch development · crop ROI",
-      "response": {
-        "prediction": {
-          "status": "known",
-          "label": "green",
-          "raw_label": "green",
-          "score": 0.9593281149864197
-        },
-        "model": "lightcnn-h4-bosch-carla-v1",
-        "sha256": "cda0d60cd6cb549d39807d03b3c3c0ec9f18a703c7351f531450f3a1c52e38ad"
-      }
-    },
     "image": {
       "request_sha256": "477de839e7428e9589ebb75bed16d52277f36bdb347e71d5137eecddf2efb3c9",
       "request_source": "COCO development · bản mẫu local",
       "response": {
         "frame": {
-          "episode_id": "one-shot-788adca5870f4756857626426f8682f9",
+          "episode_id": "one-shot-f63df6049a4f48779020a4ca06a299f9",
           "frame_id": 0,
-          "captured_monotonic_s": 8168.156,
+          "captured_monotonic_s": 9821.562,
           "source": "image"
         },
         "width": 640,
@@ -97,7 +132,7 @@
           "gtsrb-e3-rescnn-s44-v1",
           "lightcnn-h4-bosch-carla-v1"
         ],
-        "latency_ms": 812.6161000000138,
+        "latency_ms": 578.1832000011491,
         "detections": [
           {
             "bbox_xyxy_px": [
@@ -168,10 +203,10 @@
           "candidate_boxes": 3,
           "box_cap_dropped": 0,
           "component_latency_ms": {
-            "general": 213.882,
-            "sign_detector": 329.36,
-            "light_detector": 261.744,
-            "traffic_sign_classification": 7.166
+            "general": 143.322,
+            "sign_detector": 216.713,
+            "light_detector": 209.799,
+            "traffic_sign_classification": 7.881
           }
         }
       }
@@ -180,9 +215,9 @@
       "request_sha256": "477de839e7428e9589ebb75bed16d52277f36bdb347e71d5137eecddf2efb3c9",
       "response": {
         "frame": {
-          "episode_id": "e620d2bc012b460db5ef9540e0b974ec",
+          "episode_id": "2a41cd8afa394b59a5979ef30b2afb99",
           "frame_id": 1,
-          "captured_monotonic_s": 8160.75,
+          "captured_monotonic_s": 9816.281,
           "source": "m3-smoke"
         },
         "width": 640,
@@ -194,7 +229,7 @@
           "gtsrb-e3-rescnn-s44-v1",
           "lightcnn-h4-bosch-carla-v1"
         ],
-        "latency_ms": 603.6212999997588,
+        "latency_ms": 510.8273999994708,
         "detections": [
           {
             "bbox_xyxy_px": [
@@ -260,8 +295,8 @@
         "timing": {
           "clock_domain": "media",
           "source_timestamp_s": 0.25,
-          "server_received_monotonic_s": 8160.75,
-          "server_processed_monotonic_s": 8161.375,
+          "server_received_monotonic_s": 9816.281,
+          "server_processed_monotonic_s": 9816.796,
           "capture_age_s": null,
           "stale_for_fusion": false
         },
@@ -284,10 +319,10 @@
           "candidate_boxes": 3,
           "box_cap_dropped": 0,
           "component_latency_ms": {
-            "general": 150.006,
-            "sign_detector": 229.954,
-            "light_detector": 215.437,
-            "traffic_sign_classification": 7.726
+            "general": 121.336,
+            "sign_detector": 187.864,
+            "light_detector": 193.702,
+            "traffic_sign_classification": 7.365
           }
         }
       }

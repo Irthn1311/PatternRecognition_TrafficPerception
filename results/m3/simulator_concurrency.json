@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+  "size_wh": [
+    640,
+    360
+  ],
+  "frames": 32,
+  "elapsed_s": 23.606406299999435,
+  "device_snapshots_mib": [
+    [
+      2371
+    ],
+    [
+      3352
+    ]
+  ],
+  "profile": "m2h",
+  "device": "cuda",
+  "inference_requests": [
+    {
+      "http_ms": 456.88479999989795,
+      "detections": 3,
+      "device_snapshot_mib": [
+        3368
+      ]
+    },
+    {
+      "http_ms": 431.5414000011515,
+      "detections": 3,
+      "device_snapshot_mib": [
+        3353
+      ]
+    },
+    {
+      "http_ms": 511.8486999999732,
+      "detections": 4,
+      "device_snapshot_mib": [
+        3353
+      ]
+    },
+    {
+      "http_ms": 537.7005000009376,
+      "detections": 4,
+      "device_snapshot_mib": [
+        3353
+      ]
+    }
+  ],
+  "scope": "Offscreen renderer remained initialized during four sequential TCP image calls."
+}

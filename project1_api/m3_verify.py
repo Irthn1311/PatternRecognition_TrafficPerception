@@ -35,8 +35,11 @@ def serve(port):
 
     @app.get("/__benchmark/resources")
     def resources():
-        memory = psutil.Process().memory_info()
+        process = psutil.Process()
+        memory = process.memory_info()
+        cpu = process.cpu_times()
         return {"rss_bytes": memory.rss, "peak_rss_bytes": getattr(memory, "peak_wset", memory.rss),
+                "process_cpu_seconds": cpu.user + cpu.system,
                 "peak_allocated_bytes": torch.cuda.max_memory_allocated(),
                 "peak_reserved_bytes": torch.cuda.max_memory_reserved()}
 
@@ -109,12 +112,13 @@ def api_acceptance(client, registry, paths):
     assert client.get("/docs").status_code == 200
     assert "/analyze/frame" in client.get("/openapi.json").json()["paths"]
     demos = {}
-    for kind, sample in (("sign", "drawn-sign"), ("light", "light-crop")):
+    for kind, sample in (("sign", "sign-crop"), ("light", "light-crop"), ("sign", "drawn-sign")):
         path = ROOT / SAMPLES[sample][0]
         response = client.post(f"/predict/{kind}", files=files(path))
-        demos[kind] = {"request_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-                       "request_source": SAMPLES[sample][3], "response": response.raise_for_status().json()}
-        assert demos[kind]["response"]["sha256"] == registry[kind]["sha256"]
+        row = {"request_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+               "request_source": SAMPLES[sample][3], "response": response.raise_for_status().json()}
+        assert row["response"]["sha256"] == registry[kind]["sha256"]
+        demos[kind if sample != "drawn-sign" else "original_drawing"] = row
     body = files(paths[0])
     episode = uuid4().hex
     def frame(i, reset=False, extra=None):
@@ -130,6 +134,7 @@ def api_acceptance(client, registry, paths):
     assert frame(2, extra={"gt":[]}).status_code == 422
     assert client.post("/analyze/image", files={"file": ("bad.png", b"broken")}).status_code == 422
     assert client.post("/analyze/image").status_code == 422
+    assert client.post("/analyze/image", files={"file": ("empty.png", b"")}).status_code == 422
     assert client.post("/analyze/image", files={"file": ("large.png", b"0" * (5 * 1024**2 + 1))}).status_code == 413
     from io import BytesIO
     from PIL import Image
@@ -152,7 +157,8 @@ def api_acceptance(client, registry, paths):
     report("api_samples", {"profile": registry["full_frame"]["profile"], "device": registry["full_frame"]["device"],
                            "model_registry": registry["full_frame"]["models"], "samples": demos})
     return {"health_swagger_openapi": "PASS", "roi_and_full_frame": "PASS",
-            "tracking_clock_and_reset": "PASS", "bad_upload": 422, "oversize": 413,
+            "tracking_clock_and_reset": "PASS", "bad_upload": 422, "missing_file": 422, "empty_file": 422,
+            "oversize": 413,
             "unexpected_metadata": 422, "duplicate_frame": 409, "exif_rotated_wh": expect,
             "queue_http_codes": codes}
 
@@ -173,6 +179,7 @@ def main():
                "capability": list(torch.cuda.get_device_capability()), "torch": torch.__version__,
                "torchvision": torchvision.__version__, "cuda_runtime": torch.version.cuda, "pillow": pillow,
                "platform": platform.platform(), "python": platform.python_version(), "cuda_nms": "PASS",
+               "processor": platform.processor(), "logical_cpus": psutil.cpu_count(),
                "ram_bytes": psutil.virtual_memory().total, "free_disk_bytes": psutil.disk_usage(str(ROOT)).free}
     bodies = [files(path) for path in paths]
     begin = time.perf_counter()
@@ -182,6 +189,8 @@ def main():
         cold_ms, _ = elapsed(client, bodies[0])
         for i in range(12):
             elapsed(client, bodies[i % len(bodies)])
+        before = client.get("/__benchmark/resources").raise_for_status().json()
+        timed_start = time.perf_counter()
         timings, engine, sizes = [], [], {}
         for i in range(100):
             index = i % len(bodies)
@@ -192,6 +201,7 @@ def main():
             if i % 20 == 19:
                 print(f"{i+1}/100 CUDA requests", flush=True)
         limits = client.get("/__benchmark/resources").raise_for_status().json()
+        cpu_seconds = limits.pop("process_cpu_seconds") - before["process_cpu_seconds"]
         snapshots = subprocess.check_output(["nvidia-smi", "--query-gpu=memory.used,memory.total,temperature.gpu,driver_version",
                                              "--format=csv,noheader,nounits"], text=True).strip().split(", ")
         report("runtime", {"status": "PASS", "profile": active["profile"], "device": active["device"],
@@ -201,6 +211,7 @@ def main():
                            "http_p95_ms": float(np.quantile(timings,.95)), "http_mean_ms": float(np.mean(timings)),
                            "throughput_per_s": 1000/float(np.mean(timings)), "engine_p50_ms": float(np.median(engine)),
                            "elapsed_s": time.perf_counter()-begin, "source_sizes_wh": sizes,
+                           "server_cpu_core_equivalents": cpu_seconds / (time.perf_counter() - timed_start),
                            "memory": limits, "device_snapshot_mib": int(snapshots[0]),
                            "driver": snapshots[3], "temperature_c": int(snapshots[2])})
         checks = api_acceptance(client, registry, [ROOT / SAMPLES["street"][0]])

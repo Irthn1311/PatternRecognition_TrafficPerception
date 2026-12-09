@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+  "size_wh": [
+    640,
+    360
+  ],
+  "frames": 32,
+  "encoded_fps": 10,
+  "capture_wall_s": 23.5073253999999,
+  "device_snapshots_mib": [
+    [
+      1783
+    ],
+    [
+      3429
+    ]
+  ],
+  "seed": 42,
+  "pixel_input": "MetaDrive RGB readback only",
+  "path": "runs/m3/demo/simulator.mp4",
+  "sha256": "33db77d2503bd67b2b91e7cc2253252506422aa5465e2369b8feec5aabe27280"
+}

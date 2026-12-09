@@ -4,3 +4,4 @@ results/m1/*.csv text eol=lf
 results/m2/*.json text eol=lf
 results/m2r/*.json text eol=lf
 results/m3/*.json text eol=lf
+project3_ml/notebooks/m3_course_recognition.ipynb text eol=lf
