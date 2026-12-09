@@ -1,5 +1,7 @@
 # TrafficPerception
 
+**Bản kỹ thuật cuối của nhóm** dùng nhánh `feat/m4-final-handoff` và ZIP riêng `TrafficPerception_FINAL_TEAM_HANDOFF.zip`. Bản này có REST API M2-F, Recognition Studio, notebook và MetaDrive Level A. M5 được hoãn. Thành viên nhận bàn giao sẽ soạn báo cáo và slides của môn học. [Hướng dẫn bắt đầu](docs/TEAM_START_HERE.md) · [Handoff cuối](docs/handoffs/M4_FINAL_TEAM_HANDOFF.md)
+
 **Simulation Lab M4** chạy nhận dạng trực tiếp trên ảnh RGB MetaDrive qua API M2-F CUDA. Studio giữ camera hiện tại và kết quả trên hai khung riêng; bộ điều khiển Level A chỉ đọc hình học làn và trạng thái ego. [Chạy live trên Windows](docs/M4_LIVE_STUDIO.md) · [Handoff M4](docs/handoffs/M4_HANDOFF.md)
 
 **Đồ án cuối kỳ — Phân tích và Nhận dạng mẫu, Đại học Sài Gòn**

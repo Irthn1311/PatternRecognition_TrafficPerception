@@ -1,0 +1,14 @@
+{
+  "id": 0,
+  "source": "gtsdb",
+  "split": "train",
+  "group": 0,
+  "member": "FullIJCNN2013/00000.ppm",
+  "source_manifest": "datasets/processed/m2r/gtsdb_train.json",
+  "source_manifest_sha256": "9afe62fc4a698306f3ea3ccf5987773d7b4e6446c405a66e6629e2a69b4fcc14",
+  "file": "team_samples/gtsdb-train-00000.ppm",
+  "sha256": "df36f79d891f76f6c80d356de555f7f9bc8adfdf66d12fe032be1f6000cf1771",
+  "width": 1360,
+  "height": 800,
+  "boxes": [{"xyxy": [774, 411, 816, 447], "class": "traffic_sign", "fine_id": 11, "crowd": false}]
+}

@@ -26,6 +26,7 @@ foreach ($port in $ports) {
     $inUse = [Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners() |
         Where-Object Port -eq $port
     if ($inUse -and !($ReuseApi -and $port -eq $ApiPort)) { throw "Port $port is already in use." }
+    if ($ReuseApi -and $port -eq $ApiPort -and !$inUse) { throw "ReuseApi needs an existing API on port $ApiPort." }
 }
 $logs = Join-Path $repo ("runs\m4\launcher\" + [guid]::NewGuid().ToString('N'))
 New-Item -Path $logs -ItemType Directory | Out-Null
@@ -37,6 +38,14 @@ $variables = @{
     TRAFFIC_SIM_ORIGIN = "http://127.0.0.1:$BridgePort"
 }
 $owned = @()
+function Wait-LocalService($Uri, $Process, [int]$TimeoutSeconds = 45) {
+    $deadline = [DateTime]::UtcNow.AddSeconds($TimeoutSeconds)
+    do {
+        if ($Process -and $Process.HasExited) { throw "Service exited early. See $logs" }
+        try { return Invoke-RestMethod -Uri $Uri -TimeoutSec 2 } catch { Start-Sleep -Milliseconds 300 }
+    } while ([DateTime]::UtcNow -lt $deadline)
+    throw "Service failed to respond at $Uri. See $logs"
+}
 Push-Location -LiteralPath $repo
 try {
     foreach ($key in $variables.Keys) {
@@ -51,7 +60,14 @@ try {
             RedirectStandardOutput = (Join-Path $logs 'api.log')
             RedirectStandardError = (Join-Path $logs 'api.err.log')
         }
-        $owned += Start-Process @api -WindowStyle Hidden -PassThru
+        $startedApi = Start-Process @api -WindowStyle Hidden -PassThru
+        $owned += $startedApi
+    }
+    $registry = Wait-LocalService "http://127.0.0.1:$ApiPort/models" $startedApi
+    if (!$registry.instance_id -or $registry.full_frame.status -ne 'ready' -or
+        $registry.full_frame.device -ne 'cuda' -or $registry.full_frame.profile -ne 'm2f' -or
+        $registry.full_frame.precision -ne 'FP32') {
+        throw "The M4 launcher requires a ready M2-F CUDA FP32 API. See $logs"
     }
     $studio = @{
         FilePath = $node
@@ -60,7 +76,9 @@ try {
         RedirectStandardOutput = (Join-Path $logs 'studio.log')
         RedirectStandardError = (Join-Path $logs 'studio.err.log')
     }
-    $owned += Start-Process @studio -WindowStyle Hidden -PassThru
+    $startedStudio = Start-Process @studio -WindowStyle Hidden -PassThru
+    $owned += $startedStudio
+    $null = Wait-LocalService "http://127.0.0.1:$PreviewPort/health" $startedStudio 20
     Write-Host "Simulation Lab http://127.0.0.1:$PreviewPort/#simulation"
     Write-Host "Logs $logs"
     $bridgeArgs = @('-m','project2_ui.simulator.m4_live','--api-port',"$ApiPort",'--port',"$BridgePort",
@@ -70,7 +88,11 @@ try {
 }
 finally {
     foreach ($process in $owned) {
-        if (!$process.HasExited) { $process.Kill(); $process.WaitForExit(5000) | Out-Null }
+        if (!$process.HasExited) {
+            # A Windows venv shim owns the actual Python child. Restrict cleanup to our process tree.
+            taskkill.exe /PID $process.Id /T /F 2>$null | Out-Null
+            $process.WaitForExit(5000) | Out-Null
+        }
     }
     foreach ($key in $saved.Keys) { [Environment]::SetEnvironmentVariable($key, $saved[$key], 'Process') }
     Pop-Location

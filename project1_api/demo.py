@@ -21,6 +21,13 @@ SAMPLES = {
     "drawn-sign": ("project1_api/samples/stop.png", "Biển STOP minh họa", "sign", "Hình vẽ gốc của dự án"),
     "simulation": (f"{RUN}/demo/simulator.mp4", "Một đoạn đường MetaDrive", "video", "RGB thu từ camera MetaDrive · phát lại"),
 }
+TEAM = "team_samples"
+TEAM_SAMPLES = {
+    "team-scene": (f"{TEAM}/mixed.jpg", "Giao thông hỗn hợp", "image", "MetaDrive · camera RGB phát triển"),
+    "team-sign": (f"{TEAM}/stop-roi.png", "Biển STOP", "sign", "MetaDrive · ROI từ camera RGB"),
+    "team-light": (f"{TEAM}/light-roi.png", "Đèn tín hiệu", "light", "MetaDrive · ROI từ camera RGB"),
+    "team-recording": (f"{TEAM}/recorded-rgb.mp4", "Camera MetaDrive", "video", "MetaDrive · bản ghi RGB"),
+}
 RECEIPTS = {
     "m1": "results/m1/summary.json",
     "h": "results/m2h/summary.json",
@@ -115,6 +122,8 @@ def research():
 
 def register_demo(app):
     def catalog():
+        if (ROOT / TEAM / "provenance.json").is_file():
+            return TEAM_SAMPLES
         if app.state.traffic_status["full_frame"]["profile"] != "m2f":
             return SAMPLES
         local = "runs/m3i/samples/m2f_api_smoke"
