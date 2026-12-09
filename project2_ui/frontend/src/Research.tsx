@@ -106,6 +106,21 @@ export function Research({ registry, connection }: Runtime) {
       <ErrorNotice message={error}/>{!data && !error && <Busy>Đang đọc bằng chứng…</Busy>}
       {data && <div className="research-grid">
         <FinalResearch evidence={object(data.final) ? data.final : null}/>
+        {Array.isArray(data.journey) && data.journey.length > 0 && <section className="panel research-card wide">
+          <h2>J01 · Thử tích hợp trên tuyến hai giao lộ</h2>
+          <div className="table-scroll"><table><thead><tr><th>Lượt</th><th>Chế độ</th><th>Quãng đường</th><th>Phản hồi tại tín hiệu</th><th>Kết cục</th></tr></thead>
+            <tbody>{data.journey.map(obj).map(attempt => {
+              const reasons = obj(attempt.reasons)
+              return <tr key={String(attempt.id)}><td>{String(attempt.id)}</td>
+                <td>{attempt.mode === 'observe' ? 'Quan sát' : 'Đồng bộ'}</td>
+                <td>{count(attempt.travelled_m)} m</td>
+                <td>{(['red', 'yellow', 'green'] as const).map((color, i) =>
+                  ['Đỏ', 'Vàng', 'Xanh'][i] + ' ' + count(reasons['signal_observed_' + color] ?? 0)).join(' · ')}</td>
+                <td>{attempt.outcome === 'collision' ? 'Va chạm' : attempt.outcome === 'wall_limit' ? 'Hết giới hạn wall-time' : String(attempt.outcome)}</td></tr>
+            })}</tbody></table></div>
+          <p className="provenance">Số lần quyết định có nhãn tại đúng tick. Mỗi lượt có giới hạn thời gian đã khóa.
+            Đánh giá điều khiển trong mô phỏng, tách khỏi các cohort huấn luyện và xác nhận.</p>
+        </section>}
         <section className="panel research-card wide"><div className="section-heading"><Boxes size={19}/><h2>Pipeline M2-H</h2></div>
           <div className="architecture"><span>RGB &amp; letterbox</span><span>TPNet · backbone residual &amp; FPN P2–P5</span>
             <span>TPNet Sign / Light → SignCNN / LightCNN</span><span>DetectionResult · JSON</span></div>

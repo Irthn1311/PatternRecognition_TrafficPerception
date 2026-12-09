@@ -770,5 +770,43 @@
     "bytes": 3987,
     "license": "CC BY 4.0",
     "light_state": "green"
+  },
+  {
+    "id": "photo-saigon-bus",
+    "name": "Xe buýt Sài Gòn",
+    "kind": "image",
+    "file": "photo-saigon-bus.jpg",
+    "tags": [
+      "Ảnh thực tế",
+      "Xe buýt"
+    ],
+    "source": "Wikimedia Commons · ảnh thực tế",
+    "split": "demo_development",
+    "license": "Public domain",
+    "attribution": "Brian Dell",
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_Saigon_bus.JPG",
+    "modifications": "Che bảng số và bỏ EXIF",
+    "original_sha256": "88ace56663c826fe725de688c6bbddb99783f934c0e1d177dc3cee64eefe2ad0",
+    "sha256": "dc975795797c84c2de23ba31516815cfd255231420b64cf0c6e84ce5eb1a5f92",
+    "bytes": 80725
+  },
+  {
+    "id": "photo-motorcycle-night",
+    "name": "Mô tô ban đêm",
+    "kind": "image",
+    "file": "photo-motorcycle-night.jpg",
+    "tags": [
+      "Ảnh thực tế",
+      "Mô tô"
+    ],
+    "source": "Wikimedia Commons · ảnh thực tế",
+    "split": "demo_development",
+    "license": "CC BY-SA 4.0",
+    "attribution": "B.H. Dhiaeddine",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Motorcycle_in_the_city.jpg",
+    "modifications": "Giảm chiều dài cạnh xuống 1024 px và bỏ EXIF",
+    "original_sha256": "2f98e5f1a506c70a7f016b952965e717fe43e0fd33e74ae78ba4c94a87643b3e",
+    "sha256": "e5d6c68844b65b46a570e3d21c14b9a7bd6aa7b5686a0ec28d86cbcf945b93ce",
+    "bytes": 66181
   }
 ]

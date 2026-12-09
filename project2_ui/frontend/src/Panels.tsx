@@ -244,7 +244,7 @@ export function PictureStage({ input, rows = [], selection, canExport = false, o
       <span><Crosshair size={15} /> {title}</span>
       <div className="viewer-actions">
         {!!rows.length && overlayEnabled && <label className="score-toggle"><input type="checkbox"
-          checked={scores} disabled={!boxes} onChange={event => setScores(event.target.checked)}/> Điểm D/C</label>}
+          checked={scores} disabled={!boxes} onChange={event => setScores(event.target.checked)}/> Điểm dự đoán</label>}
         {input && canExport && <button aria-label={boxes ? 'Tải ảnh có bounding box' : 'Tải ảnh không có bounding box'}
           title="Tải PNG theo bộ lọc và lớp overlay đang hiển thị" onClick={() => drawOverlay(input, items)} className="icon-button"><Download size={16} /></button>}
         <button className="icon-button" aria-label="Thu nhỏ" title="Thu nhỏ" disabled={!input || zoom <= 1} onClick={() => setScale(zoom / 1.25)}><Minus size={16}/></button>

@@ -50,7 +50,7 @@ try {
   const box = page.locator('[data-box]').first()
   await box.waitFor()
   const labels = page.locator('.overlay text')
-  const scores = page.getByRole('checkbox', { name: 'Điểm D/C' })
+  const scores = page.getByRole('checkbox', { name: 'Điểm dự đoán' })
   assert.equal(await scores.isChecked(), false)
   await scores.focus()
   await page.keyboard.press('Space')

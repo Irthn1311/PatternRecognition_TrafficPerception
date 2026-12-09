@@ -1,0 +1,295 @@
+{
+  "status": "PASS",
+  "scope": "Join recorded packets and actions, verify color schedule independently",
+  "attempts": [
+    {
+      "id": "A0",
+      "mode": "observe",
+      "wall_s": 74.46799999999712,
+      "simulation_s": 42.8,
+      "wall_per_sim": 1.7399065420560076,
+      "travelled_m": 164.66456604003906,
+      "outcome": "collision",
+      "frames": 107,
+      "actions": 0,
+      "matched_photo_pairs": 0,
+      "sampled_peak_gpu_mib": 3587,
+      "capture_response_ms": {
+        "median": 640.9999999996217,
+        "p95_nearest_rank": 875.0
+      },
+      "reasons": {},
+      "stop_and_signal": {}
+    },
+    {
+      "id": "B0",
+      "mode": "synchronous",
+      "wall_s": 132.23400000000038,
+      "simulation_s": 50.1,
+      "wall_per_sim": 2.6394011976047977,
+      "travelled_m": 164.64306640625,
+      "outcome": "collision",
+      "frames": 167,
+      "actions": 167,
+      "matched_photo_pairs": 6,
+      "sampled_peak_gpu_mib": 3451,
+      "capture_response_ms": {
+        "median": 500.0,
+        "p95_nearest_rank": 610.0000000005821
+      },
+      "reasons": {
+        "route_following": 138,
+        "stop_approach": 11,
+        "stop_observed_brake": 5,
+        "stop_observed_release": 1,
+        "signal_approach": 11,
+        "signal_observed_green": 1
+      },
+      "stop_and_signal": {
+        "stop": {
+          "sim_time_s": 12.6,
+          "offset_m": 3.57761657714844,
+          "speed_mps": 0.0030705034732990953
+        },
+        "green": [
+          {
+            "sim_time_s": 32.4,
+            "offset_m": 3.567515258789072,
+            "speed_mps": 2.1576883792904544,
+            "longitudinal": 0.40530855655610004
+          }
+        ]
+      }
+    },
+    {
+      "id": "B1",
+      "mode": "synchronous",
+      "wall_s": 127.6720000000023,
+      "simulation_s": 50.1,
+      "wall_per_sim": 2.5483433133732993,
+      "travelled_m": 164.64306640625,
+      "outcome": "collision",
+      "frames": 167,
+      "actions": 167,
+      "matched_photo_pairs": 6,
+      "sampled_peak_gpu_mib": 2825,
+      "capture_response_ms": {
+        "median": 485.0000000005821,
+        "p95_nearest_rank": 546.9999999986612
+      },
+      "reasons": {
+        "route_following": 138,
+        "stop_approach": 11,
+        "stop_observed_brake": 5,
+        "stop_observed_release": 1,
+        "signal_approach": 11,
+        "signal_observed_green": 1
+      },
+      "stop_and_signal": {
+        "stop": {
+          "sim_time_s": 12.6,
+          "offset_m": 3.57761657714844,
+          "speed_mps": 0.0030705034732990953
+        },
+        "green": [
+          {
+            "sim_time_s": 32.4,
+            "offset_m": 3.567515258789072,
+            "speed_mps": 2.1576883792904544,
+            "longitudinal": 0.40530855655610004
+          }
+        ]
+      }
+    },
+    {
+      "id": "B2",
+      "mode": "synchronous",
+      "wall_s": 145.125,
+      "simulation_s": 55.5,
+      "wall_per_sim": 2.614864864864865,
+      "travelled_m": 154.4478302001953,
+      "outcome": "wall_limit",
+      "frames": 185,
+      "actions": 185,
+      "matched_photo_pairs": 8,
+      "sampled_peak_gpu_mib": 2711,
+      "capture_response_ms": {
+        "median": 500.0,
+        "p95_nearest_rank": 610.0000000005821
+      },
+      "reasons": {
+        "route_following": 130,
+        "stop_approach": 11,
+        "stop_observed_brake": 5,
+        "stop_observed_release": 1,
+        "signal_approach": 13,
+        "signal_observed_yellow": 6,
+        "signal_observed_red": 18,
+        "signal_observed_green": 1
+      },
+      "stop_and_signal": {
+        "stop": {
+          "sim_time_s": 12.6,
+          "offset_m": 3.57761657714844,
+          "speed_mps": 0.0030705034732990953
+        },
+        "yellow": [
+          {
+            "sim_time_s": 31.5,
+            "offset_m": 5.472193603515635,
+            "speed_mps": 2.065863847732984,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 31.8,
+            "offset_m": 5.280787353515635,
+            "speed_mps": 0.22830942273143326,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 32.1,
+            "offset_m": 5.32915771484376,
+            "speed_mps": 0.11921861767779951,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 32.4,
+            "offset_m": 5.351832275390635,
+            "speed_mps": 0.010127790272248988,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 32.7,
+            "offset_m": 5.352213745117197,
+            "speed_mps": 0.0028550624849262318,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 33.0,
+            "offset_m": 5.351855163574228,
+            "speed_mps": 0.004417664837174699,
+            "longitudinal": -1.0
+          }
+        ],
+        "red": [
+          {
+            "sim_time_s": 33.3,
+            "offset_m": 5.351641540527353,
+            "speed_mps": 0.0028550624848377682,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 33.6,
+            "offset_m": 5.351282958984385,
+            "speed_mps": 0.004417664837409662,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 33.9,
+            "offset_m": 5.35106933593751,
+            "speed_mps": 0.0028550624847424,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 34.2,
+            "offset_m": 5.350710754394541,
+            "speed_mps": 0.004417664838816061,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 34.5,
+            "offset_m": 5.350497131347666,
+            "speed_mps": 0.0028550624847665964,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 34.8,
+            "offset_m": 5.350138549804697,
+            "speed_mps": 0.004417664837121727,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 35.1,
+            "offset_m": 5.349924926757822,
+            "speed_mps": 0.0028550624847421997,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 35.4,
+            "offset_m": 5.349566345214853,
+            "speed_mps": 0.004417664837136659,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 35.7,
+            "offset_m": 5.349352722167978,
+            "speed_mps": 0.002855062484818098,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 36.0,
+            "offset_m": 5.34899414062501,
+            "speed_mps": 0.004417664837247805,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 36.3,
+            "offset_m": 5.348780517578135,
+            "speed_mps": 0.002855062484749515,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 36.6,
+            "offset_m": 5.348421936035166,
+            "speed_mps": 0.004417664837093092,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 36.9,
+            "offset_m": 5.348208312988291,
+            "speed_mps": 0.00285506248500541,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 37.2,
+            "offset_m": 5.347849731445322,
+            "speed_mps": 0.004417664837105903,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 37.5,
+            "offset_m": 5.347636108398447,
+            "speed_mps": 0.0028550624850829393,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 37.8,
+            "offset_m": 5.347277526855478,
+            "speed_mps": 0.004417664837194905,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 38.1,
+            "offset_m": 5.347063903808603,
+            "speed_mps": 0.002855062485052442,
+            "longitudinal": -1.0
+          },
+          {
+            "sim_time_s": 38.4,
+            "offset_m": 5.346705322265635,
+            "speed_mps": 0.00441766483717449,
+            "longitudinal": -1.0
+          }
+        ],
+        "green": [
+          {
+            "sim_time_s": 40.2,
+            "offset_m": 3.7242611694336034,
+            "speed_mps": 1.8390159606994496,
+            "longitudinal": 0.47541648864612107
+          }
+        ]
+      }
+    }
+  ]
+}

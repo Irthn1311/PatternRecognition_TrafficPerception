@@ -119,7 +119,19 @@ def research():
         "laptop_runtime": laptop,
         "final": final,
         "final_receipts_status": "verified" if final is not None else "unavailable",
+        "journey": journey_research(),
     }
+
+
+def journey_research():
+    path = ROOT / "results/product_demo/journey-metrics.json"
+    if not path.is_file():
+        return []
+    data = json.loads(path.read_bytes())
+    if data.get("status") != "PASS":
+        return []
+    return [{key: row[key] for key in ("id", "mode", "outcome", "travelled_m", "wall_per_sim", "reasons")}
+            for row in data["attempts"]]
 
 
 def register_demo(app):
@@ -140,6 +152,7 @@ def register_demo(app):
         if public:
             return [{field: row[field] for field in ("id", "name", "kind", "source", "license", "split",
                                                       "attribution", "tags", "sha256")}
+                    | ({"source_url": row["source_url"]} if "source_url" in row else {})
                     | {"url": f"/demo/samples/{key}",
                        "thumbnail": f"/demo/samples/{key}/thumbnail" if row.get("thumbnail") else f"/demo/samples/{key}"}
                     for key, row in public.items()]

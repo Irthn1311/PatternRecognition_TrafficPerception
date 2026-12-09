@@ -15,7 +15,7 @@ from project1_api.product_catalog import catalog
 
 def probe(port, device, output):
     items = catalog()
-    assert Counter(row["kind"] for row in items.values()) == {"image": 12, "sign": 19, "light": 9, "video": 4}
+    assert Counter(row["kind"] for row in items.values()) == {"image": 14, "sign": 19, "light": 9, "video": 4}
     origin = f"http://127.0.0.1:{port}"
     client = requests.Session()
     client.trust_env = False
@@ -60,6 +60,7 @@ def probe(port, device, output):
                          ("/analyze/image", "scene-s03-026"), ("/analyze/frame", "scene-s03-026")):
         assert "multipart/form-data" in definition["paths"][path]["post"]["requestBody"]["content"]
         responses[path] = call(path, sample, metadata if path.endswith("/frame") else None)
+    photographs = {key: call("/analyze/image", key) for key in ("photo-saigon-bus", "photo-motorcycle-night")}
     second = call("/analyze/frame", "scene-s03-026", metadata | {"frame_id": 1, "reset": False, "source_timestamp_s": .2})
     one = responses["/analyze/frame"]["response"]
     first_ids = {row["track_id"] for row in one["detections"] if row["track_id"]}
@@ -72,7 +73,7 @@ def probe(port, device, output):
                   sample_payloads_verified=len(listed), sample_links_verified=2 * len(listed), swagger="PASS")
     report = {"status": "PASS", "transport": "Uvicorn TCP local", "device": device,
               "health": get("/health").json(), "registry": registry, "checks": checks,
-              "endpoints": responses, "second_frame": second}
+              "endpoints": responses, "photographs": photographs, "second_frame": second}
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("x", encoding="utf-8", newline="\n") as handle:
         json.dump(report, handle, indent=2, ensure_ascii=False)

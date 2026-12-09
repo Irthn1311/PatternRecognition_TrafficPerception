@@ -49,7 +49,7 @@ function Overview({ registry, samples, openJourney }: {
       <div className="banner-copy"><span className="overline">ĐỒ ÁN NHẬN DIỆN MẪU · SGU</span>
         <h2>Nhận dạng<br/>giao thông</h2>
         <p>Quan sát biển báo, đèn tín hiệu và phương tiện qua mô hình do nhóm huấn luyện. Đối chiếu từng khung hình với vùng nhận dạng và JSON gốc.</p>
-        <div className="banner-actions"><a href="#image" className="button primary"><ScanLine size={17}/> Mở Image Lab <ArrowRight size={16}/></a>
+        <div className="banner-actions"><a href="#image" className="button primary"><ScanLine size={17}/> Trải nghiệm nhận dạng <ArrowRight size={16}/></a>
           <a href="#simulation" className="button banner-link" onClick={openJourney}>Hành trình giao thông <ArrowUpRight size={15}/></a></div>
       </div>
       <figure className="banner-media">
