@@ -78,7 +78,7 @@ const label = (v: unknown) => v === null || str(v)
 const id = (v: unknown): v is number => number(v) && Number.isInteger(v) && v >= 0
 const identifier = (v: unknown): v is string => str(v) && v.trim().length > 0 && v.length <= 256
 const hash = (v: unknown): v is string => str(v) && /^[a-f0-9]{64}$/i.test(v)
-const status = (v: unknown): v is Readiness => ['ready', 'missing', 'invalid', 'unavailable'].includes(String(v))
+const status = (v: unknown): v is Readiness => str(v) && ['ready', 'missing', 'invalid', 'unavailable'].includes(v)
 
 export type Reachability = 'checking' | 'online' | 'offline' | 'contract' | 'error'
 export type Runtime = { registry: Registry | null; connection: Reachability }

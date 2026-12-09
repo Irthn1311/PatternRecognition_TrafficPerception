@@ -23,6 +23,7 @@ describe('registry and captured identity', () => {
   it('accepts an unknown profile and additive fields, including omitted optional model metadata', () => {
     expect(parseRegistry(registry)).toBe(registry)
     expect(parseRegistry({ ...registry, full_frame: { ...registry.full_frame, models: undefined } }).full_frame.status).toBe('ready')
+    expect(() => parseRegistry({ ...registry, light: { ...roi, status: ['ready'] } })).toThrow(ContractError)
   })
   it.each([
     { ...registry, instance_id: '' },
