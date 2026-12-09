@@ -109,7 +109,16 @@ class JourneyWorld(TrafficWorld):
         for i in range(12):
             stripe = make_card(self.root, f"crosswalk-{i}", Image.new("RGB", (8, 8), "#eeeeea"), .65, 2.7)
             self._pose(stripe, self.crosswalk, 1.15 - i * 1.12, .035).setP(90)
-        self._spawn("lead", "car", self.crosswalk + 10, 0., 0.)
+        self.lead_start_x = self.crosswalk + 10
+        self._spawn("lead", "car", self.lead_start_x, 0., 0.)
+        # Leave the lead on the through lane until its scripted departure.
+        last = self.lanes[-1]
+        lanes = self.env.current_map.road_network.graph[last.index[0]][last.index[1]]
+        adjacent = next(lane for lane in lanes if lane.index != last.index)
+        self.lead_park_x = self.finish + 1.5
+        self.lead_park_y = float(adjacent.position(adjacent.length, 0)[1])
+        self.setup["lead_route"] = {"departure_tick": 190, "lane_change_start_x": self.lead_start_x,
+                                    "lane_change_end_x": self.finish, "park_xy": [self.lead_park_x, self.lead_park_y]}
         self._spawn("oncoming", "truck", self.finish - 11, -10.5, math.pi)
         self._spawn("crossing", "pedestrian", self.crosswalk, 3.2, math.pi / 2)
         for start, end in ((14, self.line_stop - 5), (self.line_stop + 39, self.line_signal - 5),
@@ -209,14 +218,27 @@ class JourneyWorld(TrafficWorld):
                 "stop_pixel": self._pixel(self.stop_face), "signal_pixel": self._pixel(self.signal),
                 "speed_mps": float(ego.speed)}
 
+    def _move_lead(self):
+        lead = self.actors["lead"]
+        x, y = lead.position
+        if self.tick < 190 or x >= self.lead_park_x - .02:
+            lead.set_velocity((0., 0.))
+            return
+        next_x = min(x + 3.5 * TICK, self.lead_park_x)
+        u = max(0., min(1., (next_x - self.lead_start_x) / (self.finish - self.lead_start_x)))
+        # Follow a fixed smooth lane change with velocity at each physics step.
+        target_y = self.track_y + (self.lead_park_y - self.track_y) * u * u * (3. - 2. * u)
+        vx, vy = (next_x - x) / TICK, (target_y - y) / TICK
+        lead.set_heading_theta(math.atan2(vy, vx))
+        lead.set_velocity((vx, vy))
+
     def step(self, longitudinal=None):
         ego = self.env.agent
         steer, pace = action_for(ego.lane, ego.position, ego.heading_theta, ego.speed)
         self.action = [steer, pace if longitudinal is None else float(longitudinal)]
         people_speed = 1.15 if 295 + self.setup["timing"] <= self.tick < 371 + self.setup["timing"] else 0.
         self.actors["crossing"].set_velocity((0, 1), people_speed)
-        lead = self.actors["lead"]
-        lead.set_velocity((1, 0), 3.5 if 190 <= self.tick and lead.position[0] < self.finish + 4 else 0.)
+        self._move_lead()
         oncoming = self.actors["oncoming"]
         oncoming.set_velocity((-1, 0), 3.8 if oncoming.position[0] > 8 else 0.)
         _, _, done, truncated, info = self.env.step(self.action)
