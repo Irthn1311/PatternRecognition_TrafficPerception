@@ -1,5 +1,9 @@
 # Execution profile — DESKTOP_5060TI_LINUX (active)
 
+## M2-F hardware-aware final training amendment — 2026-12-09
+
+Desktop environment already validated during H0; reuse existing isolated Linux env and local artifacts. User prioritizes checkpoint quality and effective use of 14 cores/20 threads, 32GB RAM, RTX5060Ti16GB. Active F task defines bounded real workload profiling (~20–30min), worker/thread/prefetch tuning, CPU target assignment, vectorized FP32 loss parity, BF16, channels_last/fused optimizer/optional compile only if measured worthwhile, safe RAM/VRAM headroom. No utilization-for-its-own-sake, no parallel heavy GPU jobs or overclock. Keep full-network quality training with own checkpoints, one seed, no extra ablation; use saved time for real data and convergence. Measure actual throughput, allocator AND device-wide memory, CPU/I/O stalls and runtime. Preserve H historical receipts. See docs/tasks/M2_F_FINAL_MODEL.md.
+
 User decision 2026-12-08 supersedes laptop-first, transfer-only-on-OOM and return-to-laptop policies in historical M0–M2-R tasks. Preserve historical measurements and artifacts; do not reinterpret them as desktop data. Primary development, training, inference and final demo: Linux desktop, RTX 5060 Ti 16 GB, 32 GB RAM, i5-14600KF (user-provided, verify actual hardware). No requirement to run on RTX3050Ti. No dependency on access to the former laptop after migration.
 
 ## Safe migration and runtime

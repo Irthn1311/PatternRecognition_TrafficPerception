@@ -1,4 +1,8 @@
-# Master plan v1.1 — TrafficPerception
+# Master plan v1.2 — TrafficPerception
+
+## Cập nhật điều hành M2-F — 2026-12-09 (ưu tiên hiện hành)
+
+M2-H hoàn thành nghiên cứu kiến trúc TPNet với ablation và đa seed, chất lượng còn PARTIAL. User yêu cầu chốt một model tốt để triển khai sản phẩm: không thêm đa seed hoặc nghiên cứu phương pháp kéo dài. TASK-03F (docs/tasks/M2_F_FINAL_MODEL.md) là chiến dịch tối ưu chất lượng cuối, một seed mỗi cấu hình train, kế thừa checkpoint tự huấn luyện, mở rộng real data, tối ưu CPU 20 luồng/RAM32GB/GPU16GB theo profiling, fine-tune toàn mạng và chọn checkpoint bằng dev, fresh test khóa trước. Giữ TPNet-Sign/E3; tập trung general và light. Mục tiêu chất lượng không phải lời hứa. Sau F stop review, chuyển M3, không tự mở nghiên cứu mới hoặc RL. Các cập nhật lịch sử bên dưới giữ nguyên để truy vết; nếu mâu thuẫn ưu tiên F.
 
 ## Cập nhật điều hành 2026-12-08 (ưu tiên hiện hành)
 

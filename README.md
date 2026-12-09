@@ -29,8 +29,8 @@ Chỉ nghiên cứu trong mô phỏng; không phải hệ thống điều khiể
 6. [M0 — task bootstrap và kiểm chứng khả thi](docs/tasks/M0_BOOTSTRAP.md)
 7. [M1 — task nghiên cứu phân loại biển báo](docs/tasks/M1_SIGN_RECOGNITION.md)
 
-**Trạng thái nhánh: M2_R_FUNCTIONAL_ACCEPTED — QUALITY_PARTIAL — TPNET_READY_TO_START.** [TASK-03H / TPNet](docs/tasks/M2_H_TPNET.md) · [Kiểm định M2-R](docs/reviews/M2_R_INDEPENDENT_REVIEW.md) · [M2-R handoff](docs/handoffs/M2_R_HANDOFF.md) · [Tài liệu nghiên cứu](docs/references/TPNET_RESEARCH_REFERENCES.md).
+**Trạng thái nhánh: M2_H_RESEARCH_ACCEPTED_SCOPED — QUALITY_PARTIAL — M2_F_READY_TO_START.** [TASK-03F / Final Model Optimization](docs/tasks/M2_F_FINAL_MODEL.md) · [Kiểm định M2-H](docs/reviews/M2_H_INDEPENDENT_REVIEW.md) · [M2-H handoff](docs/handoffs/M2_H_HANDOFF.md) · [TASK-03H lịch sử](docs/tasks/M2_H_TPNET.md).
 
 [Execution profile — Linux desktop RTX 5060 Ti 16 GB](docs/EXECUTION_PROFILE.md).
 
-Mốc hiện hành H0–H6: phục hồi artifact, mở rộng dữ liệu, tự xây/train TPNet, ablation, xác nhận độc lập, tích hợp API và Notebook. M3 giao diện sau H; M4–M5 mô phỏng/điều khiển mở rộng. Main và mọi nhánh cũ giữ nguyên.
+Mốc hiện hành F0–F5: tối ưu pipeline trên desktop, mở rộng dữ liệu, huấn luyện final TPNet-M General/Light và LightCNN từ checkpoint tự train, kiểm chứng độc lập, tích hợp API và notebook. Giữ nguyên hai mô hình biển báo. Không đa seed/ablation mới. Sau M2-F chuyển sang M3; M4–M5 mô phỏng mở rộng. Main và mọi nhánh cũ giữ nguyên.
