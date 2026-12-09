@@ -1,0 +1,230 @@
+{
+  "timestamp_utc": "2026-12-09T05:15:34.127902+00:00",
+  "status": "PASS",
+  "git_head": "942fc5df58c930f6fde8906c08e98b873f7b53f3",
+  "m2h_freeze_commit": "74099a89f663e21699dda6e7548d4e141a080e6b",
+  "m2h_parent_commit": "fdd44559fad6aad14dafdb5ef43f11e1fecfedef",
+  "critical_checkpoints": {
+    "general": {
+      "path": "checkpoints/m2h/h4/tpnet_m_coco12k_960.pt",
+      "expected_sha256": "1bc7173397900c6bc6bd7f15914afda4f5fa86411160ee6dd5cac7b9b528fbc0",
+      "actual_sha256": "1bc7173397900c6bc6bd7f15914afda4f5fa86411160ee6dd5cac7b9b528fbc0",
+      "sha256_match": true,
+      "tensor_keys": 121,
+      "all_finite": true,
+      "init_provenance": {
+        "type": "random_kaiming_scratch",
+        "parent_checkpoint": null,
+        "parent_sha256": null,
+        "external_pretrained": false
+      },
+      "epoch": 29,
+      "global_step": 11250
+    },
+    "sign_detector": {
+      "path": "checkpoints/m2h/h4/tpnet_sign_1280.pt",
+      "expected_sha256": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+      "actual_sha256": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+      "sha256_match": true,
+      "tensor_keys": 121,
+      "all_finite": true,
+      "init_provenance": {
+        "type": "own_tpnet_scratch_adaptation",
+        "parent_checkpoint": "checkpoints/m2h/h4/tpnet_m_coco12k_960.pt",
+        "parent_sha256": "1bc7173397900c6bc6bd7f15914afda4f5fa86411160ee6dd5cac7b9b528fbc0",
+        "parent_lineage": {
+          "type": "random_kaiming_scratch",
+          "parent_checkpoint": null,
+          "parent_sha256": null,
+          "external_pretrained": false
+        },
+        "external_pretrained": false
+      },
+      "epoch": 49,
+      "global_step": 1500
+    },
+    "light_detector": {
+      "path": "checkpoints/m2h/h4/tpnet_light_tiled.pt",
+      "expected_sha256": "8d49405dcf1ba85a2e17c988d75049c498b58b353acbc30ec750b4f00e0b0b8c",
+      "actual_sha256": "8d49405dcf1ba85a2e17c988d75049c498b58b353acbc30ec750b4f00e0b0b8c",
+      "sha256_match": true,
+      "tensor_keys": 121,
+      "all_finite": true,
+      "init_provenance": {
+        "type": "own_tpnet_scratch_adaptation",
+        "parent_checkpoint": "checkpoints/m2h/h4/tpnet_m_coco12k_960.pt",
+        "parent_sha256": "1bc7173397900c6bc6bd7f15914afda4f5fa86411160ee6dd5cac7b9b528fbc0",
+        "parent_lineage": {
+          "type": "random_kaiming_scratch",
+          "parent_checkpoint": null,
+          "parent_sha256": null,
+          "external_pretrained": false
+        },
+        "external_pretrained": false
+      },
+      "epoch": 4,
+      "global_step": 1760
+    },
+    "sign_e3": {
+      "path": "checkpoints/m1/sign.pt",
+      "expected_sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "actual_sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "sha256_match": true,
+      "tensor_keys": 56,
+      "all_finite": true,
+      "init_provenance": null,
+      "epoch": 7,
+      "global_step": null
+    },
+    "lightcnn": {
+      "path": "checkpoints/m2h/h4/lightcnn_h4_s44.pt",
+      "expected_sha256": "cda0d60cd6cb549d39807d03b3c3c0ec9f18a703c7351f531450f3a1c52e38ad",
+      "actual_sha256": "cda0d60cd6cb549d39807d03b3c3c0ec9f18a703c7351f531450f3a1c52e38ad",
+      "sha256_match": true,
+      "tensor_keys": 20,
+      "all_finite": true,
+      "init_provenance": {
+        "type": "own_carla_lightcnn_bosch_h4_adaptation",
+        "external_pretrained": false
+      },
+      "epoch": null,
+      "global_step": null
+    }
+  },
+  "m2h_published_receipts_intact": true,
+  "recovered_h4_run_receipts": {
+    "specialist_light_tiled": {
+      "arch": "tpnet-m",
+      "out_wh": [
+        640,
+        640
+      ],
+      "epochs_planned": 45,
+      "epochs_completed": 45,
+      "best_epoch": 4,
+      "train_images": 11251,
+      "total_optimizer_steps": 15840,
+      "elapsed_sec": 9598.35,
+      "peak_allocated_mib": 8332.53,
+      "peak_reserved_mib": 14960.0,
+      "best_val_macro_ap50": 0.46379,
+      "init_provenance": {
+        "type": "own_tpnet_scratch_adaptation",
+        "parent_checkpoint": "checkpoints/m2h/h4/tpnet_m_coco12k_960.pt",
+        "parent_sha256": "1bc7173397900c6bc6bd7f15914afda4f5fa86411160ee6dd5cac7b9b528fbc0",
+        "parent_lineage": {
+          "type": "random_kaiming_scratch",
+          "parent_checkpoint": null,
+          "parent_sha256": null,
+          "external_pretrained": false
+        },
+        "external_pretrained": false
+      }
+    },
+    "specialist_sign_1280": {
+      "arch": "tpnet-m",
+      "out_wh": [
+        1280,
+        768
+      ],
+      "epochs_planned": 80,
+      "epochs_completed": 80,
+      "best_epoch": 49,
+      "train_images": 480,
+      "total_optimizer_steps": 2400,
+      "elapsed_sec": 1688.31,
+      "peak_allocated_mib": 11395.08,
+      "peak_reserved_mib": 14846.0,
+      "best_val_macro_ap50": 0.96619,
+      "init_provenance": {
+        "type": "own_tpnet_scratch_adaptation",
+        "parent_checkpoint": "checkpoints/m2h/h4/tpnet_m_coco12k_960.pt",
+        "parent_sha256": "1bc7173397900c6bc6bd7f15914afda4f5fa86411160ee6dd5cac7b9b528fbc0",
+        "parent_lineage": {
+          "type": "random_kaiming_scratch",
+          "parent_checkpoint": null,
+          "parent_sha256": null,
+          "external_pretrained": false
+        },
+        "external_pretrained": false
+      }
+    },
+    "t4_s_12k_960": {
+      "arch": "tpnet-s",
+      "out_wh": [
+        960,
+        576
+      ],
+      "epochs_planned": 60,
+      "epochs_completed": 60,
+      "best_epoch": 29,
+      "train_images": 12000,
+      "total_optimizer_steps": 22500,
+      "elapsed_sec": 13550.17,
+      "peak_allocated_mib": 8123.92,
+      "peak_reserved_mib": 10660.0,
+      "best_val_macro_ap50": 0.47703,
+      "init_provenance": {
+        "type": "random_kaiming_scratch",
+        "parent_checkpoint": null,
+        "parent_sha256": null,
+        "external_pretrained": false
+      }
+    },
+    "t5_s_12k_640": {
+      "arch": "tpnet-s",
+      "out_wh": [
+        640,
+        384
+      ],
+      "epochs_planned": 60,
+      "epochs_completed": 60,
+      "best_epoch": 29,
+      "train_images": 12000,
+      "total_optimizer_steps": 22500,
+      "elapsed_sec": 8016.22,
+      "peak_allocated_mib": 5949.99,
+      "peak_reserved_mib": 6546.0,
+      "best_val_macro_ap50": 0.4244,
+      "init_provenance": {
+        "type": "random_kaiming_scratch",
+        "parent_checkpoint": null,
+        "parent_sha256": null,
+        "external_pretrained": false
+      }
+    },
+    "t6_m_12k_960": {
+      "arch": "tpnet-m",
+      "out_wh": [
+        960,
+        576
+      ],
+      "epochs_planned": 60,
+      "epochs_completed": 60,
+      "best_epoch": 29,
+      "train_images": 12000,
+      "total_optimizer_steps": 22500,
+      "elapsed_sec": 19526.08,
+      "peak_allocated_mib": 12640.2,
+      "peak_reserved_mib": 15208.0,
+      "best_val_macro_ap50": 0.51755,
+      "init_provenance": {
+        "type": "random_kaiming_scratch",
+        "parent_checkpoint": null,
+        "parent_sha256": null,
+        "external_pretrained": false
+      }
+    }
+  },
+  "h_post_freeze_chronology_audit": {
+    "freeze_json_modified_after_freeze": false,
+    "model_weights_or_thresholds_changed_after_freeze": false,
+    "model_selection_used_confirmation": false,
+    "corrective_code_changes_after_freeze": [
+      "perception_core/tpnet_runtime.py: added default fine_sign=0.9 (matching frozen M2/M2-R E3) after KeyError during GTSDB E2E evaluation before any GTSDB E2E score was produced.",
+      "project3_ml/tpnet/h5_confirm.py: fixed _sign_mapper to read box['fine_id'] (evaluator bug where fine_report returned null recall), and added Bosch Zenodo HTTP 403 fallback to clearly labeled Bosch dev diagnostic.",
+      "project3_ml/tpnet/h1_data.py: added exponential backoff to http_range_get for Zenodo retries (did not alter any downloaded train/dev data)."
+    ],
+    "h_benchmark_caveat": "M2-H runtime.json used FastAPI TestClient in-process and measured cold after an initial /analyze/frame call; M2-F F5 replaces this with true Uvicorn TCP loopback benchmarking."
+  }
+}
