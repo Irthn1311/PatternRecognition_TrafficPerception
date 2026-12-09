@@ -1,0 +1,86 @@
+{
+    "state":  "idle",
+    "scene":  "J01",
+    "episode":  null,
+    "telemetry":  null,
+    "error":  null,
+    "api":  {
+                "status":  "ready",
+                "instance_id":  "f7b3e731d3b84a02b79fbb79397b9ab9",
+                "profile":  "m2f",
+                "device":  "cuda",
+                "execution_policy":  "fp32-lookup",
+                "model_versions":  [
+                                       "tpnet-m-quality-general-m2f-v1",
+                                       "tpnet-sign-specialist-v1",
+                                       "tpnet-light-quality-m2f-v1",
+                                       "gtsrb-e3-rescnn-s44-v1",
+                                       "lightcnn-f3-detroi-v1"
+                                   ],
+                "freeze_sha256":  "e2f23331376efea7015654340fb6ea79345d0024b5ca59c9078f8a777d553781",
+                "hashes":  {
+                               "general":  "2767231c0bdef6498574216ba16d956e5465f3062259eec02f2c7a6bdd13e1ca",
+                               "sign_detector":  "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+                               "light_detector":  "ccbebc6e534c7392ebb3eb3968a2f7e3384c88a8a7fcf2c5a3dd86db89ddaf53",
+                               "sign":  "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+                               "light":  "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+                           }
+            },
+    "camera":  null,
+    "latest":  {
+                   "packet_id":  "9191fd510e1049e59c00c8f492e5e2b8-0",
+                   "world_episode":  "9191fd510e1049e59c00c8f492e5e2b8",
+                   "scene":  "J01",
+                   "capture_seq":  0,
+                   "source_monotonic_s":  37930.593,
+                   "sim_time_s":  0.0,
+                   "sha256":  "843de066ab5f6b71c2f6a4aedf74169cfc9c135c11874d76c15bf7198464eed0",
+                   "clock_domain":  "media",
+                   "profile":  "m2f",
+                   "instance_id":  "f7b3e731d3b84a02b79fbb79397b9ab9",
+                   "stale":  false
+               },
+    "review":  [
+                   {
+                       "packet_id":  "9191fd510e1049e59c00c8f492e5e2b8-0",
+                       "world_episode":  "9191fd510e1049e59c00c8f492e5e2b8",
+                       "scene":  "J01",
+                       "capture_seq":  0,
+                       "source_monotonic_s":  37930.593,
+                       "sim_time_s":  0.0,
+                       "sha256":  "843de066ab5f6b71c2f6a4aedf74169cfc9c135c11874d76c15bf7198464eed0",
+                       "clock_domain":  "media",
+                       "profile":  "m2f",
+                       "instance_id":  "f7b3e731d3b84a02b79fbb79397b9ab9",
+                       "stale":  false
+                   }
+               ],
+    "counts":  {
+                   "command_depth_max":  1,
+                   "world_episodes":  2,
+                   "spectator_captures":  10,
+                   "render_readback_ms_total":  500.0,
+                   "encode_ms_total":  16.0,
+                   "captured":  3,
+                   "pending_depth_max":  1,
+                   "tracking_episodes":  3,
+                   "submitted":  3,
+                   "inflight_max":  1,
+                   "completed":  3,
+                   "accepted":  1,
+                   "stale":  0,
+                   "steps":  3,
+                   "abandoned":  2
+               },
+    "pending":  0,
+    "inflight":  0,
+    "cache_payload_bytes":  40868,
+    "last_command":  {
+                         "id":  9,
+                         "action":  "stop",
+                         "status":  "applied"
+                     },
+    "view":  "chase",
+    "drive_mode":  "synchronous",
+    "spectator":  null
+}

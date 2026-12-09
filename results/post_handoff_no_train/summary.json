@@ -1,0 +1,122 @@
+{
+  "checkpoint": "STOP_FOR_TEAM_TRANSFER_NO_TRAIN",
+  "baseline_source_commit": "b903a750edef5cf075e06d0e9ad6a527a582ea30",
+  "production_source_commit": "a0d4d82679ddf34a29207afb3371eb8cd5f9bb01",
+  "freeze_sha256": "e2f23331376efea7015654340fb6ea79345d0024b5ca59c9078f8a777d553781",
+  "training": "NOT_RUN",
+  "states": {
+    "performance": "P_PASS",
+    "control": "C_PARTIAL"
+  },
+  "production": {
+    "default_execution": "fp32",
+    "cuda_opt_in_execution": "fp32-lookup",
+    "control": "release_j01"
+  },
+  "performance": {
+    "requests_per_profile": 90,
+    "pooled_p50_ms": [
+      495.9978500010038,
+      419.4634999985283
+    ],
+    "pooled_p95_ms": [
+      546.0028000015882,
+      465.4355000020587
+    ],
+    "p50_improvement_pct": 15.430379386184967,
+    "serial_throughput_requests_per_s": [
+      2.014392088382203,
+      2.3752086990320858
+    ],
+    "peak_allocated_bytes": [
+      232655360,
+      232655360
+    ],
+    "peak_reserved_bytes": [
+      343932928,
+      343932928
+    ],
+    "peak_sampled_gpu_mib": [
+      2405,
+      2524
+    ],
+    "parity": {
+      "cases": 21,
+      "exact": 21,
+      "unmatched_baseline": 0,
+      "unmatched_candidate": 0,
+      "fine_mismatch": 0,
+      "roi_mismatch": 0,
+      "red_to_green": 0,
+      "largest_score_delta": 0.0,
+      "minimum_matched_iou": 1.0
+    },
+    "peak_working_set_bytes": [
+      1536847872,
+      1511931904
+    ],
+    "failed_fp16_summary": "performance/fp16-summary.json",
+    "promoted_pair": "performance/lookup-summary.json",
+    "ground_truth_quality": "NOT_RUN_M2F_COCO_600_AND_BOSCH_DEVELOPMENT_732_NOT_LOCAL"
+  },
+  "control": {
+    "deployment": "diagnostic_only",
+    "calibration_total": 20,
+    "range_3_to_15m_valid": 9,
+    "range_3_to_15m_total": 16,
+    "calibration_median_absolute_error_m": 0.19014931758046583,
+    "calibration_p95_absolute_error_m": 1.7906902482261238,
+    "original_policy_outcomes": {
+      "completed": 5,
+      "collision": 5
+    },
+    "original_baseline_runs": 2,
+    "supplemental_crossing": [
+      {
+        "id": "C-person-cross-direction-check",
+        "outcome": "completed",
+        "baseline": false,
+        "clearance_m": 2.2633407932012943,
+        "receipt": "control/crossing-direction/C-person-cross-direction-check/receipt.json"
+      },
+      {
+        "id": "C-person-cross-direction-check-baseline",
+        "outcome": "collision",
+        "baseline": true,
+        "clearance_m": 0.07794757031172495,
+        "receipt": "control/crossing-direction/C-person-cross-direction-check-baseline/receipt.json"
+      },
+      {
+        "id": "C-person-cross-new-direction-check",
+        "outcome": "budget",
+        "baseline": false,
+        "clearance_m": 3.035139351074157,
+        "receipt": "control/crossing-direction/C-person-cross-new-direction-check/receipt.json"
+      }
+    ],
+    "failure_modes": [
+      "close lead detection drops before the controller latches hold",
+      "crossing track cannot be reacquired and confirmed clear in one case"
+    ],
+    "confirmation": "control/confirmation-summary.json"
+  },
+  "regression": {
+    "pytest": 92,
+    "vitest": 18,
+    "edge_receipts": [
+      "edge-cpu",
+      "edge-cuda-observe",
+      "edge-cuda-synchronous",
+      "edge-cuda-lookup"
+    ],
+    "notebook_code_cells": 6,
+    "four_endpoints_tcp_profiles": [
+      "FP32 CPU",
+      "FP32 CUDA",
+      "FP32 lookup CUDA"
+    ],
+    "j01_completed": 6,
+    "j01_contacts": 0,
+    "j01_pairs": "regression/j01-comparison.json"
+  }
+}

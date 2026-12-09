@@ -1,0 +1,202 @@
+{
+  "observe": [
+    {
+      "policy": "fp32",
+      "receipt": "j01-observe/receipt.json",
+      "source_commit": "b903a750edef5cf075e06d0e9ad6a527a582ea30",
+      "outcome": "completed",
+      "ticks": 429,
+      "distance_m": 165.10670471191406,
+      "sim_s": 42.9,
+      "wall_s": 78.375,
+      "wall_to_sim": 1.826923076923077,
+      "capture_to_response_p50_ms": null,
+      "capture_to_response_p95_ms": null,
+      "primary_rgb_median_render_and_encode_ms": null,
+      "render_readback_ms_total": null,
+      "encode_ms_total": null,
+      "packets": {
+        "accepted": 117
+      },
+      "contacts": [],
+      "crash_flags": {
+        "crash_vehicle": false,
+        "crash_object": false,
+        "crash_human": false,
+        "crash_building": false
+      },
+      "decisions": {}
+    },
+    {
+      "policy": "fp32-lookup",
+      "receipt": "j01-lookup-observe/receipt.json",
+      "source_commit": "b062057fa9ceada2744e5e2bf363f5337e031984",
+      "outcome": "completed",
+      "ticks": 429,
+      "distance_m": 165.10670471191406,
+      "sim_s": 42.9,
+      "wall_s": 75.26600000000326,
+      "wall_to_sim": 1.7544522144522905,
+      "capture_to_response_p50_ms": null,
+      "capture_to_response_p95_ms": null,
+      "primary_rgb_median_render_and_encode_ms": 46.999999998661224,
+      "render_readback_ms_total": 11573.0,
+      "encode_ms_total": 888.0,
+      "packets": {
+        "accepted": 120
+      },
+      "contacts": [],
+      "crash_flags": {
+        "crash_vehicle": false,
+        "crash_object": false,
+        "crash_human": false,
+        "crash_building": false
+      },
+      "decisions": {}
+    }
+  ],
+  "sync": [
+    {
+      "policy": "fp32",
+      "receipt": "j01-sync/receipt.json",
+      "source_commit": "b903a750edef5cf075e06d0e9ad6a527a582ea30",
+      "outcome": "completed",
+      "ticks": 502,
+      "distance_m": 165.04307556152344,
+      "sim_s": 50.2,
+      "wall_s": 137.95300000000134,
+      "wall_to_sim": 2.748067729083692,
+      "capture_to_response_p50_ms": 500.0,
+      "capture_to_response_p95_ms": 563.0000000019209,
+      "primary_rgb_median_render_and_encode_ms": null,
+      "render_readback_ms_total": null,
+      "encode_ms_total": null,
+      "packets": {
+        "accepted": 168
+      },
+      "contacts": [],
+      "crash_flags": {
+        "crash_vehicle": false,
+        "crash_object": false,
+        "crash_human": false,
+        "crash_building": false
+      },
+      "decisions": {
+        "route_following": 139,
+        "stop_approach": 11,
+        "stop_observed_brake": 5,
+        "stop_observed_release": 1,
+        "signal_approach": 11,
+        "signal_observed_green": 1
+      }
+    },
+    {
+      "policy": "fp32-lookup",
+      "receipt": "j01-lookup-sync-retry/receipt.json",
+      "source_commit": "5616c8b2b3bb4ec62f25fb523d0adae1f16e1f28",
+      "outcome": "completed",
+      "ticks": 502,
+      "distance_m": 165.04307556152344,
+      "sim_s": 50.2,
+      "wall_s": 121.75,
+      "wall_to_sim": 2.4252988047808763,
+      "capture_to_response_p50_ms": 422.0000000022992,
+      "capture_to_response_p95_ms": 485.0000000005821,
+      "primary_rgb_median_render_and_encode_ms": 46.000000002095476,
+      "render_readback_ms_total": 8060.0,
+      "encode_ms_total": 422.0,
+      "packets": {
+        "accepted": 168
+      },
+      "contacts": [],
+      "crash_flags": {
+        "crash_vehicle": false,
+        "crash_object": false,
+        "crash_human": false,
+        "crash_building": false
+      },
+      "decisions": {
+        "route_following": 139,
+        "stop_approach": 11,
+        "stop_observed_brake": 5,
+        "stop_observed_release": 1,
+        "signal_approach": 11,
+        "signal_observed_green": 1
+      }
+    }
+  ],
+  "sync-delayed": [
+    {
+      "policy": "fp32",
+      "receipt": "j01-sync-delayed/receipt.json",
+      "source_commit": "72a14358931d7b0117e3bc13b765393fa8f6b6bb",
+      "outcome": "completed",
+      "ticks": 582,
+      "distance_m": 165.24807739257812,
+      "sim_s": 58.2,
+      "wall_s": 153.17199999999866,
+      "wall_to_sim": 2.631821305841901,
+      "capture_to_response_p50_ms": 516.0000000032596,
+      "capture_to_response_p95_ms": 578.9999999979045,
+      "primary_rgb_median_render_and_encode_ms": null,
+      "render_readback_ms_total": null,
+      "encode_ms_total": null,
+      "packets": {
+        "accepted": 194
+      },
+      "contacts": [],
+      "crash_flags": {
+        "crash_vehicle": false,
+        "crash_object": false,
+        "crash_human": false,
+        "crash_building": false
+      },
+      "decisions": {
+        "route_following": 139,
+        "stop_approach": 11,
+        "stop_observed_brake": 5,
+        "stop_observed_release": 1,
+        "signal_approach": 13,
+        "signal_observed_yellow": 6,
+        "signal_observed_red": 18,
+        "signal_observed_green": 1
+      }
+    },
+    {
+      "policy": "fp32-lookup",
+      "receipt": "j01-lookup-sync-delayed-retry/receipt.json",
+      "source_commit": "5616c8b2b3bb4ec62f25fb523d0adae1f16e1f28",
+      "outcome": "completed",
+      "ticks": 582,
+      "distance_m": 165.24807739257812,
+      "sim_s": 58.2,
+      "wall_s": 131.38999999999942,
+      "wall_to_sim": 2.2575601374570344,
+      "capture_to_response_p50_ms": 421.9999999986612,
+      "capture_to_response_p95_ms": 453.0000000013388,
+      "primary_rgb_median_render_and_encode_ms": 31.9999999992433,
+      "render_readback_ms_total": 8167.0,
+      "encode_ms_total": 484.0,
+      "packets": {
+        "accepted": 194
+      },
+      "contacts": [],
+      "crash_flags": {
+        "crash_vehicle": false,
+        "crash_object": false,
+        "crash_human": false,
+        "crash_building": false
+      },
+      "decisions": {
+        "route_following": 139,
+        "stop_approach": 11,
+        "stop_observed_brake": 5,
+        "stop_observed_release": 1,
+        "signal_approach": 13,
+        "signal_observed_yellow": 6,
+        "signal_observed_red": 18,
+        "signal_observed_green": 1
+      }
+    }
+  ]
+}

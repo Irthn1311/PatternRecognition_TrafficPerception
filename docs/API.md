@@ -49,3 +49,5 @@ with Path("demo_gallery/scene-s03-026.jpg").open("rb") as image:
 [JSON CPU](../results/product_demo/api-cpu.json) · [JSON CUDA](../results/product_demo/api-cuda.json) · [Dữ liệu mẫu và nguồn](../demo_gallery/README.md) · [Cài đặt](TEAM_START_HERE.md).
 
 Với M2-F, `/models.full_frame.execution` khai báo backend, phiên bản PyTorch, độ chính xác thực tế và policy của tiến trình. Bridge J01 giữ policy cố định trong episode và tiếp tục đối chiếu instance, freeze và trọng số. Các request ảnh/video thông thường trả `calibrated_range: null` vì upload không mang hiệu chuẩn camera. [Nghiệm thu không huấn luyện](POST_HANDOFF_NO_TRAIN_RESULTS.md).
+
+Ứng dụng chấp nhận `TRAFFIC_M2F_EXECUTION=fp32-lookup` khi chọn M2-F trên CUDA. `fp32` là mặc định. Với Uvicorn, đặt policy trước khi khởi động; với launcher, dùng `-ExecutionPolicy fp32-lookup`.

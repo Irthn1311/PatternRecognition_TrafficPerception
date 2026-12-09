@@ -1,0 +1,89 @@
+[
+  {
+    "id": "C-person-cross-direction-check",
+    "baseline": false,
+    "outcome": "completed",
+    "wall_s": 25.139999999999418,
+    "valid_api_frames": 45,
+    "error": null,
+    "sim_s": 13.3,
+    "distance_m": 28.27315902709961,
+    "near_stop_samples": 7,
+    "minimum_axis_aligned_clearance_m": 2.2633407932012943,
+    "hazard_reasons": {
+      "base": 32,
+      "keep_distance": 7,
+      "yield_to_person": 1,
+      "hazard_unknown_hold": 5
+    },
+    "truth_inside_braking_envelope_frames": 0,
+    "truth_inside_envelope_without_full_brake_frames": 0,
+    "release_into_truth_envelope_frames": 0,
+    "green_and_hazard_brake": 0,
+    "valid_range_frames": 28,
+    "hard_brake_frames": 6,
+    "contacts": []
+  },
+  {
+    "id": "C-person-cross-direction-check-baseline",
+    "baseline": true,
+    "outcome": "collision",
+    "wall_s": 9.921999999998661,
+    "valid_api_frames": 17,
+    "error": null,
+    "sim_s": 4.9,
+    "distance_m": 13.51583480834961,
+    "near_stop_samples": 0,
+    "minimum_axis_aligned_clearance_m": 0.07794757031172495,
+    "hazard_reasons": {
+      "base": 17
+    },
+    "truth_inside_braking_envelope_frames": 2,
+    "truth_inside_envelope_without_full_brake_frames": 2,
+    "release_into_truth_envelope_frames": 0,
+    "green_and_hazard_brake": 0,
+    "valid_range_frames": 15,
+    "hard_brake_frames": 0,
+    "contacts": [
+      {
+        "node": "PEDESTRIAN",
+        "actor": "journey-pedestrian",
+        "distance_m": -0.0961376503109932,
+        "point_on_a_xyz": [
+          20.844045639038086,
+          4.052093505859375,
+          0.564691424369812
+        ],
+        "point_on_b_xyz": [
+          20.748088836669922,
+          4.0518879890441895,
+          0.5705780982971191
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C-person-cross-new-direction-check",
+    "baseline": false,
+    "outcome": "budget",
+    "wall_s": 29.172000000005937,
+    "valid_api_frames": 50,
+    "error": null,
+    "sim_s": 15.0,
+    "distance_m": 12.500852584838867,
+    "near_stop_samples": 33,
+    "minimum_axis_aligned_clearance_m": 3.035139351074157,
+    "hazard_reasons": {
+      "base": 15,
+      "yield_to_person": 1,
+      "hazard_unknown_hold": 34
+    },
+    "truth_inside_braking_envelope_frames": 0,
+    "truth_inside_envelope_without_full_brake_frames": 0,
+    "release_into_truth_envelope_frames": 0,
+    "green_and_hazard_brake": 0,
+    "valid_range_frames": 32,
+    "hard_brake_frames": 35,
+    "contacts": []
+  }
+]

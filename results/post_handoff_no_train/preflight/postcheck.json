@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checked_source_commit": "5616c8b2b3bb4ec62f25fb523d0adae1f16e1f28",
+  "freeze_sha256": "e2f23331376efea7015654340fb6ea79345d0024b5ca59c9078f8a777d553781",
+  "verification": {
+    "verified_weights": 5,
+    "verified_frozen_sources": 5,
+    "verified_samples": 46,
+    "training_receipts": 2,
+    "gtsdb_acquired": true
+  }
+}

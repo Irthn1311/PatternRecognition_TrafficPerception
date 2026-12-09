@@ -1,0 +1,48 @@
+{
+  "policy": "fp32-lookup",
+  "first_attempts": [
+    {
+      "id": "synchronous",
+      "variant": 0,
+      "status": "FAIL_HOST_ALLOCATION",
+      "exit_code": 1,
+      "diagnostic": "MemoryError: Unable to allocate 5.27 MiB for an array with shape (360, 640, 3) and data type float64",
+      "phase": "MetaDrive world initialization",
+      "receipt": null
+    },
+    {
+      "id": "synchronous",
+      "variant": 2,
+      "status": "FAIL_HOST_ALLOCATION",
+      "exit_code": 3221226505,
+      "diagnostic": "Out of memory allocating 2030043152 bytes",
+      "phase": "MetaDrive world initialization",
+      "receipt": null
+    }
+  ],
+  "host_commit_after_failures": {
+    "free_physical_mib": 4261,
+    "committed_bytes": 39010549760,
+    "commit_limit_bytes": 46503284736,
+    "commit_pct": 83
+  },
+  "remediation": "Released only completed regression services opened for this task. Left the existing 8043/4195 and 8092/4196 demo services active. Retried with production Uvicorn and a single evaluation world in serial.",
+  "host_commit_after_releasing_regression_services": {
+    "free_physical_mib": 4429,
+    "committed_bytes": 32467132416,
+    "commit_limit_bytes": 41658343424,
+    "commit_pct": 77
+  },
+  "serial_retries": [
+    {
+      "variant": 0,
+      "status": "PASS",
+      "receipt": "j01-lookup-sync-retry/receipt.json"
+    },
+    {
+      "variant": 2,
+      "status": "PASS",
+      "receipt": "j01-lookup-sync-delayed-retry/receipt.json"
+    }
+  ]
+}

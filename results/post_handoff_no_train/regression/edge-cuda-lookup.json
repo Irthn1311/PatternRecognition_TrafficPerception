@@ -1,0 +1,66 @@
+{
+  "rows": [
+    {
+      "check": "classified sign through TCP",
+      "scores": [
+        {
+          "class_id": 14,
+          "label": "Stop",
+          "score": 0.9923790693283081
+        },
+        {
+          "class_id": 17,
+          "label": "No entry",
+          "score": 0.005162421613931656
+        },
+        {
+          "class_id": 12,
+          "label": "Priority road",
+          "score": 0.0007942094816826284
+        },
+        {
+          "class_id": 5,
+          "label": "Speed limit 80",
+          "score": 0.00048326628166250885
+        },
+        {
+          "class_id": 10,
+          "label": "No passing for heavy vehicles",
+          "score": 0.0003869387146551162
+        }
+      ]
+    },
+    {
+      "check": "classified light through TCP",
+      "prediction": {
+        "status": "rejected",
+        "label": null,
+        "raw_label": "green",
+        "score": 0.7390685081481934
+      }
+    },
+    {
+      "check": "image, ROI, keyboard score toggle and PNG",
+      "detections": 5
+    },
+    {
+      "check": "recorded RGB, replay without new request and JSONL",
+      "inference": 4
+    },
+    {
+      "check": "research receipts and curves"
+    },
+    {
+      "check": "live controls, paused spectator isolates inference",
+      "mode": "synchronous",
+      "shots": {
+        "driver": "6f9ff5ac4ce302dcf60b545644698d03b8aa162615ea3da92be550c25aee27b1",
+        "hood": "eb222f92eafbe4632197efbd93b4df579179741bc302e81c8c837c9645f34543",
+        "overhead": "7b675dca3c4463767d16d25b0a2412dc7a24947dfaaed0c094fd558398e52f85",
+        "chase": "0d6393d5a7839748fcc6f3a465c9491d34a9992c29bec24a6f0699ca0b03e72c"
+      },
+      "inferenceTick": 3
+    }
+  ],
+  "errors": []
+}
