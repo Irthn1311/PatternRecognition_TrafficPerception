@@ -1,0 +1,47 @@
+{
+  "source_commit": "8d554c8d90a9a642ee9213781480aaac7c5a98f4",
+  "worktree_status": [
+    " M tools/no_train_control.py",
+    "?? tools/no_train_evaluate.py"
+  ],
+  "freeze_sha256": "e2f23331376efea7015654340fb6ea79345d0024b5ca59c9078f8a777d553781",
+  "manifest_sha256": "65ba3b577bc8fd6f0bcedb0393f27774b320d7b821f0d18d6678ee801d4b04ec",
+  "candidate": "fp16-forward",
+  "request_order": [
+    "scene-s01-000",
+    "scene-s01-021",
+    "scene-s01-042",
+    "video-s01",
+    "scene-s03-000",
+    "scene-s03-026",
+    "scene-s03-049",
+    "video-s03",
+    "scene-j01-017",
+    "scene-j01-052",
+    "scene-j01-088",
+    "video-j01",
+    "scene-s01-000",
+    "scene-s01-021",
+    "scene-s01-042",
+    "video-s01",
+    "scene-s03-000",
+    "scene-s03-026",
+    "scene-s03-049",
+    "video-s03",
+    "scene-j01-017",
+    "scene-j01-052",
+    "scene-j01-088",
+    "video-j01",
+    "scene-s01-000",
+    "scene-s01-021",
+    "scene-s01-042",
+    "video-s01",
+    "scene-s03-000",
+    "scene-s03-026"
+  ],
+  "block_order": [
+    "AB",
+    "BA",
+    "AB"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "base_commit": "b903a750edef5cf075e06d0e9ad6a527a582ea30",
+  "checked_commit": "5eeec6a8110e5ca333cdfaa6993ed2cfc0917774",
+  "worktree_status": [],
+  "freeze_sha256": "e2f23331376efea7015654340fb6ea79345d0024b5ca59c9078f8a777d553781",
+  "weights": {
+    "general": {
+      "path": "checkpoints/m2f/tpnet_m_general_f2.pt",
+      "sha256": "2767231c0bdef6498574216ba16d956e5465f3062259eec02f2c7a6bdd13e1ca",
+      "external_pretrained": false
+    },
+    "sign_detector": {
+      "path": "checkpoints/m2h/h4/tpnet_sign_1280.pt",
+      "sha256": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+      "external_pretrained": false
+    },
+    "light_detector": {
+      "path": "checkpoints/m2f/tpnet_light_f3.pt",
+      "sha256": "ccbebc6e534c7392ebb3eb3968a2f7e3384c88a8a7fcf2c5a3dd86db89ddaf53",
+      "external_pretrained": false
+    },
+    "sign": {
+      "path": "checkpoints/m1/sign.pt",
+      "sha256": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "external_pretrained": false
+    },
+    "light": {
+      "path": "checkpoints/m2f/lightcnn_f3.pt",
+      "sha256": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318",
+      "external_pretrained": false
+    }
+  },
+  "frozen_sources": {
+    "perception_core/m2f_runtime.py": "356d7df6d037865d0a3c38dcd283224c3785bd4cfb83a59f374d2518ac2f9878",
+    "perception_core/tpnet_runtime.py": "7242ed5d09c7b1194f5933ec2df0c3424d170ff135377495df33689ea2e05760",
+    "project3_ml/m2f/model_f.py": "81f0bded4ccd4b9c5cfdd46ed3a4396ab6b581c4135b500da8276cf1699db4c1",
+    "project3_ml/m2f/f4_confirm.py": "2145fdb5e7b3279efa2caa82f9d10cfd9e18ba3a93c09020240d6eb43116e8f0",
+    "project3_ml/m2r/metrics.py": "86b4ed4a97109e8be15db878097bfe69ad86ab448c9d40adf39d1c6a0cad391a"
+  },
+  "verify": {
+    "verified_weights": 5,
+    "verified_frozen_sources": 5,
+    "verified_samples": 46,
+    "training_receipts": 2,
+    "gtsdb_acquired": true
+  },
+  "python": "3.10.21",
+  "cpu_python_and_torch": "3.10.21 2.9.1+cpu",
+  "world_python_and_metadrive": "3.10.21 0.4.3",
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "cuda_available": true,
+  "gpu_probe": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 576.52, 4096 MiB",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "ram_bytes": 16962281472,
+  "logical_cores": 20,
+  "dependencies": {
+    "gpu": "Checked 86 packages in 18ms\nAll installed packages are compatible",
+    "cpu": "Checked 86 packages in 30ms\nAll installed packages are compatible",
+    "world": "Checked 52 packages in 26ms\nAll installed packages are compatible"
+  },
+  "local_quality_cohorts": {
+    "m2f_coco_confirmation_600": "NOT_RUN_NOT_LOCAL",
+    "m2f_bosch_development_732": "NOT_RUN_NOT_LOCAL",
+    "gtsrb_and_gtsdb_product_samples": "USE_FOR_PARITY_ONLY",
+    "bosch_independent": "NOT_RUN_UPSTREAM_ACCESS_LIMIT"
+  },
+  "bundle_receipt": "bundle-restore.json"
+}

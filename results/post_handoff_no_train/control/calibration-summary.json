@@ -1,0 +1,257 @@
+{
+  "captures": 20,
+  "by_class": {
+    "car": {
+      "n": 8,
+      "valid": 2,
+      "bias_m": 1.4795699670330178
+    },
+    "person": {
+      "n": 8,
+      "valid": 7,
+      "bias_m": 0.1696497394526643
+    }
+  },
+  "by_distance_m": {
+    "3": {
+      "n": 4,
+      "valid": 1,
+      "bias_m": 0.10156064561835354
+    },
+    "5": {
+      "n": 4,
+      "valid": 3,
+      "bias_m": 0.4598037912979909
+    },
+    "10": {
+      "n": 4,
+      "valid": 3,
+      "bias_m": 0.6606251803575051
+    },
+    "15": {
+      "n": 4,
+      "valid": 2,
+      "bias_m": 0.34192027482492193
+    }
+  },
+  "in_3_to_15m": 16,
+  "valid_in_3_to_15m": 9,
+  "statuses_in_3_to_15m": {
+    "detection_unmatched": 6,
+    "valid": 9,
+    "truncated_or_small": 1
+  },
+  "median_absolute_error_m": 0.19014931758046583,
+  "p95_absolute_error_m": 1.7906902482261238,
+  "signed_bias_m": 0.4607431233594095,
+  "lane_confusion_matched_valid_only": {
+    "truth_False_estimated_False": 5,
+    "truth_False_estimated_True": 0,
+    "truth_True_estimated_False": 0,
+    "truth_True_estimated_True": 4
+  },
+  "rows": [
+    {
+      "id": "D-car-03-lane",
+      "class": "car",
+      "gt_gap_m": 3.000000343322754,
+      "gt_overlap": true,
+      "iou": 0.0,
+      "status": "detection_unmatched",
+      "distance_bin_m": 3
+    },
+    {
+      "id": "D-car-03-adj",
+      "class": "car",
+      "gt_gap_m": 3.000000343322754,
+      "gt_overlap": false,
+      "iou": 0.0,
+      "status": "detection_unmatched",
+      "distance_bin_m": 3
+    },
+    {
+      "id": "D-car-05-lane",
+      "class": "car",
+      "gt_gap_m": 5.000000343322753,
+      "gt_overlap": true,
+      "iou": 0.0,
+      "status": "detection_unmatched",
+      "distance_bin_m": 5
+    },
+    {
+      "id": "D-car-05-adj",
+      "class": "car",
+      "gt_gap_m": 5.000000343322753,
+      "gt_overlap": false,
+      "iou": 0.7520583637311099,
+      "status": "valid",
+      "estimated_overlap": false,
+      "error_m": 1.1684496858399118,
+      "distance_bin_m": 5
+    },
+    {
+      "id": "D-car-10-lane",
+      "class": "car",
+      "gt_gap_m": 9.999999389648437,
+      "gt_overlap": true,
+      "iou": 0.0,
+      "status": "detection_unmatched",
+      "distance_bin_m": 10
+    },
+    {
+      "id": "D-car-10-adj",
+      "class": "car",
+      "gt_gap_m": 9.999999389648437,
+      "gt_overlap": false,
+      "iou": 0.7890273451021115,
+      "status": "valid",
+      "estimated_overlap": false,
+      "error_m": 1.7906902482261238,
+      "distance_bin_m": 10
+    },
+    {
+      "id": "D-car-15-lane",
+      "class": "car",
+      "gt_gap_m": 14.999999389648437,
+      "gt_overlap": true,
+      "iou": 0.0,
+      "status": "detection_unmatched",
+      "distance_bin_m": 15
+    },
+    {
+      "id": "D-car-15-adj",
+      "class": "car",
+      "gt_gap_m": 14.999999389648437,
+      "gt_overlap": false,
+      "iou": 0.0,
+      "status": "detection_unmatched",
+      "distance_bin_m": 15
+    },
+    {
+      "id": "D-car-20-lane",
+      "class": "car",
+      "gt_gap_m": 19.999999389648437,
+      "gt_overlap": true,
+      "iou": 0.0,
+      "status": "detection_unmatched",
+      "distance_bin_m": 20
+    },
+    {
+      "id": "D-car-20-adj",
+      "class": "car",
+      "gt_gap_m": 19.999999389648437,
+      "gt_overlap": false,
+      "iou": 0.0,
+      "status": "detection_unmatched",
+      "distance_bin_m": 20
+    },
+    {
+      "id": "D-pedestrian-03-lane",
+      "class": "person",
+      "gt_gap_m": 2.9999998855590824,
+      "gt_overlap": true,
+      "iou": 0.8743682310469314,
+      "status": "valid",
+      "estimated_overlap": true,
+      "error_m": 0.10156064561835354,
+      "distance_bin_m": 3
+    },
+    {
+      "id": "D-pedestrian-03-adj",
+      "class": "person",
+      "gt_gap_m": 2.9999998855590824,
+      "gt_overlap": false,
+      "iou": 0.7231404958677686,
+      "status": "truncated_or_small",
+      "distance_bin_m": 3
+    },
+    {
+      "id": "D-pedestrian-05-lane",
+      "class": "person",
+      "gt_gap_m": 4.999999885559082,
+      "gt_overlap": true,
+      "iou": 0.84765625,
+      "status": "valid",
+      "estimated_overlap": true,
+      "error_m": 0.19014931758046583,
+      "distance_bin_m": 5
+    },
+    {
+      "id": "D-pedestrian-05-adj",
+      "class": "person",
+      "gt_gap_m": 4.999999885559082,
+      "gt_overlap": false,
+      "iou": 0.7537293902119864,
+      "status": "valid",
+      "estimated_overlap": false,
+      "error_m": 0.020812370473595188,
+      "distance_bin_m": 5
+    },
+    {
+      "id": "D-pedestrian-10-lane",
+      "class": "person",
+      "gt_gap_m": 10.000000839233397,
+      "gt_overlap": true,
+      "iou": 0.8525243578387954,
+      "status": "valid",
+      "estimated_overlap": true,
+      "error_m": 0.01703969710835551,
+      "distance_bin_m": 10
+    },
+    {
+      "id": "D-pedestrian-10-adj",
+      "class": "person",
+      "gt_gap_m": 10.000000839233397,
+      "gt_overlap": false,
+      "iou": 0.8286604361370716,
+      "status": "valid",
+      "estimated_overlap": false,
+      "error_m": 0.174145595738036,
+      "distance_bin_m": 10
+    },
+    {
+      "id": "D-pedestrian-15-lane",
+      "class": "person",
+      "gt_gap_m": 15.000000839233397,
+      "gt_overlap": true,
+      "iou": 0.810981098109811,
+      "status": "valid",
+      "estimated_overlap": true,
+      "error_m": 0.34192027482492193,
+      "distance_bin_m": 15
+    },
+    {
+      "id": "D-pedestrian-15-adj",
+      "class": "person",
+      "gt_gap_m": 15.000000839233397,
+      "gt_overlap": false,
+      "iou": 0.8724489795918368,
+      "status": "valid",
+      "estimated_overlap": false,
+      "error_m": 0.34192027482492193,
+      "distance_bin_m": 15
+    },
+    {
+      "id": "D-pedestrian-20-lane",
+      "class": "person",
+      "gt_gap_m": 20.000000839233397,
+      "gt_overlap": true,
+      "iou": 0.789261744966443,
+      "status": "valid",
+      "estimated_overlap": true,
+      "error_m": 0.19297822134464226,
+      "distance_bin_m": 20
+    },
+    {
+      "id": "D-pedestrian-20-adj",
+      "class": "person",
+      "gt_gap_m": 20.000000839233397,
+      "gt_overlap": false,
+      "iou": 0.8961593172119487,
+      "status": "valid",
+      "estimated_overlap": false,
+      "error_m": 0.19297822134464226,
+      "distance_bin_m": 20
+    }
+  ]
+}

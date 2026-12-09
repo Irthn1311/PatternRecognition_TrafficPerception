@@ -1,0 +1,133 @@
+{
+  "status": "PASS",
+  "device": "cpu",
+  "training": "NOT_RUN",
+  "code_cells": 6,
+  "elapsed_s": 34.448167299997294,
+  "python": "3.10.21",
+  "verification": {
+    "verified_weights": 5,
+    "verified_frozen_sources": 5,
+    "verified_samples": 46,
+    "training_receipts": 2,
+    "gtsdb_acquired": true
+  },
+  "source": "project3_ml/notebooks/final_product_recognition.ipynb",
+  "source_sha256": "3d80e7b2b99ccef18528ffbc4a2010dc0a343f590a7ad5260572dfb69f954fbe",
+  "executed": "runs/product_demo/notebook/final_product_recognition.executed.ipynb",
+  "executed_sha256": "4ef6bb248a90eccfa446936d8bcc4b96ff4b74236a67346018c4f1ad10778569",
+  "inputs": {
+    "team_samples/gtsdb-train-00000.ppm": "df36f79d891f76f6c80d356de555f7f9bc8adfdf66d12fe032be1f6000cf1771",
+    "demo_gallery/light-green-0.jpg": "f55e54cd934ab7f8251edca3341ea595f25e6ca49b2b6b8af85bb1fdac6b0ea0",
+    "demo_gallery/scene-s03-026.jpg": "ac8094aa16c4d81b40907dfb094f1d4fbc5e2a582b109b279b2270092b31652b",
+    "runs/m2f/f2_general/receipt.json": "4865087722c1785ae2fd00b663519d55c5a3024eda426398e9aaa251ecd75875",
+    "runs/m2f/f3_light/tpnet_light_f3/receipt.json": "62497e6edfb0e96c05e92b699117e40eef3601af6c78cb84e86aa4cbcd41e3ae"
+  },
+  "train_id": 0,
+  "inference": {
+    "profile": "m2f",
+    "device": "cpu",
+    "input": "demo_gallery\\scene-s03-026.jpg",
+    "input_sha256": "ac8094aa16c4d81b40907dfb094f1d4fbc5e2a582b109b279b2270092b31652b",
+    "model_versions": [
+      "tpnet-m-quality-general-m2f-v1",
+      "tpnet-sign-specialist-v1",
+      "tpnet-light-quality-m2f-v1",
+      "gtsrb-e3-rescnn-s44-v1",
+      "lightcnn-f3-detroi-v1"
+    ],
+    "detections": [
+      {
+        "bbox_xyxy_px": [
+          412,
+          115,
+          453,
+          154
+        ],
+        "coarse_class": "traffic_sign",
+        "detector_score": 0.8099214434623718,
+        "classifier_status": "known",
+        "classifier_label": "Stop",
+        "classifier_score": 0.9923428893089294,
+        "model_id": "tpnet-m-t3-v1",
+        "track_id": null,
+        "calibrated_range": null
+      },
+      {
+        "bbox_xyxy_px": [
+          370,
+          136,
+          380,
+          166
+        ],
+        "coarse_class": "person",
+        "detector_score": 0.35275885462760925,
+        "classifier_status": "not_run",
+        "classifier_label": null,
+        "classifier_score": null,
+        "model_id": "tpnet-m-quality-m2f-v1",
+        "track_id": null,
+        "calibrated_range": null
+      },
+      {
+        "bbox_xyxy_px": [
+          440,
+          133,
+          464,
+          200
+        ],
+        "coarse_class": "person",
+        "detector_score": 0.22753246128559113,
+        "classifier_status": "not_run",
+        "classifier_label": null,
+        "classifier_score": null,
+        "model_id": "tpnet-m-quality-m2f-v1",
+        "track_id": null,
+        "calibrated_range": null
+      },
+      {
+        "bbox_xyxy_px": [
+          292,
+          139,
+          346,
+          172
+        ],
+        "coarse_class": "car",
+        "detector_score": 0.21293038129806519,
+        "classifier_status": "not_run",
+        "classifier_label": null,
+        "classifier_score": null,
+        "model_id": "tpnet-m-quality-m2f-v1",
+        "track_id": null,
+        "calibrated_range": null
+      },
+      {
+        "bbox_xyxy_px": [
+          241,
+          107,
+          297,
+          161
+        ],
+        "coarse_class": "truck",
+        "detector_score": 0.1998475342988968,
+        "classifier_status": "not_run",
+        "classifier_label": null,
+        "classifier_score": null,
+        "model_id": "tpnet-m-quality-m2f-v1",
+        "track_id": null,
+        "calibrated_range": null
+      }
+    ],
+    "latency_ms": 5727.022499995655
+  },
+  "figures": [
+    {
+      "path": "runs/product_demo/notebook/figure-1.png",
+      "sha256": "a8368ab25953dfcfb2d7935287b9634c8a304744d0680923311d838710d6279b"
+    },
+    {
+      "path": "runs/product_demo/notebook/figure-2.png",
+      "sha256": "dc1757af389b5c3a58864eb5ab9003f9a882315c9890aa4290c6fb051b8a8dfa"
+    }
+  ]
+}

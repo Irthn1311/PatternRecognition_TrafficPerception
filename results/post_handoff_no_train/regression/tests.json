@@ -1,0 +1,28 @@
+{
+  "source_commit": "5eeec6a8110e5ca333cdfaa6993ed2cfc0917774",
+  "pytest": {
+    "status": "PASS",
+    "passed": 88,
+    "warnings": 1,
+    "elapsed_s": 29.64,
+    "command": "python -m pytest -q"
+  },
+  "vitest": {
+    "status": "PASS",
+    "passed": 18,
+    "files": 2,
+    "command": "npm test"
+  },
+  "typescript": {
+    "status": "PASS",
+    "command": "npm run typecheck"
+  },
+  "eslint": {
+    "status": "PASS",
+    "command": "npm run lint"
+  },
+  "vite_build": {
+    "status": "PASS",
+    "command": "npm run build"
+  }
+}

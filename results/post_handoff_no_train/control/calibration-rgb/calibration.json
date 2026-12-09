@@ -1,0 +1,2107 @@
+{
+  "source_commit": "8d554c8d90a9a642ee9213781480aaac7c5a98f4",
+  "freeze_sha256": "e2f23331376efea7015654340fb6ea79345d0024b5ca59c9078f8a777d553781",
+  "model": {
+    "instance_id": "e2f460ce4ceb474a907d54db1858d170",
+    "profile": "m2f",
+    "device": "cuda",
+    "model_versions": [
+      "tpnet-m-quality-general-m2f-v1",
+      "tpnet-sign-specialist-v1",
+      "tpnet-light-quality-m2f-v1",
+      "gtsrb-e3-rescnn-s44-v1",
+      "lightcnn-f3-detroi-v1"
+    ],
+    "freeze_sha256": "e2f23331376efea7015654340fb6ea79345d0024b5ca59c9078f8a777d553781",
+    "hashes": {
+      "general": "2767231c0bdef6498574216ba16d956e5465f3062259eec02f2c7a6bdd13e1ca",
+      "sign_detector": "d4f8456d90e4a30d1f52147c5b2c776de9dc7e52c2e4b299103dde74d5f3b262",
+      "light_detector": "ccbebc6e534c7392ebb3eb3968a2f7e3384c88a8a7fcf2c5a3dd86db89ddaf53",
+      "sign": "ac23387a5e1fb4cc9d0c34c42d5a3eaf9a22c2d7714ce1631f3bfd7ae16a208c",
+      "light": "27246855e32af76c456883feb6456d916351c8b430d3fdbcb71eaf50bb916318"
+    }
+  },
+  "rows": [
+    {
+      "id": "D-car-03-lane",
+      "image": "D-car-03-lane.jpg",
+      "sha256": "b183e4113b916156b672ee07955836e268dbe8d9ea355e2f63aa88c7be1135a5",
+      "actors": [
+        {
+          "id": "car",
+          "class": "car",
+          "truth_bbox": {
+            "bbox_xyxy_px": [
+              230,
+              162,
+              410,
+              297
+            ],
+            "unclipped_xyxy_px": [
+              230,
+              162,
+              410,
+              297
+            ],
+            "clipped": false
+          },
+          "actor": "car",
+          "xy": [
+            12.515000343322754,
+            3.5
+          ],
+          "forward_gap_m": 3.000000343322754,
+          "lateral_gap_m": -1.852,
+          "ahead": true,
+          "box_clearance_m": 3.000000343322754
+        }
+      ],
+      "calibration": {
+        "size": [
+          640,
+          360
+        ],
+        "center_xyz": [
+          5.099999904632568,
+          3.5,
+          1.9449999332427979
+        ],
+        "ray": [
+          99317.3203125,
+          -0.0043413639068603516,
+          -10438.669921875
+        ],
+        "per_pixel_x": [
+          0.0,
+          -198.8144989013672,
+          0.0
+        ],
+        "per_pixel_y": [
+          -20.781770706176758,
+          9.086397199098428e-07,
+          -197.72535705566406
+        ],
+        "ego_xy": [
+          5.0,
+          3.5
+        ],
+        "heading": 0.0,
+        "front_m": 2.2575,
+        "ground_z": 0.0
+      },
+      "detections": [],
+      "ranges": []
+    },
+    {
+      "id": "D-car-03-adj",
+      "image": "D-car-03-adj.jpg",
+      "sha256": "85758a1153f5751cd44827076f3b7d7dc1e68ac7be5b6aeeb03484fe73be1d0e",
+      "actors": [
+        {
+          "id": "car",
+          "class": "car",
+          "truth_bbox": {
+            "bbox_xyxy_px": [
+              0,
+              162,
+              190,
+              297
+            ],
+            "unclipped_xyxy_px": [
+              -108,
+              162,
+              190,
+              297
+            ],
+            "clipped": true
+          },
+          "actor": "car",
+          "xy": [
+            12.515000343322754,
+            7.0
+          ],
+          "forward_gap_m": 3.000000343322754,
+          "lateral_gap_m": 1.6479999999999997,
+          "ahead": true,
+          "box_clearance_m": 3.4228505751692753
+        }
+      ],
+      "calibration": {
+        "size": [
+          640,
+          360
+        ],
+        "center_xyz": [
+          5.099999904632568,
+          3.5,
+          1.9449999332427979
+        ],
+        "ray": [
+          99317.3203125,
+          -0.0043413639068603516,
+          -10438.669921875
+        ],
+        "per_pixel_x": [
+          0.0,
+          -198.8144989013672,
+          0.0
+        ],
+        "per_pixel_y": [
+          -20.781770706176758,
+          9.086397199098428e-07,
+          -197.72535705566406
+        ],
+        "ego_xy": [
+          5.0,
+          3.5
+        ],
+        "heading": 0.0,
+        "front_m": 2.2575,
+        "ground_z": 0.0
+      },
+      "detections": [],
+      "ranges": []
+    },
+    {
+      "id": "D-car-05-lane",
+      "image": "D-car-05-lane.jpg",
+      "sha256": "afb301598adbf480ef76e5c4760f0d51c22d5066f8d38ab8767d77de61399403",
+      "actors": [
+        {
+          "id": "car",
+          "class": "car",
+          "truth_bbox": {
+            "bbox_xyxy_px": [
+              255,
+              156,
+              385,
+              251
+            ],
+            "unclipped_xyxy_px": [
+              255,
+              156,
+              385,
+              251
+            ],
+            "clipped": false
+          },
+          "actor": "car",
+          "xy": [
+            14.515000343322754,
+            3.5
+          ],
+          "forward_gap_m": 5.000000343322753,
+          "lateral_gap_m": -1.852,
+          "ahead": true,
+          "box_clearance_m": 5.000000343322753
+        }
+      ],
+      "calibration": {
+        "size": [
+          640,
+          360
+        ],
+        "center_xyz": [
+          5.099999904632568,
+          3.5,
+          1.9449999332427979
+        ],
+        "ray": [
+          99317.3203125,
+          -0.0043413639068603516,
+          -10438.669921875
+        ],
+        "per_pixel_x": [
+          0.0,
+          -198.8144989013672,
+          0.0
+        ],
+        "per_pixel_y": [
+          -20.781770706176758,
+          9.086397199098428e-07,
+          -197.72535705566406
+        ],
+        "ego_xy": [
+          5.0,
+          3.5
+        ],
+        "heading": 0.0,
+        "front_m": 2.2575,
+        "ground_z": 0.0
+      },
+      "detections": [],
+      "ranges": []
+    },
+    {
+      "id": "D-car-05-adj",
+      "image": "D-car-05-adj.jpg",
+      "sha256": "a0306fe7afb7d507ebc770727b546d5ae538a6a48d4685c4d14fa68effff81be",
+      "actors": [
+        {
+          "id": "car",
+          "class": "car",
+          "truth_bbox": {
+            "bbox_xyxy_px": [
+              10,
+              156,
+              212,
+              251
+            ],
+            "unclipped_xyxy_px": [
+              10,
+              156,
+              212,
+              251
+            ],
+            "clipped": false
+          },
+          "actor": "car",
+          "xy": [
+            14.515000343322754,
+            7.0
+          ],
+          "forward_gap_m": 5.000000343322753,
+          "lateral_gap_m": 1.6479999999999997,
+          "ahead": true,
+          "box_clearance_m": 5.264589958698365
+        }
+      ],
+      "calibration": {
+        "size": [
+          640,
+          360
+        ],
+        "center_xyz": [
+          5.099999904632568,
+          3.5,
+          1.9449999332427979
+        ],
+        "ray": [
+          99317.3203125,
+          -0.0043413639068603516,
+          -10438.669921875
+        ],
+        "per_pixel_x": [
+          0.0,
+          -198.8144989013672,
+          0.0
+        ],
+        "per_pixel_y": [
+          -20.781770706176758,
+          9.086397199098428e-07,
+          -197.72535705566406
+        ],
+        "ego_xy": [
+          5.0,
+          3.5
+        ],
+        "heading": 0.0,
+        "front_m": 2.2575,
+        "ground_z": 0.0
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            26,
+            161,
+            202,
+            243
+          ],
+          "coarse_class": "car",
+          "detector_score": 0.33062082529067993,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "0",
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            26,
+            161,
+            202,
+            243
+          ],
+          "coarse_class": "truck",
+          "detector_score": 0.15735694766044617,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "1",
+          "calibrated_range": null
+        }
+      ],
+      "ranges": [
+        {
+          "category": "car",
+          "track": "0",
+          "status": "valid",
+          "gap_m": 6.168450029162665,
+          "uncertainty_m": 0.4999269553888034,
+          "lateral_m": [
+            2.1129754746569596,
+            4.845549606806288
+          ]
+        },
+        {
+          "category": "truck",
+          "track": "1",
+          "status": "valid",
+          "gap_m": 6.168450029162665,
+          "uncertainty_m": 0.4999269553888034,
+          "lateral_m": [
+            2.1129754746569596,
+            4.845549606806288
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-car-10-lane",
+      "image": "D-car-10-lane.jpg",
+      "sha256": "6d887a75f7f4f7d882eadb74d95e38c1e1772b0865d588d1f0364d14add060b6",
+      "actors": [
+        {
+          "id": "car",
+          "class": "car",
+          "truth_bbox": {
+            "bbox_xyxy_px": [
+              281,
+              147,
+              359,
+              201
+            ],
+            "unclipped_xyxy_px": [
+              281,
+              147,
+              359,
+              201
+            ],
+            "clipped": false
+          },
+          "actor": "car",
+          "xy": [
+            19.514999389648438,
+            3.5
+          ],
+          "forward_gap_m": 9.999999389648437,
+          "lateral_gap_m": -1.852,
+          "ahead": true,
+          "box_clearance_m": 9.999999389648437
+        }
+      ],
+      "calibration": {
+        "size": [
+          640,
+          360
+        ],
+        "center_xyz": [
+          5.099999904632568,
+          3.5,
+          1.9449999332427979
+        ],
+        "ray": [
+          99317.3203125,
+          -0.0043413639068603516,
+          -10438.669921875
+        ],
+        "per_pixel_x": [
+          0.0,
+          -198.8144989013672,
+          0.0
+        ],
+        "per_pixel_y": [
+          -20.781770706176758,
+          9.086397199098428e-07,
+          -197.72535705566406
+        ],
+        "ego_xy": [
+          5.0,
+          3.5
+        ],
+        "heading": 0.0,
+        "front_m": 2.2575,
+        "ground_z": 0.0
+      },
+      "detections": [],
+      "ranges": []
+    },
+    {
+      "id": "D-car-10-adj",
+      "image": "D-car-10-adj.jpg",
+      "sha256": "f84028a072186dc3ac707ca3e01b7662a14b42e1ad0cc3433d48e5aa0549e165",
+      "actors": [
+        {
+          "id": "car",
+          "class": "car",
+          "truth_bbox": {
+            "bbox_xyxy_px": [
+              137,
+              147,
+              244,
+              201
+            ],
+            "unclipped_xyxy_px": [
+              137,
+              147,
+              244,
+              201
+            ],
+            "clipped": false
+          },
+          "actor": "car",
+          "xy": [
+            19.514999389648438,
+            7.0
+          ],
+          "forward_gap_m": 9.999999389648437,
+          "lateral_gap_m": 1.6479999999999997,
+          "ahead": true,
+          "box_clearance_m": 10.1348848929314
+        }
+      ],
+      "calibration": {
+        "size": [
+          640,
+          360
+        ],
+        "center_xyz": [
+          5.099999904632568,
+          3.5,
+          1.9449999332427979
+        ],
+        "ray": [
+          99317.3203125,
+          -0.0043413639068603516,
+          -10438.669921875
+        ],
+        "per_pixel_x": [
+          0.0,
+          -198.8144989013672,
+          0.0
+        ],
+        "per_pixel_y": [
+          -20.781770706176758,
+          9.086397199098428e-07,
+          -197.72535705566406
+        ],
+        "ego_xy": [
+          5.0,
+          3.5
+        ],
+        "heading": 0.0,
+        "front_m": 2.2575,
+        "ground_z": 0.0
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            144,
+            150,
+            241,
+            197
+          ],
+          "coarse_class": "car",
+          "detector_score": 0.2543441355228424,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "0",
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            144,
+            150,
+            241,
+            197
+          ],
+          "coarse_class": "truck",
+          "detector_score": 0.21881014108657837,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "1",
+          "calibrated_range": null
+        }
+      ],
+      "ranges": [
+        {
+          "category": "car",
+          "track": "0",
+          "status": "valid",
+          "gap_m": 11.79068963787456,
+          "uncertainty_m": 0.767519615346567,
+          "lateral_m": [
+            2.3336833457022683,
+            4.8117509871498045
+          ]
+        },
+        {
+          "category": "truck",
+          "track": "1",
+          "status": "valid",
+          "gap_m": 11.79068963787456,
+          "uncertainty_m": 0.767519615346567,
+          "lateral_m": [
+            2.3336833457022683,
+            4.8117509871498045
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-car-15-lane",
+      "image": "D-car-15-lane.jpg",
+      "sha256": "a6bfa83f7c5675b043119c462f081ca4c485ac3cd97f1e60e9098bb408805de7",
+      "actors": [
+        {
+          "id": "car",
+          "class": "car",
+          "truth_bbox": {
+            "bbox_xyxy_px": [
+              292,
+              142,
+              348,
+              180
+            ],
+            "unclipped_xyxy_px": [
+              292,
+              142,
+              348,
+              180
+            ],
+            "clipped": false
+          },
+          "actor": "car",
+          "xy": [
+            24.514999389648438,
+            3.5
+          ],
+          "forward_gap_m": 14.999999389648437,
+          "lateral_gap_m": -1.852,
+          "ahead": true,
+          "box_clearance_m": 14.999999389648437
+        }
+      ],
+      "calibration": {
+        "size": [
+          640,
+          360
+        ],
+        "center_xyz": [
+          5.099999904632568,
+          3.5,
+          1.9449999332427979
+        ],
+        "ray": [
+          99317.3203125,
+          -0.0043413639068603516,
+          -10438.669921875
+        ],
+        "per_pixel_x": [
+          0.0,
+          -198.8144989013672,
+          0.0
+        ],
+        "per_pixel_y": [
+          -20.781770706176758,
+          9.086397199098428e-07,
+          -197.72535705566406
+        ],
+        "ego_xy": [
+          5.0,
+          3.5
+        ],
+        "heading": 0.0,
+        "front_m": 2.2575,
+        "ground_z": 0.0
+      },
+      "detections": [],
+      "ranges": []
+    },
+    {
+      "id": "D-car-15-adj",
+      "image": "D-car-15-adj.jpg",
+      "sha256": "27cb2984ecd2e89da86f908ad4b1158e25489ce0aaf7b2319e1c0f5eddcf9134",
+      "actors": [
+        {
+          "id": "car",
+          "class": "car",
+          "truth_bbox": {
+            "bbox_xyxy_px": [
+              190,
+              142,
+              261,
+              180
+            ],
+            "unclipped_xyxy_px": [
+              190,
+              142,
+              261,
+              180
+            ],
+            "clipped": false
+          },
+          "actor": "car",
+          "xy": [
+            24.514999389648438,
+            7.0
+          ],
+          "forward_gap_m": 14.999999389648437,
+          "lateral_gap_m": 1.6479999999999997,
+          "ahead": true,
+          "box_clearance_m": 15.090257972925892
+        }
+      ],
+      "calibration": {
+        "size": [
+          640,
+          360
+        ],
+        "center_xyz": [
+          5.099999904632568,
+          3.5,
+          1.9449999332427979
+        ],
+        "ray": [
+          99317.3203125,
+          -0.0043413639068603516,
+          -10438.669921875
+        ],
+        "per_pixel_x": [
+          0.0,
+          -198.8144989013672,
+          0.0
+        ],
+        "per_pixel_y": [
+          -20.781770706176758,
+          9.086397199098428e-07,
+          -197.72535705566406
+        ],
+        "ego_xy": [
+          5.0,
+          3.5
+        ],
+        "heading": 0.0,
+        "front_m": 2.2575,
+        "ground_z": 0.0
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            193,
+            141,
+            257,
+            178
+          ],
+          "coarse_class": "truck",
+          "detector_score": 0.18565215170383453,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "0",
+          "calibrated_range": null
+        }
+      ],
+      "ranges": [
+        {
+          "category": "truck",
+          "track": "0",
+          "status": "valid",
+          "gap_m": 17.084639149542088,
+          "uncertainty_m": 1.1470919695845851,
+          "lateral_m": [
+            2.5456888986755137,
+            4.769881650207197
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-car-20-lane",
+      "image": "D-car-20-lane.jpg",
+      "sha256": "4261b6944ec70304468675a767e8b6874e6fcd6002d8f7404f1a24afa8723b34",
+      "actors": [
+        {
+          "id": "car",
+          "class": "car",
+          "truth_bbox": {
+            "bbox_xyxy_px": [
+              298,
+              139,
+              342,
+              168
+            ],
+            "unclipped_xyxy_px": [
+              298,
+              139,
+              342,
+              168
+            ],
+            "clipped": false
+          },
+          "actor": "car",
+          "xy": [
+            29.514999389648438,
+            3.5
+          ],
+          "forward_gap_m": 19.999999389648437,
+          "lateral_gap_m": -1.852,
+          "ahead": true,
+          "box_clearance_m": 19.999999389648437
+        }
+      ],
+      "calibration": {
+        "size": [
+          640,
+          360
+        ],
+        "center_xyz": [
+          5.099999904632568,
+          3.5,
+          1.9449999332427979
+        ],
+        "ray": [
+          99317.3203125,
+          -0.0043413639068603516,
+          -10438.669921875
+        ],
+        "per_pixel_x": [
+          0.0,
+          -198.8144989013672,
+          0.0
+        ],
+        "per_pixel_y": [
+          -20.781770706176758,
+          9.086397199098428e-07,
+          -197.72535705566406
+        ],
+        "ego_xy": [
+          5.0,
+          3.5
+        ],
+        "heading": 0.0,
+        "front_m": 2.2575,
+        "ground_z": 0.0
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            299,
+            139,
+            341,
+            166
+          ],
+          "coarse_class": "truck",
+          "detector_score": 0.16588029265403748,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "0",
+          "calibrated_range": null
+        }
+      ],
+      "ranges": [
+        {
+          "category": "truck",
+          "track": "0",
+          "status": "out_of_range",
+          "gap_m": null,
+          "uncertainty_m": null,
+          "lateral_m": null
+        }
+      ]
+    },
+    {
+      "id": "D-car-20-adj",
+      "image": "D-car-20-adj.jpg",
+      "sha256": "f0ef08be76a1aa92429ea62541bcff03368881deacd781d50ff1aaa67e587426",
+      "actors": [
+        {
+          "id": "car",
+          "class": "car",
+          "truth_bbox": {
+            "bbox_xyxy_px": [
+              219,
+              139,
+              272,
+              168
+            ],
+            "unclipped_xyxy_px": [
+              219,
+              139,
+              272,
+              168
+            ],
+            "clipped": false
+          },
+          "actor": "car",
+          "xy": [
+            29.514999389648438,
+            7.0
+          ],
+          "forward_gap_m": 19.999999389648437,
+          "lateral_gap_m": 1.6479999999999997,
+          "ahead": true,
+          "box_clearance_m": 20.067782129222397
+        }
+      ],
+      "calibration": {
+        "size": [
+          640,
+          360
+        ],
+        "center_xyz": [
+          5.099999904632568,
+          3.5,
+          1.9449999332427979
+        ],
+        "ray": [
+          99317.3203125,
+          -0.0043413639068603516,
+          -10438.669921875
+        ],
+        "per_pixel_x": [
+          0.0,
+          -198.8144989013672,
+          0.0
+        ],
+        "per_pixel_y": [
+          -20.781770706176758,
+          9.086397199098428e-07,
+          -197.72535705566406
+        ],
+        "ego_xy": [
+          5.0,
+          3.5
+        ],
+        "heading": 0.0,
+        "front_m": 2.2575,
+        "ground_z": 0.0
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            218,
+            140,
+            271,
+            165
+          ],
+          "coarse_class": "truck",
+          "detector_score": 0.17063196003437042,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "0",
+          "calibrated_range": null
+        }
+      ],
+      "ranges": [
+        {
+          "category": "truck",
+          "track": "0",
+          "status": "out_of_range",
+          "gap_m": null,
+          "uncertainty_m": null,
+          "lateral_m": null
+        }
+      ]
+    },
+    {
+      "id": "D-pedestrian-03-lane",
+      "image": "D-pedestrian-03-lane.jpg",
+      "sha256": "72570696caa6e630a011c4e60deecd38468c584d7fa9556449e519de0633e39c",
+      "actors": [
+        {
+          "id": "pedestrian",
+          "class": "pedestrian",
+          "truth_bbox": {
+            "bbox_xyxy_px": [
+              293,
+              135,
+              349,
+              311
+            ],
+            "unclipped_xyxy_px": [
+              293,
+              135,
+              349,
+              311
+            ],
+            "clipped": false
+          },
+          "actor": "pedestrian",
+          "xy": [
+            10.432499885559082,
+            3.5
+          ],
+          "forward_gap_m": 2.9999998855590824,
+          "lateral_gap_m": -1.101,
+          "ahead": true,
+          "box_clearance_m": 2.9999998855590824
+        }
+      ],
+      "calibration": {
+        "size": [
+          640,
+          360
+        ],
+        "center_xyz": [
+          5.099999904632568,
+          3.5,
+          1.9449999332427979
+        ],
+        "ray": [
+          99317.3203125,
+          -0.0043413639068603516,
+          -10438.669921875
+        ],
+        "per_pixel_x": [
+          0.0,
+          -198.8144989013672,
+          0.0
+        ],
+        "per_pixel_y": [
+          -20.781770706176758,
+          9.086397199098428e-07,
+          -197.72535705566406
+        ],
+        "ego_xy": [
+          5.0,
+          3.5
+        ],
+        "heading": 0.0,
+        "front_m": 2.2575,
+        "ground_z": 0.0
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            291,
+            132,
+            353,
+            308
+          ],
+          "coarse_class": "person",
+          "detector_score": 0.396214097738266,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "0",
+          "calibrated_range": null
+        }
+      ],
+      "ranges": [
+        {
+          "category": "person",
+          "track": "0",
+          "status": "valid",
+          "gap_m": 3.101560531177436,
+          "uncertainty_m": 0.4111149694095747,
+          "lateral_m": [
+            -0.23697351742149053,
+            0.1937035682573357
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-pedestrian-03-adj",
+      "image": "D-pedestrian-03-adj.jpg",
+      "sha256": "74ecc496dc7d661cd3f36b77521502930081cca33544a89092d53b271a349108",
+      "actors": [
+        {
+          "id": "pedestrian",
+          "class": "pedestrian",
+          "truth_bbox": {
+            "bbox_xyxy_px": [
+              0,
+              135,
+              44,
+              311
+            ],
+            "unclipped_xyxy_px": [
+              -46,
+              135,
+              44,
+              311
+            ],
+            "clipped": true
+          },
+          "actor": "pedestrian",
+          "xy": [
+            10.432499885559082,
+            7.0
+          ],
+          "forward_gap_m": 2.9999998855590824,
+          "lateral_gap_m": 2.399,
+          "ahead": true,
+          "box_clearance_m": 3.8412498374037725
+        }
+      ],
+      "calibration": {
+        "size": [
+          640,
+          360
+        ],
+        "center_xyz": [
+          5.099999904632568,
+          3.5,
+          1.9449999332427979
+        ],
+        "ray": [
+          99317.3203125,
+          -0.0043413639068603516,
+          -10438.669921875
+        ],
+        "per_pixel_x": [
+          0.0,
+          -198.8144989013672,
+          0.0
+        ],
+        "per_pixel_y": [
+          -20.781770706176758,
+          9.086397199098428e-07,
+          -197.72535705566406
+        ],
+        "ego_xy": [
+          5.0,
+          3.5
+        ],
+        "heading": 0.0,
+        "front_m": 2.2575,
+        "ground_z": 0.0
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            0,
+            136,
+            5,
+            161
+          ],
+          "coarse_class": "traffic_light",
+          "detector_score": 0.3935193121433258,
+          "classifier_status": "rejected",
+          "classifier_label": null,
+          "classifier_score": 0.7734758853912354,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "0",
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            0,
+            142,
+            35,
+            302
+          ],
+          "coarse_class": "person",
+          "detector_score": 0.2917232811450958,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "1",
+          "calibrated_range": null
+        }
+      ],
+      "ranges": [
+        null,
+        {
+          "category": "person",
+          "track": "1",
+          "status": "truncated_or_small",
+          "gap_m": null,
+          "uncertainty_m": null,
+          "lateral_m": null
+        }
+      ]
+    },
+    {
+      "id": "D-pedestrian-05-lane",
+      "image": "D-pedestrian-05-lane.jpg",
+      "sha256": "ae8e7d61bcb1aaac8ab9e49cfab47485336a14973d509905cab155da47e8abe6",
+      "actors": [
+        {
+          "id": "pedestrian",
+          "class": "pedestrian",
+          "truth_bbox": {
+            "bbox_xyxy_px": [
+              301,
+              133,
+              341,
+              261
+            ],
+            "unclipped_xyxy_px": [
+              301,
+              133,
+              341,
+              261
+            ],
+            "clipped": false
+          },
+          "actor": "pedestrian",
+          "xy": [
+            12.432499885559082,
+            3.5
+          ],
+          "forward_gap_m": 4.999999885559082,
+          "lateral_gap_m": -1.101,
+          "ahead": true,
+          "box_clearance_m": 4.999999885559082
+        }
+      ],
+      "calibration": {
+        "size": [
+          640,
+          360
+        ],
+        "center_xyz": [
+          5.099999904632568,
+          3.5,
+          1.9449999332427979
+        ],
+        "ray": [
+          99317.3203125,
+          -0.0043413639068603516,
+          -10438.669921875
+        ],
+        "per_pixel_x": [
+          0.0,
+          -198.8144989013672,
+          0.0
+        ],
+        "per_pixel_y": [
+          -20.781770706176758,
+          9.086397199098428e-07,
+          -197.72535705566406
+        ],
+        "ego_xy": [
+          5.0,
+          3.5
+        ],
+        "heading": 0.0,
+        "front_m": 2.2575,
+        "ground_z": 0.0
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            304,
+            134,
+            339,
+            258
+          ],
+          "coarse_class": "person",
+          "detector_score": 0.38450372219085693,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "0",
+          "calibrated_range": null
+        }
+      ],
+      "ranges": [
+        {
+          "category": "person",
+          "track": "0",
+          "status": "valid",
+          "gap_m": 5.190149203139548,
+          "uncertainty_m": 0.4672739357261161,
+          "lateral_m": [
+            -0.16410067161269526,
+            0.11924207918528495
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-pedestrian-05-adj",
+      "image": "D-pedestrian-05-adj.jpg",
+      "sha256": "77e8050ce66bdc42c6e924ed4ea791dd1d6742fc6caf2add115fb2e8b12e9ff6",
+      "actors": [
+        {
+          "id": "pedestrian",
+          "class": "pedestrian",
+          "truth_bbox": {
+            "bbox_xyxy_px": [
+              55,
+              133,
+              114,
+              261
+            ],
+            "unclipped_xyxy_px": [
+              55,
+              133,
+              114,
+              261
+            ],
+            "clipped": false
+          },
+          "actor": "pedestrian",
+          "xy": [
+            12.432499885559082,
+            7.0
+          ],
+          "forward_gap_m": 4.999999885559082,
+          "lateral_gap_m": 2.399,
+          "ahead": true,
+          "box_clearance_m": 5.545737088574506
+        }
+      ],
+      "calibration": {
+        "size": [
+          640,
+          360
+        ],
+        "center_xyz": [
+          5.099999904632568,
+          3.5,
+          1.9449999332427979
+        ],
+        "ray": [
+          99317.3203125,
+          -0.0043413639068603516,
+          -10438.669921875
+        ],
+        "per_pixel_x": [
+          0.0,
+          -198.8144989013672,
+          0.0
+        ],
+        "per_pixel_y": [
+          -20.781770706176758,
+          9.086397199098428e-07,
+          -197.72535705566406
+        ],
+        "ego_xy": [
+          5.0,
+          3.5
+        ],
+        "heading": 0.0,
+        "front_m": 2.2575,
+        "ground_z": 0.0
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            64,
+            131,
+            109,
+            261
+          ],
+          "coarse_class": "person",
+          "detector_score": 0.46481454372406006,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "0",
+          "calibrated_range": null
+        }
+      ],
+      "ranges": [
+        {
+          "category": "person",
+          "track": "0",
+          "status": "valid",
+          "gap_m": 5.020812256032677,
+          "uncertainty_m": 0.4620347227906766,
+          "lateral_m": [
+            3.204265439248137,
+            3.622047234917094
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-pedestrian-10-lane",
+      "image": "D-pedestrian-10-lane.jpg",
+      "sha256": "3e554d1f5c3870ba1089c3138e9db99f501f3d65d551845eebe4d997075ba000",
+      "actors": [
+        {
+          "id": "pedestrian",
+          "class": "pedestrian",
+          "truth_bbox": {
+            "bbox_xyxy_px": [
+              308,
+              130,
+              333,
+              208
+            ],
+            "unclipped_xyxy_px": [
+              308,
+              130,
+              333,
+              208
+            ],
+            "clipped": false
+          },
+          "actor": "pedestrian",
+          "xy": [
+            17.4325008392334,
+            3.5
+          ],
+          "forward_gap_m": 10.000000839233397,
+          "lateral_gap_m": -1.101,
+          "ahead": true,
+          "box_clearance_m": 10.000000839233397
+        }
+      ],
+      "calibration": {
+        "size": [
+          640,
+          360
+        ],
+        "center_xyz": [
+          5.099999904632568,
+          3.5,
+          1.9449999332427979
+        ],
+        "ray": [
+          99317.3203125,
+          -0.0043413639068603516,
+          -10438.669921875
+        ],
+        "per_pixel_x": [
+          0.0,
+          -198.8144989013672,
+          0.0
+        ],
+        "per_pixel_y": [
+          -20.781770706176758,
+          9.086397199098428e-07,
+          -197.72535705566406
+        ],
+        "ego_xy": [
+          5.0,
+          3.5
+        ],
+        "heading": 0.0,
+        "front_m": 2.2575,
+        "ground_z": 0.0
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            317,
+            130,
+            323,
+            141
+          ],
+          "coarse_class": "traffic_light",
+          "detector_score": 0.26108700037002563,
+          "classifier_status": "rejected",
+          "classifier_label": null,
+          "classifier_score": 0.5794709324836731,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "0",
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            306,
+            130,
+            335,
+            207
+          ],
+          "coarse_class": "person",
+          "detector_score": 0.23610174655914307,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "1",
+          "calibrated_range": null
+        }
+      ],
+      "ranges": [
+        null,
+        {
+          "category": "person",
+          "track": "1",
+          "status": "valid",
+          "gap_m": 10.017040536341753,
+          "uncertainty_m": 0.6682508319796824,
+          "lateral_m": [
+            -0.24764452140043025,
+            0.22313385777181705
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-pedestrian-10-adj",
+      "image": "D-pedestrian-10-adj.jpg",
+      "sha256": "4738da4ff5e032d104b81c4f9a6ccec08e0c09ef5d6b8c4ebfeef73358abd33b",
+      "actors": [
+        {
+          "id": "pedestrian",
+          "class": "pedestrian",
+          "truth_bbox": {
+            "bbox_xyxy_px": [
+              164,
+              130,
+              194,
+              208
+            ],
+            "unclipped_xyxy_px": [
+              164,
+              130,
+              194,
+              208
+            ],
+            "clipped": false
+          },
+          "actor": "pedestrian",
+          "xy": [
+            17.4325008392334,
+            7.0
+          ],
+          "forward_gap_m": 10.000000839233397,
+          "lateral_gap_m": 2.399,
+          "ahead": true,
+          "box_clearance_m": 10.283735594844348
+        }
+      ],
+      "calibration": {
+        "size": [
+          640,
+          360
+        ],
+        "center_xyz": [
+          5.099999904632568,
+          3.5,
+          1.9449999332427979
+        ],
+        "ray": [
+          99317.3203125,
+          -0.0043413639068603516,
+          -10438.669921875
+        ],
+        "per_pixel_x": [
+          0.0,
+          -198.8144989013672,
+          0.0
+        ],
+        "per_pixel_y": [
+          -20.781770706176758,
+          9.086397199098428e-07,
+          -197.72535705566406
+        ],
+        "ego_xy": [
+          5.0,
+          3.5
+        ],
+        "heading": 0.0,
+        "front_m": 2.2575,
+        "ground_z": 0.0
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            166,
+            130,
+            197,
+            206
+          ],
+          "coarse_class": "person",
+          "detector_score": 0.29989317059516907,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "0",
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            173,
+            168,
+            186,
+            206
+          ],
+          "coarse_class": "traffic_light",
+          "detector_score": 0.29701101779937744,
+          "classifier_status": "rejected",
+          "classifier_label": null,
+          "classifier_score": 0.9988752007484436,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "1",
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            174,
+            131,
+            182,
+            144
+          ],
+          "coarse_class": "traffic_light",
+          "detector_score": 0.29040515422821045,
+          "classifier_status": "unknown",
+          "classifier_label": null,
+          "classifier_score": 0.7309377789497375,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "2",
+          "calibrated_range": null
+        }
+      ],
+      "ranges": [
+        {
+          "category": "person",
+          "track": "0",
+          "status": "valid",
+          "gap_m": 10.174146434971433,
+          "uncertainty_m": 0.6764866889836533,
+          "lateral_m": [
+            3.1729405598421137,
+            3.702380999397981
+          ]
+        },
+        null,
+        null
+      ]
+    },
+    {
+      "id": "D-pedestrian-15-lane",
+      "image": "D-pedestrian-15-lane.jpg",
+      "sha256": "0deaf88b0b24e5c0ce6c3ed26ecbe6129c12652c19f90fd5ac028f7631a2407b",
+      "actors": [
+        {
+          "id": "pedestrian",
+          "class": "pedestrian",
+          "truth_bbox": {
+            "bbox_xyxy_px": [
+              312,
+              129,
+              329,
+              185
+            ],
+            "unclipped_xyxy_px": [
+              312,
+              129,
+              329,
+              185
+            ],
+            "clipped": false
+          },
+          "actor": "pedestrian",
+          "xy": [
+            22.4325008392334,
+            3.5
+          ],
+          "forward_gap_m": 15.000000839233397,
+          "lateral_gap_m": -1.101,
+          "ahead": true,
+          "box_clearance_m": 15.000000839233397
+        }
+      ],
+      "calibration": {
+        "size": [
+          640,
+          360
+        ],
+        "center_xyz": [
+          5.099999904632568,
+          3.5,
+          1.9449999332427979
+        ],
+        "ray": [
+          99317.3203125,
+          -0.0043413639068603516,
+          -10438.669921875
+        ],
+        "per_pixel_x": [
+          0.0,
+          -198.8144989013672,
+          0.0
+        ],
+        "per_pixel_y": [
+          -20.781770706176758,
+          9.086397199098428e-07,
+          -197.72535705566406
+        ],
+        "ego_xy": [
+          5.0,
+          3.5
+        ],
+        "heading": 0.0,
+        "front_m": 2.2575,
+        "ground_z": 0.0
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            311,
+            130,
+            331,
+            183
+          ],
+          "coarse_class": "person",
+          "detector_score": 0.4716237783432007,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "0",
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            317,
+            129,
+            323,
+            139
+          ],
+          "coarse_class": "traffic_light",
+          "detector_score": 0.3449561297893524,
+          "classifier_status": "rejected",
+          "classifier_label": null,
+          "classifier_score": 0.7552616596221924,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "1",
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            315,
+            128,
+            324,
+            138
+          ],
+          "coarse_class": "person",
+          "detector_score": 0.2524075210094452,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "2",
+          "calibrated_range": null
+        }
+      ],
+      "ranges": [
+        {
+          "category": "person",
+          "track": "0",
+          "status": "valid",
+          "gap_m": 15.34192111405832,
+          "uncertainty_m": 1.0082116887798223,
+          "lateral_m": [
+            -0.26557866918491346,
+            0.19547206581402554
+          ]
+        },
+        null,
+        {
+          "category": "person",
+          "track": "2",
+          "status": "invalid_ray",
+          "gap_m": null,
+          "uncertainty_m": null,
+          "lateral_m": null
+        }
+      ]
+    },
+    {
+      "id": "D-pedestrian-15-adj",
+      "image": "D-pedestrian-15-adj.jpg",
+      "sha256": "a72e07690391c17cd1339560b07cde36ab8e6b5edba0a4f214299db7987f61b4",
+      "actors": [
+        {
+          "id": "pedestrian",
+          "class": "pedestrian",
+          "truth_bbox": {
+            "bbox_xyxy_px": [
+              209,
+              129,
+              230,
+              185
+            ],
+            "unclipped_xyxy_px": [
+              209,
+              129,
+              230,
+              185
+            ],
+            "clipped": false
+          },
+          "actor": "pedestrian",
+          "xy": [
+            22.4325008392334,
+            7.0
+          ],
+          "forward_gap_m": 15.000000839233397,
+          "lateral_gap_m": 2.399,
+          "ahead": true,
+          "box_clearance_m": 15.1906295517007
+        }
+      ],
+      "calibration": {
+        "size": [
+          640,
+          360
+        ],
+        "center_xyz": [
+          5.099999904632568,
+          3.5,
+          1.9449999332427979
+        ],
+        "ray": [
+          99317.3203125,
+          -0.0043413639068603516,
+          -10438.669921875
+        ],
+        "per_pixel_x": [
+          0.0,
+          -198.8144989013672,
+          0.0
+        ],
+        "per_pixel_y": [
+          -20.781770706176758,
+          9.086397199098428e-07,
+          -197.72535705566406
+        ],
+        "ego_xy": [
+          5.0,
+          3.5
+        ],
+        "heading": 0.0,
+        "front_m": 2.2575,
+        "ground_z": 0.0
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            210,
+            129,
+            229,
+            183
+          ],
+          "coarse_class": "person",
+          "detector_score": 0.4570876955986023,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "0",
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            215,
+            129,
+            222,
+            140
+          ],
+          "coarse_class": "traffic_light",
+          "detector_score": 0.3384924829006195,
+          "classifier_status": "rejected",
+          "classifier_label": null,
+          "classifier_score": 0.44636037945747375,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "1",
+          "calibrated_range": null
+        }
+      ],
+      "ranges": [
+        {
+          "category": "person",
+          "track": "0",
+          "status": "valid",
+          "gap_m": 15.34192111405832,
+          "uncertainty_m": 1.0082116887798223,
+          "lateral_m": [
+            3.309780079309676,
+            3.7357782775586683
+          ]
+        },
+        null
+      ]
+    },
+    {
+      "id": "D-pedestrian-20-lane",
+      "image": "D-pedestrian-20-lane.jpg",
+      "sha256": "c68fe205f2b72cc7a1006f37f661d7fd9570ee68caff9b945ddba122ef30f867",
+      "actors": [
+        {
+          "id": "pedestrian",
+          "class": "pedestrian",
+          "truth_bbox": {
+            "bbox_xyxy_px": [
+              313,
+              129,
+              327,
+              172
+            ],
+            "unclipped_xyxy_px": [
+              313,
+              129,
+              327,
+              172
+            ],
+            "clipped": false
+          },
+          "actor": "pedestrian",
+          "xy": [
+            27.4325008392334,
+            3.5
+          ],
+          "forward_gap_m": 20.000000839233397,
+          "lateral_gap_m": -1.101,
+          "ahead": true,
+          "box_clearance_m": 20.000000839233397
+        }
+      ],
+      "calibration": {
+        "size": [
+          640,
+          360
+        ],
+        "center_xyz": [
+          5.099999904632568,
+          3.5,
+          1.9449999332427979
+        ],
+        "ray": [
+          99317.3203125,
+          -0.0043413639068603516,
+          -10438.669921875
+        ],
+        "per_pixel_x": [
+          0.0,
+          -198.8144989013672,
+          0.0
+        ],
+        "per_pixel_y": [
+          -20.781770706176758,
+          9.086397199098428e-07,
+          -197.72535705566406
+        ],
+        "ego_xy": [
+          5.0,
+          3.5
+        ],
+        "heading": 0.0,
+        "front_m": 2.2575,
+        "ground_z": 0.0
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            312,
+            128,
+            329,
+            171
+          ],
+          "coarse_class": "person",
+          "detector_score": 0.5446856021881104,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "0",
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            316,
+            128,
+            324,
+            147
+          ],
+          "coarse_class": "traffic_light",
+          "detector_score": 0.2663184702396393,
+          "classifier_status": "rejected",
+          "classifier_label": null,
+          "classifier_score": 0.942763090133667,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "1",
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            317,
+            128,
+            323,
+            136
+          ],
+          "coarse_class": "person",
+          "detector_score": 0.20187333226203918,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "2",
+          "calibrated_range": null
+        }
+      ],
+      "ranges": [
+        {
+          "category": "person",
+          "track": "0",
+          "status": "valid",
+          "gap_m": 20.19297906057804,
+          "uncertainty_m": 1.4293426368935997,
+          "lateral_m": [
+            -0.2819169867967767,
+            0.23725769840178768
+          ]
+        },
+        null,
+        {
+          "category": "person",
+          "track": "2",
+          "status": "truncated_or_small",
+          "gap_m": null,
+          "uncertainty_m": null,
+          "lateral_m": null
+        }
+      ]
+    },
+    {
+      "id": "D-pedestrian-20-adj",
+      "image": "D-pedestrian-20-adj.jpg",
+      "sha256": "dfd14df0bd7d21ac278d00db3db81959a8681c0a14d8dc2cfeef68744a9ac797",
+      "actors": [
+        {
+          "id": "pedestrian",
+          "class": "pedestrian",
+          "truth_bbox": {
+            "bbox_xyxy_px": [
+              234,
+              129,
+              250,
+              172
+            ],
+            "unclipped_xyxy_px": [
+              234,
+              129,
+              250,
+              172
+            ],
+            "clipped": false
+          },
+          "actor": "pedestrian",
+          "xy": [
+            27.4325008392334,
+            7.0
+          ],
+          "forward_gap_m": 20.000000839233397,
+          "lateral_gap_m": 2.399,
+          "ahead": true,
+          "box_clearance_m": 20.14336701173209
+        }
+      ],
+      "calibration": {
+        "size": [
+          640,
+          360
+        ],
+        "center_xyz": [
+          5.099999904632568,
+          3.5,
+          1.9449999332427979
+        ],
+        "ray": [
+          99317.3203125,
+          -0.0043413639068603516,
+          -10438.669921875
+        ],
+        "per_pixel_x": [
+          0.0,
+          -198.8144989013672,
+          0.0
+        ],
+        "per_pixel_y": [
+          -20.781770706176758,
+          9.086397199098428e-07,
+          -197.72535705566406
+        ],
+        "ego_xy": [
+          5.0,
+          3.5
+        ],
+        "heading": 0.0,
+        "front_m": 2.2575,
+        "ground_z": 0.0
+      },
+      "detections": [
+        {
+          "bbox_xyxy_px": [
+            234,
+            128,
+            249,
+            171
+          ],
+          "coarse_class": "person",
+          "detector_score": 0.6162423491477966,
+          "classifier_status": "not_run",
+          "classifier_label": null,
+          "classifier_score": null,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "0",
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            235,
+            125,
+            248,
+            170
+          ],
+          "coarse_class": "traffic_light",
+          "detector_score": 0.286345899105072,
+          "classifier_status": "rejected",
+          "classifier_label": null,
+          "classifier_score": 0.9952841401100159,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "1",
+          "calibrated_range": null
+        },
+        {
+          "bbox_xyxy_px": [
+            237,
+            147,
+            246,
+            171
+          ],
+          "coarse_class": "traffic_light",
+          "detector_score": 0.2703101634979248,
+          "classifier_status": "rejected",
+          "classifier_label": null,
+          "classifier_score": 0.9985044002532959,
+          "model_id": "tpnet-m-quality-m2f-v1",
+          "track_id": "2",
+          "calibrated_range": null
+        }
+      ],
+      "ranges": [
+        {
+          "category": "person",
+          "track": "0",
+          "status": "valid",
+          "gap_m": 20.19297906057804,
+          "uncertainty_m": 1.4293426368935997,
+          "lateral_m": [
+            3.290669767078822,
+            3.7205297834304956
+          ]
+        },
+        null,
+        null
+      ]
+    }
+  ]
+}
