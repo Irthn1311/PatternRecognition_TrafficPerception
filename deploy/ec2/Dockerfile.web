@@ -1,0 +1,13 @@
+FROM node:22.20.0-bookworm-slim AS build
+
+WORKDIR /web
+COPY project2_ui/frontend/package.json project2_ui/frontend/package-lock.json ./
+RUN npm ci
+COPY project2_ui/frontend/ ./
+RUN VITE_ENABLE_LIVE_SIMULATION=false npm run build
+
+FROM caddy:2-alpine
+COPY deploy/ec2/Caddyfile /etc/caddy/Caddyfile
+COPY --from=build /web/dist/ /srv/
+
+EXPOSE 80 443

@@ -1,0 +1,50 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: deploy/ec2/Dockerfile.api
+    environment:
+      TRAFFIC_PERCEPTION_PROFILE: m2f
+      TRAFFIC_M2_DEVICE: cuda
+      TRAFFIC_M2F_EXECUTION: fp32
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    expose:
+      - "8000"
+    volumes:
+      - type: bind
+        source: ./checkpoints
+        target: /app/checkpoints
+        read_only: true
+        bind:
+          create_host_path: false
+    gpus: all
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "/app/deploy/ec2/healthcheck.py"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+
+  web:
+    build:
+      context: .
+      dockerfile: deploy/ec2/Dockerfile.web
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    init: true
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

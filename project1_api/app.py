@@ -78,6 +78,17 @@ def create_app(checkpoint: Path | None = None, *, allow_m0: bool = False,
     def health():
         return {"status": "ok"}
 
+    @app.get("/ready")
+    def readiness():
+        models = {
+            "sign": app.state.model_status.get("status"),
+            "light": app.state.traffic_status["light"].get("status"),
+            "full_frame": app.state.traffic_status["full_frame"].get("status"),
+        }
+        if not all(status == "ready" for status in models.values()):
+            raise HTTPException(503, {"status": "not_ready", "models": models})
+        return {"status": "ready", "models": models}
+
     @app.get("/models")
     def models():
         return {"instance_id": app.state.instance_id, "supported_profiles": SUPPORTED_PROFILES,

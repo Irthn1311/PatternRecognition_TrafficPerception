@@ -22,6 +22,8 @@ checkpoints/**/*.pt
 checkpoints/**/*.pth
 checkpoints/**/*.onnx
 checkpoints/**/*.zip
+/TrafficPerception_M2F_Model_Bundle.zip
+/TrafficPerception_M2F_Training_Receipts_Bundle.zip
 *.safetensors
 *.ckpt
 assets/local/

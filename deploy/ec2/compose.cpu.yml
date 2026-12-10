@@ -1,0 +1,8 @@
+services:
+  api:
+    build:
+      args:
+        TORCH_VARIANT: cpu
+    environment:
+      TRAFFIC_M2_DEVICE: cpu
+    gpus: !reset []
