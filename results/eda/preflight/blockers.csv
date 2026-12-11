@@ -1,0 +1,11 @@
+dataset,stage,split,metric,expected,observed,status,reason
+COCO,locked,train,cohort_membership,29400,0,BLOCKED,Missing coco_train_30k.json and corresponding train2017 payload
+COCO,locked,dev,cohort_membership,1000,0,BLOCKED,Missing coco_dev_1k.json and corresponding train2017 payload
+COCO,locked,confirmation,cohort_membership,600,0,BLOCKED,Missing coco_confirm_f_plan.json and corresponding train2017 payload
+Bosch,locked,train,cohort_membership,2070,0,BLOCKED,Missing bosch_train.json membership after 310 historical retrieval failures
+Bosch,locked,dev,cohort_membership,732,0,BLOCKED,Missing bosch_dev.json membership after historical retrieval
+Bosch,locked,independent_test,cohort_membership,,0,BLOCKED,Historical test archive HTTP 403
+LightCNN,locked,train,cohort_membership,23019,0,BLOCKED,Exact ROI provenance manifest unavailable; receipt entries only
+GTSDB,locked,train,local_pixel_availability,480,366,PARTIAL,Only matching source images from searched local roots are eligible
+GTSDB,locked,dev,local_pixel_availability,120,90,PARTIAL,Only matching source images from searched local roots are eligible
+GTSDB,locked,confirmation,local_pixel_availability,35,0,BLOCKED,Only matching source images from searched local roots are eligible

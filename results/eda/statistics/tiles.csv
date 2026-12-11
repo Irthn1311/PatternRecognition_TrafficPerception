@@ -1,0 +1,2 @@
+dataset,stage,split,tile_rows,unique_windows,unique_objects,box_window_occurrences,objects_in_multiple_windows,policy
+Bosch,historical_m2r,train,3762,2066,1293,4808,1288,historical F3 rule on the stated annotation cohort

@@ -1,0 +1,17 @@
+dataset,stage,split,unit,expected,annotation_rows,annotation_status,valid_boxes,groups,pixel_found,pixel_sampled,pixel_read,pixel_status,pixel_coverage,source,sha256,raw_boxes
+GTSRB,locked,train,ROI,31379,31379,FULL_ANNOTATION,,1046,31379,2000,2000,SAMPLED_PIXEL,0.06373689410115045,datasets/manifests/gtsrb_m0.csv,69ed5cbfc991db11bcb76f721d3dd076d00d901d3438580145f8548848df8ab5,
+GTSRB,locked,val,ROI,7830,7830,FULL_ANNOTATION,,261,7830,500,500,SAMPLED_PIXEL,0.06385696040868455,datasets/manifests/gtsrb_m0.csv,69ed5cbfc991db11bcb76f721d3dd076d00d901d3438580145f8548848df8ab5,
+GTSRB,locked,test,ROI,12630,12630,FULL_ANNOTATION,,,12630,500,500,SAMPLED_PIXEL,0.0395882818685669,GTSRB_Final_Test_GT.zip,f94e5a7614d75845c74c04ddb26b8796b9e483f43541dd95dd5b726504e16d6d,
+CARLA,deduplicated,train,ROI,12786,12786,FULL_ANNOTATION,,5,12786,2000,2000,SAMPLED_PIXEL,0.1564210855623338,datasets/processed/m2/carla_manifest.json,75d2e655f66bc6c5d7dedec2b5b3825dc71ea68e042743b23c734b7b6cdbd590,
+CARLA,deduplicated,val,ROI,2396,2396,FULL_ANNOTATION,,3,2396,500,500,SAMPLED_PIXEL,0.20868113522537562,datasets/processed/m2/carla_manifest.json,75d2e655f66bc6c5d7dedec2b5b3825dc71ea68e042743b23c734b7b6cdbd590,
+CARLA,deduplicated,test,ROI,2961,2961,FULL_ANNOTATION,,1,2961,500,500,SAMPLED_PIXEL,0.16886187098953057,datasets/processed/m2/carla_manifest.json,75d2e655f66bc6c5d7dedec2b5b3825dc71ea68e042743b23c734b7b6cdbd590,
+CARLA,raw,all,ROI,18201,18201,FULL_ANNOTATION,,9,0,0,0,NOT_APPLICABLE,0.0,CARLA ZIP/label.csv,c3192a560ba4f164d6d5ca3c9da7092eae6ec2f431a7cd107b291c7e5d8e8ef8,
+GTSDB,locked,train,frame,480,480,FULL_ANNOTATION,678,48,366,366,366,PARTIAL,0.7625,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,43e91e93cf8c5d8e2391b6faf81b6e3c7800445f3a872beeff7cbde5f832cc3e,
+GTSDB,locked,dev,frame,120,120,FULL_ANNOTATION,174,12,90,90,90,PARTIAL,0.75,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,43e91e93cf8c5d8e2391b6faf81b6e3c7800445f3a872beeff7cbde5f832cc3e,
+GTSDB,locked,confirmation,frame,35,35,FULL_ANNOTATION,37,23,0,0,0,BLOCKED,0.0,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,43e91e93cf8c5d8e2391b6faf81b6e3c7800445f3a872beeff7cbde5f832cc3e,
+COCO,historical_m2r,dev,frame,153,153,FULL_ANNOTATION,847,153,153,153,153,FULL_PIXEL,1.0,datasets/processed/m2r/coco_dev.json,02f8a7d03966ce12b061d601e5152d42e644a0c7a00161277e18b8b1dfaa850a,
+COCO,historical_m2r,confirmation,frame,162,162,FULL_ANNOTATION,915,162,162,162,162,FULL_PIXEL,1.0,datasets/processed/m2r/coco_confirmation.json,e35fa3ac5eeda9acb4b050ea310b75b14e57c6dd9d5e7cf2292e18007cc2feeb,
+Bosch,historical_m2r,train,frame,500,500,FULL_ANNOTATION,1293,53,500,500,500,FULL_PIXEL,1.0,datasets/processed/m2r/bosch_train.json,9e5d243d119273daa345402728058e02350370ac716e37befc7d2fc904d64629,
+Bosch,historical_m2r,dev,frame,100,100,FULL_ANNOTATION,247,13,100,100,100,FULL_PIXEL,1.0,datasets/processed/m2r/bosch_dev.json,7bd3857d73686fac124c4113b61f7874413e55c357869ac469f583f0ed65c617,
+Bosch,historical_m2r,confirmation,frame,84,84,FULL_ANNOTATION,92,7,84,84,84,FULL_PIXEL,1.0,datasets/processed/m2r/bosch_confirmation.json,47abed450cb21d6c865705c0b8180c079a2c6c0dc1498dc832ef037c30064808,
+Bosch,publisher_annotations,archive_train_backbone,frame,5093,5093,FULL_ANNOTATION,,,,0,0,NOT_APPLICABLE,,datasets/downloads/migration_annotations/bosch_train.yaml,1342bcf2df2f4aea688e64e9920d99238ece650efc516a1b1c576771188b08ab,10756

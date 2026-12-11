@@ -1,0 +1,159 @@
+dataset,stage,split,metric,source,unit,aggregate_rows,cohort_n,measured_n,method,status
+GTSRB,locked,train,class_balance,datasets/manifests/gtsrb_m0.csv,ROI,43,31379,31379,annotation,FULL_ANNOTATION
+GTSRB,locked,train,collection_counts,datasets/manifests/gtsrb_m0.csv,ROI,1046,31379,31379,annotation,FULL_ANNOTATION
+GTSRB,locked,train,geometry,datasets/manifests/gtsrb_m0.csv,ROI,3,31379,31379,annotation,FULL_ANNOTATION
+GTSRB,locked,train,pixels,datasets/manifests/gtsrb_m0.csv,ROI,528,31379,2000,seed 42; local candidates,SAMPLED_PIXEL
+GTSRB,locked,train,pixel_rgb,datasets/manifests/gtsrb_m0.csv,ROI,3,31379,2000,seed 42; local candidates,SAMPLED_PIXEL
+GTSRB,locked,train,quality,datasets/manifests/gtsrb_m0.csv,ROI,9,31379,31379,annotation,FULL_ANNOTATION
+GTSRB,locked,val,class_balance,datasets/manifests/gtsrb_m0.csv,ROI,43,7830,7830,annotation,FULL_ANNOTATION
+GTSRB,locked,val,collection_counts,datasets/manifests/gtsrb_m0.csv,ROI,261,7830,7830,annotation,FULL_ANNOTATION
+GTSRB,locked,val,geometry,datasets/manifests/gtsrb_m0.csv,ROI,3,7830,7830,annotation,FULL_ANNOTATION
+GTSRB,locked,val,pixels,datasets/manifests/gtsrb_m0.csv,ROI,528,7830,500,seed 42; local candidates,SAMPLED_PIXEL
+GTSRB,locked,val,pixel_rgb,datasets/manifests/gtsrb_m0.csv,ROI,3,7830,500,seed 42; local candidates,SAMPLED_PIXEL
+GTSRB,locked,val,quality,datasets/manifests/gtsrb_m0.csv,ROI,9,7830,7830,annotation,FULL_ANNOTATION
+GTSRB,locked,test,class_balance,GTSRB_Final_Test_GT.zip,ROI,43,12630,12630,annotation,FULL_ANNOTATION
+GTSRB,locked,test,geometry,GTSRB_Final_Test_GT.zip,ROI,3,12630,12630,annotation,FULL_ANNOTATION
+GTSRB,locked,test,pixels,GTSRB_Final_Test_GT.zip,ROI,528,12630,500,seed 42; local candidates,SAMPLED_PIXEL
+GTSRB,locked,test,pixel_rgb,GTSRB_Final_Test_GT.zip,ROI,3,12630,500,seed 42; local candidates,SAMPLED_PIXEL
+GTSRB,locked,test,quality,GTSRB_Final_Test_GT.zip,ROI,9,12630,12630,annotation,FULL_ANNOTATION
+CARLA,deduplicated,train,class_balance,datasets/processed/m2/carla_manifest.json,ROI,5,12786,12786,annotation,FULL_ANNOTATION
+CARLA,deduplicated,train,collection_counts,datasets/processed/m2/carla_manifest.json,ROI,24,12786,12786,annotation,FULL_ANNOTATION
+CARLA,deduplicated,train,pixels,datasets/processed/m2/carla_manifest.json,ROI,72,12786,2000,seed 42; local candidates,SAMPLED_PIXEL
+CARLA,deduplicated,train,pixel_rgb,datasets/processed/m2/carla_manifest.json,ROI,3,12786,2000,seed 42; local candidates,SAMPLED_PIXEL
+CARLA,deduplicated,train,quality,datasets/processed/m2/carla_manifest.json,ROI,10,12786,12786,annotation,FULL_ANNOTATION
+CARLA,deduplicated,val,class_balance,datasets/processed/m2/carla_manifest.json,ROI,5,2396,2396,annotation,FULL_ANNOTATION
+CARLA,deduplicated,val,collection_counts,datasets/processed/m2/carla_manifest.json,ROI,14,2396,2396,annotation,FULL_ANNOTATION
+CARLA,deduplicated,val,pixels,datasets/processed/m2/carla_manifest.json,ROI,72,2396,500,seed 42; local candidates,SAMPLED_PIXEL
+CARLA,deduplicated,val,pixel_rgb,datasets/processed/m2/carla_manifest.json,ROI,3,2396,500,seed 42; local candidates,SAMPLED_PIXEL
+CARLA,deduplicated,val,quality,datasets/processed/m2/carla_manifest.json,ROI,10,2396,2396,annotation,FULL_ANNOTATION
+CARLA,deduplicated,test,class_balance,datasets/processed/m2/carla_manifest.json,ROI,5,2961,2961,annotation,FULL_ANNOTATION
+CARLA,deduplicated,test,collection_counts,datasets/processed/m2/carla_manifest.json,ROI,5,2961,2961,annotation,FULL_ANNOTATION
+CARLA,deduplicated,test,pixels,datasets/processed/m2/carla_manifest.json,ROI,72,2961,500,seed 42; local candidates,SAMPLED_PIXEL
+CARLA,deduplicated,test,pixel_rgb,datasets/processed/m2/carla_manifest.json,ROI,3,2961,500,seed 42; local candidates,SAMPLED_PIXEL
+CARLA,deduplicated,test,quality,datasets/processed/m2/carla_manifest.json,ROI,10,2961,2961,annotation,FULL_ANNOTATION
+CARLA,raw,all,class_balance,CARLA ZIP/label.csv,ROI,5,18201,18201,annotation,FULL_ANNOTATION
+CARLA,raw,all,collection_counts,CARLA ZIP/label.csv,ROI,43,18201,18201,annotation,FULL_ANNOTATION
+GTSDB,locked,train,class_balance,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,43,480,480,annotation,FULL_ANNOTATION
+GTSDB,locked,train,geometry,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,884,480,480,annotation,FULL_ANNOTATION
+GTSDB,locked,train,pixels,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,528,480,366,seed 42; local candidates,PARTIAL
+GTSDB,locked,train,pixel_rgb,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,6,480,366,seed 42; local candidates,PARTIAL
+GTSDB,locked,train,quality,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,20,480,480,annotation,FULL_ANNOTATION
+GTSDB,locked,train,density,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,6,480,480,annotation,FULL_ANNOTATION
+GTSDB,locked,train,cooccurrence,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,135,480,480,annotation,FULL_ANNOTATION
+GTSDB,locked,train,overlap,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,6,480,480,annotation,FULL_ANNOTATION
+GTSDB,locked,train,short_thresholds,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,6,480,480,annotation,FULL_ANNOTATION
+GTSDB,locked,train,fpn,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,8,480,480,annotation,FULL_ANNOTATION
+GTSDB,locked,train,heatmap,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,256,480,480,annotation,FULL_ANNOTATION
+GTSDB,locked,train,short_cdf,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,162,480,480,annotation,FULL_ANNOTATION
+GTSDB,locked,train,assignment_levels,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,16,480,480,annotation,FULL_ANNOTATION
+GTSDB,locked,train,assignment,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,4,480,480,annotation,FULL_ANNOTATION
+GTSDB,locked,dev,class_balance,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,43,120,120,annotation,FULL_ANNOTATION
+GTSDB,locked,dev,geometry,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,664,120,120,annotation,FULL_ANNOTATION
+GTSDB,locked,dev,pixels,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,396,120,90,seed 42; local candidates,PARTIAL
+GTSDB,locked,dev,pixel_rgb,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,6,120,90,seed 42; local candidates,PARTIAL
+GTSDB,locked,dev,quality,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,20,120,120,annotation,FULL_ANNOTATION
+GTSDB,locked,dev,density,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,6,120,120,annotation,FULL_ANNOTATION
+GTSDB,locked,dev,cooccurrence,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,65,120,120,annotation,FULL_ANNOTATION
+GTSDB,locked,dev,overlap,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,6,120,120,annotation,FULL_ANNOTATION
+GTSDB,locked,dev,short_thresholds,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,6,120,120,annotation,FULL_ANNOTATION
+GTSDB,locked,dev,fpn,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,8,120,120,annotation,FULL_ANNOTATION
+GTSDB,locked,dev,heatmap,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,256,120,120,annotation,FULL_ANNOTATION
+GTSDB,locked,dev,short_cdf,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,162,120,120,annotation,FULL_ANNOTATION
+GTSDB,locked,confirmation,class_balance,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,43,35,35,annotation,FULL_ANNOTATION
+GTSDB,locked,confirmation,geometry,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,324,35,35,annotation,FULL_ANNOTATION
+GTSDB,locked,confirmation,quality,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,16,35,35,annotation,FULL_ANNOTATION
+GTSDB,locked,confirmation,density,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,3,35,35,annotation,FULL_ANNOTATION
+GTSDB,locked,confirmation,cooccurrence,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,20,35,35,annotation,FULL_ANNOTATION
+GTSDB,locked,confirmation,overlap,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,6,35,35,annotation,FULL_ANNOTATION
+GTSDB,locked,confirmation,short_thresholds,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,6,35,35,annotation,FULL_ANNOTATION
+GTSDB,locked,confirmation,fpn,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,8,35,35,annotation,FULL_ANNOTATION
+GTSDB,locked,confirmation,heatmap,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,256,35,35,annotation,FULL_ANNOTATION
+GTSDB,locked,confirmation,short_cdf,datasets/downloads/migration_annotations/gtsdb_full_gt.txt,frame,162,35,35,annotation,FULL_ANNOTATION
+COCO,historical_m2r,dev,class_balance,datasets/processed/m2r/coco_dev.json,frame,6,153,153,annotation,FULL_ANNOTATION
+COCO,historical_m2r,dev,geometry,datasets/processed/m2r/coco_dev.json,frame,144,153,153,annotation,FULL_ANNOTATION
+COCO,historical_m2r,dev,pixels,datasets/processed/m2r/coco_dev.json,frame,12,153,153,seed 42; local candidates,FULL_PIXEL
+COCO,historical_m2r,dev,pixel_rgb,datasets/processed/m2r/coco_dev.json,frame,3,153,153,seed 42; local candidates,FULL_PIXEL
+COCO,historical_m2r,dev,quality,datasets/processed/m2r/coco_dev.json,frame,19,153,153,annotation,FULL_ANNOTATION
+COCO,historical_m2r,dev,density,datasets/processed/m2r/coco_dev.json,frame,22,153,153,annotation,FULL_ANNOTATION
+COCO,historical_m2r,dev,cooccurrence,datasets/processed/m2r/coco_dev.json,frame,21,153,153,annotation,FULL_ANNOTATION
+COCO,historical_m2r,dev,overlap,datasets/processed/m2r/coco_dev.json,frame,6,153,153,annotation,FULL_ANNOTATION
+COCO,historical_m2r,dev,short_thresholds,datasets/processed/m2r/coco_dev.json,frame,6,153,153,annotation,FULL_ANNOTATION
+COCO,historical_m2r,dev,fpn,datasets/processed/m2r/coco_dev.json,frame,10,153,153,annotation,FULL_ANNOTATION
+COCO,historical_m2r,dev,heatmap,datasets/processed/m2r/coco_dev.json,frame,256,153,153,annotation,FULL_ANNOTATION
+COCO,historical_m2r,dev,short_cdf,datasets/processed/m2r/coco_dev.json,frame,162,153,153,annotation,FULL_ANNOTATION
+COCO,historical_m2r,dev,assignment_levels,datasets/processed/m2r/coco_dev.json,frame,16,153,153,annotation,FULL_ANNOTATION
+COCO,historical_m2r,dev,assignment,datasets/processed/m2r/coco_dev.json,frame,4,153,153,annotation,FULL_ANNOTATION
+COCO,historical_m2r,confirmation,class_balance,datasets/processed/m2r/coco_confirmation.json,frame,6,162,162,annotation,FULL_ANNOTATION
+COCO,historical_m2r,confirmation,geometry,datasets/processed/m2r/coco_confirmation.json,frame,144,162,162,annotation,FULL_ANNOTATION
+COCO,historical_m2r,confirmation,pixels,datasets/processed/m2r/coco_confirmation.json,frame,12,162,162,seed 42; local candidates,FULL_PIXEL
+COCO,historical_m2r,confirmation,pixel_rgb,datasets/processed/m2r/coco_confirmation.json,frame,3,162,162,seed 42; local candidates,FULL_PIXEL
+COCO,historical_m2r,confirmation,quality,datasets/processed/m2r/coco_confirmation.json,frame,19,162,162,annotation,FULL_ANNOTATION
+COCO,historical_m2r,confirmation,density,datasets/processed/m2r/coco_confirmation.json,frame,25,162,162,annotation,FULL_ANNOTATION
+COCO,historical_m2r,confirmation,cooccurrence,datasets/processed/m2r/coco_confirmation.json,frame,21,162,162,annotation,FULL_ANNOTATION
+COCO,historical_m2r,confirmation,overlap,datasets/processed/m2r/coco_confirmation.json,frame,6,162,162,annotation,FULL_ANNOTATION
+COCO,historical_m2r,confirmation,short_thresholds,datasets/processed/m2r/coco_confirmation.json,frame,6,162,162,annotation,FULL_ANNOTATION
+COCO,historical_m2r,confirmation,fpn,datasets/processed/m2r/coco_confirmation.json,frame,10,162,162,annotation,FULL_ANNOTATION
+COCO,historical_m2r,confirmation,heatmap,datasets/processed/m2r/coco_confirmation.json,frame,256,162,162,annotation,FULL_ANNOTATION
+COCO,historical_m2r,confirmation,short_cdf,datasets/processed/m2r/coco_confirmation.json,frame,162,162,162,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,train,class_balance,datasets/processed/m2r/bosch_train.json,frame,10,500,500,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,train,geometry,datasets/processed/m2r/bosch_train.json,frame,225,500,500,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,train,pixels,datasets/processed/m2r/bosch_train.json,frame,72,500,500,seed 42; local candidates,FULL_PIXEL
+Bosch,historical_m2r,train,pixel_rgb,datasets/processed/m2r/bosch_train.json,frame,6,500,500,seed 42; local candidates,FULL_PIXEL
+Bosch,historical_m2r,train,quality,datasets/processed/m2r/bosch_train.json,frame,20,500,500,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,train,density,datasets/processed/m2r/bosch_train.json,frame,11,500,500,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,train,cooccurrence,datasets/processed/m2r/bosch_train.json,frame,35,500,500,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,train,overlap,datasets/processed/m2r/bosch_train.json,frame,6,500,500,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,train,short_thresholds,datasets/processed/m2r/bosch_train.json,frame,6,500,500,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,train,fpn,datasets/processed/m2r/bosch_train.json,frame,8,500,500,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,train,heatmap,datasets/processed/m2r/bosch_train.json,frame,256,500,500,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,train,short_cdf,datasets/processed/m2r/bosch_train.json,frame,162,500,500,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,train,assignment_levels,datasets/processed/m2r/bosch_train.json,frame,16,500,500,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,train,assignment,datasets/processed/m2r/bosch_train.json,frame,4,500,500,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,train,bosch_mapping,datasets/processed/m2r/bosch_train.json,frame,4,500,500,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,train,tiles,datasets/processed/m2r/bosch_train.json,frame,1,500,500,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,dev,class_balance,datasets/processed/m2r/bosch_dev.json,frame,10,100,100,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,dev,geometry,datasets/processed/m2r/bosch_dev.json,frame,164,100,100,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,dev,pixels,datasets/processed/m2r/bosch_dev.json,frame,72,100,100,seed 42; local candidates,FULL_PIXEL
+Bosch,historical_m2r,dev,pixel_rgb,datasets/processed/m2r/bosch_dev.json,frame,6,100,100,seed 42; local candidates,FULL_PIXEL
+Bosch,historical_m2r,dev,quality,datasets/processed/m2r/bosch_dev.json,frame,20,100,100,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,dev,density,datasets/processed/m2r/bosch_dev.json,frame,8,100,100,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,dev,cooccurrence,datasets/processed/m2r/bosch_dev.json,frame,21,100,100,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,dev,overlap,datasets/processed/m2r/bosch_dev.json,frame,6,100,100,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,dev,short_thresholds,datasets/processed/m2r/bosch_dev.json,frame,6,100,100,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,dev,fpn,datasets/processed/m2r/bosch_dev.json,frame,6,100,100,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,dev,heatmap,datasets/processed/m2r/bosch_dev.json,frame,256,100,100,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,dev,short_cdf,datasets/processed/m2r/bosch_dev.json,frame,162,100,100,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,dev,bosch_mapping,datasets/processed/m2r/bosch_dev.json,frame,4,100,100,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,confirmation,class_balance,datasets/processed/m2r/bosch_confirmation.json,frame,10,84,84,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,confirmation,geometry,datasets/processed/m2r/bosch_confirmation.json,frame,84,84,84,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,confirmation,pixels,datasets/processed/m2r/bosch_confirmation.json,frame,60,84,84,seed 42; local candidates,FULL_PIXEL
+Bosch,historical_m2r,confirmation,pixel_rgb,datasets/processed/m2r/bosch_confirmation.json,frame,6,84,84,seed 42; local candidates,FULL_PIXEL
+Bosch,historical_m2r,confirmation,quality,datasets/processed/m2r/bosch_confirmation.json,frame,20,84,84,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,confirmation,density,datasets/processed/m2r/bosch_confirmation.json,frame,3,84,84,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,confirmation,cooccurrence,datasets/processed/m2r/bosch_confirmation.json,frame,5,84,84,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,confirmation,overlap,datasets/processed/m2r/bosch_confirmation.json,frame,6,84,84,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,confirmation,short_thresholds,datasets/processed/m2r/bosch_confirmation.json,frame,6,84,84,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,confirmation,fpn,datasets/processed/m2r/bosch_confirmation.json,frame,4,84,84,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,confirmation,heatmap,datasets/processed/m2r/bosch_confirmation.json,frame,256,84,84,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,confirmation,short_cdf,datasets/processed/m2r/bosch_confirmation.json,frame,162,84,84,annotation,FULL_ANNOTATION
+Bosch,historical_m2r,confirmation,bosch_mapping,datasets/processed/m2r/bosch_confirmation.json,frame,4,84,84,annotation,FULL_ANNOTATION
+Bosch,publisher_annotations,archive_train_backbone,class_balance,datasets/downloads/migration_annotations/bosch_train.yaml,box,13,5093,10756,publisher raw labels; not the final selected cohort,FULL_ANNOTATION
+Bosch,locked_receipt,dev,bosch_mapping,results/m2h/h1_dataset_audit.json,,4,,,historical receipt; no rerun,HISTORICAL_AUDIT
+Bosch,locked_receipt,train,bosch_mapping,results/m2h/h1_dataset_audit.json,,4,,,historical receipt; no rerun,HISTORICAL_AUDIT
+Bosch,locked_receipt,dev,class_balance,results/m2h/h1_dataset_audit.json,,10,,,historical receipt; no rerun,HISTORICAL_AUDIT
+Bosch,locked_receipt,train,class_balance,results/m2h/h1_dataset_audit.json,,11,,,historical receipt; no rerun,HISTORICAL_AUDIT
+COCO,added_17400,train,class_balance,results/m2f/f1_dataset_audit.json; results/m2h/h1_dataset_audit.json,,6,,,historical receipt; no rerun,HISTORICAL_AUDIT
+COCO,locked_receipt,confirmation,class_balance,results/m2f/f1_dataset_audit.json; results/m2h/h1_dataset_audit.json,,6,,,historical receipt; no rerun,HISTORICAL_AUDIT
+COCO,locked_receipt,dev,class_balance,results/m2f/f1_dataset_audit.json; results/m2h/h1_dataset_audit.json,,6,,,historical receipt; no rerun,HISTORICAL_AUDIT
+COCO,locked_receipt,train,class_balance,results/m2f/f1_dataset_audit.json; results/m2h/h1_dataset_audit.json,,6,,,historical receipt; no rerun,HISTORICAL_AUDIT
+COCO,retained_12k,train,class_balance,results/m2f/f1_dataset_audit.json; results/m2h/h1_dataset_audit.json,,6,,,historical receipt; no rerun,HISTORICAL_AUDIT
+Bosch,locked_receipt,dev,receipt_cohorts,results/m2h/h1_dataset_audit.json,,1,,,historical receipt; no rerun,HISTORICAL_AUDIT
+Bosch,locked_receipt,train,receipt_cohorts,results/m2h/h1_dataset_audit.json,,1,,,historical receipt; no rerun,HISTORICAL_AUDIT
+CARLA,deduplicated,all,receipt_cohorts,results/m2/carla_data.json,,2,,,historical receipt; no rerun,HISTORICAL_AUDIT
+COCO,added_17400,train,receipt_cohorts,results/m2f/f1_dataset_audit.json; results/m2h/h1_dataset_audit.json,,1,,,historical receipt; no rerun,HISTORICAL_AUDIT
+COCO,locked_receipt,confirmation,receipt_cohorts,results/m2f/f1_dataset_audit.json; results/m2h/h1_dataset_audit.json,,1,,,historical receipt; no rerun,HISTORICAL_AUDIT
+COCO,locked_receipt,dev,receipt_cohorts,results/m2f/f1_dataset_audit.json; results/m2h/h1_dataset_audit.json,,1,,,historical receipt; no rerun,HISTORICAL_AUDIT
+COCO,locked_receipt,train,receipt_cohorts,results/m2f/f1_dataset_audit.json; results/m2h/h1_dataset_audit.json,,1,,,historical receipt; no rerun,HISTORICAL_AUDIT
+COCO,retained_12k,train,receipt_cohorts,results/m2f/f1_dataset_audit.json; results/m2h/h1_dataset_audit.json,,1,,,historical receipt; no rerun,HISTORICAL_AUDIT
+GTSRB,locked_receipt,test,receipt_cohorts,results/m1/test.json,,1,,,historical receipt; no rerun,HISTORICAL_AUDIT
+LightCNN,locked_receipt,train,receipt_cohorts,results/m2f/f3_light_results.json,,4,,,historical receipt; no rerun,HISTORICAL_AUDIT

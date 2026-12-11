@@ -1,0 +1,15 @@
+dataset,stage,split,status,frames,boxes,negatives,metric,count
+COCO,locked_receipt,train,HISTORICAL_AUDIT,29400,204517,2712,,
+COCO,locked_receipt,dev,HISTORICAL_AUDIT,1000,8242,,,
+COCO,locked_receipt,confirmation,HISTORICAL_AUDIT,600,4087,48,,
+COCO,retained_12k,train,HISTORICAL_AUDIT,12000,89158,,,
+COCO,added_17400,train,HISTORICAL_AUDIT,17400,115359,,,
+Bosch,locked_receipt,train,HISTORICAL_AUDIT,2070,7060,,,
+Bosch,locked_receipt,dev,HISTORICAL_AUDIT,732,1537,,,
+LightCNN,locked_receipt,train,HISTORICAL_AUDIT,,,,train_entries,23019
+LightCNN,locked_receipt,train,HISTORICAL_AUDIT,,,,matched_detector_roi_entries_before_repeat,6870
+LightCNN,locked_receipt,train,HISTORICAL_AUDIT,,,,yellow_matched_entries_before_repeat,281
+LightCNN,locked_receipt,train,HISTORICAL_AUDIT,,,,hard_negative_entries,714
+CARLA,deduplicated,all,HISTORICAL_AUDIT,,,,cross_split_near_duplicate,51
+CARLA,deduplicated,all,HISTORICAL_AUDIT,,,,exact_redundant,7
+GTSRB,locked_receipt,test,HISTORICAL_AUDIT,,,,official_test_roi,12630

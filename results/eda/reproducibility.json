@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "source_seed": 42,
+  "identical_files": 44,
+  "identical_statistics_csv": 19,
+  "identical_figures": 20,
+  "sample_manifest_sha256": "4a8685980a6b6cee51f3ce0d604b7767608bcd3fd8a6046e52c883e58589a0ca",
+  "mode": "two CPU passes; unchanged source cohorts"
+}

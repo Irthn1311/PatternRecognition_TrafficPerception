@@ -1,5 +1,7 @@
 # Project 3 · Recognition notebook
 
+[Phân tích khám phá dữ liệu](dataset_eda.ipynb) dùng thống kê đã công bố của GTSRB, GTSDB, COCO, Bosch và CARLA. [Hướng dẫn EDA](../eda/README.md).
+
 [Final Course Recognition](final_course_recognition.ipynb) là notebook nộp cho Project 3. Mặc định dùng CPU, kiểm sha năm checkpoint M2-F, dựng SignCNN, LightCNN và TPNet-M Quality, chạy forward và loss trên ảnh GTSDB TRAIN, rồi suy luận trên mẫu COCO development. Notebook đối chiếu E1–E3, T0–T3 và paired H/F, cùng learning curves của hai detector Quality.
 
 Từ gốc repository, đăng ký kernel của môi trường đã kiểm định trước khi mở notebook.

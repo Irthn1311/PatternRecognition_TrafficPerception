@@ -37,3 +37,5 @@ results/j01_lead_clearance/**/*.json text eol=lf
 results/j01_lead_clearance/SHA256SUMS.txt text eol=lf
 results/post_handoff_no_train/**/*.json text eol=lf
 results/post_handoff_no_train/SHA256SUMS.txt text eol=lf
+# Preserve published EDA bytes across checkouts so SHA256SUMS remains valid.
+results/eda/** -text whitespace=cr-at-eol
