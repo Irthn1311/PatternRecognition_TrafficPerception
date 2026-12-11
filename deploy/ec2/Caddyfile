@@ -1,0 +1,19 @@
+{$SITE_ADDRESS::80} {
+	request_body {
+		max_size 6291456
+	}
+
+	@api path /health /ready /models /predict/* /analyze/* /demo/* /docs /docs/* /openapi.json /redoc
+	handle @api {
+		reverse_proxy api:8000
+	}
+
+	handle /sim-live/* {
+		respond 404
+	}
+
+	handle {
+		root * /srv
+		file_server
+	}
+}

@@ -1,0 +1,44 @@
+FROM python:3.10-slim-bookworm
+
+ARG TORCH_VARIANT=cu128
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_NO_CACHE_DIR=1
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY deploy/ec2/requirements-api.txt /tmp/requirements-api.txt
+RUN python -m pip install --only-binary=:all: -r /tmp/requirements-api.txt \
+    && python -m pip install --only-binary=:all: \
+        --index-url "https://download.pytorch.org/whl/${TORCH_VARIANT}" \
+        "torch==2.9.1+${TORCH_VARIANT}" "torchvision==0.24.1+${TORCH_VARIANT}" \
+    && python -m pip check
+
+COPY project1_api/ ./project1_api/
+COPY perception_core/ ./perception_core/
+COPY project3_ml/gtsrb.py ./project3_ml/
+COPY project3_ml/m1/data.py ./project3_ml/m1/
+COPY project3_ml/m2f/__init__.py project3_ml/m2f/model_f.py ./project3_ml/m2f/
+COPY project3_ml/tpnet/__init__.py project3_ml/tpnet/config.py project3_ml/tpnet/geometry.py project3_ml/tpnet/model.py ./project3_ml/tpnet/
+COPY demo_gallery/ ./demo_gallery/
+COPY results/m1/summary.json ./results/m1/
+COPY results/m2h/summary.json results/m2h/h3_ablation.json results/m2h/h4_results.json results/m2h/h1_dataset_audit.json ./results/m2h/
+COPY results/m2f/ ./results/m2f/
+COPY results/m3/runtime.json ./results/m3/
+COPY results/m3i/runtime.json ./results/m3i/
+COPY results/product_demo/journey-metrics.json ./results/product_demo/
+COPY deploy/ec2/healthcheck.py ./deploy/ec2/
+
+RUN groupadd --gid 10001 traffic \
+    && useradd --uid 10001 --gid traffic --create-home traffic
+
+USER 10001:10001
+
+EXPOSE 8000
+
+CMD ["python", "-m", "uvicorn", "project1_api.app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]

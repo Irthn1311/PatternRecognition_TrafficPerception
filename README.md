@@ -4,6 +4,8 @@
 
 **Simulation Lab** giữ các cảnh Level A và thêm hành trình J01 hai giao lộ với bốn góc quan sát. Chế độ đồng bộ chờ nhận dạng M2-F CUDA tại tick hiện tại rồi mới tiến vật lý, với phạm vi điều khiển giới hạn. CPU chạy phân loại, ảnh, bản ghi và notebook. [Giao thức J01](docs/PRODUCT_JOURNEY_PROTOCOL.md) · [Thư viện mẫu](demo_gallery/README.md).
 
+**Demo online trên AWS EC2** dùng Docker Compose cho Recognition Studio và API M2-F. [Hướng dẫn triển khai](deploy/ec2/README.md).
+
 **Đồ án cuối kỳ — Phân tích và Nhận dạng mẫu, Đại học Sài Gòn**
 
 Xây dựng hệ thống nhận thức môi trường giao thông hỗ trợ xe tự hành bằng Deep Learning.

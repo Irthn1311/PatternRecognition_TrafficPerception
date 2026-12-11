@@ -23,6 +23,12 @@ const progressLabels: Record<Progress, string> = {
   ended: 'Phiên API đã đổi',
 }
 
+function newEpisodeId() {
+  // randomUUID is only available on secure origins. The API also accepts a random hex ID.
+  return crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint8Array(16)),
+    byte => byte.toString(16).padStart(2, '0')).join('')
+}
+
 function useSnapshot(entry: Entry | undefined): Picture | null {
   const [preview, setPreview] = useState<{ entry: Entry; picture: Picture } | null>(null)
   useEffect(() => {
@@ -168,7 +174,7 @@ export function VideoLab({ simulation, registry, connection, samples }: Runtime 
           return
         }
         if (!active.segment) {
-          active.segment = { episode_id: crypto.randomUUID(), first_sample_index: sample, reason: active.reason || 'initial' }
+          active.segment = { episode_id: newEpisodeId(), first_sample_index: sample, reason: active.reason || 'initial' }
           active.segments.push(active.segment)
           active.reason = ''
         }

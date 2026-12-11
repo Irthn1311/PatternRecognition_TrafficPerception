@@ -7,6 +7,8 @@ import { Research } from './Research'
 import { VideoLab } from './VideoLab'
 import { LiveSimulation } from './LiveSimulation'
 
+const liveSimulationEnabled = import.meta.env.VITE_ENABLE_LIVE_SIMULATION !== 'false'
+
 const sections = [
   { id: 'overview', label: 'Tổng quan', crumb: 'Overview', icon: LayoutGrid, title: 'Recognition Studio',
     desc: 'Không gian thực hành nhận dạng giao thông từ ảnh và video.' },
@@ -17,7 +19,8 @@ const sections = [
   { id: 'video', label: 'Video', crumb: 'Video Lab', icon: Film, title: 'Video Lab',
     desc: 'Lấy mẫu theo thời gian nguồn, phân tích tuần tự và kiểm tra track theo phiên.' },
   { id: 'simulation', label: 'Mô phỏng', crumb: 'Simulation Lab', icon: Boxes, title: 'Simulation Lab',
-    desc: 'Quan sát MetaDrive trực tiếp hoặc phân tích bản ghi RGB qua cùng REST API.' },
+    desc: liveSimulationEnabled ? 'Quan sát MetaDrive trực tiếp hoặc phân tích bản ghi RGB qua cùng REST API.'
+      : 'Phân tích bản ghi RGB từ mô phỏng MetaDrive.' },
   { id: 'research', label: 'Nghiên cứu & Model', crumb: 'Research & Models', icon: ChartNoAxesCombined, title: 'Research & Models',
     desc: 'Đối chiếu thực nghiệm đã công bố và kiểm tra các model đang chạy.' },
 ] as const
@@ -149,16 +152,18 @@ export function App() {
         </div>}
         <div key={route}>
           {route === 'overview' && <Overview registry={registry} samples={samples}
-            openJourney={() => { setJourney(true); setSimulationMode('live') }}/>}
+            openJourney={() => {
+              if (liveSimulationEnabled) { setJourney(true); setSimulationMode('live') }
+            }}/>}
           {route === 'classification' && <ClassificationLab registry={registry} connection={connection} samples={samples}/>}
           {route === 'image' && <ImageLab registry={registry} connection={connection} samples={samples}/>}
           {route === 'video' && <VideoLab simulation={false} registry={registry} connection={connection} samples={samples}/>}
           {route === 'simulation' && <>
-            <div className="sim-mode" role="group" aria-label="Nguồn mô phỏng">
+            {liveSimulationEnabled && <div className="sim-mode" role="group" aria-label="Nguồn mô phỏng">
               <button className="button compact" aria-pressed={simulationMode === 'live'} onClick={() => setSimulationMode('live')}>MetaDrive trực tiếp</button>
               <button className="button compact" aria-pressed={simulationMode === 'recorded'} onClick={() => setSimulationMode('recorded')}>Bản ghi RGB</button>
-            </div>
-            {simulationMode === 'live' ? <LiveSimulation journey={journey}/> :
+            </div>}
+            {liveSimulationEnabled && simulationMode === 'live' ? <LiveSimulation journey={journey}/> :
               <VideoLab simulation registry={registry} connection={connection} samples={samples}/>}
           </>}
           {route === 'research' && <Research registry={registry} connection={connection}/>}
